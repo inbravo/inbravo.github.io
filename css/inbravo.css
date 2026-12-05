@@ -439,7 +439,7 @@ table.tg {
   width: 100%;
   border-collapse: collapse;
   background: var(--bg-white);
-  border: 1px solid var(--border-color);
+  border: 1px solid #C8BFA8;
   border-radius: 10px;
   overflow: hidden;
   margin: 16px 0 24px;
@@ -449,8 +449,8 @@ table.tg {
 table.tg td {
   padding: 10px 14px;
   color: var(--text-primary);
-  border-bottom: 1px solid var(--border-light);
-  border-right: 1px solid var(--border-light);
+  border-bottom: 1px solid #D6CEBB;
+  border-right: 1px solid #D6CEBB;
   vertical-align: top;
   line-height: 1.65;
   word-wrap: break-word;
