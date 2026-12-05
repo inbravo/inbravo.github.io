@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="InBravo's WorkStation - A personal wiki of technical knowledge, learnings and experiences by Amit Dixit">
+  <meta name="description" content="InBravo's Field Logbook — Personal knowledge portal by Amit Dixit">
   <meta name="author" content="Amit Dixit">
   <link rel="icon" type="image/png" href="images/inbravo.png">
   <link rel="stylesheet" type="text/css" href="css/inbravo.css">
@@ -13,298 +13,500 @@
   <script src="js/lightbox.js"></script>
   <script src="js/csi.min.js"></script>
   <script src="js/inbravo.js"></script>
-  <title>InBravo's WorkStation</title>
+  <title>InBravo's Field Logbook</title>
+  <style>
+    /* ── INDEX-SPECIFIC STYLES ── */
+    body { background: #F5F2EC; }
+
+    /* MASTHEAD */
+    .mast {
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #DDD6C8;
+      background: #F5F2EC;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .mast-left { display: flex; align-items: baseline; gap: 0; }
+    .mast-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #2A2118;
+      letter-spacing: -.2px;
+    }
+    .mast-sep { color: #DDD6C8; margin: 0 12px; font-size: 13px; }
+    .mast-tagline { font-size: 11px; color: #A8977F; font-style: italic; }
+    .mast-right { display: flex; gap: 4px; align-items: center; }
+    .mast-right a {
+      font-size: 11px;
+      color: #A8977F;
+      text-decoration: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+    .mast-right a:hover { background: #EEE9DF; color: #2A2118; }
+    .mast-cta {
+      background: #B87D2A !important;
+      color: #fff !important;
+      border-radius: 5px;
+      font-weight: 600 !important;
+    }
+    .mast-cta:hover { background: #9B6820 !important; color: #fff !important; }
+
+    /* HERO */
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid #DDD6C8;
+    }
+    .hero-left {
+      padding: 44px 36px;
+      border-right: 1px solid #DDD6C8;
+    }
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #A8977F;
+      margin-bottom: 10px;
+    }
+    .hero-realname {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #B87D2A;
+      letter-spacing: .04em;
+      margin-bottom: 14px;
+    }
+    .hero-h {
+      font-family: 'DM Serif Display', serif;
+      font-size: 50px;
+      line-height: .95;
+      color: #2A2118;
+      letter-spacing: -.5px;
+      margin: 0;
+    }
+    .hero-h em { font-style: italic; color: #B87D2A; }
+    .hero-right {
+      padding: 44px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .hero-quote {
+      font-family: 'DM Serif Display', serif;
+      font-size: 17px;
+      line-height: 1.5;
+      color: #6B5D4A;
+      font-style: italic;
+      padding-left: 16px;
+      border-left: 2px solid #EDD49A;
+      margin: 0;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .hs-item {
+      padding: 14px;
+      background: #EEE9DF;
+      border-radius: 8px;
+      text-decoration: none;
+      display: block;
+    }
+    .hs-item.hs-amber {
+      background: #FBF0DC;
+      border: 1px solid #EDD49A;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .hs-item.hs-amber:hover { background: #F5E4B5; }
+    .hs-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #2A2118;
+      line-height: 1;
+    }
+    .hs-item.hs-amber .hs-num { color: #B87D2A; }
+    .hs-label { font-size: 11px; color: #A8977F; margin-top: 3px; }
+
+    /* SECTION WRAPPER */
+    .page-section { padding: 28px 36px; border-bottom: 1px solid #DDD6C8; }
+    .sec-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #A8977F;
+      margin-bottom: 16px;
+    }
+
+    /* AI GRID */
+    .ai-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 12px;
+    }
+    .ai-featured {
+      background: #FBF0DC;
+      border: 1.5px solid #EDD49A;
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      transition: border-color .15s;
+    }
+    .ai-featured:hover { border-color: #B87D2A; }
+    .af-sup {
+      font-size: 10px;
+      color: #B87D2A;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .af-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #2A2118;
+      letter-spacing: -.4px;
+      margin-bottom: 8px;
+    }
+    .af-desc {
+      font-size: 12px;
+      color: #6B5D4A;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .af-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .af-tag {
+      font-size: 10px;
+      color: #B87D2A;
+      border: 1px solid #EDD49A;
+      padding: 3px 8px;
+      border-radius: 3px;
+      background: #FDFAF5;
+    }
+    .af-arrow {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      font-size: 18px;
+      color: #B87D2A;
+    }
+    .ai-side { display: flex; flex-direction: column; gap: 10px; }
+    .ai-card {
+      background: #FDFAF5;
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid #E8E2D6;
+      cursor: pointer;
+      flex: 1;
+      text-decoration: none;
+      display: block;
+      transition: border-color .15s;
+    }
+    .ai-card:hover { border-color: #B87D2A; }
+    .ac-sup {
+      font-size: 10px;
+      color: #A8977F;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .ac-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #2A2118;
+      margin-bottom: 5px;
+    }
+    .ac-desc { font-size: 12px; color: #6B5D4A; line-height: 1.4; }
+    .ac-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 10px; }
+    .ac-tag {
+      font-size: 10px;
+      color: #B87D2A;
+      background: #FBF0DC;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    /* TWO-COL CONTENT */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid #DDD6C8;
+    }
+    .col-left { padding: 28px 36px; border-right: 1px solid #DDD6C8; }
+    .col-right { padding: 28px 36px; }
+
+    /* ROW ITEMS (tech list) */
+    .row-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #E8E2D6;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .row-item:last-child { border-bottom: none; }
+    .row-item:hover .ri-title { color: #B87D2A; }
+    .ri-n { font-size: 10px; color: #DDD6C8; min-width: 18px; }
+    .ri-body { flex: 1; }
+    .ri-title { font-size: 13px; font-weight: 500; color: #2A2118; letter-spacing: -.2px; transition: color .15s; }
+    .ri-sub { font-size: 11px; color: #A8977F; margin-top: 1px; }
+    .ri-tags { display: flex; gap: 4px; flex-shrink: 0; flex-wrap: wrap; }
+    .ri-tag {
+      font-size: 10px;
+      color: #A8977F;
+      background: #EEE9DF;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .ri-arrow { font-size: 11px; color: #DDD6C8; }
+
+    /* STRAT CARD */
+    .strat-card {
+      background: #FDFAF5;
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid #E8E2D6;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      transition: border-color .15s;
+    }
+    .strat-card:hover { border-color: #B87D2A; }
+
+    /* BEYOND STRIP */
+    .beyond {
+      padding: 18px 36px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #DDD6C8;
+    }
+    .beyond-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #A8977F;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+    .b-chip {
+      font-size: 12px;
+      color: #6B5D4A;
+      background: #EEE9DF;
+      padding: 5px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: border-color .15s, color .15s;
+    }
+    .b-chip:hover { border-color: #EDD49A; color: #2A2118; }
+
+    /* FOOTER */
+    .foot {
+      padding: 16px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F5F2EC;
+    }
+    .foot-left { font-size: 11px; color: #A8977F; }
+    .foot-right { display: flex; gap: 4px; }
+    .foot-right a {
+      font-size: 11px;
+      color: #A8977F;
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+    .foot-right a:hover { color: #2A2118; background: #EEE9DF; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero-wrap { grid-template-columns: 1fr; }
+      .hero-left { border-right: none; border-bottom: 1px solid #DDD6C8; padding: 32px 24px; }
+      .hero-right { padding: 28px 24px; }
+      .hero-h { font-size: 36px; }
+      .ai-grid { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .col-left { border-right: none; border-bottom: 1px solid #DDD6C8; padding: 24px; }
+      .col-right { padding: 24px; }
+      .page-section { padding: 24px; }
+      .mast { padding: 14px 20px; }
+      .mast-tagline { display: none; }
+      .beyond { padding: 16px 24px; }
+      .foot { flex-direction: column; gap: 8px; text-align: center; padding: 16px 24px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="grid-bg"></div>
-  <div data-include="html/header.html"></div>
 
-  <section class="hero">
-    <div class="hero-badge">
-      <span>Available for collaboration</span>
+  <!-- MASTHEAD -->
+  <header class="mast">
+    <div class="mast-left">
+      <span class="mast-name">InBravo</span>
+      <span class="mast-sep">/</span>
+      <span class="mast-tagline">Two decades in — still surprised by what's possible</span>
     </div>
-    <h1>InBravo's WorkStation</h1>
-    <p class="hero-tagline">A curated collection of technical knowledge, learnings, and experiences</p>
-    <p class="hero-author">crafted by <span>Amit Dixit</span></p>
-    <a href="#content" class="terminal-line" id="explore-btn">
-      <span class="prompt">$</span>
-      <span class="command">explore</span>
-      <span class="typing-text">--knowledge-base</span>
-    </a>
-  </section>
+    <div class="mast-right">
+      <a href="#work">work</a>
+      <a href="#beyond">beyond</a>
+      <a href="https://www.linkedin.com/in/inbravo" target="_blank" class="mast-cta">LinkedIn ↗</a>
+    </div>
+  </header>
 
-  <main id="content">
-    <div class="section-header">
-      <h2 class="section-title">Technical Expertise</h2>
-      <div class="section-line"></div>
+  <!-- HERO -->
+  <div class="hero-wrap" id="work">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Personal knowledge portal</div>
+      <div class="hero-realname">Amit Dixit</div>
+      <h1 class="hero-h">InBravo's<br><em>Field</em><br>Logbook</h1>
     </div>
-    
-    <div class="cards-grid">
-      <div class="card">
-        <div class="card-icon">&#128736;</div>
-        <h3>Software Architecture</h3>
-        <p>Design patterns, SOLID principles, system design, and best practices for building scalable distributed systems.</p>
-        <div class="card-links">
-          <a href="html/design.html">patterns</a>
-          <a href="html/strategy.html">strategy</a>
-        </div>
-      </div>
-      
-      <div class="card">
-        <div class="card-icon">&#9749;</div>
-        <h3>JVM Ecosystem</h3>
-        <p>Deep dive into JVM internals, garbage collection, memory management, concurrency, and performance tuning.</p>
-        <div class="card-links">
-          <a href="html/jvm.html">jvm</a>
-          <a href="html/java.html">java</a>
-          <a href="html/scala.html">scala</a>
-        </div>
-      </div>
-      
-      <div class="card">
-        <div class="card-icon">&#128202;</div>
-        <h3>Data Engineering</h3>
-        <p>Big data processing, lakehouse architecture, ETL pipelines, and modern data platform design.</p>
-        <div class="card-links">
-          <a href="html/databricks.html">databricks</a>
-          <a href="html/spark.html">spark</a>
-          <a href="html/bigdata.html">bigdata</a>
-          <a href="html/db-commands.html">db-commands</a>
-        </div>
-      </div>
-      
-      <div class="card">
-        <div class="card-icon">&#9729;</div>
-        <h3>Cloud & Infrastructure</h3>
-        <p>AWS services, cloud-native architecture, DevOps practices, and infrastructure as code.</p>
-        <div class="card-links">
-          <a href="html/aws.html">aws</a>
-          <a href="html/devops.html">devops</a>
-          <a href="html/security.html">security</a>
-        </div>
-      </div>
-      
-      <div class="card">
-        <div class="card-icon">&#129302;</div>
-        <h3>AI & Machine Learning</h3>
-        <p>LLM internals, model capabilities, semantic knowledge layers, and foundational AI concepts.</p>
-        <div class="card-links">
-          <a href="html/llm.html">llm</a>
-          <a href="html/semantic.html">semantic</a>
-          <a href="html/algo.html">dsa</a>
-        </div>
-      </div>
-      
-      <div class="card">
-        <div class="card-icon">&#128187;</div>
-        <h3>Computer Science</h3>
-        <p>Algorithms, data structures, system fundamentals, and computational thinking.</p>
-        <div class="card-links">
-          <a href="html/cpu.html">hardware</a>
-          <a href="html/web.html">web</a>
-          <a href="html/algo.html">dsa</a>
-        </div>
+    <div class="hero-right">
+      <p class="hero-quote">"Built on the philosophy of continuous learning — technical depth made visible and navigable."</p>
+      <div class="hero-stats">
+        <div class="hs-item"><div class="hs-num">21+</div><div class="hs-label">Years experience</div></div>
+        <div class="hs-item"><div class="hs-num">50+</div><div class="hs-label">Topics covered</div></div>
+        <div class="hs-item"><div class="hs-num">1k+</div><div class="hs-label">Notes &amp; snippets</div></div>
+        <a href="/docs/resume/amit-dixit.pdf" target="_blank" class="hs-item hs-amber"><div class="hs-num">↗</div><div class="hs-label">View resume</div></a>
       </div>
     </div>
+  </div>
 
-    <div class="section-header">
-      <h2 class="section-title">AI Engineering</h2>
-      <div class="section-line"></div>
-    </div>
-
-    <div class="cards-grid">
-      <div class="card">
-        <div class="card-icon">&#129504;</div>
-        <h3>AI Engineering Hub</h3>
-        <p>The three disciplines of production AI: Context Engineering, Harness Engineering, and Agent Testing — and how they fit together.</p>
-        <div class="card-links">
-          <a href="html/ai-engineering.html">hub</a>
-          <a href="html/context-engineering.html">context-eng</a>
-          <a href="html/harness-engineering.html">harness-eng</a>
-          <a href="html/agent-testing.html">agent-testing</a>
-          <a href="html/ontology.html">ontology</a>
+  <!-- AI ENGINEERING -->
+  <div class="page-section">
+    <div class="sec-label">AI Engineering</div>
+    <div class="ai-grid">
+      <a href="html/ai-engineering.html" class="ai-featured">
+        <div class="af-sup">Primary hub</div>
+        <div class="af-title">AI Engineering</div>
+        <div class="af-desc">Context Engineering, Harness Engineering, Agent Testing — the three disciplines of production AI systems at scale.</div>
+        <div class="af-tags">
+          <span class="af-tag">context-eng</span>
+          <span class="af-tag">harness-eng</span>
+          <span class="af-tag">agent-testing</span>
+          <span class="af-tag">ontology</span>
         </div>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">&#127959;</div>
-        <h3>CE &amp; AI Assets</h3>
-        <p>Playbooks, strategy briefs, R&amp;D, platform intelligence, demos, and CE field assets — the full hub for AI practice content.</p>
-        <div class="card-links">
-          <a href="hd/index.html">full hub</a>
-          <a href="hd/ce-assessment-playbook.html">ce-playbook</a>
-          <a href="hd/accountable-ai-by-design.html">agent-governance</a>
-          <a href="hd/agent-sdk.html">agent-sdk</a>
-          <a href="hd/ai-stack.html">ai-stack</a>
-          <a href="hd/bi-disruption.html">bi-disruption</a>
-          <a href="hd/databricks-intelligence-hub.html">databricks-hub</a>
-          <a href="hd/semantic-portability.html">semantic-portability</a>
-          <a href="hd/ossie-roadmap.html">ossie-roadmap</a>
-          <a href="hd/data-product-genesis.html">data-product-genesis</a>
-          <a href="hd/ce-ie-strategy-brief.html">ce-ie-strategy</a>
-          <a href="hd/reactive-to-proactive.html">proactive-ce</a>
-          <a href="hd/aon-dialogue-demo.html">dialogue-demo</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-header">
-      <h2 class="section-title">Strategy &amp; Sales</h2>
-      <div class="section-line"></div>
-    </div>
-
-    <div class="cards-grid">
-      <div class="card">
-        <div class="card-icon">&#128200;</div>
-        <h3>Sales Intelligence</h3>
-        <p>EMEA market intelligence, sector growth analysis, pipeline tools, and regulatory pressure maps.</p>
-        <div class="card-links">
-          <a href="sales/sales.html">sales hub</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-header">
-      <h2 class="section-title">Beyond Code</h2>
-      <div class="section-line"></div>
-    </div>
-    
-    <div class="cards-grid">
-      <div class="card">
-        <div class="card-icon">🏍️</div>
-        <h3>Motorcycles</h3>
-        <p>The passion that drives my life - adventures, mechanics, and the freedom of two wheels.</p>
-        <div class="card-links">
-          <a href="html/mcycles.html">brands</a>
-        </div>
-      </div>
-      
-      <div class="card">
-        <div class="card-icon">&#128247;</div>
-        <h3>Photography</h3>
-        <p>Capturing moments through the lens - composition, techniques, and visual storytelling.</p>
-        <div class="card-links">
-          <a href="html/photography.html">graphy</a>
-        </div>
-      </div>
-      
-      <div class="card">
-        <div class="card-icon">&#9201;</div>
-        <h3>Horology</h3>
-        <p>The art and science of timekeeping - mechanical movements, craftsmanship, and history.</p>
-        <div class="card-links">
-          <a href="html/horology.html">timepieces</a>
-        </div>
-      </div>
-      
-      <div class="card">
-        <div class="card-icon">&#127757;</div>
-        <h3>Exploration</h3>
-        <p>Travel experiences, documentaries, and discovering cultures around the world.</p>
-        <div class="card-links">
-          <a href="html/travel.html">travel</a>
-          <a href="html/documentaries.html">docs</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">&#127807;</div>
-        <h3>Agro Farming</h3>
-        <p>Farmland, agriculture, generational wealth through land, and the farmer's way of life.</p>
-        <div class="card-links">
-          <a href="html/agrofarm.html">agrofarm</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">&#127909;</div>
-        <h3>Entertainment</h3>
-        <p>Curated films, music theory, comics, and inspiring TED talks that shaped my thinking.</p>
-        <div class="card-links">
-          <a href="html/movies.html">movies</a>
-          <a href="html/music.html">music</a>
-          <a href="html/comics.html">comics</a>
-          <a href="html/ted.html">ted</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">&#129504;</div>
-        <h3>Learning & Wellness</h3>
-        <p>Psychology of learning, memory techniques, German language, homeopathy, and mindful living.</p>
-        <div class="card-links">
-          <a href="html/psych.html">psychology</a>
-          <a href="html/german.html">german</a>
-          <a href="html/hom.html">homeopathy</a>
-          <a href="html/elephant.html">philosophy</a>
-          <a href="html/health.html">health</a>
-          <a href="html/diet.html">diet</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-icon">&#11088;</div>
-        <h3>Vedic Astrology</h3>
-        <p>Personal 2027–2031 outlook — planetary cycles, dasha periods, and life timing.</p>
-        <div class="card-links">
-          <a href="hd/astro.html">astro 2027–31</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="about-section">
-      <h2>whoami</h2>
-      <p>This digital space belongs to <strong style="color: var(--accent-cyan);">Amit Dixit</strong> - a curated collection of technical knowledge, learnings, and experiences accumulated over the years. Built on the philosophy of continuous learning and knowledge sharing.</p>
-      <ul>
-        <li>Visual learning through diagrams and illustrations</li>
-        <li>Memory techniques using acronyms and patterns</li>
-        <li>Clean, structured documentation for quick reference</li>
-      </ul>
-      <div class="bio-actions">
-        <a href="/docs/resume/amit-dixit.pdf" class="bio-btn resume" target="_blank">
-          <span class="bio-btn-icon">📄</span>
-          <span class="bio-btn-text">
-            <span class="bio-btn-label">Resume</span>
-            <span class="bio-btn-action">Download PDF</span>
-          </span>
+        <div class="af-arrow">→</div>
+      </a>
+      <div class="ai-side">
+        <a href="hd/index.html" class="ai-card">
+          <div class="ac-sup">Assets hub</div>
+          <div class="ac-title">CE &amp; AI Assets</div>
+          <div class="ac-desc">Playbooks, strategy briefs, demos, platform intelligence.</div>
+          <div class="ac-tags">
+            <span class="ac-tag">ce-playbook</span>
+            <span class="ac-tag">agent-sdk</span>
+            <span class="ac-tag">ossie-roadmap</span>
+          </div>
         </a>
-        <a href="https://www.linkedin.com/in/inbravo" class="bio-btn linkedin" target="_blank">
-          <span class="bio-btn-icon">💼</span>
-          <span class="bio-btn-text">
-            <span class="bio-btn-label">LinkedIn</span>
-            <span class="bio-btn-action">Let's Connect</span>
-          </span>
-        </a>
-        <a href="https://www.instagram.com/indian.bravo/" class="bio-btn instagram" target="_blank">
-          <span class="bio-btn-icon">📸</span>
-          <span class="bio-btn-text">
-            <span class="bio-btn-label">Instagram</span>
-            <span class="bio-btn-action">@indian.bravo</span>
-          </span>
-        </a>
-        <a href="https://www.goodreads.com/user/show/4629312" class="bio-btn goodreads" target="_blank">
-          <span class="bio-btn-icon">📚</span>
-          <span class="bio-btn-text">
-            <span class="bio-btn-label">Goodreads</span>
-            <span class="bio-btn-action">Book Shelf</span>
-          </span>
+        <a href="html/agent-patterns.html" class="ai-card">
+          <div class="ac-sup">Reference</div>
+          <div class="ac-title">Agent Patterns</div>
+          <div class="ac-desc">35 agent design patterns with Mermaid diagrams.</div>
+          <div class="ac-tags">
+            <span class="ac-tag">patterns</span>
+            <span class="ac-tag">design</span>
+          </div>
         </a>
       </div>
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-number">21+</div>
-          <div class="stat-label">Years Experience</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">50+</div>
-          <div class="stat-label">Topics Covered</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">1000+</div>
-          <div class="stat-label">Snippets & Notes</div>
-        </div>
-      </div>
     </div>
-  </main>
+  </div>
+
+  <!-- TECHNICAL + STRATEGY -->
+  <div class="two-col">
+    <div class="col-left">
+      <div class="sec-label">Technical Expertise</div>
+      <a href="html/design.html" class="row-item">
+        <span class="ri-n">01</span>
+        <div class="ri-body"><div class="ri-title">Software Architecture</div><div class="ri-sub">Design patterns · SOLID · Distributed systems</div></div>
+        <div class="ri-tags"><span class="ri-tag">patterns</span><span class="ri-tag">strategy</span></div>
+        <span class="ri-arrow">→</span>
+      </a>
+      <a href="html/databricks.html" class="row-item">
+        <span class="ri-n">02</span>
+        <div class="ri-body"><div class="ri-title">Data Engineering</div><div class="ri-sub">Lakehouse · Spark · Databricks · ETL</div></div>
+        <div class="ri-tags"><span class="ri-tag">databricks</span><span class="ri-tag">spark</span></div>
+        <span class="ri-arrow">→</span>
+      </a>
+      <a href="html/aws.html" class="row-item">
+        <span class="ri-n">03</span>
+        <div class="ri-body"><div class="ri-title">Cloud &amp; Infrastructure</div><div class="ri-sub">AWS · DevOps · Cloud-native · Security</div></div>
+        <div class="ri-tags"><span class="ri-tag">aws</span><span class="ri-tag">devops</span></div>
+        <span class="ri-arrow">→</span>
+      </a>
+      <a href="html/jvm.html" class="row-item">
+        <span class="ri-n">04</span>
+        <div class="ri-body"><div class="ri-title">JVM Ecosystem</div><div class="ri-sub">Java · Scala · GC · Concurrency</div></div>
+        <div class="ri-tags"><span class="ri-tag">jvm</span><span class="ri-tag">java</span></div>
+        <span class="ri-arrow">→</span>
+      </a>
+      <a href="html/llm.html" class="row-item">
+        <span class="ri-n">05</span>
+        <div class="ri-body"><div class="ri-title">AI &amp; Machine Learning</div><div class="ri-sub">LLMs · Semantic layers · Foundations</div></div>
+        <div class="ri-tags"><span class="ri-tag">llm</span><span class="ri-tag">semantic</span></div>
+        <span class="ri-arrow">→</span>
+      </a>
+      <a href="html/algo.html" class="row-item">
+        <span class="ri-n">06</span>
+        <div class="ri-body"><div class="ri-title">Computer Science</div><div class="ri-sub">Algorithms · DSA · System fundamentals</div></div>
+        <div class="ri-tags"><span class="ri-tag">dsa</span><span class="ri-tag">web</span></div>
+        <span class="ri-arrow">→</span>
+      </a>
+    </div>
+    <div class="col-right">
+      <div class="sec-label">Strategy &amp; Sales</div>
+      <a href="sales/sales.html" class="strat-card">
+        <div class="ac-sup">Intelligence</div>
+        <div class="ac-title">Sales Intelligence</div>
+        <div class="ac-desc">EMEA market intelligence, sector growth analysis, pipeline tools and regulatory pressure maps.</div>
+        <div class="ac-tags"><span class="ac-tag">sales hub</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- BEYOND CODE -->
+  <div class="beyond" id="beyond">
+    <span class="beyond-label">Beyond code</span>
+    <a href="html/mcycles.html" class="b-chip">🏍️ Motorcycles</a>
+    <a href="html/photography.html" class="b-chip">📷 Photography</a>
+    <a href="html/horology.html" class="b-chip">⌚ Horology</a>
+    <a href="html/travel.html" class="b-chip">🌍 Exploration</a>
+    <a href="html/agrofarm.html" class="b-chip">🌿 Agro Farming</a>
+    <a href="html/movies.html" class="b-chip">🎬 Entertainment</a>
+    <a href="html/psych.html" class="b-chip">🧠 Learning &amp; Wellness</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <span class="foot-left">© Amit Dixit · InBravo's Field Logbook</span>
+    <div class="foot-right">
+      <a href="/docs/resume/amit-dixit.pdf" target="_blank">Resume</a>
+      <a href="https://www.linkedin.com/in/inbravo" target="_blank">LinkedIn</a>
+      <a href="https://www.instagram.com/indian.bravo/" target="_blank">Instagram</a>
+      <a href="https://www.goodreads.com/user/show/4629312" target="_blank">Goodreads</a>
+    </div>
+  </footer>
+
 </body>
 </html>
