@@ -404,8 +404,36 @@
   <div class="ont-panel active" id="tab-tech">
 
     <div class="ont-h2">What is an Ontology?</div>
-    <p class="ont-p">An ontology is an <em>explicit specification of a conceptualisation</em> — named classes, relationships, and constraints that let machines reason about a domain rather than just retrieve text. For AI agents, it is the difference between an LLM that guesses and one that applies verified domain rules.</p>
-    <p class="ont-p">In the context layer architecture, the ontology plays a specific structural role: it is the <strong>Schema Layer (TBox)</strong> — the vocabulary of types, properties, and inference rules — that sits above the semantic layer and below the knowledge graph. The semantic layer feeds the ontology's vocabulary; the ontology then governs how the knowledge graph's facts (ABox) are structured and validated.</p>
+    <p class="ont-p">An ontology is a shared, machine-readable description of a domain: the things that exist, how they relate, and the rules that govern them. For AI agents, it closes the gap between an LLM that guesses ("paid loss seems like a loss ratio") and one that applies a verified rule ("long-tail lines use the ultimate basis, not the paid basis").</p>
+    <p class="ont-p">Every ontology has two halves that work together. Understanding this split is the key to understanding the entire field:</p>
+
+    <!-- TBox / ABox split box -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px;">
+      <div style="border:1px solid rgba(14,116,144,.4);border-radius:6px;padding:14px 16px;background:rgba(14,116,144,.06);">
+        <div style="font-size:0.70rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent-cyan,var(--accent-amber));margin-bottom:6px;">TBox · Type Box · The Rules</div>
+        <p class="ont-p" style="margin:0 0 8px;">Like a <strong>dictionary</strong>. Defines what kinds of things exist. No actual data lives here — only definitions.</p>
+        <div style="font-size:0.72rem;color:var(--text-primary);line-height:1.75;">
+          ▸ "A Policy is a type of thing"<br>
+          ▸ "GeneralLiabilityPolicy IS A LongTailPolicy IS A Policy"<br>
+          ▸ "Every Policy must have exactly one InceptionDate"
+        </div>
+        <div style="margin-top:10px;padding:5px 8px;background:rgba(14,116,144,.10);border-radius:4px;font-size:0.68rem;color:var(--text-secondary);">Written in: <strong>OWL 2</strong> (class hierarchy) · <strong>SHACL</strong> (validation rules)</div>
+      </div>
+      <div style="border:1px solid rgba(100,116,139,.35);border-radius:6px;padding:14px 16px;background:rgba(100,116,139,.05);">
+        <div style="font-size:0.70rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px;">ABox · Assertion Box · The Facts</div>
+        <p class="ont-p" style="margin:0 0 8px;">Like an <strong>encyclopedia entry</strong>. Specific facts about individual things, conforming to the TBox rules.</p>
+        <div style="font-size:0.72rem;color:var(--text-primary);line-height:1.75;">
+          ▸ "Policy P7821 was incepted on 2025-01-01"<br>
+          ▸ "Claim C-1041 happened on 2025-07-15"<br>
+          ▸ "Claim C-1041 is covered by Policy P7821"
+        </div>
+        <div style="margin-top:10px;padding:5px 8px;background:rgba(100,116,139,.10);border-radius:4px;font-size:0.68rem;color:var(--text-secondary);">Written in: <strong>RDF / Turtle</strong> (subject → predicate → object triples)</div>
+      </div>
+    </div>
+
+    <div style="font-size:0.73rem;background:rgba(5,150,105,.07);border-left:3px solid var(--accent-green,#059669);padding:9px 12px;margin:0 0 24px;color:var(--text-primary);line-height:1.65;">
+      <strong style="color:var(--accent-green,#059669);">How inference works across both boxes:</strong> A reasoner reads the TBox rule <code>"GeneralLiabilityPolicy subClassOf LongTailPolicy subClassOf Policy"</code> and the ABox fact <code>"P7821 is a GeneralLiabilityPolicy"</code> — and infers, without you writing it, that <em>P7821 is also a LongTailPolicy and a Policy.</em> Write the hierarchy once in TBox; every ABox fact inherits it automatically. This is what separates ontology reasoning from a lookup table.
+    </div>
 
     <div class="ont-h2">Semantic Layer vs Context Layer — The Critical Distinction</div>
     <p class="ont-p">An emerging and well-grounded distinction separates these two layers. Both derive from the ontology as shared conceptual model, but they serve different consumers and encode different kinds of knowledge. The context layer is the <strong>superset</strong> — it wraps and enriches the semantic layer.</p>
@@ -500,6 +528,7 @@
     </p>
 
     <div class="ont-h2">The Five-Layer Stack</div>
+    <p class="ont-p" style="margin-bottom:12px;">The TBox/ABox split maps directly onto this stack. <strong>Layers 1–3 define the TBox</strong> (vocabulary, rules, schema). <strong>Layers 4–5 hold the ABox</strong> (facts and agent-specific slices of those facts). The ontology at Layer 3 is the boundary: it enforces TBox rules on every ABox triple before an agent reads them.</p>
     <div class="stack-row" style="font-size:0.68rem;color:var(--text-secondary,#777);border-bottom:1px solid var(--border,#333);padding-bottom:6px;">
       <div>Layer</div><div>Standard / Format</div><div>Purpose</div>
     </div>
@@ -530,26 +559,27 @@
     </div>
 
     <div class="ont-h2">W3C Standards in Practice</div>
+    <p class="ont-p" style="margin-bottom:12px;">All four standards are written in the same text format (Turtle / <code>.ttl</code>). Each one plays a different role in the TBox↔ABox split:</p>
     <div class="w3c-grid">
       <div class="w3c-row">
-        <div class="w3c-std">RDF</div>
-        <div class="w3c-role">Resource Description Framework — the base triple model <span class="mono">subject → predicate → object</span></div>
-        <div class="w3c-note">Everything else sits on top of RDF. Serialised as Turtle (.ttl), JSON-LD, or N-Triples.</div>
+        <div class="w3c-std">RDF <span class="ont-tag tag-grey" style="display:block;margin-top:4px;font-size:0.60rem;">ABox</span></div>
+        <div class="w3c-role">Resource Description Framework — the base triple model <span class="mono">subject → predicate → object</span>. This is the format every ABox fact is written in.</div>
+        <div class="w3c-note">Everything else sits on top of RDF. Serialised as Turtle (.ttl), JSON-LD, or N-Triples. <em>"Policy P7821 was incepted on 2025-01-01"</em> is one RDF triple.</div>
       </div>
       <div class="w3c-row">
-        <div class="w3c-std">OWL 2</div>
-        <div class="w3c-role">Web Ontology Language — class definitions, subclass hierarchies, property restrictions, inference</div>
-        <div class="w3c-note">Enables a reasoner to infer <em>Policy subClassOf Contract</em> automatically; supports open-world semantics.</div>
+        <div class="w3c-std">OWL 2 <span class="ont-tag tag-cyan" style="display:block;margin-top:4px;font-size:0.60rem;">TBox</span></div>
+        <div class="w3c-role">Web Ontology Language — class definitions, subclass hierarchies, property restrictions, inference rules. This is the language of the TBox.</div>
+        <div class="w3c-note">Write <em>"GeneralLiabilityPolicy subClassOf LongTailPolicy"</em> once in OWL 2; a reasoner infers it for every ABox instance automatically — no row-by-row code needed.</div>
       </div>
       <div class="w3c-row">
-        <div class="w3c-std">SKOS</div>
-        <div class="w3c-role">Simple Knowledge Organization System — controlled vocabularies and thesauri</div>
-        <div class="w3c-note"><span class="mono">skos:prefLabel</span>, <span class="mono">skos:altLabel</span>, <span class="mono">skos:broader/narrower</span> — maps synonyms LLMs will encounter.</div>
+        <div class="w3c-std">SKOS <span class="ont-tag tag-amber" style="display:block;margin-top:4px;font-size:0.60rem;">Vocab</span></div>
+        <div class="w3c-role">Simple Knowledge Organization System — synonym map and controlled vocabulary. Bridges the gap between what a user types and what the TBox defines.</div>
+        <div class="w3c-note"><span class="mono">skos:prefLabel "General Liability"</span>, <span class="mono">skos:altLabel "GL"</span> — an LLM asking about "GL" resolves to the right OWL class. No logic, just language.</div>
       </div>
       <div class="w3c-row">
-        <div class="w3c-std">SHACL</div>
-        <div class="w3c-role">Shapes Constraint Language — data validation against a schema at query time</div>
-        <div class="w3c-note">Closed-world validation: rejects a Policy with no InceptionDate; used for data quality gates and agent guardrails.</div>
+        <div class="w3c-std">SHACL <span class="ont-tag tag-red" style="display:block;margin-top:4px;font-size:0.60rem;">TBox→ABox</span></div>
+        <div class="w3c-role">Shapes Constraint Language — validates ABox facts against TBox rules at query time. Sits at the boundary: TBox defines the rule, SHACL enforces it on each ABox fact.</div>
+        <div class="w3c-note">Closed-world validation: rejects a Policy with no InceptionDate before an agent reads it. The geocode guardrail in the cat-exposure ontology uses this pattern.</div>
       </div>
     </div>
 
@@ -1328,35 +1358,40 @@
       <table style="width:100%;border-collapse:collapse;font-size:0.74rem;">
         <thead>
           <tr>
-            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);width:14%;">Standard</th>
-            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);width:16%;">File / Tool</th>
+            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);width:13%;">Standard</th>
+            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);width:10%;">TBox / ABox</th>
+            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);width:14%;">File / Tool</th>
             <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);">What it adds</th>
-            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);width:22%;">What happens without it</th>
+            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);width:20%;">What happens without it</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td style="padding:7px 10px;border:1px solid var(--border-color);font-weight:700;color:var(--accent-cyan,var(--accent-amber));">Turtle / RDF</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);"><span class="ont-tag tag-grey">ABox</span></td>
             <td style="padding:7px 10px;border:1px solid var(--border-color);"><code>.ttl</code> file</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-primary);">The serialization format. Subject → predicate → object triples. Everything else is written in this syntax.</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-primary);">The serialization format. Subject → predicate → object triples. The language every ABox fact is written in.</td>
             <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-secondary);">No standard format — JSON, CSV, XML each need custom parsers.</td>
           </tr>
           <tr style="background:rgba(0,0,0,.013);">
             <td style="padding:7px 10px;border:1px solid var(--border-color);font-weight:700;color:var(--accent-cyan,var(--accent-amber));">OWL 2</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);"><span class="ont-tag tag-cyan">TBox</span></td>
             <td style="padding:7px 10px;border:1px solid var(--border-color);"><code>.ttl</code> + reasoner</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-primary);">Class hierarchy, cardinality, inference. Write A→B, B→C once; reasoner derives A→C. Open-world semantics.</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-secondary);">No inference. Must repeat rules at every level of the hierarchy manually.</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-primary);">Class hierarchy, cardinality, inference. Write A→B, B→C once in TBox; reasoner derives A→C for every ABox instance.</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-secondary);">No inference. Must repeat rules at every hierarchy level manually.</td>
           </tr>
           <tr>
             <td style="padding:7px 10px;border:1px solid var(--border-color);font-weight:700;color:var(--accent-cyan,var(--accent-amber));">SKOS</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);"><span class="ont-tag tag-amber">Vocab</span></td>
             <td style="padding:7px 10px;border:1px solid var(--border-color);"><code>.ttl</code> vocabulary</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-primary);">Synonym map. "AY LR", "Development LR", "Booked Ultimate" all resolve to one concept. No logic — just language.</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-primary);">Synonym map. "AY LR", "GL", "Booked Ultimate" all resolve to one TBox class. No logic — just language alignment.</td>
             <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-secondary);">Same question phrased differently by different teams returns different answers.</td>
           </tr>
           <tr style="background:rgba(0,0,0,.013);">
             <td style="padding:7px 10px;border:1px solid var(--border-color);font-weight:700;color:var(--accent-cyan,var(--accent-amber));">SHACL</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);"><span class="ont-tag tag-red">TBox→ABox</span></td>
             <td style="padding:7px 10px;border:1px solid var(--border-color);"><code>.ttl</code> + validator</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-primary);">Closed-world validation. Missing required field = violation, not unknown. Rejects bad data before an agent reads it.</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-primary);">Enforces TBox rules on each ABox fact. Closed-world: missing required field = violation, not unknown. Rejects bad data before an agent reads it.</td>
             <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-secondary);">Garbage data reaches the agent. No guardrail between ETL errors and AI answers.</td>
           </tr>
         </tbody>
