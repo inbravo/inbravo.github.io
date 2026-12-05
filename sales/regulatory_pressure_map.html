@@ -1,7 +1,284 @@
-<title>EMEA Regulatory Pressure Map</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMEA Regulatory Pressure Map</title>
+  <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+
+  <style>
+    /* ── Sales page structural layout — colours from inbravo.css vars ── */
+    body { max-width: 1100px; margin: 0 auto; padding: 0 24px 48px; }
+
+    /* Header */
+    .hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px; gap: 12px;
+    }
+    .hdr-brand { display: flex; align-items: center; gap: 8px; }
+    .hdr-badge {
+      font-size: 0.65rem; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 4px;
+      background: var(--accent-amber); color: var(--bg-white);
+    }
+    .hdr-title {
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+      color: var(--text-primary);
+    }
+    .hdr-meta { font-size: 0.75rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .theme-btn { background: none; border: 1px solid var(--border-color); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.85rem; }
+
+    /* Hero */
+    .hero { padding: 28px 0 20px; }
+    .hero-eyebrow {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent-amber); margin-bottom: 6px;
+    }
+    .hero-title { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin: 0 0 8px; }
+    .hero-sub { font-size: 0.85rem; color: var(--text-secondary); max-width: 640px; margin: 0; }
+
+    /* Card grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px; padding: 0;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-white); border: 1px solid var(--border-color);
+      border-radius: 10px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: box-shadow 0.15s;
+    }
+    .card:hover { box-shadow: 0 4px 16px rgba(42,33,24,.1); }
+    .card-strip { height: 4px; flex-shrink: 0; }
+    .card-strip.indigo { background: #6366F1; }
+    .card-strip.green  { background: #10B981; }
+
+    .card-body { padding: 16px; flex: 1; }
+    .card-icon { font-size: 1.4rem; margin-bottom: 8px; }
+    .card-title { font-family: 'Syne', sans-serif; font-size: 0.90rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+    .card-desc { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 10px; }
+
+    /* Tags */
+    .card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag {
+      font-size: 0.65rem; font-weight: 600; padding: 2px 7px;
+      border-radius: 20px; background: var(--bg-secondary);
+      color: var(--text-secondary); border: 1px solid var(--border-light);
+    }
+
+    /* Card footer */
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px; border-top: 1px solid var(--border-light);
+    }
+    .card-updated { font-size: 0.68rem; color: var(--text-muted); }
+    .btn-open {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.72rem; font-weight: 700; padding: 5px 12px;
+      border-radius: 6px; text-decoration: none;
+      background: var(--accent-amber); color: var(--bg-white);
+      transition: opacity 0.15s;
+    }
+    .btn-open:hover { opacity: 0.85; text-decoration: none; color: var(--bg-white); }
+    .btn-open.indigo { background: #6366F1; }
+    .btn-open.green  { background: #10B981; }
+    .btn-open svg { width: 11px; height: 11px; }
+
+    /* Page footer */
+    .page-footer {
+      margin-top: 40px; padding: 14px 0;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.70rem; color: var(--text-muted); text-align: center;
+    }
+
+    /* ── Generic inner-page structural helpers ── */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter-btn {
+      font-size: 0.72rem; font-weight: 600; padding: 4px 12px;
+      border: 1px solid var(--border-color); border-radius: 20px;
+      background: var(--bg-secondary); color: var(--text-secondary);
+      cursor: pointer; transition: background .12s, color .12s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-amber); color: var(--bg-white); border-color: var(--accent-amber);
+    }
+    .summary-bar {
+      font-size: 0.72rem; color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Tables (supplement inbravo.css table styles for sales-specific tables) */
+    .data-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.78rem; }
+    .data-table th {
+      background: var(--bg-secondary); color: var(--text-secondary);
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .05em; padding: 8px 12px; text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+    .data-table tr:hover td { background: var(--amber-bg); }
+
+    /* Status / badge pills used across sales pages */
+    .pill, .badge {
+      display: inline-block; font-size: 0.62rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 20px;
+      background: var(--bg-secondary); color: var(--text-secondary);
+    }
+    .pill-green  { background: #DCFCE7; color: #166534; }
+    .pill-red    { background: #FEE2E2; color: #991B1B; }
+    .pill-amber  { background: var(--amber-bg); color: #92400E; }
+    .pill-blue   { background: #EFF6FF; color: #1D4ED8; }
+    .pill-purple { background: #F3E8FF; color: #7E22CE; }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      body { padding: 0 12px 32px; }
+    }
+  </style>
+</head>
+<body>
+<!DOCTYPE html>
+
 
 <header class="hdr">
-<link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+
+  <style>
+    /* ── Sales page structural layout — colours from inbravo.css vars ── */
+    body { max-width: 1100px; margin: 0 auto; padding: 0 24px 48px; }
+
+    /* Header */
+    .hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 0; border-bottom: 1px solid var(--border-color);
+      margin-bottom: 20px; gap: 12px;
+    }
+    .hdr-brand { display: flex; align-items: center; gap: 8px; }
+    .hdr-badge {
+      font-size: 0.65rem; font-weight: 800; letter-spacing: .08em;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 4px;
+      background: var(--accent-amber); color: var(--bg-white);
+    }
+    .hdr-title {
+      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+      color: var(--text-primary);
+    }
+    .hdr-meta { font-size: 0.75rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .theme-btn { background: none; border: 1px solid var(--border-color); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.85rem; }
+
+    /* Hero */
+    .hero { padding: 28px 0 20px; }
+    .hero-eyebrow {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--accent-amber); margin-bottom: 6px;
+    }
+    .hero-title { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin: 0 0 8px; }
+    .hero-sub { font-size: 0.85rem; color: var(--text-secondary); max-width: 640px; margin: 0; }
+
+    /* Card grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px; padding: 0;
+    }
+
+    /* Card */
+    .card {
+      background: var(--bg-white); border: 1px solid var(--border-color);
+      border-radius: 10px; overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: box-shadow 0.15s;
+    }
+    .card:hover { box-shadow: 0 4px 16px rgba(42,33,24,.1); }
+    .card-strip { height: 4px; flex-shrink: 0; }
+    .card-strip.indigo { background: #6366F1; }
+    .card-strip.green  { background: #10B981; }
+
+    .card-body { padding: 16px; flex: 1; }
+    .card-icon { font-size: 1.4rem; margin-bottom: 8px; }
+    .card-title { font-family: 'Syne', sans-serif; font-size: 0.90rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+    .card-desc { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 10px; }
+
+    /* Tags */
+    .card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag {
+      font-size: 0.65rem; font-weight: 600; padding: 2px 7px;
+      border-radius: 20px; background: var(--bg-secondary);
+      color: var(--text-secondary); border: 1px solid var(--border-light);
+    }
+
+    /* Card footer */
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px; border-top: 1px solid var(--border-light);
+    }
+    .card-updated { font-size: 0.68rem; color: var(--text-muted); }
+    .btn-open {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.72rem; font-weight: 700; padding: 5px 12px;
+      border-radius: 6px; text-decoration: none;
+      background: var(--accent-amber); color: var(--bg-white);
+      transition: opacity 0.15s;
+    }
+    .btn-open:hover { opacity: 0.85; text-decoration: none; color: var(--bg-white); }
+    .btn-open.indigo { background: #6366F1; }
+    .btn-open.green  { background: #10B981; }
+    .btn-open svg { width: 11px; height: 11px; }
+
+    /* Page footer */
+    .page-footer {
+      margin-top: 40px; padding: 14px 0;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.70rem; color: var(--text-muted); text-align: center;
+    }
+
+    /* ── Generic inner-page structural helpers ── */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter-btn {
+      font-size: 0.72rem; font-weight: 600; padding: 4px 12px;
+      border: 1px solid var(--border-color); border-radius: 20px;
+      background: var(--bg-secondary); color: var(--text-secondary);
+      cursor: pointer; transition: background .12s, color .12s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-amber); color: var(--bg-white); border-color: var(--accent-amber);
+    }
+    .summary-bar {
+      font-size: 0.72rem; color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Tables (supplement inbravo.css table styles for sales-specific tables) */
+    .data-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.78rem; }
+    .data-table th {
+      background: var(--bg-secondary); color: var(--text-secondary);
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .05em; padding: 8px 12px; text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .data-table td { padding: 8px 12px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+    .data-table tr:hover td { background: var(--amber-bg); }
+
+    /* Status / badge pills used across sales pages */
+    .pill, .badge {
+      display: inline-block; font-size: 0.62rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 20px;
+      background: var(--bg-secondary); color: var(--text-secondary);
+    }
+    .pill-green  { background: #DCFCE7; color: #166534; }
+    .pill-red    { background: #FEE2E2; color: #991B1B; }
+    .pill-amber  { background: var(--amber-bg); color: #92400E; }
+    .pill-blue   { background: #EFF6FF; color: #1D4ED8; }
+    .pill-purple { background: #F3E8FF; color: #7E22CE; }
+
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: 1fr; }
+      body { padding: 0 12px 32px; }
+    }
+  </style>
   <div class="hdr-brand">
     <span class="hdr-badge">IMPETUS</span>
     <span class="hdr-title">EMEA Regulatory Pressure Map</span>
@@ -528,3 +805,5 @@ function setTheme(t){
 themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 setTheme(lsGet('impetus-theme')||'light');
 </script>
+</body>
+</html>
