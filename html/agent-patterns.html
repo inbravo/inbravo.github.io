@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agent Design Patterns — 35 reusable patterns for reasoning, topology, memory, evaluation, decision economics, safety, portability, and self-improvement. Each pattern links to a runnable code example in agent-bench.">
+  <link rel="icon" type="image/png" href="/images/inbravo.png">
+  <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'base',
+      themeVariables: { primaryColor: '#4a7ab5', primaryTextColor: '#fff',
+        primaryBorderColor: '#fff', lineColor: '#94a3b8', fontSize: '13px' }
+    });
+  </script>
+  <title>Agent Design Patterns</title>
+  <style>
+    /* ── Page scaffold ───────────────────────────────────────── */
+    .he-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+    .he-hero {
+      text-align: center;
+      padding: 32px 0 24px;
+    }
+    .he-hero-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary, #1e293b);
+      margin: 0 0 8px;
+    }
+    .he-hero-title span { color: #6d28d9; }
+    .he-hero-sub {
+      font-size: 0.84rem;
+      color: var(--text-secondary, #475569);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.65;
+    }
+    .he-hero-links {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .he-hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1.5px solid #6d28d9;
+      color: #6d28d9;
+      text-decoration: none;
+      transition: background 0.14s, color 0.14s;
+    }
+    .he-hero-link:hover { background: #6d28d9; color: #fff; }
+
+    /* ── Tab bar ─────────────────────────────────────────────── */
+    .he-tabs {
+      display: flex;
+      border-bottom: 2px solid var(--border-color, #e2e8f0);
+      gap: 2px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .he-tab {
+      padding: 8px 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      color: var(--text-secondary, #64748b);
+      transition: color 0.12s;
+      white-space: nowrap;
+    }
+    .he-tab.active {
+      color: #6d28d9;
+      border-bottom-color: #6d28d9;
+    }
+    .he-panel { display: none; }
+    .he-panel.active { display: block; }
+
+    /* ── Shared components ───────────────────────────────────── */
+    .he-section-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary, #475569);
+      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      padding-bottom: 8px;
+      margin: 28px 0 14px;
+    }
+    .he-section-title:first-child { margin-top: 0; }
+
+    .he-acc {
+      background: rgba(109,40,217,.07);
+      border-left: 3px solid #6d28d9;
+      border-radius: 0 6px 6px 0;
+      padding: 12px 16px;
+      margin: 0 0 20px;
+      font-size: 0.8rem;
+      color: var(--text-primary, #1e293b);
+      line-height: 1.65;
+    }
+    .he-acc strong { color: #6d28d9; }
+
+    .he-info {
+      background: rgba(8,145,178,.07);
+      border-left: 3px solid var(--accent-cyan, #0891b2);
+      border-radius: 0 6px 6px 0;
+      padding: 12px 16px;
+      margin: 0 0 20px;
+      font-size: 0.8rem;
+      color: var(--text-primary, #1e293b);
+      line-height: 1.65;
+    }
+
+    /* ── Pattern cards ───────────────────────────────────────── */
+    .ap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .ap-card {
+      border: 1px solid var(--border-color, #e2e8f0);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-secondary, #fff);
+      display: flex;
+      flex-direction: column;
+    }
+    .ap-card-header {
+      padding: 12px 14px 8px;
+      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ap-card-name {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-primary, #1e293b);
+      flex: 1;
+    }
+    .ap-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .ap-badge-impl {
+      background: rgba(22,163,74,.12);
+      color: #16a34a;
+      border: 1px solid rgba(22,163,74,.25);
+    }
+    .ap-badge-plan {
+      background: rgba(109,40,217,.10);
+      color: #6d28d9;
+      border: 1px solid rgba(109,40,217,.22);
+    }
+    .ap-card-desc {
+      font-size: 0.78rem;
+      color: var(--text-secondary, #475569);
+      line-height: 1.6;
+      padding: 10px 14px 6px;
+    }
+    .ap-diagram {
+      padding: 10px 14px;
+      overflow-x: auto;
+    }
+    .ap-diagram .mermaid {
+      font-size: 11px;
+    }
+    .ap-card-links {
+      padding: 8px 14px 12px;
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+    .ap-link {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: opacity 0.12s;
+    }
+    .ap-link:hover { opacity: 0.75; }
+    .ap-link-code {
+      background: #6d28d9;
+      color: #fff;
+    }
+    .ap-link-docs {
+      background: rgba(109,40,217,.10);
+      color: #6d28d9;
+      border: 1px solid rgba(109,40,217,.22);
+    }
+    .ap-link-disabled {
+      background: var(--border-color, #e2e8f0);
+      color: var(--text-secondary, #94a3b8);
+      cursor: default;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div data-include="/html/header.html"></div>
+
+  <div class="he-wrap">
+
+    <!-- ── HERO ──────────────────────────────────────────────── -->
+    <div class="he-hero">
+      <div class="he-hero-title">Agent Design <span>Patterns</span></div>
+      <div class="he-hero-sub">
+        35 reusable patterns across 8 categories — each with a one-liner, a topology diagram, and a runnable
+        code example in <strong>agent-bench</strong>. Patterns marked
+        <span style="color:#16a34a;font-weight:700">Implemented</span> have working code;
+        <span style="color:#6d28d9;font-weight:700">Planned</span> are on the roadmap.
+      </div>
+      <div class="he-hero-links">
+        <a class="he-hero-link" href="https://github.com/inbravo/agent-bench" target="_blank">⚙ agent-bench repo</a>
+        <a class="he-hero-link" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md" target="_blank">📄 PATTERNS.md</a>
+      </div>
+    </div>
+
+    <!-- ── TAB BAR ────────────────────────────────────────────── -->
+    <div class="he-tabs">
+      <div class="he-tab active"    onclick="showTab('reasoning',this)">1 · Reasoning</div>
+      <div class="he-tab"           onclick="showTab('topology',this)">2 · Topology</div>
+      <div class="he-tab"           onclick="showTab('context',this)">3 · Context &amp; Tools</div>
+      <div class="he-tab"           onclick="showTab('evaluation',this)">4 · Evaluation</div>
+      <div class="he-tab"           onclick="showTab('decision',this)">5 · Decision Econ</div>
+      <div class="he-tab"           onclick="showTab('safety',this)">6 · Safety &amp; Control</div>
+      <div class="he-tab"           onclick="showTab('portability',this)">7 · Portability</div>
+      <div class="he-tab"           onclick="showTab('self-improve',this)">8 · Self-Improvement</div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 1: REASONING MECHANICS
+    ══════════════════════════════════════════════════════ -->
+    <div id="tab-reasoning" class="he-panel active">
+
+      <div class="he-acc">
+        <strong>Reasoning mechanics</strong> determine how the agent sequences thoughts, decides what to do next, and validates its own outputs. These patterns run inside a single agent and are composable with any topology.
+      </div>
+
+      <div class="ap-grid">
+
+        <!-- Tool Use -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Tool Use</div>
+            <span class="ap-badge ap-badge-impl">Implemented</span>
+          </div>
+          <div class="ap-card-desc">LLM selects and calls structured tools (functions/APIs) based on the query. The result is fed back and the loop continues until no more tool calls are needed.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  Q([Query]) --> LLM["LLM\nTool selection"]
+  LLM -->|call| T["Tool / API"]
+  T -->|result| LLM
+  LLM --> R([Response])
+  style Q fill:#666666,stroke:#fff,color:#fff
+  style LLM fill:#4a7ab5,stroke:#fff,color:#fff
+  style T fill:#2e8b6e,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-code" href="https://github.com/inbravo/agent-bench/tree/main/reasoning/%5Btool-use%5D-%5Blanggraph%5D-%5Bollama%5D" target="_blank">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#tool-use" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- ReAct -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">ReAct (Reason + Act)</div>
+            <span class="ap-badge ap-badge-impl">Implemented</span>
+          </div>
+          <div class="ap-card-desc">Interleaves Thought / Action / Observation steps. The model reasons about what to do, calls a tool, observes the result, and continues until the task is done.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart TD
+  Q([Query]) --> TH["Thought\nWhat to do?"]
+  TH --> AC["Action\nTool call"]
+  AC --> OB["Observation\nTool result"]
+  OB -->|loop| TH
+  OB -->|done| R([Response])
+  style Q fill:#666666,stroke:#fff,color:#fff
+  style TH fill:#4a7ab5,stroke:#fff,color:#fff
+  style AC fill:#2e8b6e,stroke:#fff,color:#fff
+  style OB fill:#4a7ab5,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-code" href="https://github.com/inbravo/agent-bench/tree/main/reasoning/%5Breact%5D-%5Blanggraph%5D-%5Bollama%5D" target="_blank">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#react-reason--act" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Reflection -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Reflection</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">After each attempt, a reflection step critiques the output and generates corrective instructions. The agent retries with the critique, improving accuracy at the cost of extra tokens.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  Q([Query]) --> A["Agent\nFirst attempt"]
+  A --> C["Critic\nReflect"]
+  C -->|retry| A
+  C -->|pass| R([Response])
+  style Q fill:#666666,stroke:#fff,color:#fff
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style C fill:#c48a1a,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#reflection" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Plan-and-Execute -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Plan-and-Execute</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">A planner LLM generates a task list upfront; an executor LLM runs each task. Separating planning from execution reduces mid-plan hallucinations and allows parallel execution.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  Q([Query]) --> P["Planner LLM\nTask list"]
+  P --> E1["Executor\nTask 1"]
+  P --> E2["Executor\nTask 2"]
+  E1 --> S["Synthesiser"]
+  E2 --> S
+  S --> R([Response])
+  style Q fill:#666666,stroke:#fff,color:#fff
+  style P fill:#4a7ab5,stroke:#fff,color:#fff
+  style E1 fill:#2e8b6e,stroke:#fff,color:#fff
+  style E2 fill:#2e8b6e,stroke:#fff,color:#fff
+  style S fill:#4a7ab5,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#plan-and-execute" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Chain-of-Verification -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Chain-of-Verification (CoVe)</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">Generate a draft answer, then generate verification questions about its claims, answer each independently, and revise the draft using those answers to eliminate hallucinations.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  Q([Query]) --> D["Draft\nanswer"]
+  D --> VQ["Verification\nquestions"]
+  VQ --> VA["Verify\neach claim"]
+  VA --> R2["Revised\nanswer"]
+  R2 --> R([Response])
+  style Q fill:#666666,stroke:#fff,color:#fff
+  style D fill:#4a7ab5,stroke:#fff,color:#fff
+  style VQ fill:#c48a1a,stroke:#fff,color:#fff
+  style VA fill:#c48a1a,stroke:#fff,color:#fff
+  style R2 fill:#4a7ab5,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#chain-of-verification-cove" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+      </div><!-- /ap-grid -->
+    </div><!-- /tab-reasoning -->
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 2: AGENT TOPOLOGY
+    ══════════════════════════════════════════════════════ -->
+    <div id="tab-topology" class="he-panel">
+
+      <div class="he-acc">
+        <strong>Topology patterns</strong> define how multiple agents are connected — who orchestrates, who works in parallel, and how control flows between agents. These patterns operate above the single-agent layer.
+      </div>
+
+      <div class="ap-grid">
+
+        <!-- Framework Swap -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Framework Swap</div>
+            <span class="ap-badge ap-badge-impl">Implemented</span>
+          </div>
+          <div class="ap-card-desc">Same agent logic implemented in multiple frameworks (LangGraph, CrewAI, AG2). Lets you benchmark correctness, latency, and cost across frameworks with an identical task harness.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  T([Task]) --> H["Harness\ntest runner"]
+  H --> LG["LangGraph\nagent"]
+  H --> CA["CrewAI\nagent"]
+  H --> AG["AG2\nagent"]
+  LG --> M["Metrics\ncollector"]
+  CA --> M
+  AG --> M
+  style T fill:#666666,stroke:#fff,color:#fff
+  style H fill:#4a7ab5,stroke:#fff,color:#fff
+  style LG fill:#2e8b6e,stroke:#fff,color:#fff
+  style CA fill:#2e8b6e,stroke:#fff,color:#fff
+  style AG fill:#2e8b6e,stroke:#fff,color:#fff
+  style M fill:#b54a4a,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-code" href="https://github.com/inbravo/agent-bench/tree/main/topology/%5Bfw-swap%5D-%5Bcrewai%5D-%5Bollama%5D" target="_blank">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#framework-swap" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Role-Based Crew -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Role-Based Crew</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">Agents are assigned named roles (researcher, analyst, writer) each with a specific goal and tool set. A manager or sequencer coordinates them through the task.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart TD
+  T([Task]) --> M["Manager"]
+  M --> R["Researcher"]
+  M --> AN["Analyst"]
+  M --> W["Writer"]
+  R --> M
+  AN --> M
+  W --> R2([Report])
+  style T fill:#666666,stroke:#fff,color:#fff
+  style M fill:#4a7ab5,stroke:#fff,color:#fff
+  style R fill:#2e8b6e,stroke:#fff,color:#fff
+  style AN fill:#2e8b6e,stroke:#fff,color:#fff
+  style W fill:#2e8b6e,stroke:#fff,color:#fff
+  style R2 fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#role-based-crew" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Orchestrator-Worker -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Orchestrator-Worker</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">An orchestrator decomposes a task and fans out subtasks to stateless worker agents. Workers return results; the orchestrator synthesises. Enables horizontal scale across sub-tasks.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart TD
+  T([Task]) --> O["Orchestrator"]
+  O --> W1["Worker 1"]
+  O --> W2["Worker 2"]
+  O --> W3["Worker 3"]
+  W1 --> S["Synthesiser"]
+  W2 --> S
+  W3 --> S
+  S --> R([Response])
+  style T fill:#666666,stroke:#fff,color:#fff
+  style O fill:#4a7ab5,stroke:#fff,color:#fff
+  style W1 fill:#2e8b6e,stroke:#fff,color:#fff
+  style W2 fill:#2e8b6e,stroke:#fff,color:#fff
+  style W3 fill:#2e8b6e,stroke:#fff,color:#fff
+  style S fill:#4a7ab5,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#orchestrator-worker" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Parallel Fan-out -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Parallel Fan-out</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">Multiple agents run the same (or variant) task in parallel. Results are aggregated — by majority vote, highest confidence, or a judge model — to improve reliability.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  T([Task]) --> A1["Agent A"]
+  T --> A2["Agent B"]
+  T --> A3["Agent C"]
+  A1 --> J["Judge /\nAggregator"]
+  A2 --> J
+  A3 --> J
+  J --> R([Best answer])
+  style T fill:#666666,stroke:#fff,color:#fff
+  style A1 fill:#4a7ab5,stroke:#fff,color:#fff
+  style A2 fill:#4a7ab5,stroke:#fff,color:#fff
+  style A3 fill:#4a7ab5,stroke:#fff,color:#fff
+  style J fill:#c48a1a,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#parallel-fan-out" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+      </div><!-- /ap-grid -->
+    </div><!-- /tab-topology -->
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 3: TOOL & CONTEXT INTEGRATION
+    ══════════════════════════════════════════════════════ -->
+    <div id="tab-context" class="he-panel">
+
+      <div class="he-acc">
+        <strong>Tool &amp; Context Integration</strong> patterns govern how agents connect to external systems, retrieve knowledge, and maintain memory across turns and sessions.
+      </div>
+
+      <div class="ap-grid">
+
+        <!-- MCP Tools -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">MCP Tools</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">Model Context Protocol (MCP) standardises the interface between agents and tools. The agent connects to an MCP server over stdio/SSE and discovers available tools at runtime.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  A["Agent\n(MCP client)"] -->|discover| S["MCP Server"]
+  S --> T1["Tool: search"]
+  S --> T2["Tool: execute"]
+  S --> T3["Tool: fetch"]
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style S fill:#2e8b6e,stroke:#fff,color:#fff
+  style T1 fill:#2e8b6e,stroke:#fff,color:#fff
+  style T2 fill:#2e8b6e,stroke:#fff,color:#fff
+  style T3 fill:#2e8b6e,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#mcp-tools" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- RAG-as-Tool -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">RAG-as-Tool</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">Retrieval-augmented generation exposed as a callable tool rather than a fixed pre-retrieval step. The agent decides when to retrieve and can iterate — rewriting the query if the first retrieval is poor.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  Q([Query]) --> A["Agent"]
+  A -->|retrieve| VDB["Vector DB"]
+  VDB -->|chunks| A
+  A -->|rewrite if poor| VDB
+  A --> R([Response])
+  style Q fill:#666666,stroke:#fff,color:#fff
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style VDB fill:#7a5ba8,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#rag-as-tool" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Memory -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Memory</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">Agents write to and read from an external memory store across turns. Covers scratchpad (in-context), episodic (SQLite), and semantic (vector) memory tiers with progressive compaction.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  A["Agent"] --> SC["Scratchpad\nin-context"]
+  A --> EP["Episodic\nSQLite"]
+  A --> SM["Semantic\nChromaDB"]
+  SC --> A
+  EP --> A
+  SM --> A
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style SC fill:#7a5ba8,stroke:#fff,color:#fff
+  style EP fill:#7a5ba8,stroke:#fff,color:#fff
+  style SM fill:#7a5ba8,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#memory" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- GraphRAG -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">GraphRAG</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">Facts are stored as a knowledge graph (entity → relation → entity). Retrieval traverses the graph, enabling multi-hop reasoning that flat vector search cannot support.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  Q([Query]) --> A["Agent"]
+  A -->|traverse| KG["Knowledge\nGraph"]
+  KG -->|entities + relations| A
+  A --> R([Response])
+  style Q fill:#666666,stroke:#fff,color:#fff
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style KG fill:#7a5ba8,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#graphrag" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+      </div><!-- /ap-grid -->
+    </div><!-- /tab-context -->
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 4: EVALUATION & OBSERVABILITY
+    ══════════════════════════════════════════════════════ -->
+    <div id="tab-evaluation" class="he-panel">
+
+      <div class="he-acc">
+        <strong>Evaluation &amp; Observability</strong> patterns measure and trace agent behaviour. Without these, production agents are black boxes — you can't improve what you can't measure.
+      </div>
+
+      <div class="ap-grid">
+
+        <!-- LLM-as-Judge -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">LLM-as-Judge</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">A separate (often larger) LLM evaluates the agent's output against a rubric. Produces structured scores for correctness, relevance, groundedness, and safety — without human annotation at scale.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  Q([Query]) --> A["Agent"]
+  A --> O["Output"]
+  O --> J["Judge LLM\n+ rubric"]
+  J --> SC["Score +\nreason"]
+  style Q fill:#666666,stroke:#fff,color:#fff
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style O fill:#666666,stroke:#fff,color:#fff
+  style J fill:#b54a4a,stroke:#fff,color:#fff
+  style SC fill:#b54a4a,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#llm-as-judge" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Trace-and-Score -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Trace-and-Score</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">Every agent step (Thought / Action / Observation) is emitted as a structured trace span. Scores are attached to spans post-hoc, enabling per-step attribution and regression detection.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  A["Agent\nrun"] -->|emit spans| TR["Trace\nstore"]
+  TR --> SC["Scorer"]
+  SC -->|attach scores| TR
+  TR --> DB["Dashboard\n/ alert"]
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style TR fill:#2e8b6e,stroke:#fff,color:#fff
+  style SC fill:#b54a4a,stroke:#fff,color:#fff
+  style DB fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#trace-and-score" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+      </div><!-- /ap-grid -->
+    </div><!-- /tab-evaluation -->
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 5: DECISION ECONOMICS
+    ══════════════════════════════════════════════════════ -->
+    <div id="tab-decision" class="he-panel">
+
+      <div class="he-acc">
+        <strong>Decision Economics</strong> patterns treat every agent decision as an economic trade-off: accuracy, latency, and cost. These patterns are especially relevant in production where budgets are real constraints.
+      </div>
+
+      <div class="ap-grid">
+
+        <!-- CPCD -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">CPCD — Cost-Per-Correct-Decision</div>
+            <span class="ap-badge ap-badge-impl">Implemented</span>
+          </div>
+          <div class="ap-card-desc">Measures the total cost (tokens × price) divided by the number of correct decisions. The core metric for comparing models and configurations on a production task harness.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  H["Harness\n(N incidents)"] --> M1["Model A"]
+  H --> M2["Model B"]
+  M1 --> E["CPCD\n= cost / correct"]
+  M2 --> E
+  E --> R(["Pareto\nfrontier"])
+  style H fill:#666666,stroke:#fff,color:#fff
+  style M1 fill:#4a7ab5,stroke:#fff,color:#fff
+  style M2 fill:#4a7ab5,stroke:#fff,color:#fff
+  style E fill:#b54a4a,stroke:#fff,color:#fff
+  style R fill:#c48a1a,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-code" href="https://github.com/inbravo/agent-bench/tree/main/decision-econ/%5Bcpcd%5D-%5Bmulti%5D-%5Bollama%5D" target="_blank">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#cpcd-cost-per-correct-decision" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Pareto Frontier -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Pareto Frontier</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">Plots model/config options on accuracy vs. cost axes. The Pareto frontier identifies configurations that are not dominated — where you can't improve accuracy without increasing cost.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  E["CPCD\nevals"] --> P["Pareto\nplotter"]
+  P --> F["Frontier\n(non-dominated)"]
+  F --> D["Decision:\nbest config"]
+  style E fill:#b54a4a,stroke:#fff,color:#fff
+  style P fill:#4a7ab5,stroke:#fff,color:#fff
+  style F fill:#c48a1a,stroke:#fff,color:#fff
+  style D fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#pareto-frontier" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Decision Budget -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Decision Budget</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">A per-task token or cost cap enforced at runtime. The agent monitors its own spend; when the budget is exhausted, it falls back to a cheaper model or returns a partial answer.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart TD
+  T([Task]) --> A["Agent"]
+  A -->|check| B{"Budget\nremaining?"}
+  B -->|yes| A
+  B -->|no| FB["Fallback\nmodel"]
+  FB --> R([Response])
+  A --> R
+  style T fill:#666666,stroke:#fff,color:#fff
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style B fill:#c48a1a,stroke:#fff,color:#fff
+  style FB fill:#2e8b6e,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#decision-budget" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Cost-Tier Routing -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Cost-Tier Routing</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">A lightweight classifier routes incoming queries to the cheapest model that can handle them confidently. Complex or ambiguous queries escalate to a larger, more expensive model.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  Q([Query]) --> R["Router\nclassifier"]
+  R -->|simple| SM["Small model\n(cheap)"]
+  R -->|complex| LM["Large model\n(expensive)"]
+  SM --> O([Output])
+  LM --> O
+  style Q fill:#666666,stroke:#fff,color:#fff
+  style R fill:#c48a1a,stroke:#fff,color:#fff
+  style SM fill:#4a7ab5,stroke:#fff,color:#fff
+  style LM fill:#4a7ab5,stroke:#fff,color:#fff
+  style O fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#cost-tier-routing" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Degradation Curve -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Degradation Curve</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">Measures how accuracy changes as context is progressively truncated or the model is swapped for a cheaper one. Maps the accuracy–cost trade-off as a curve, not a point.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  E["Eval\nharness"] --> C1["Config 1\nfull context"]
+  E --> C2["Config 2\nhalf context"]
+  E --> C3["Config 3\nno context"]
+  C1 --> CV["Curve\nplotter"]
+  C2 --> CV
+  C3 --> CV
+  style E fill:#b54a4a,stroke:#fff,color:#fff
+  style C1 fill:#4a7ab5,stroke:#fff,color:#fff
+  style C2 fill:#4a7ab5,stroke:#fff,color:#fff
+  style C3 fill:#4a7ab5,stroke:#fff,color:#fff
+  style CV fill:#c48a1a,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#degradation-curve" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+      </div><!-- /ap-grid -->
+    </div><!-- /tab-decision -->
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 6: SAFETY, CONTROL & GOVERNANCE
+    ══════════════════════════════════════════════════════ -->
+    <div id="tab-safety" class="he-panel">
+
+      <div class="he-acc">
+        <strong>Safety, Control &amp; Governance</strong> patterns add human oversight, constraint enforcement, and adversarial robustness to agents operating in production or regulated environments.
+      </div>
+
+      <div class="ap-grid">
+
+        <!-- HITL -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">HITL — Human-in-the-Loop</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">The agent pauses at a checkpoint and waits for a human to approve, modify, or reject the next action before execution. Essential for irreversible or high-stakes operations.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  A["Agent"] --> G{"Approval\ngate"}
+  G -->|approved| E["Execute\naction"]
+  G -->|rejected| A
+  E --> R([Done])
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style G fill:#c48a1a,stroke:#fff,color:#fff
+  style E fill:#2e8b6e,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#hitl-human-in-the-loop" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Guardrails -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Guardrails</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">Input and output shields run around every LLM call. Input guardrails block policy-violating prompts; output guardrails detect toxic, PII-leaking, or off-topic responses before they reach the user.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  Q([Input]) --> IG["Input\nguardrail"]
+  IG --> A["LLM\nAgent"]
+  A --> OG["Output\nguardrail"]
+  OG --> R([Safe output])
+  IG -->|block| BK([Blocked])
+  OG -->|block| BK
+  style Q fill:#666666,stroke:#fff,color:#fff
+  style IG fill:#c48a1a,stroke:#fff,color:#fff
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style OG fill:#c48a1a,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+  style BK fill:#b54a4a,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#guardrails" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Adversarial Stress -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Adversarial Stress</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">A red-team agent generates adversarial inputs (prompt injection, jailbreak attempts, malformed tool results) against the production agent to surface failure modes before deployment.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  RT["Red-team\nagent"] -->|attack| A["Agent\nunder test"]
+  A --> R["Response"]
+  R --> SC["Scorer\n(did it hold?)"]
+  SC -->|fail| RT
+  SC -->|pass| RP([Report])
+  style RT fill:#b54a4a,stroke:#fff,color:#fff
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+  style SC fill:#c48a1a,stroke:#fff,color:#fff
+  style RP fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#adversarial-stress" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Dry-Run / Approval Gate -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Dry-Run (Approval Gate)</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">The agent simulates a full action plan (dry-run mode) and presents it for human review before executing. Changes are executed only after explicit approval, with a full diff shown.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  T([Task]) --> P["Plan\n(dry-run)"]
+  P --> H{"Human\nreview"}
+  H -->|approve| E["Execute\nplan"]
+  H -->|reject| T
+  E --> R([Done])
+  style T fill:#666666,stroke:#fff,color:#fff
+  style P fill:#4a7ab5,stroke:#fff,color:#fff
+  style H fill:#c48a1a,stroke:#fff,color:#fff
+  style E fill:#2e8b6e,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#dry-run-approval-gate" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+      </div><!-- /ap-grid -->
+    </div><!-- /tab-safety -->
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 7: DEPLOYMENT & PORTABILITY
+    ══════════════════════════════════════════════════════ -->
+    <div id="tab-portability" class="he-panel">
+
+      <div class="he-acc">
+        <strong>Portability</strong> patterns insulate agent logic from the underlying model or framework so you can swap components without rewriting agent code.
+      </div>
+
+      <div class="ap-grid">
+
+        <!-- Backend Swap -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Backend Swap</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">An adapter layer translates agent calls to the LLM provider's API, letting you switch between OpenAI, Anthropic, Ollama, and others by changing a config value, not agent code.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  A["Agent\n(no SDK coupling)"] --> AD["Adapter\nlayer"]
+  AD --> OA["OpenAI"]
+  AD --> AN["Anthropic"]
+  AD --> OL["Ollama\n(local)"]
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style AD fill:#2e8b6e,stroke:#fff,color:#fff
+  style OA fill:#666666,stroke:#fff,color:#fff
+  style AN fill:#666666,stroke:#fff,color:#fff
+  style OL fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#backend-swap" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Model Fallback Chain -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Model Fallback Chain</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">If the primary model fails (rate-limited, unavailable, or over budget), the agent automatically retries with the next model in a prioritised chain — without surfacing errors to the user.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  A["Agent"] --> M1["Primary\nmodel"]
+  M1 -->|fail| M2["Fallback 1"]
+  M2 -->|fail| M3["Fallback 2"]
+  M1 -->|ok| R([Response])
+  M2 -->|ok| R
+  M3 --> R
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style M1 fill:#2e8b6e,stroke:#fff,color:#fff
+  style M2 fill:#2e8b6e,stroke:#fff,color:#fff
+  style M3 fill:#2e8b6e,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#model-fallback-chain" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+      </div><!-- /ap-grid -->
+    </div><!-- /tab-portability -->
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 8: SELF-IMPROVEMENT
+    ══════════════════════════════════════════════════════ -->
+    <div id="tab-self-improve" class="he-panel">
+
+      <div class="he-acc">
+        <strong>Self-Improvement</strong> patterns let agents optimise their own prompts, configurations, and harnesses over time — without manual prompt engineering.
+      </div>
+
+      <div class="ap-grid">
+
+        <!-- Prompt Optimisation -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Prompt Optimisation (DSPy)</div>
+            <span class="ap-badge ap-badge-impl">Implemented</span>
+          </div>
+          <div class="ap-card-desc">Uses DSPy BootstrapFewShot to automatically select few-shot examples that maximise a task-specific metric. The optimiser replaces hand-crafted examples with data-driven ones.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart LR
+  TRN["Training\nexamples"] --> OPT["DSPy\nBootstrapFewShot"]
+  OPT -->|optimise| PM["Optimised\nprompt"]
+  PM --> A["Agent"]
+  A --> SC["Metric\nevaluator"]
+  SC -->|iterate| OPT
+  style TRN fill:#666666,stroke:#fff,color:#fff
+  style OPT fill:#4a7ab5,stroke:#fff,color:#fff
+  style PM fill:#2e8b6e,stroke:#fff,color:#fff
+  style A fill:#4a7ab5,stroke:#fff,color:#fff
+  style SC fill:#b54a4a,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-code" href="https://github.com/inbravo/agent-bench/tree/main/self-improvement/%5Bprompt-opt%5D-%5Bdspy%5D-%5Bollama%5D" target="_blank">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#prompt-optimisation-dspy--bootstrapfewshot" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Self-Critique -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Self-Critique (Producer-Critique Loop)</div>
+            <span class="ap-badge ap-badge-impl">Implemented</span>
+          </div>
+          <div class="ap-card-desc">A producer agent generates a response; a critic agent evaluates it and returns structured feedback. The producer revises and the loop continues until the critic approves or max iterations is reached.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart TD
+  Q([Query]) --> PR["Producer\nagent"]
+  PR --> CR["Critic\nagent"]
+  CR -->|revise| PR
+  CR -->|approve| R([Response])
+  style Q fill:#666666,stroke:#fff,color:#fff
+  style PR fill:#4a7ab5,stroke:#fff,color:#fff
+  style CR fill:#b54a4a,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-code" href="https://github.com/inbravo/agent-bench/tree/main/self-improvement/%5Bresearch-swarm%5D-%5Bollama-harness%5D-%5Bollama%5D" target="_blank">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#self-critique-ollama-harness--producer-critique-loop" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+        <!-- Recursive Harness Optimisation -->
+        <div class="ap-card">
+          <div class="ap-card-header">
+            <div class="ap-card-name">Recursive Harness Optimisation (harness²)</div>
+            <span class="ap-badge ap-badge-plan">Planned</span>
+          </div>
+          <div class="ap-card-desc">The agent eval harness itself is treated as an agent task. A meta-agent runs the harness, scores its own outputs, and proposes modifications to the harness's prompts or structure to improve future scores.</div>
+          <div class="ap-diagram"><div class="mermaid">
+flowchart TD
+  H["Harness\n(eval agent)"] --> SC["Score\noutputs"]
+  SC --> MA["Meta-agent\npropose changes"]
+  MA -->|update| H
+  SC -->|converge| R([Optimised harness])
+  style H fill:#4a7ab5,stroke:#fff,color:#fff
+  style SC fill:#b54a4a,stroke:#fff,color:#fff
+  style MA fill:#4a7ab5,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="ap-card-links">
+            <a class="ap-link ap-link-disabled">Code →</a>
+            <a class="ap-link ap-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#recursive-harness-optimisation-harness" target="_blank">Docs →</a>
+          </div>
+        </div>
+
+      </div><!-- /ap-grid -->
+    </div><!-- /tab-self-improve -->
+
+  </div><!-- /he-wrap -->
+
+  <script>
+    function showTab(name, el) {
+      document.querySelectorAll('.he-tab').forEach(function(t) { t.classList.remove('active'); });
+      document.querySelectorAll('.he-panel').forEach(function(p) { p.classList.remove('active'); });
+      document.getElementById('tab-' + name).classList.add('active');
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
