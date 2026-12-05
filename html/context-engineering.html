@@ -945,9 +945,192 @@
     </div>
 
     <div class="ce-h2">MCP &amp; Agentic Context Injection</div>
-    <p class="ce-p">Databricks exposes Unity Catalog context via MCP (Model Context Protocol). An external agent — Claude, GPT, a custom LangGraph workflow — can call the Databricks MCP server to retrieve certified metric definitions, table schemas, and Genie Page rules at query time. This means context engineering done in Unity Catalog is available to agents outside the Genie UI.</p>
+    <p class="ce-p">Genie plays two distinct MCP roles depending on direction. External agents connect <em>inward</em> via Genie One MCP Server — Genie acts as the server. Inside an agent workflow, Genie Agents connect <em>outward</em> to external tools — Genie acts as the client. These are independent capabilities; both can be active in the same query.</p>
 
-    <div class="ce-verdict"><strong>Databricks context engineering summary:</strong> Unity Catalog is the context store. Metric Views define the semantic layer. Genie Pages encode governed defaults. Agent instructions constrain reasoning. The 9-rung ladder is a repeatable implementation recipe — apply it in any domain, not just insurance.</div>
+    <div class="feat-table-wrap">
+      <table class="feat-table">
+        <thead>
+          <tr><th style="width:22%">Direction</th><th style="width:38%">Genie = MCP SERVER</th><th style="width:40%">Genie = MCP CLIENT</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat-name">Who initiates</td>
+            <td>External agent (Claude, LangChain, custom) connects inbound to Genie</td>
+            <td>Genie Agent makes outbound calls to registered external tools</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Entry point</td>
+            <td>Genie One MCP Server — authenticated with UC OAuth token</td>
+            <td>MCP connectors: Google Drive, Jira, Confluence, Slack, custom APIs</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Auth model</td>
+            <td>UC OAuth M2M token; SQL runs as the calling user's identity</td>
+            <td>Per-connector OAuth; tool results injected into Genie Agent context</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Use case</td>
+            <td>External orchestrator delegates data questions to Genie's governed context layer</td>
+            <td>Genie Agent enriches an answer with live external data (a Jira ticket, a Confluence doc)</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Status</td>
+            <td><span class="pill-prev">Public Preview Sep 2026</span></td>
+            <td><span class="pill-prev">Public Preview Sep 2026</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ce-h3">Genie One MCP Server — Inbound Path</div>
+    <p class="ce-p">Genie One is the MCP server that surfaces the entire Genie capability — Agents, ontology, governed metric context — to any MCP-compatible external agent. It is the unified entry point: a single connection gives an external agent access to every Genie Agent the caller is authorised to reach.</p>
+
+    <div class="ce-grid">
+      <div class="ce-card">
+        <div class="ce-card-title">UC OAuth authentication</div>
+        <div class="ce-card-body">Every inbound MCP call must carry a Unity Catalog OAuth token. No token, no access. The token establishes identity — UC row-level security and column masking are enforced per the calling user throughout the query.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">Permission check + routing</div>
+        <div class="ce-card-body">Genie One validates the token, checks the caller's access rights, then routes the natural-language question to the matched Genie Agent. The router uses the question's domain signal — finance, risk, HR — to select the right agent.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">Answer returned via MCP chain</div>
+        <div class="ce-card-body">The final answer (data + natural-language explanation) travels back through the same MCP connection to the external agent. The external orchestrator receives a structured result it can render, compose, or pass to the user.</div>
+      </div>
+    </div>
+
+    <div class="ce-h3">End-to-End Query Flow — 8 Steps</div>
+    <p class="ce-p">A query arriving via Genie One MCP Server passes through eight sequential stages. Steps ③ and ④ run in parallel inside the Genie Agent; the rest are strictly sequential.</p>
+
+    <div class="layer-stack">
+      <div class="layer-row">
+        <div class="layer-num">①</div>
+        <div class="layer-name">External Agent</div>
+        <div class="layer-desc">Claude, LangChain, a custom LangGraph workflow, or any MCP-compatible orchestrator sends a natural-language question. Attaches a UC OAuth M2M token. Calls the Genie One MCP Server endpoint.</div>
+        <div class="layer-std">MCP call</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-num">②</div>
+        <div class="layer-name">Genie One MCP Server</div>
+        <div class="layer-desc">Validates the UC OAuth token. Checks the caller's permission set against the requested Genie Agent. Routes the question to the matched agent. If auth fails or the agent is out of scope, returns an error — query stops here.</div>
+        <div class="layer-std">UC OAuth</div>
+      </div>
+      <div class="layer-row layer-active">
+        <div class="layer-num">③</div>
+        <div class="layer-name">Genie Ontology (internal)</div>
+        <div class="layer-desc">Genie Agent calls the snippet retrieval engine — not MCP, internal to Databricks. NL question → embedding match → authority rank → top-K context snippets injected into LLM context. Modeled snippets (metric views, Genie Pages, agent instructions) outrank learned snippets. This is where the 9-rung accuracy ladder pays off.</div>
+        <div class="layer-std">internal</div>
+      </div>
+      <div class="layer-row layer-active">
+        <div class="layer-num">④</div>
+        <div class="layer-name">External MCP Tools (agent mode)</div>
+        <div class="layer-desc">If the Genie Agent is configured with outbound MCP connectors, it calls them in parallel with step ③. Google Drive for a contract, Jira for a ticket, Confluence for a policy doc, Slack for a message thread. Tool results are injected alongside ontology snippets.</div>
+        <div class="layer-std">MCP out</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-num">⑤</div>
+        <div class="layer-name">Context Merge</div>
+        <div class="layer-desc">Ontology snippets (ranked by authority score) + external tool results are merged into the LLM context window. Governed defaults from Genie Pages are prepended as hard constraints. Agent instructions are applied. The combined context is the input to SQL generation.</div>
+        <div class="layer-std">context</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-num">⑥</div>
+        <div class="layer-name">LLM + SQL Generation</div>
+        <div class="layer-desc">The LLM generates SQL grounded in the merged context — metric view expressions, governed measure selection (never bare columns), and filtered dimension joins from the ontology. No hallucinated column names; the metric view YAML constrains the generation space.</div>
+        <div class="layer-std">LLM</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-num">⑦</div>
+        <div class="layer-name">SQL Warehouse</div>
+        <div class="layer-desc">SQL executes against Delta tables in the SQL warehouse. Runs as the <strong>end user's identity</strong> — not the agent author's identity. UC row-level security and column masking are enforced per user. Every SQL run is logged to UC query history → feeds the learned layer saturation flywheel.</div>
+        <div class="layer-std">UC identity</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-num">⑧</div>
+        <div class="layer-name">Answer Returned</div>
+        <div class="layer-desc">SQL result + natural-language explanation returned to Genie Agent → back through Genie One MCP Server → delivered to the external agent as a structured MCP response. The external orchestrator receives data it can render, compose, or pass to the user.</div>
+        <div class="layer-std">MCP resp</div>
+      </div>
+    </div>
+
+    <div class="ce-h3">Snippet Retrieval Engine — How Genie Ontology Is Accessed</div>
+    <p class="ce-p">The snippet retrieval engine is the internal mechanism that connects a Genie Agent to the Genie Ontology at query time. It is not MCP — it runs inside Databricks. The engine converts a natural-language question into ranked context snippets in five steps.</p>
+
+    <div class="layer-stack">
+      <div class="layer-row">
+        <div class="layer-num">1</div>
+        <div class="layer-name">NL Embedding</div>
+        <div class="layer-desc">The natural-language question is embedded using the same model that indexed the ontology knowledge pool. Creates a dense vector that captures semantic intent, not just keyword tokens.</div>
+        <div class="layer-std">embed</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-num">2</div>
+        <div class="layer-name">Vector Match</div>
+        <div class="layer-desc">The question embedding is matched against the indexed knowledge pool — both Modeled (metric views, Genie Pages, domains, certifications) and Learned (auto-extracted SQL snippets from query history). Returns a candidate set.</div>
+        <div class="layer-std">ANN search</div>
+      </div>
+      <div class="layer-row layer-active">
+        <div class="layer-num">3</div>
+        <div class="layer-name">Authority Rank</div>
+        <div class="layer-desc">Candidates are re-ranked by authority score: <strong>source quality weight × usage frequency weight × freshness score weight</strong>. Modeled knowledge always outranks Learned knowledge at equal similarity. High-frequency SQL patterns with recent use dates rank above stale low-frequency ones.</div>
+        <div class="layer-std">score</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-num">4</div>
+        <div class="layer-name">Top-K Selection</div>
+        <div class="layer-desc">Top-K ranked snippets are selected. K is bounded by the LLM context window budget allocated to ontology context. Snippets include the YAML fragment, the SQL expression, the governing rule, or the natural-language description depending on snippet type.</div>
+        <div class="layer-std">top-K</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-num">5</div>
+        <div class="layer-name">Context Injection</div>
+        <div class="layer-desc">Selected snippets are injected into the LLM context window ahead of the user's question. Genie Page rules are prepended as hard constraints. Agent instructions follow. The LLM generates SQL against a context-enriched view of the domain — not raw table metadata.</div>
+        <div class="layer-std">inject</div>
+      </div>
+    </div>
+
+    <div class="ce-h3">Learned Layer Saturation — The Usage Flywheel</div>
+    <p class="ce-p">Every SQL query that runs against Unity Catalog — from any source — feeds the Learned knowledge pool. The more the organisation uses Databricks, the richer and more authoritative the Learned layer becomes. Accuracy improves continuously without manual curation effort.</p>
+
+    <div class="feat-table-wrap">
+      <table class="feat-table">
+        <thead>
+          <tr><th style="width:28%">SQL source</th><th style="width:42%">What it contributes</th><th style="width:30%">How it enters the learned layer</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat-name">Genie Agents</td>
+            <td>Agent-generated SQL validated by users — high signal, human-confirmed correct patterns</td>
+            <td>Logged to UC query history → snippet extractor → authority scorer</td>
+          </tr>
+          <tr>
+            <td class="feat-name">dbt models</td>
+            <td>Transformation SQL certified by data engineers — reliable, repeatable patterns</td>
+            <td>dbt execution logs → UC query history → snippet extractor</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Dashboards</td>
+            <td>High-frequency business queries — reveals what analysts actually need</td>
+            <td>Dashboard execution → UC query history → usage frequency boost</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Notebooks</td>
+            <td>Exploratory SQL from data scientists — captures ad-hoc patterns not in dbt</td>
+            <td>Notebook execution → UC query history → snippet extractor</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Power BI via OAuth M2M</td>
+            <td>BI-generated SQL from semantic model — business-layer validated queries</td>
+            <td>Direct JDBC via OAuth M2M → UC query history → snippet extractor</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ce-warn"><strong>Authority score formula:</strong> Every snippet in the Learned pool carries a composite score: <strong>source quality weight</strong> (dbt &gt; Genie Agent &gt; dashboard &gt; notebook) × <strong>usage frequency weight</strong> (run count in last 90 days) × <strong>freshness score</strong> (exponential decay from last run date). Modeled knowledge (metric views, Genie Pages) bypasses this scoring — it is always authoritative by definition.</div>
+
+    <div class="ce-verdict"><strong>Databricks context engineering summary:</strong> Unity Catalog is the context store. Metric Views define the semantic layer. Genie Pages encode governed defaults. Agent instructions constrain reasoning. Genie One MCP Server opens the entire governed context layer to external agents. The 9-rung ladder is a repeatable implementation recipe — apply it in any domain, not just insurance.</div>
 
     <div class="ref-list">
       <a class="ref-link" href="https://viralmdesai.github.io/genie-ontology-insurance/" target="_blank">Viral M Desai — Genie Insurance Walkthrough ↗</a>
