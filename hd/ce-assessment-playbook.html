@@ -13,30 +13,30 @@
 <style>
 /* Layout: sticky 240px sidebar + scrolling main */
 :root {
-  --bg: #F8FAFC;
-  --bg-card: #FFFFFF;
-  --bg-sidebar: #0B1628;
-  --fg: #1A2333;
-  --fg-muted: #4A5A6E;
-  --accent: #0EA58A;
-  --accent-dim: #DCFDF7;
-  --amber: #B45309;
-  --amber-dim: #FEF3C7;
+  --bg: var(--bg-primary);
+  --bg-card: var(--bg-white);
+  --bg-sidebar: var(--text-primary);
+  --fg: var(--text-primary);
+  --fg-muted: var(--text-muted);
+  --accent: var(--accent-amber);
+  --accent-dim: var(--amber-bg);
+  --amber: var(--accent-amber);
+  --amber-dim: var(--amber-bg);
   --red: #C2162A;
   --red-dim: #FEE2E2;
   --green: #047857;
   --green-dim: #D1FAE5;
   --blue: #1D4ED8;
   --blue-dim: #DBEAFE;
-  --border: #E2E8F0;
-  --border-strong: #CBD5E1;
+  --border: var(--border-color);
+  --border-strong: var(--border-color);
   --sidebar-fg: #CBD5E1;
-  --sidebar-muted: #64748B;
-  --lv2-bg: #FFF7ED; --lv2-fg: #C2410C;
-  --lv3-bg: #FFFBEB; --lv3-fg: #92400E;
+  --sidebar-muted: #8A9BAE;
+  --lv2-bg: var(--amber-bg); --lv2-fg: var(--accent-amber);
+  --lv3-bg: var(--amber-bg); --lv3-fg: var(--accent-amber);
   --lv5-bg: #EFF6FF; --lv5-fg: #1D4ED8;
-  --tier2-bg: #FFFBEB; --tier2-border: #B45309;
-  --warn-bg: #FFFBEB; --warn-fg: #92400E;
+  --tier2-bg: var(--amber-bg); --tier2-border: var(--accent-amber);
+  --warn-bg: var(--amber-bg); --warn-fg: var(--accent-amber);
   --font-body: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Courier New', monospace;
   color-scheme: light;

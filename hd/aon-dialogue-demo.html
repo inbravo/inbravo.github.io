@@ -14,30 +14,29 @@
 <style>
 /* ─── TOKENS ─── */
 :root {
-  /* ── light theme (default) ── */
-  --bg:          #f0f4f8;
-  --bg2:         #e8eef5;
-  --bg3:         #dde6f0;
-  --surface:     #ffffff;
-  --surface2:    #f5f8fc;
-  --border:      #c8d8e8;
-  --border2:     #b0c4d8;
-  --fg:          #0d1e30;
-  --fg2:         #3a5070;
-  --fg3:         #7090b0;
-  --accent:      #0099bb;
-  --accent2:     #007a96;
-  --accent3:     #00b8a0;
-  --warn:        #c2820a;
-  --warn-bg:     rgba(194,130,10,0.10);
-  --success:     #15803d;
-  --success-bg:  rgba(21,128,61,0.10);
+  --bg:          var(--bg-primary);
+  --bg2:         var(--bg-secondary);
+  --bg3:         var(--bg-secondary);
+  --surface:     var(--bg-white);
+  --surface2:    var(--bg-secondary);
+  --border:      var(--border-color);
+  --border2:     var(--border-color);
+  --fg:          var(--text-primary);
+  --fg2:         var(--text-secondary);
+  --fg3:         var(--text-muted);
+  --accent:      var(--accent-amber);
+  --accent2:     var(--accent-amber);
+  --accent3:     var(--accent-green);
+  --warn:        var(--accent-amber);
+  --warn-bg:     var(--amber-bg);
+  --success:     var(--accent-green);
+  --success-bg:  rgba(107,143,90,0.10);
   --red:         #c8241c;
   --red-bg:      rgba(200,36,28,0.08);
-  --purple:      #6d3bbf;
+  --purple:      var(--accent-purple);
   --purple-bg:   rgba(109,59,191,0.08);
-  --nav-bg:      rgba(240,244,248,0.92);
-  --font-head:   'Space Grotesk', system-ui, sans-serif;
+  --nav-bg:      rgba(245,242,236,0.92);
+  --font-head:   'Syne', system-ui, sans-serif;
   --font-body:   'Inter', system-ui, sans-serif;
   --font-mono:   'JetBrains Mono', 'Fira Code', monospace;
   color-scheme: light;
