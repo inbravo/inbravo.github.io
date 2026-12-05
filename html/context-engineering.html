@@ -936,67 +936,87 @@
 
     <!-- ── Petabyte scale ──────────────────────────────────────── -->
     <div class="ce-h2">Petabyte Scale — Classical Ontology vs Genie's Architecture</div>
-    <p class="ce-p">Classical RDF/OWL/SPARQL systems have genuine petabyte-scale problems — the architecture is wrong for analytical workloads. Databricks Genie Ontology is built to avoid them. The key: the ontology is a small metadata layer; petabyte-scale data lives in Delta Lake and is queried via SQL Warehouses.</p>
+    <p class="ce-p">The premise needs partial correction. Classical RDF/OWL/SPARQL systems have genuine petabyte-scale problems and the architecture is fundamentally wrong for analytical workloads. Databricks Genie Ontology is a different architecture — built to avoid them entirely. The two should not be conflated.</p>
 
-    <div class="ce-h3">Classical RDF / OWL — Real Limitations</div>
+    <div class="ce-h3">Classical RDF/OWL Ontology — Petabyte Scale IS a Real Problem</div>
+    <p class="ce-p">For a pure RDF triple store (Stardog, Apache Jena, GraphDB, Neo4j storing raw triples), the limitations are genuine:</p>
+
     <div class="feat-table-wrap">
       <table class="feat-table">
         <thead>
-          <tr><th style="width:28%">Limitation</th><th style="width:72%">Why it limits petabyte-scale analytics</th></tr>
+          <tr><th style="width:26%">Problem</th><th style="width:74%">Why it limits scale</th></tr>
         </thead>
         <tbody>
           <tr>
             <td class="feat-name">Graph traversal cost</td>
-            <td>Following edges (<code>?a &#8594; ?b &#8594; ?c</code>) requires index lookups at each hop. At petabyte scale, hop cost multiplies. SQL columnar engines scan and filter — they don't traverse. Graph traversal and analytical aggregation are fundamentally different access patterns.</td>
+            <td>Following edges (<code>?a → ?b → ?c</code>) requires index lookups at each hop. At petabyte scale, hop cost multiplies. SQL columnar engines don't have this problem — they scan, not traverse.</td>
           </tr>
           <tr>
             <td class="feat-name">SPARQL planner immaturity</td>
-            <td>SPARQL query optimisers are decades behind SQL optimisers — no cost-based planning, no vectorised execution, no partition pruning at the Delta/Parquet level. The same join Spark executes in seconds takes minutes in a triple store.</td>
+            <td>SPARQL query optimizers are decades behind SQL optimizers (cost-based, vectorized execution, partition pruning). The same join that Spark executes in seconds takes minutes in a triple store.</td>
           </tr>
           <tr>
             <td class="feat-name">OWL inference at scale</td>
-            <td>Forward-chaining inference over billions of triples is O(n&#178;) or worse. Ontology reasoners are rarely run live against large datasets. Inference is a batch, offline operation at scale — not a query-time operation.</td>
+            <td>Forward-chaining inference (materialising all entailments) over billions of triples is O(n²) or worse. This is why ontology reasoners are rarely run live against large datasets.</td>
           </tr>
           <tr>
             <td class="feat-name">Distribution model mismatch</td>
-            <td>Most RDF stores use B-tree indexes optimised for OLTP — not the columnar, partition-aware distributed model of Spark / Delta Lake. Horizontal scale requires purpose-built systems (TigerGraph, Neptune) with significant engineering overhead.</td>
+            <td>Most RDF stores use B-tree indexes optimised for OLTP-style lookups — not the columnar, partition-aware, distributed model of Spark/Delta. Scaling horizontally requires purpose-built systems (TigerGraph, Amazon Neptune) with significant engineering overhead.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div class="ce-h3">Why Genie's Architecture Avoids These Problems</div>
+    <p class="ce-p"><strong>So: yes, classical ontology as a query and storage layer does not scale to petabyte analytics.</strong></p>
+
+    <div class="ce-h3">Databricks Genie Ontology — This Limitation Does NOT Apply</div>
+    <p class="ce-p">Genie Ontology is <strong>not</strong> a classic RDF/SPARQL system. The architecture is fundamentally different:</p>
+
+    <div class="ce-code-wrap">
+      <div class="ce-code-label">Architecture Comparison</div>
+      <pre><span class="ce-comment">Classic ontology:  DATA lives in graph → queries traverse graph → scale problem</span>
+
+<span class="ce-key">Genie Ontology:</span>    DATA lives in Delta Lake (petabyte-capable)
+                   Ontology = metadata layer in Unity Catalog (kilobytes to megabytes)
+                   Ontology describes HOW to query data, not WHERE data is stored
+                   Queries run as SQL on SQL Warehouses → petabyte scale is Databricks' core competency</pre>
+    </div>
+
+    <p class="ce-p">The Genie Ontology is:</p>
+    <p class="ce-p">▸ <strong>Metric views</strong> — YAML files, kilobytes each, stored in UC catalog<br>
+    ▸ <strong>Genie Pages</strong> — governed rule text, also tiny<br>
+    ▸ <strong>Learned snippets</strong> — indexed SQL fragments and embeddings, not raw data</p>
+
+    <p class="ce-p">None of this faces petabyte-scale limitations because none of it stores or traverses your actual business data as a graph. The snippet retrieval engine runs embedding similarity search against a <em>metadata index</em> (small), not against petabytes of Delta tables. Petabyte queries happen later, as SQL, generated by the LLM and executed by a SQL Warehouse — which is exactly what SQL Warehouses are designed to do.</p>
+
+    <div class="ce-h3">Where Scale Concerns Could Arise in Genie's Architecture</div>
+    <p class="ce-p">Being honest about where real constraints exist — none of them are "classic ontology graph traversal" limitations:</p>
+
     <div class="feat-table-wrap">
       <table class="feat-table">
         <thead>
-          <tr><th style="width:30%">Component</th><th style="width:35%">What it stores</th><th style="width:35%">Scale characteristics</th></tr>
+          <tr><th style="width:28%">Component</th><th style="width:72%">Real constraint</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td class="feat-name">Metric views / Genie Pages</td>
-            <td>YAML definitions — kilobytes per file, stored in Unity Catalog</td>
-            <td>Trivially small. No scale concern.</td>
+            <td class="feat-name">Learned layer index size</td>
+            <td>If the UC query history is very large (billions of logged queries), the snippet extraction and embedding process becomes a significant batch job. This is a data engineering problem, not a graph traversal problem.</td>
           </tr>
           <tr>
-            <td class="feat-name">Learned snippet index</td>
-            <td>Embeddings of SQL fragments extracted from UC query history</td>
-            <td>ANN search over millions of vectors. Databricks Vector Search handles it.</td>
+            <td class="feat-name">Vector similarity search</td>
+            <td>As the ontology knowledge pool grows to millions of snippets, ANN (approximate nearest-neighbour) search cost grows. Well-understood problem — Databricks Vector Search handles it, but it is a real engineering consideration.</td>
           </tr>
           <tr>
-            <td class="feat-name">Delta Lake (actual data)</td>
-            <td>Business data — petabyte scale</td>
-            <td>SQL Warehouses + Photon engine. Petabyte analytics is Databricks' core competency.</td>
-          </tr>
-          <tr>
-            <td class="feat-name">Genie query execution</td>
-            <td>LLM-generated SQL executed against Delta tables</td>
-            <td>Scales exactly as well as any other SQL query. No graph traversal involved.</td>
+            <td class="feat-name">Context window budget</td>
+            <td>The bottleneck is not petabyte-scale data — it is how many ranked snippets fit in the LLM's context window at query time. Top-K bounds this, so scale of the data layer is irrelevant here.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <div class="ce-warn"><strong>Bottom line:</strong> "Ontology doesn't scale" is a valid criticism of classical RDF/SPARQL used as a data query layer. It is not a valid criticism of Genie Ontology, which is a small metadata layer that delegates all data-scale work to Delta Lake and SQL Warehouses. The two architectures are not analogous — if someone raises this objection to a Genie-based proposal, name the distinction directly.</div>
+    <p class="ce-p">None of these are "classic ontology graph traversal" limitations. They are ordinary distributed systems problems that Databricks' own infrastructure is built to handle.</p>
+
+    <div class="ce-verdict"><strong>Bottom line:</strong> Classical RDF/OWL/SPARQL systems have genuine petabyte-scale problems — the architecture is wrong for the scale. Databricks Genie Ontology sidesteps this entirely by keeping the ontology as a small metadata layer and delegating all data-scale work to Delta Lake and SQL Warehouses. The two should not be conflated. If someone cites "ontology doesn't scale" as a criticism of Genie, the correct response is that Genie's architecture is specifically designed to avoid that class of problem.</div>
 
     <div style="margin-top:16px;">
       <div class="ce-h3">Sources</div>
