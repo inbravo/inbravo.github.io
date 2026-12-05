@@ -573,6 +573,19 @@
       .grid { grid-template-columns: 1fr; }
       body { padding: 0 12px 32px; }
     }
+  
+    /* ── Standard back-link, separator, right-side container ── */
+    .hdr-right { display: flex; align-items: center; gap: .75rem; }
+    .hdr-back {
+      display: flex; align-items: center; gap: .35rem;
+      color: var(--text-muted); font-size: .72rem; font-weight: 500;
+      text-decoration: none; padding: .25rem .55rem;
+      border: 1px solid var(--border-color); border-radius: .3rem;
+      transition: color .15s, border-color .15s;
+    }
+    .hdr-back:hover { color: var(--text-primary); border-color: var(--accent-amber); }
+    .hdr-back svg { width: 10px; height: 10px; }
+    .hdr-sep { width: 1px; height: 16px; background: var(--border-color); }
   </style>
 
   <style>
@@ -716,22 +729,26 @@
 
 
 <!-- PAGE HEAD -->
-<header class="page-head">
-  <div class="page-head-title">
-    <div class="eyebrow">Impetus Technologies — Sales Intelligence</div>
-    <h1>EMEA FinServ <span>Cloud &amp; Data Stack</span> Intel</h1>
-    <div class="page-meta">46 enterprises · 14 countries · Public sources only · As of Aug 2026</div>
+<header class="hdr">
+  <div class="hdr-brand">
+    <a href="index.html" class="hdr-back"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H2M4 2L0 6l4 4"/></svg>All Tools</a>
+    <div class="hdr-sep"></div>
+    <span class="hdr-badge">FINSERV</span>
+    <span class="hdr-title">EMEA FinServ — Cloud &amp; Data Stack Intel</span>
   </div>
-  <div class="stats-row">
-    <div class="stat-chip"><span class="num">46</span><span class="lbl">Companies</span></div>
-    <div class="stat-chip"><span class="num">8</span><span class="lbl">Contradictions</span></div>
-    <div class="stat-chip"><span class="num">24</span><span class="lbl">High Conf.</span></div>
-    <div class="stat-chip"><span class="num">14</span><span class="lbl">Databricks</span></div>
-    <div class="stat-chip"><span class="num">3</span><span class="lbl">Snowflake</span></div>
-    <div class="stat-chip"><span class="num">16</span><span class="lbl">GCP</span></div>
+  <div class="hdr-right">
+    <span class="hdr-meta">46 enterprises · 14 countries · Aug 2026</span>
+    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
   </div>
-  <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
 </header>
+<div class="stats-row">
+  <div class="stat-chip"><span class="num">46</span><span class="lbl">Companies</span></div>
+  <div class="stat-chip"><span class="num">8</span><span class="lbl">Contradictions</span></div>
+  <div class="stat-chip"><span class="num">24</span><span class="lbl">High Conf.</span></div>
+  <div class="stat-chip"><span class="num">14</span><span class="lbl">Databricks</span></div>
+  <div class="stat-chip"><span class="num">3</span><span class="lbl">Snowflake</span></div>
+  <div class="stat-chip"><span class="num">16</span><span class="lbl">GCP</span></div>
+</div>
 
 <!-- CONTRADICTION BANNER -->
 <div class="contra-banner">
@@ -848,7 +865,7 @@
   <td><div class="badges"><span class="badge badge-tbd">Not confirmed</span></div></td>
   <td class="legacy-cell">Ab Initio (data pipelines — active migration pursuit)</td>
   <td><span class="conf conf-HIGH">HIGH</span></td>
-  <td class="notes-cell">Five-year AWS deal confirmed (Computer Weekly); extended further for cloud-first, modular application modernization. Ab Initio→AWS Glue migration is active Impetus-tracked engagement. No data platform target publicly confirmed.</td>
+  <td class="notes-cell">Five-year AWS deal confirmed (Computer Weekly); extended further for cloud-first, modular application modernization. Ab Initio→AWS Glue migration is active engagement. No data platform target publicly confirmed.</td>
 </tr>
 
 <tr data-clouds="AWS" data-platforms="Snowflake" data-conf="HIGH" data-contra="false" data-name="Aviva">
@@ -1202,7 +1219,7 @@
   <td><div class="badges"><span class="badge badge-dbr">Databricks</span><span class="badge badge-azure" style="opacity:.7">Azure Synapse</span></div></td>
   <td class="legacy-cell">SAS (confirmed — SAS partnership 2018; now transitioning to Azure Databricks for fraud/AML)</td>
   <td><span class="conf conf-HIGH">HIGH</span></td>
-  <td class="notes-cell">Microsoft Customer Story confirmed: built on Microsoft Intelligent Data Platform using Azure ML, Azure Synapse Analytics, Azure Databricks. Early adopter. Uses platform to assess risks, meet regulatory standards, detect unusual behaviors. SAS was legacy partner (2018 announcement) — active migration target for Impetus.</td>
+  <td class="notes-cell">Microsoft Customer Story confirmed: built on Microsoft Intelligent Data Platform using Azure ML, Azure Synapse Analytics, Azure Databricks. Early adopter. Uses platform to assess risks, meet regulatory standards, detect unusual behaviors. SAS was legacy partner (2018 announcement) — active migration opportunity.</td>
 </tr>
 
     </tbody>
@@ -1575,15 +1592,17 @@
     function applyTheme(t) {
       root.setAttribute('data-theme', t);
       btn.textContent = t === 'dark' ? '☀️' : '🌙';
-      try { localStorage.setItem('impetus-theme', t); } catch(e){}
+      try { localStorage.setItem('sales-theme', t); } catch(e){}
     }
     btn.addEventListener('click', function() {
       applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
     var saved;
-    try { saved = localStorage.getItem('impetus-theme'); } catch(e){}
+    try { saved = localStorage.getItem('sales-theme'); } catch(e){}
     applyTheme(saved || 'light');
   })();
 </script>
+
+<footer class="page-footer">Sales Intelligence · Confidential · Not for distribution</footer>
 </body>
 </html>

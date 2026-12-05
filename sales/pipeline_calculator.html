@@ -527,6 +527,19 @@ canvas { display: block; max-width: 100%; }
       .grid { grid-template-columns: 1fr; }
       body { padding: 0 12px 32px; }
     }
+  
+    /* ── Standard back-link, separator, right-side container ── */
+    .hdr-right { display: flex; align-items: center; gap: .75rem; }
+    .hdr-back {
+      display: flex; align-items: center; gap: .35rem;
+      color: var(--text-muted); font-size: .72rem; font-weight: 500;
+      text-decoration: none; padding: .25rem .55rem;
+      border: 1px solid var(--border-color); border-radius: .3rem;
+      transition: color .15s, border-color .15s;
+    }
+    .hdr-back:hover { color: var(--text-primary); border-color: var(--accent-amber); }
+    .hdr-back svg { width: 10px; height: 10px; }
+    .hdr-sep { width: 1px; height: 16px; background: var(--border-color); }
   </style>
 
   <style>
@@ -668,12 +681,14 @@ canvas { display: block; max-width: 100%; }
 </head>
 <body>
 
-<header class="page-header">
-  <div class="header-inner">
-    <div>
-      <div class="header-title">Pipeline Calculator</div>
-      <div class="header-sub">Work backward from revenue target to daily activity — what needs to happen and how much of it</div>
-    </div>
+<header class="hdr">
+  <div class="hdr-brand">
+    <a href="index.html" class="hdr-back"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H2M4 2L0 6l4 4"/></svg>All Tools</a>
+    <div class="hdr-sep"></div>
+    <span class="hdr-badge">CALC</span>
+    <span class="hdr-title">Pipeline Calculator</span>
+  </div>
+  <div class="hdr-right">
     <div class="scenario-bar">
       <span class="scenario-label">Scenario</span>
       <div class="scenario-btns">
@@ -682,6 +697,7 @@ canvas { display: block; max-width: 100%; }
         <button class="scenario-btn" onclick="applyScenario('aggressive')">Aggressive</button>
       </div>
     </div>
+    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
   </div>
 </header>
 
@@ -1307,5 +1323,7 @@ window.addEventListener('resize', () => {
 });
 setTimeout(update, 80);
 </script>
+
+<footer class="page-footer">Sales Intelligence · Confidential · Not for distribution</footer>
 </body>
 </html>

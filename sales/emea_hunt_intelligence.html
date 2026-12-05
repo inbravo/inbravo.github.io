@@ -361,6 +361,19 @@ a{color:var(--accent);text-decoration:none}
       .grid { grid-template-columns: 1fr; }
       body { padding: 0 12px 32px; }
     }
+  
+    /* ── Standard back-link, separator, right-side container ── */
+    .hdr-right { display: flex; align-items: center; gap: .75rem; }
+    .hdr-back {
+      display: flex; align-items: center; gap: .35rem;
+      color: var(--text-muted); font-size: .72rem; font-weight: 500;
+      text-decoration: none; padding: .25rem .55rem;
+      border: 1px solid var(--border-color); border-radius: .3rem;
+      transition: color .15s, border-color .15s;
+    }
+    .hdr-back:hover { color: var(--text-primary); border-color: var(--accent-amber); }
+    .hdr-back svg { width: 10px; height: 10px; }
+    .hdr-sep { width: 1px; height: 16px; background: var(--border-color); }
   </style>
 </head>
 <body>
@@ -373,147 +386,14 @@ a{color:var(--accent);text-decoration:none}
 
 <div id="app">
 <header class="hdr">
-
-  <style>
-    /* ── Sales page structural layout — colours from inbravo.css vars ── */
-    body { max-width: 1100px; margin: 0 auto; padding: 0 24px 48px; }
-
-    /* Header */
-    .hdr {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 12px 0; border-bottom: 1px solid var(--border-color);
-      margin-bottom: 20px; gap: 12px;
-    }
-    .hdr-brand { display: flex; align-items: center; gap: 8px; }
-    .hdr-badge {
-      font-size: 0.65rem; font-weight: 800; letter-spacing: .08em;
-      text-transform: uppercase; padding: 3px 8px; border-radius: 4px;
-      background: var(--accent-amber); color: var(--bg-white);
-    }
-    .hdr-title {
-      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
-      color: var(--text-primary);
-    }
-    .hdr-meta { font-size: 0.75rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
-    .theme-btn { background: none; border: 1px solid var(--border-color); border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.85rem; }
-
-    /* Hero */
-    .hero { padding: 28px 0 20px; }
-    .hero-eyebrow {
-      font-size: 0.65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--accent-amber); margin-bottom: 6px;
-    }
-    .hero-title { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin: 0 0 8px; }
-    .hero-sub { font-size: 0.85rem; color: var(--text-secondary); max-width: 640px; margin: 0; }
-
-    /* Card grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 16px; padding: 0;
-    }
-
-    /* Card */
-    .card {
-      background: var(--bg-white); border: 1px solid var(--border-color);
-      border-radius: 10px; overflow: hidden;
-      display: flex; flex-direction: column;
-      transition: box-shadow 0.15s;
-    }
-    .card:hover { box-shadow: 0 4px 16px rgba(42,33,24,.1); }
-    .card-strip { height: 4px; flex-shrink: 0; }
-    .card-strip.indigo { background: var(--accent-amber); }
-    .card-strip.green  { background: #10B981; }
-
-    .card-body { padding: 16px; flex: 1; }
-    .card-icon { font-size: 1.4rem; margin-bottom: 8px; }
-    .card-title { font-family: 'Syne', sans-serif; font-size: 0.90rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
-    .card-desc { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 10px; }
-
-    /* Tags */
-    .card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
-    .tag {
-      font-size: 0.65rem; font-weight: 600; padding: 2px 7px;
-      border-radius: 20px; background: var(--bg-secondary);
-      color: var(--text-secondary); border: 1px solid var(--border-light);
-    }
-
-    /* Card footer */
-    .card-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 16px; border-top: 1px solid var(--border-light);
-    }
-    .card-updated { font-size: 0.68rem; color: var(--text-muted); }
-    .btn-open {
-      display: inline-flex; align-items: center; gap: 5px;
-      font-size: 0.72rem; font-weight: 700; padding: 5px 12px;
-      border-radius: 6px; text-decoration: none;
-      background: var(--accent-amber); color: var(--bg-white);
-      transition: opacity 0.15s;
-    }
-    .btn-open:hover { opacity: 0.85; text-decoration: none; color: var(--bg-white); }
-    .btn-open.indigo { background: var(--accent-amber); }
-    .btn-open.green  { background: #10B981; }
-    .btn-open svg { width: 11px; height: 11px; }
-
-    /* Page footer */
-    .page-footer {
-      margin-top: 40px; padding: 14px 0;
-      border-top: 1px solid var(--border-color);
-      font-size: 0.70rem; color: var(--text-muted); text-align: center;
-    }
-
-    /* ── Generic inner-page structural helpers ── */
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .filter-btn {
-      font-size: 0.72rem; font-weight: 600; padding: 4px 12px;
-      border: 1px solid var(--border-color); border-radius: 20px;
-      background: var(--bg-secondary); color: var(--text-secondary);
-      cursor: pointer; transition: background .12s, color .12s;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--accent-amber); color: var(--bg-white); border-color: var(--accent-amber);
-    }
-    .summary-bar {
-      font-size: 0.72rem; color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    /* Tables (supplement inbravo.css table styles for sales-specific tables) */
-    .data-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.78rem; }
-    .data-table th {
-      background: var(--bg-secondary); color: var(--text-secondary);
-      font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: .05em; padding: 8px 12px; text-align: left;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .data-table td { padding: 8px 12px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
-    .data-table tr:hover td { background: var(--amber-bg); }
-
-    /* Status / badge pills used across sales pages */
-    .pill, .badge {
-      display: inline-block; font-size: 0.62rem; font-weight: 700;
-      padding: 2px 8px; border-radius: 20px;
-      background: var(--bg-secondary); color: var(--text-secondary);
-    }
-    .pill-green  { background: #DCFCE7; color: #166534; }
-    .pill-red    { background: #FEE2E2; color: #991B1B; }
-    .pill-amber  { background: var(--amber-bg); color: #92400E; }
-    .pill-blue   { background: #EFF6FF; color: #1D4ED8; }
-    .pill-purple { background: #F3E8FF; color: #7E22CE; }
-
-    @media (max-width: 600px) {
-      .grid { grid-template-columns: 1fr; }
-      body { padding: 0 12px 32px; }
-    }
-  </style>
   <div class="hdr-brand">
+    <a href="index.html" class="hdr-back"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H2M4 2L0 6l4 4"/></svg>All Tools</a>
+    <div class="hdr-sep"></div>
     <span class="hdr-badge">EMEA</span>
     <span class="hdr-title">Legacy Modernization Hunt Intelligence</span>
   </div>
-  <div class="hdr-meta">
-    <span>Impetus Technologies · LeapLogic</span>
-    <span>Aug 2026</span>
+  <div class="hdr-right">
+    <span class="hdr-meta">LeapLogic · Aug 2026</span>
     <button class="theme-btn" id="theme-btn" title="Toggle theme">🌙</button>
   </div>
 </header>
@@ -719,7 +599,7 @@ const CLOUD_INTEL = {
   'Barclays':{clouds:['AWS'],platform:'Databricks',legacy:'Netezza, Informatica (equities DW migrated); HPE GreenLake (hybrid)',conf:'HIGH',contra:false,notes:'Won 2025 Databricks Data Intelligence FSI Award for unified data platform with real-time streaming. AWS primary hyperscaler confirmed via job postings and partnership. Equities DW session at Data+AI Summit 2025.'},
   'HSBC':{clouds:['GCP','AWS','Azure'],platform:'Databricks',legacy:'Legacy mainframe; distributed data estate',conf:'HIGH',contra:true,contraNote:'Original mapping: GCP+Azure only. AWS also explicitly documented — all three confirmed. 600+ applications on GCP; multi-year GCP AI partnership June 2026.',notes:'600+ applications on GCP; multi-year GCP AI partnership June 2026 (Gemini, 200+ use cases). AWS named as strategic cloud. Azure Databricks + Delta Lake confirmed.'},
   'Lloyds Banking Group':{clouds:['GCP','Azure'],platform:'GCP Vertex AI',legacy:'IBM Mainframe (Broadcom partnership); Oracle databases',conf:'HIGH',contra:true,contraNote:'Original mapping: AWS+GCP+Databricks. AWS not documented. GCP Vertex AI is the confirmed ML platform — 80+ ML use cases migrated to Vertex AI (Apr 2025).',notes:'GCP primary for ML/AI: migrated 15 modelling systems + 80+ ML use cases to Vertex AI (Apr 2025). Oracle databases to Oracle DB@Azure (Mar 2025). Broadcom mainframe partnership extended Sep 2025.'},
-  'BT Group':{clouds:['AWS'],platform:null,legacy:'Ab Initio (data pipelines — active Impetus migration engagement)',conf:'HIGH',contra:false,notes:'Five-year AWS deal confirmed (Computer Weekly); extended for cloud-first application modernisation. Ab Initio → AWS Glue migration is active Impetus-tracked engagement. No data platform target publicly confirmed.'},
+  'BT Group':{clouds:['AWS'],platform:null,legacy:'Ab Initio (data pipelines — active migration engagement)',conf:'HIGH',contra:false,notes:'Five-year AWS deal confirmed (Computer Weekly); extended for cloud-first application modernisation. Ab Initio → AWS Glue migration is active engagement. No data platform target publicly confirmed.'},
   'Aviva':{clouds:['AWS'],platform:'Snowflake',legacy:'Oracle (migrated 1.3 PB from Oracle Cloud)',conf:'HIGH',contra:false,notes:'Snowflake official case study: migrated petabyte-scale data estate to Snowflake on AWS in 7 months. 8× faster data processing. Chose Snowflake for cloud-native, multi-cloud, componentised architecture.'},
   'NatWest Group':{clouds:['AWS'],platform:null,legacy:'IBM DataStage (CP4D — 3× pricing shock on renewal)',conf:'MEDIUM',contra:false,notes:'AWS confirmed as primary cloud for data workloads. IBM CP4D pricing increase creates migration urgency. No target data platform publicly announced.'},
   'ING Group':{clouds:['Azure','GCP'],platform:'Databricks + Snowflake',legacy:'Teradata (transitioning); legacy on-prem data warehouse',conf:'MEDIUM',contra:true,contraNote:'Original mapping: AWS+Databricks. ING\'s private cloud dominates at 68%; Azure, GCP, and Oracle are public clouds. Both Databricks AND Snowflake are in their tech stack — AWS is not the primary public cloud.',notes:'68% of compute on internal private cloud per 2025 annual report. Kubernetes-native for nearly a decade. Snowflake and Databricks both documented in tech stack (rfp.wiki). Hybrid/multi-cloud with Azure, GCP, Oracle.'},
@@ -838,7 +718,7 @@ const CLOUD_INTEL = {
 // Account data
 const ACCOUNTS = [
   // UK / Ireland
-  {name:'Barclays',named:true,country:'UK',region:'UK/Ireland',industry:'Banking',rev:'£32B+',tech:'Ab Initio',techId:'ab-initio',urg:'Critical',lever:'No cloud roadmap + Databricks BrickBuilder alignment (Wave 3 CDO engagement active)',entry:'Existing Impetus relationship — CDO group engagement',contact:'CDO / Data Engineering Lead',src:'Ab Initio EMEA banking reference; Databricks BrickBuilder partner programme',srcUrl:'https://www.databricks.com/customers'},
+  {name:'Barclays',named:true,country:'UK',region:'UK/Ireland',industry:'Banking',rev:'£32B+',tech:'Ab Initio',techId:'ab-initio',urg:'Critical',lever:'No cloud roadmap + Databricks BrickBuilder alignment (Wave 3 CDO engagement active)',entry:'Existing relationship — CDO group engagement',contact:'CDO / Data Engineering Lead',src:'Ab Initio EMEA banking reference; Databricks BrickBuilder partner programme',srcUrl:'https://www.databricks.com/customers'},
   {name:'HSBC',named:true,country:'UK',region:'UK/Ireland',industry:'Banking',rev:'$51B+',tech:'Oracle Exadata',techId:'oracle',urg:'High',lever:'OBIEE Sustaining Support (no patches since Aug 2025) + Oracle audit exposure',entry:'CISO/Risk angle via OBIEE security gap',contact:'CTO / Head of Data Platform',src:'Oracle EMEA financial services reference customer',srcUrl:'https://www.oracle.com/industries/financial-services/banking/'},
   {name:'Lloyds Banking Group',named:true,country:'UK',region:'UK/Ireland',industry:'Banking',rev:'£18B',tech:'Oracle Exadata',techId:'oracle',urg:'High',lever:'Exadata Cloud@Customer expansion March 2025 — migration window open now',entry:'Oracle account team co-sell motion',contact:'Head of Data Engineering / CTO',src:'Oracle Exadata C@C press announcement, Mar 2025',srcUrl:'https://www.oracle.com/news/'},
   {name:'NatWest Group',named:true,country:'UK',region:'UK/Ireland',industry:'Banking',rev:'£14B',tech:'DataStage',techId:'datastage',urg:'High',lever:'IBM CP4D pricing 3× uplift on renewal + DORA ICT risk for PRA-regulated entity',entry:'IBM renewal interception — benchmarking + DORA PRA resilience angle',contact:'Head of Data Engineering / CDO',src:'IBM DataStage EMEA banking reference',srcUrl:'https://www.ibm.com/case-studies'},
@@ -848,7 +728,7 @@ const ACCOUNTS = [
   // France / Benelux
   {name:'Aegon',named:true,country:'Netherlands',region:'France/Benelux',industry:'Insurance',rev:'€11B',tech:'Informatica',techId:'informatica',urg:'Critical',lever:'PowerCenter EoS March 2026 — DORA ICT risk live',entry:'DORA compliance + no-patch security risk',contact:'CDO / Integration Architecture Lead',src:'Informatica EMEA insurance reference (PowerCenter)',srcUrl:'https://www.informatica.com/gb/customer-success.html'},
   {name:'Swiss Life France',named:true,country:'France',region:'France/Benelux',industry:'Insurance',rev:'CHF21B',tech:'Netezza',techId:'netezza',urg:'Critical',lever:'Mako hardware EoS April 2025 — support already ended',entry:'Hardware refresh conversation via IBM account team',contact:'VP Technology / Infrastructure Lead',src:'IBM Netezza EMEA insurance analytics deployment',srcUrl:'https://www.ibm.com/case-studies'},
-  {name:'European Investment Bank',named:true,country:'Luxembourg',region:'France/Benelux',industry:'Banking',rev:'€85B assets',tech:'DataStage',techId:'datastage',urg:'High',lever:'DORA ICT resilience requirements live Jan 2025',entry:'Regulatory compliance angle via VP Technology',contact:'VP Technology / IT Risk',src:'IBM DataStage deployment; Impetus named reference account',srcUrl:'https://www.ibm.com/case-studies'},
+  {name:'European Investment Bank',named:true,country:'Luxembourg',region:'France/Benelux',industry:'Banking',rev:'€85B assets',tech:'DataStage',techId:'datastage',urg:'High',lever:'DORA ICT resilience requirements live Jan 2025',entry:'Regulatory compliance angle via VP Technology',contact:'VP Technology / IT Risk',src:'IBM DataStage deployment; named reference account',srcUrl:'https://www.ibm.com/case-studies'},
   {name:'ING Group',named:true,country:'Netherlands',region:'France/Benelux',industry:'Banking',rev:'€22B',tech:'Informatica',techId:'informatica',urg:'Critical',lever:'PowerCenter EoS March 2026 + DORA ICT risk — ING DORA filing live Jan 2025; unpatched integration layer is reportable ICT risk',entry:'DORA compliance angle via Group CIO / IT Risk',contact:'Group CIO / Head of Data Integration',src:'Informatica EMEA banking reference; ING DORA ICT filing',srcUrl:'https://www.informatica.com/gb/customer-success.html'},
   {name:'Société Générale',named:true,country:'France',region:'France/Benelux',industry:'Banking',rev:'€22B',tech:'Cloudera',techId:'cloudera',urg:'Critical',lever:'CDP EoS June 2026 + DORA ICT resilience — unpatched Hadoop post-EoS reportable under ACPR/ECB supervision',entry:'DSI (CIO) DORA compliance + CDP no-patch conversation',contact:'DSI / Head of Data Engineering',src:'Cloudera CDP EMEA banking deployment (publicly referenced)',srcUrl:'https://www.cloudera.com/about/customers.html'},
   {name:'Crédit Agricole',named:true,country:'France',region:'France/Benelux',industry:'Banking',rev:'€24B',tech:'SAS',techId:'sas',urg:'High',lever:'SAS 9.4 EoL Jan 2026 — IRB credit models on SAS create ACPR recertification risk if environment unsupported',entry:'SAS 9.4 renewal interception — ACPR IRB model risk angle',contact:'Chief Risk Officer / VP Quantitative Analytics',src:'SAS EMEA banking risk analytics reference',srcUrl:'https://www.sas.com/en_gb/customers.html'},
@@ -1049,7 +929,7 @@ const PLATFORMS = {
     {name:'Snowflake',logo:'snowflake',angle:'Strong target for NzSQL-heavy accounts in UK and Netherlands already standardised on Snowflake for other workloads.'},
     {name:'AWS',logo:'aws',angle:'Amazon Redshift migration path for AWS-committed accounts. AWS MAP funding available for qualifying migrations.'},
   ],
-  pricing:'Lead with the annual Netezza appliance support cost ($150K–$400K per site) plus the security and compliance exposure from running unpatched hardware post-EoS. For regulated EMEA entities, frame the DORA ICT risk cost (potential regulatory penalty + incident reporting cost) as an additional value lever. Do not anchor to Impetus pricing — anchor to what the customer is currently spending.',
+  pricing:'Lead with the annual Netezza appliance support cost ($150K–$400K per site) plus the security and compliance exposure from running unpatched hardware post-EoS. For regulated EMEA entities, frame the DORA ICT risk cost (potential regulatory penalty + incident reporting cost) as an additional value lever. Do not anchor to our pricing — anchor to what the customer is currently spending.',
   competitors:[
     {name:'AWS SCT / DMS',angle:'Free migration tools from AWS for Redshift targets. Counter with complexity: NzSQL edge cases, stored procedures, UDFs require automation depth LeapLogic provides.'},
     {name:'Flyway / Liquibase',angle:'Schema migration tools, not ETL pipeline migration. Incomplete for full Netezza estate.'},
@@ -1116,7 +996,7 @@ const PLATFORMS = {
   why:[
     {icon:'🔴',txt:'Cloudera CDP Private Cloud Base reached End of Support in June 2026.³ Security patches have stopped. EMEA financial and regulated entities running CDP are now in breach of DORA ICT requirements for supported software.'},
     {icon:'💸',txt:'The transition from Hortonworks/Cloudera open-source HDP to CDP subscription introduced pricing increases of 3–5× for most accounts. Many EMEA customers absorbed the first renewal; very few will absorb a second without evaluating alternatives.'},
-    {icon:'🏃',txt:'Databricks has actively targeted Cloudera accounts with BrickBuilder EMEA co-sell funding (EPAM, Cognizant as key SIs). EMEA accounts are being approached. Impetus needs to be in the room before the customer signs with a BrickBuilder competitor.'},
+    {icon:'🏃',txt:'Databricks has actively targeted Cloudera accounts with BrickBuilder EMEA co-sell funding (EPAM, Cognizant as key SIs). EMEA accounts are being approached. we need to be in the room before the customer signs with a BrickBuilder competitor.'},
   ],
   hunt:[
     {profile:'BFSI enterprise on CDP Private Cloud',region:'UK / Netherlands / Germany',motion:'DORA ICT risk angle — CDP EoS is a reportable operational risk event for regulated entities',timeline:'Q3 2026 (urgent)',lever:'DORA compliance + CDP subscription cost elimination'},
@@ -1129,7 +1009,7 @@ const PLATFORMS = {
     {name:'AWS',logo:'aws',angle:'AWS EMR Serverless for Spark-heavy workloads in AWS-committed accounts. MAP funding available.'},
     {name:'Microsoft',logo:'microsoft',angle:'Microsoft Fabric for Azure-committed EMEA accounts, particularly UK public sector and German manufacturing.'},
   ],
-  pricing:'Lead with the CDP subscription renewal cost ($300K–$1M+ annually, 3–5× the HDP-era price) and the DORA compliance exposure from running EoS software. BrickBuilder program funding from Databricks can be positioned as offsetting migration investment — but frame it as accelerating value, not making migration "free". Do not anchor to Impetus rate card.',
+  pricing:'Lead with the CDP subscription renewal cost ($300K–$1M+ annually, 3–5× the HDP-era price) and the DORA compliance exposure from running EoS software. BrickBuilder program funding from Databricks can be positioned as offsetting migration investment — but frame it as accelerating value, not making migration "free". Do not anchor to our rate card.',
   competitors:[
     {name:'Databricks (direct)',angle:'Databricks fields its own professional services team for BrickBuilder accounts. LeapLogic differentiates on automation depth and multi-cloud target output (not only Databricks).'},
     {name:'AWS EMR Serverless (self-service)',angle:'AWS tooling is free but requires significant internal engineering. Counter with time-to-value and complexity of large estate migrations.'},
@@ -1248,7 +1128,7 @@ const PLATFORMS = {
     {name:'Microsoft',logo:'microsoft',angle:'DataStage → Azure Data Factory. Dominant path for UK public sector and German banking on Azure.'},
     {name:'Databricks',logo:'databricks',angle:'DataStage batch ETL → Databricks Delta Live Tables for analytics-heavy pipelines.'},
   ],
-  pricing:'Lead with the IBM CP4D renewal price increase (3× delta vs legacy pricing) as the primary value anchor. For UK public sector, G-Cloud 14 procurement path is an enabler — frame Impetus as a CCS-approved alternative. Do not anchor to Impetus rate card; anchor to the CP4D renewal delta.',
+  pricing:'Lead with the IBM CP4D renewal price increase (3× delta vs legacy pricing) as the primary value anchor. For UK public sector, G-Cloud 14 procurement path is an enabler — frame as CCS-approved. Do not anchor to our rate card; anchor to the CP4D renewal delta.',
   competitors:[
     {name:'Informatica IDMC',angle:'Often evaluated alongside DataStage migration. Note that PowerCenter EoS creates its own displacement pressure — Informatica is not a stable landing zone.'},
     {name:'Azure Data Factory (self-service)',angle:'Free for Azure accounts but requires manual rewrite for complex parallel jobs. Counter with LeapLogic automation on large estates.'},
@@ -1326,8 +1206,8 @@ const PLATFORMS = {
   ],
   pricing:'Lead with the BO extended support premium (15–20% of licence per year, post-Dec 2026). Frame LeapLogic as compressing a 3–4 year manual re-implementation into 6–9 months via automation. BO estates in large DACH manufacturers typically have 500–2,000+ reports — scope complexity is the key cost driver.',
   competitors:[
-    {name:'Accenture / Capgemini',angle:'Dominate large SAP BO migrations via SI relationships. Impetus differentiates via LeapLogic automation speed and lower cost-per-report vs. manual re-implementation.'},
-    {name:'Tableau / Power BI (direct)',angle:'Microsoft pushing Power BI directly as the BO replacement. Impetus angle: data pipeline migration (Informatica, DataStage, Ab Initio) that feeds those BI tools — we sit upstream.'},
+    {name:'Accenture / Capgemini',angle:'Dominate large SAP BO migrations via SI relationships. differentiates via LeapLogic automation speed and lower cost-per-report vs. manual re-implementation.'},
+    {name:'Tableau / Power BI (direct)',angle:'Microsoft pushing Power BI directly as the BO replacement. angle: data pipeline migration (Informatica, DataStage, Ab Initio) that feeds those BI tools — we sit upstream.'},
   ],
   refs:[
     'SAP BusinessObjects BI 4.3 Mainstream Maintenance: ended December 2026. SAP Product Availability Matrix (PAM).',
@@ -1445,7 +1325,7 @@ const PLATFORMS = {
     {name:'Snowflake',logo:'snowflake',angle:'Oracle Exadata → Snowflake Data Cloud. Strong for accounts seeking SaaS-only architecture.'},
     {name:'Microsoft',logo:'microsoft',angle:'OBIEE 12c → Microsoft Fabric + Power BI. Dominant OBIEE replacement path for Microsoft-committed EMEA accounts.'},
   ],
-  pricing:'Two separate pricing conversations: (1) OBIEE — frame around annual Oracle BI licence + maintenance vs migration investment + Microsoft Fabric / Tableau / Looker licence. (2) Exadata DW — frame around audit risk exposure (often unpredictable and 3–5× annual licence) + known annual support cost ($1.2M+) vs migration investment. Do NOT anchor to Impetus rate card — anchor to Oracle spend.',
+  pricing:'Two separate pricing conversations: (1) OBIEE — frame around annual Oracle BI licence + maintenance vs migration investment + Microsoft Fabric / Tableau / Looker licence. (2) Exadata DW — frame around audit risk exposure (often unpredictable and 3–5× annual licence) + known annual support cost ($1.2M+) vs migration investment. Do NOT anchor to rate card — anchor to Oracle spend.',
   competitors:[
     {name:'Databricks Lakebridge (FREE)',angle:'⚠️ Critical threat: Databricks acquired BladeBridge in February 2025 and released Lakebridge as a free Oracle migration tool. Differentiate: Lakebridge handles schema migration; LeapLogic handles PL/SQL logic, ETL pipelines, OBIEE reports, and multi-cloud target output.'},
     {name:'Oracle Autonomous Database',angle:'Oracle\'s own cloud offering. Most EMEA CIOs evaluating Oracle migration don\'t want to stay with Oracle — use as validation of migration urgency, not a competitor.'},
@@ -1474,7 +1354,7 @@ const PLATFORMS = {
   why:[
     {icon:'🔴',txt:'Hortonworks Data Platform (HDP) reached End of Support in June 2021 — over four years ago. Any EMEA enterprise still running HDP is operating on unpatched infrastructure with known CVEs. For regulated entities under DORA, this is a live ICT non-compliance event.'},
     {icon:'🤖',txt:'Hadoop\'s HDFS batch-only architecture is fundamentally incompatible with EU AI Act compliance requirements — real-time data lineage, auditability, and governance are requirements for high-risk AI systems. Any EMEA enterprise building AI applications on a Hadoop lake faces regulatory exposure under EU AI Act enforcement from 2025.'},
-    {icon:'🏆',txt:'Impetus holds the Databricks BrickBuilder designation for Hadoop workloads — alongside EPAM (reference: Danone) and Cognizant (reference: GSK). BrickBuilder program provides co-sell funding and migration support. This is a competitive differentiator to lead with in EMEA.'},
+    {icon:'🏆',txt:'We hold the Databricks BrickBuilder designation for Hadoop workloads — alongside EPAM (reference: Danone) and Cognizant (reference: GSK). BrickBuilder program provides co-sell funding and migration support. This is a competitive differentiator to lead with in EMEA.'},
   ],
   hunt:[
     {profile:'BFSI enterprise on HDP or Ambari-managed cluster',region:'UK / Germany / France',motion:'DORA ICT risk angle — HDP EoS June 2021 is a historical compliance gap; escalate to CISO',timeline:'Q3 2026 (urgent)',lever:'DORA compliance + HDP infra cost elimination + AI-ready architecture'},
@@ -1483,13 +1363,13 @@ const PLATFORMS = {
   ],
   targetProfile:'Organisations still running HDP or Ambari-managed Hadoop clusters — not Cloudera CDP (a separate motion). In EMEA, highest concentration in UK banking, UK government, German manufacturing, and French telco. BrickBuilder program is a strong door-opener — Databricks carries co-sell funding. Named EMEA references: Danone (via EPAM), GSK (via Cognizant).',
   partners:[
-    {name:'Databricks',logo:'databricks',angle:'Primary migration target for all Hadoop workloads. Databricks BrickBuilder designation covers Hadoop migrations. Impetus listed alongside EPAM (Danone) and Cognizant (GSK) as BrickBuilder-certified.'},
+    {name:'Databricks',logo:'databricks',angle:'Primary migration target for all Hadoop workloads. Databricks BrickBuilder designation covers Hadoop migrations. listed alongside EPAM (Danone) and Cognizant (GSK) as BrickBuilder-certified.'},
     {name:'AWS',logo:'aws',angle:'Hadoop → AWS EMR Serverless or S3/Glue. AWS MAP funding for qualifying migrations. Strong for AWS-committed accounts.'},
     {name:'Microsoft',logo:'microsoft',angle:'Hadoop → Microsoft Fabric for Azure-committed EMEA accounts, particularly UK public sector and German manufacturing.'},
   ],
   pricing:'Lead with the HDP infrastructure and operations cost (on-prem Hadoop clusters typically cost $200K–$800K/year in infrastructure + engineering team cost) combined with the compliance exposure (DORA + EU AI Act). BrickBuilder program funding from Databricks can be positioned as offsetting migration investment. EU AI Act compliance framing is EMEA-specific and not available in US market — lead with it.',
   competitors:[
-    {name:'Databricks Lakebridge (FREE)',angle:'Databricks Lakebridge (post-BladeBridge acquisition, Feb 2025) is expanding to cover Hadoop workloads. Counter: LeapLogic provides multi-cloud target output (Databricks + Snowflake + Fabric), automation depth, and Impetus\'s BrickBuilder delivery credentials.'},
+    {name:'Databricks Lakebridge (FREE)',angle:'Databricks Lakebridge (post-BladeBridge acquisition, Feb 2025) is expanding to cover Hadoop workloads. Counter: LeapLogic provides multi-cloud target output (Databricks + Snowflake + Fabric), automation depth, and BrickBuilder delivery credentials.'},
     {name:'AWS EMR Serverless (self-service)',angle:'Free AWS tooling for Spark-heavy workloads. Counter with complexity of large HDFS estate migrations and LeapLogic automation for Hive metastore, HBase, and custom MR jobs.'},
     {name:'Cloudera (in-place upgrade to CDP)',angle:'Cloudera CDP is itself EoS (June 2026). Counter: migrating from HDP to CDP is migrating from one sunset platform to another.'},
   ],
@@ -1663,7 +1543,7 @@ function getTheme(){return document.documentElement.dataset.theme||'system';}
 function setTheme(t){
   document.documentElement.dataset.theme=t;
   themeBtn.textContent=t==='dark'?'☀️':'🌙';
-  localStorage.setItem('impetus-theme',t);
+  localStorage.setItem('sales-theme',t);
   drawBubbles();
 }
 themeBtn.addEventListener('click',()=>{
@@ -1966,7 +1846,7 @@ document.getElementById('acct-tbody').addEventListener('click',function(e){
   if(tr) openPanelD(tr.dataset.company);
 });
 // Init theme, then draw — ensures CSS vars are applied before canvas reads them
-const _savedTheme=localStorage.getItem('impetus-theme');
+const _savedTheme=localStorage.getItem('sales-theme');
 setTheme(_savedTheme||'light');
 setTimeout(drawBubbles,120);
 // Redraw if iframe resizes after initial paint
@@ -1977,5 +1857,7 @@ if(typeof ResizeObserver!=='undefined'){
 }
 window.addEventListener('resize',()=>{if(document.getElementById('tab-hunt-map').classList.contains('active')) drawBubbles();});
 </script>
+
+<footer class="page-footer">Sales Intelligence · Confidential · Not for distribution</footer>
 </body>
 </html>
