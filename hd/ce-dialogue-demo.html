@@ -7,7 +7,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="claude:viewport-fit-sides" content="cover" />
-<title>Dialogue with Data</title>
+<title>CE Dialogue Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -488,7 +488,7 @@ pre.cp-code {
       <div class="nav-sub">Context Engineering · Databricks MDL</div>
     </div>
   </div>
-  <div class="nav-badge">AON × the SI</div>
+  <div class="nav-badge">Client × the SI</div>
 </nav>
 
 <!-- HERO -->
@@ -500,10 +500,10 @@ pre.cp-code {
     </div>
     <h1>From Fragmented Marketing Data<br/>to <span>Governed Intelligence</span></h1>
     <p class="hero-sub">
-      AON's Marketing Data Lake surfaces a structural problem: five source systems, no agreed metric definitions, and a marketing-sales attribution war that produces different numbers every quarter. Context Engineering on Databricks solves it — once.
+      The client's Marketing Data Lake surfaces a structural problem: five source systems, no agreed metric definitions, and a marketing-sales attribution war that produces different numbers every quarter. Context Engineering on Databricks solves it — once.
     </p>
     <div class="hero-pills">
-      <span class="pill">Eloqua · Aon Connect · Cvent · ON24 · Unity CDP</span>
+      <span class="pill">Eloqua · Sales CRM · Cvent · ON24 · Unity CDP</span>
       <span class="pill">Unity Catalog · Metric Views · Genie One</span>
       <span class="pill">marketing_sourced_pipeline · mql_volume · post_event_pipeline_90d</span>
     </div>
@@ -515,7 +515,7 @@ pre.cp-code {
   <div class="section-label">The Problem</div>
   <h2 class="section-title">Three definition gaps that block every marketing KPI</h2>
   <p class="section-body">
-    AON's MDL working document records these gaps explicitly — they are confirmed issues in the data, not hypothetical risks. Context Engineering closes them by encoding agreed definitions once, in Unity Catalog, where every downstream tool reads the same answer.
+    The client's MDL working document records these gaps explicitly — they are confirmed issues in the data, not hypothetical risks. Context Engineering closes them by encoding agreed definitions once, in Unity Catalog, where every downstream tool reads the same answer.
   </p>
   <div class="problem-grid">
     <div class="problem-card">
@@ -524,7 +524,7 @@ pre.cp-code {
       <p>
         <strong style="color:var(--fg)">marketing_sourced_pipeline</strong> has no agreed rule.
         Marketing filters <code style="font-family:var(--font-mono);font-size:12px;color:var(--accent)">C_Lead_Source___Original1</code> from Eloqua.
-        Sales pulls <code style="font-family:var(--font-mono);font-size:12px;color:var(--accent)">lead_source</code> from Aon Connect.
+        Sales pulls `lead_source` from Sales CRM.
         Different fields. Different filters. Different numbers — every board meeting.
       </p>
       <span class="problem-tag tag-red">CONFIRMED GAP · MDL WORKING DOC ROW 10</span>
@@ -655,7 +655,7 @@ pre.cp-code {
 <section class="arch-section">
   <div class="arch-inner">
     <div class="section-label">Architecture</div>
-    <h2 class="section-title" style="margin-bottom:32px">AON MDL — Context Engineering Data Flow</h2>
+    <h2 class="section-title" style="margin-bottom:32px">Enterprise MDL — Context Engineering Data Flow</h2>
     <div class="arch-svg-wrap">
 <svg viewBox="0 0 1040 440" xmlns="http://www.w3.org/2000/svg" style="width:100%;min-width:700px;max-width:1040px;display:block;margin:0 auto">
   <defs>
@@ -676,9 +676,9 @@ pre.cp-code {
   <text x="80" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#6a8aaa">Oracle Marketing Cloud</text>
   <text x="80" y="84" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#6a8aaa">Email · Web · Lead Score</text>
 
-  <!-- Aon Connect -->
+  <!-- Sales CRM -->
   <rect x="10" y="106" width="140" height="56" rx="6" fill="#1a2d4a" stroke="#2a3f5e"/>
-  <text x="80" y="128" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="600" fill="#e8edf5">Aon Connect</text>
+  <text x="80" y="128" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="12" font-weight="600" fill="#e8edf5">Sales CRM</text>
   <text x="80" y="143" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#6a8aaa">Oracle Sales Cloud</text>
   <text x="80" y="155" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#6a8aaa">Leads · Opps · Contacts</text>
 
@@ -833,7 +833,7 @@ pre.cp-code {
 <pre class="code-block"><span class="cm">-- Encode the attribution rule where the data lives</span>
 <span class="kw">ALTER</span> <span class="kw">TABLE</span> <span class="field">marketing.mdl.lead_attributes_it</span>
 <span class="kw">ALTER</span> <span class="kw">COLUMN</span> <span class="field">lead_source</span> <span class="kw">COMMENT</span>
-  <span class="str">'Lead origin as recorded in Aon Connect (Oracle Sales Cloud).
+  <span class="str">'Lead origin as recorded in Sales CRM (Oracle Sales Cloud).
 
 MARKETING-SOURCED ALLOWLIST (agreed Oct 2026):
   Event, Content Syndication, Paid Social,
@@ -925,11 +925,11 @@ Owner: Marketing Ops · Reviewed: 2026-10-15'</span>;</pre>
         <div class="artifact-icon">🧠</div>
         <div class="artifact-header-text">
           <h4>Genie Knowledge Store</h4>
-          <p>serialized_space — AON-specific business rules for Genie</p>
+          <p>serialized_space — client-specific business rules for Genie</p>
         </div>
       </div>
-<pre class="code-block"><span class="cm">/* Genie Space: AON Marketing Intelligence
-   Space: aon-marketing-mdl-prod              */</span>
+<pre class="code-block"><span class="cm">/* Genie Space: Enterprise Marketing Intelligence
+   Space: enterprise-marketing-mdl-prod              */</span>
 
 <span class="cm">-- MQL DEFINITION</span>
 <span class="kw">INSTRUCTION</span>:
@@ -943,7 +943,7 @@ Owner: Marketing Ops · Reviewed: 2026-10-15'</span>;</pre>
 <span class="kw">INSTRUCTION</span>:
   <span class="str">"Always use Metric View for marketing
    pipeline — never raw lead_source filter.
-   Eloqua and Aon Connect stamp different
+   Eloqua and Sales CRM stamp different
    lead_source values."</span>
 
 <span class="cm">-- TRUSTED ASSET: Pipeline QTD</span>
@@ -977,7 +977,7 @@ Owner: Marketing Ops · Reviewed: 2026-10-15'</span>;</pre>
     <div class="te-inner">
       <div class="te-note">
         <strong>Prerequisites:</strong> Databricks Runtime 17.2+, Unity Catalog enabled, DBSQL warehouse.
-        All table and field names match the AON MDL working schema exactly — copy-paste safe.
+        All table and field names match the client MDL working schema exactly — copy-paste safe.
         Run tabs 1→2→3→4→5 in order; tab 5 validates each demo scenario and surfaces the attribution gap directly in SQL.
       </div>
 
@@ -991,17 +991,17 @@ Owner: Marketing Ops · Reviewed: 2026-10-15'</span>;</pre>
 
       <!-- PANEL 0 — Schema & DDL -->
       <div class="te-panel active" id="te-p0">
-        <div class="te-note">Creates the <strong>aon_mdl_test</strong> catalog, <strong>marketing</strong> schema, six core tables, and the UC COMMENTs that encode the agreed business definitions.</div>
+        <div class="te-note">Creates the `enterprise_mdl_test` catalog, <strong>marketing</strong> schema, six core tables, and the UC COMMENTs that encode the agreed business definitions.</div>
 
         <div class="cp">
           <div class="cp-hdr"><span class="cp-title">catalog_and_schema.sql</span><button class="cp-copy" onclick="tecp(this)">Copy</button></div>
-          <pre class="cp-code"><span class="kw">CREATE CATALOG IF NOT EXISTS</span> aon_mdl_test
-  <span class="kw">COMMENT</span> <span class="str">'AON Marketing Data Lake — test environment for CE demo'</span>;
+          <pre class="cp-code"><span class="kw">CREATE CATALOG IF NOT EXISTS</span> enterprise_mdl_test
+  <span class="kw">COMMENT</span> <span class="str">'Enterprise Marketing Data Lake — test environment for CE demo'</span>;
 
-<span class="kw">USE CATALOG</span> aon_mdl_test;
+<span class="kw">USE CATALOG</span> enterprise_mdl_test;
 
 <span class="kw">CREATE SCHEMA IF NOT EXISTS</span> marketing
-  <span class="kw">COMMENT</span> <span class="str">'Marketing analytics schema — Eloqua, Aon Connect, Cvent, Unity CDP'</span>;</pre>
+  <span class="kw">COMMENT</span> <span class="str">'Marketing analytics schema — Eloqua, Sales CRM, Cvent, Unity CDP'</span>;</pre>
         </div>
 
         <div class="cp">
@@ -1011,14 +1011,14 @@ Owner: Marketing Ops · Reviewed: 2026-10-15'</span>;</pre>
   lead_id            <span class="kw">STRING</span>    <span class="kw">NOT NULL</span>,
   lead_status_code   <span class="kw">STRING</span>,   <span class="cm">-- 'QUALIFIED' signals MQL stage</span>
   lead_stage         <span class="kw">STRING</span>,   <span class="cm">-- 'MQL' | 'SAL' | 'SQL' | 'Recycled'</span>
-  lead_source        <span class="kw">STRING</span>,   <span class="cm">-- from Aon Connect (sales view)</span>
+  lead_source        <span class="kw">STRING</span>,   <span class="cm">-- from Sales CRM (sales view)</span>
   lead_comverted_date <span class="kw">DATE</span>,    <span class="cm">-- NOTE: one 'n' — actual MDL spelling</span>
   created_date       <span class="kw">DATE</span>,
   owner_id           <span class="kw">STRING</span>,
   campaign_id        <span class="kw">STRING</span>,
   campaign_cvent_id  <span class="kw">STRING</span>   <span class="cm">-- FK to SYS_Cvent_Event.Event_Code</span>
 )
-<span class="kw">COMMENT</span> <span class="str">'Lead records sourced from Aon Connect (Oracle Sales Cloud). lead_source reflects the Sales CRM field; use C_Lead_Source___Original1 from eloqua_contacts for first-touch attribution.'</span>;
+<span class="kw">COMMENT</span> <span class="str">'Lead records sourced from Sales CRM (Oracle Sales Cloud). lead_source reflects the Sales CRM field; use C_Lead_Source___Original1 from eloqua_contacts for first-touch attribution.'</span>;
 
 <span class="kw">ALTER TABLE</span> marketing.lead_attributes_it
   <span class="kw">ALTER COLUMN</span> lead_source
@@ -1038,7 +1038,7 @@ Owner: Marketing Ops · Reviewed: 2026-10-15'</span>;</pre>
   opty_created_date  <span class="kw">DATE</span>,
   fiscal_quarter     <span class="kw">STRING</span>
 )
-<span class="kw">COMMENT</span> <span class="str">'Opportunity records from Aon Connect. Join to leads via: lead_id = opty_lead_id. Note table suffix is double-i (iit), not single.'</span>;
+<span class="kw">COMMENT</span> <span class="str">'Opportunity records from Sales CRM. Join to leads via: lead_id = opty_lead_id. Note table suffix is double-i (iit), not single.'</span>;
 
 <span class="cm">-- ── cmpgn_campaigns_it ──────────────────────────────────────</span>
 <span class="kw">CREATE TABLE IF NOT EXISTS</span> marketing.cmpgn_campaigns_it (
@@ -1061,11 +1061,11 @@ Owner: Marketing Ops · Reviewed: 2026-10-15'</span>;</pre>
   country                     <span class="kw">STRING</span>,
   region                      <span class="kw">STRING</span>
 )
-<span class="kw">COMMENT</span> <span class="str">'Eloqua contact master. C_Lead_Source___Original1 is the first-touch lead source as captured by Eloqua marketing automation — this is the authoritative field for marketing attribution, NOT lead_source from Aon Connect.'</span>;
+<span class="kw">COMMENT</span> <span class="str">'Eloqua contact master. C_Lead_Source___Original1 is the first-touch lead source as captured by Eloqua marketing automation — this is the authoritative field for marketing attribution, NOT lead_source from Sales CRM.'</span>;
 
 <span class="kw">ALTER TABLE</span> marketing.eloqua_contacts
   <span class="kw">ALTER COLUMN</span> <span class="field">C_Lead_Source___Original1</span>
-  <span class="kw">COMMENT</span> <span class="str">'First-touch lead source from Eloqua (Aon Connect stores a different lead_source field that reflects sales updates). Use this field — not lead_attributes_it.lead_source — when computing marketing_sourced_pipeline.'</span>;
+  <span class="kw">COMMENT</span> <span class="str">'First-touch lead source from Eloqua (Sales CRM stores a different lead_source field that reflects sales updates). Use this field — not lead_attributes_it.lead_source — when computing marketing_sourced_pipeline.'</span>;
 
 <span class="cm">-- ── campaign_member_it ───────────────────────────────────────</span>
 <span class="kw">CREATE TABLE IF NOT EXISTS</span> marketing.campaign_member_it (
@@ -1167,10 +1167,10 @@ Owner: Marketing Ops · Reviewed: 2026-10-15'</span>;</pre>
             <div class="cp">
               <div class="cp-hdr"><span class="cp-title">mv_marketing_pipeline.yml</span><button class="cp-copy" onclick="tecp(this)">Copy</button></div>
               <pre class="cp-code">name: mv_marketing_pipeline
-catalog: aon_mdl_test
+catalog: enterprise_mdl_test
 schema: marketing
 comment: >
-  Marketing-sourced pipeline and MQL metrics for AON MDL.
+  Marketing-sourced pipeline and MQL metrics for Enterprise MDL.
   Encoding the agreed attribution allowlist (Oct 2026) and MQL
   derivation rule so every BI tool reads the same governed numbers.
 
@@ -1217,7 +1217,7 @@ measures:
     comment: >
       Pipeline amount attributable to marketing channels only.
       Uses Eloqua first-touch field C_Lead_Source___Original1, NOT
-      lead_source from Aon Connect. Allowlist: Event, Content
+      lead_source from Sales CRM. Allowlist: Event, Content
       Syndication, Paid Social, Webinar, Email Campaign.
 
   - name: mql_volume
@@ -1259,10 +1259,10 @@ measures:
             <div class="cp">
               <div class="cp-hdr"><span class="cp-title">mv_event_attribution.yml</span><button class="cp-copy" onclick="tecp(this)">Copy</button></div>
               <pre class="cp-code">name: mv_event_attribution
-catalog: aon_mdl_test
+catalog: enterprise_mdl_test
 schema: marketing
 comment: >
-  Event-to-pipeline attribution for AON MDL Cvent events.
+  Event-to-pipeline attribution for Enterprise MDL Cvent events.
   Encodes the agreed 90-day attribution window (Oct 2026, CMO sign-off
   required to change). Resolves the five-hop Cvent join chain into
   a single governed measure.
@@ -1358,8 +1358,8 @@ w = WorkspaceClient()  <span class="cm"># reads DATABRICKS_HOST + DATABRICKS_TOK
 <span class="cm"># ── 1. Create the Genie Space ────────────────────────────────────</span>
 space = w.genie.create(
     GenieSpace(
-        title=<span class="str">"AON Marketing Data Lake — CE Demo"</span>,
-        description=<span class="str">"Context-engineered analytics space for the AON MDL."
+        title=<span class="str">"Enterprise Marketing Data Lake — CE Demo"</span>,
+        description=<span class="str">"Context-engineered analytics space for the Enterprise MDL."
                      " Uses governed Metric Views for consistent KPIs."</span>,
         warehouse_id=<span class="str">"&lt;your-sql-warehouse-id&gt;"</span>,  <span class="cm"># replace</span>
     )
@@ -1373,7 +1373,7 @@ space_id = space.space_id
         space_id=space_id,
         dataset=GenieSpaceDataset(
             display_name=mv_name,
-            table=<span class="str">f"aon_mdl_test.marketing.{mv_name}"</span>,
+            table=<span class="str">f"enterprise_mdl_test.marketing.{mv_name}"</span>,
         )
     )
 
@@ -1406,7 +1406,7 @@ SELECT lead_source_group,
        SUM(marketing_sourced_pipeline) AS pipeline_usd,
        ROUND(100.0 * SUM(marketing_sourced_pipeline)
          / SUM(SUM(marketing_sourced_pipeline)) OVER (), 1) AS pct_of_total
-FROM   aon_mdl_test.marketing.mv_marketing_pipeline
+FROM   enterprise_mdl_test.marketing.mv_marketing_pipeline
 WHERE  fiscal_quarter = 'Q3-2026'
 GROUP BY lead_source_group
 ORDER BY pipeline_usd DESC
@@ -1419,7 +1419,7 @@ SELECT campaign_region,
        SUM(mql_volume)              AS mql_count,
        SUM(sql_converted_volume)    AS sql_count,
        MAX(mql_to_sql_conversion_rate) AS conversion_pct
-FROM   aon_mdl_test.marketing.mv_marketing_pipeline
+FROM   enterprise_mdl_test.marketing.mv_marketing_pipeline
 WHERE  campaign_region = 'EMEA'
 GROUP BY campaign_region
 """</span>
@@ -1432,7 +1432,7 @@ SELECT event_name,
        post_event_pipeline_90d  AS pipeline_usd_90d,
        post_event_pipeline_30d  AS pipeline_usd_30d,
        post_event_opportunity_count AS opp_count
-FROM   aon_mdl_test.marketing.mv_event_attribution
+FROM   enterprise_mdl_test.marketing.mv_event_attribution
 WHERE  event_name LIKE '%London Insurance Forum%'
 """</span>
     },
@@ -1456,7 +1456,7 @@ WHERE  event_name LIKE '%London Insurance Forum%'
           <div class="cp-hdr"><span class="cp-title">v1_attribution_gap.sql — run BEFORE CE to see the conflict</span><button class="cp-copy" onclick="tecp(this)">Copy</button></div>
           <pre class="cp-code"><span class="cm">-- Shows the raw conflict: Sales field vs Eloqua first-touch field
 -- Marketing sees $58.4M (Eloqua C_Lead_Source___Original1)
--- Sales sees   $21.2M (Aon Connect lead_source)
+-- Sales sees   $21.2M (Sales CRM lead_source)
 -- Gap: $37.2M — same leads, different attribution field</span>
 
 <span class="kw">SELECT</span>
@@ -1473,7 +1473,7 @@ WHERE  event_name LIKE '%London Insurance Forum%'
 <span class="kw">UNION ALL</span>
 
 <span class="kw">SELECT</span>
-  <span class="str">'Aon Connect field (Sales view)'</span>       <span class="kw">AS</span> attribution_method,
+  <span class="str">'Sales CRM field (Sales view)'</span>       <span class="kw">AS</span> attribution_method,
   l.lead_source,
   <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> l.lead_id),
   <span class="fn">SUM</span>(o.opty_amount_usd)
@@ -1493,7 +1493,7 @@ WHERE  event_name LIKE '%London Insurance Forum%'
   <span class="fn">SUM</span>(marketing_sourced_pipeline)  <span class="kw">AS</span> pipeline_usd,
   <span class="fn">ROUND</span>(<span class="num">100.0</span> * <span class="fn">SUM</span>(marketing_sourced_pipeline)
     / <span class="fn">SUM</span>(<span class="fn">SUM</span>(marketing_sourced_pipeline)) <span class="kw">OVER</span> (), <span class="num">1</span>) <span class="kw">AS</span> pct_of_total
-<span class="kw">FROM</span>   aon_mdl_test.marketing.mv_marketing_pipeline
+<span class="kw">FROM</span>   enterprise_mdl_test.marketing.mv_marketing_pipeline
 <span class="kw">WHERE</span>  fiscal_quarter = <span class="str">'Q3-2026'</span>
 <span class="kw">GROUP BY</span> lead_source_group
 <span class="kw">ORDER BY</span> pipeline_usd <span class="kw">DESC</span>;</pre>
@@ -1508,7 +1508,7 @@ WHERE  event_name LIKE '%London Insurance Forum%'
   <span class="fn">SUM</span>(mql_volume)                     <span class="kw">AS</span> total_mqls,
   <span class="fn">SUM</span>(sql_converted_volume)           <span class="kw">AS</span> converted_sqls,
   <span class="fn">MAX</span>(mql_to_sql_conversion_rate)     <span class="kw">AS</span> conversion_pct
-<span class="kw">FROM</span>   aon_mdl_test.marketing.mv_marketing_pipeline
+<span class="kw">FROM</span>   enterprise_mdl_test.marketing.mv_marketing_pipeline
 <span class="kw">GROUP BY</span> campaign_region
 <span class="kw">ORDER BY</span> total_mqls <span class="kw">DESC</span>;</pre>
         </div>
@@ -1522,7 +1522,7 @@ WHERE  event_name LIKE '%London Insurance Forum%'
   post_event_pipeline_90d   <span class="kw">AS</span> pipeline_90d_usd,
   post_event_pipeline_30d   <span class="kw">AS</span> pipeline_30d_usd,
   post_event_opportunity_count <span class="kw">AS</span> opp_count
-<span class="kw">FROM</span>   aon_mdl_test.marketing.mv_event_attribution
+<span class="kw">FROM</span>   enterprise_mdl_test.marketing.mv_event_attribution
 <span class="kw">WHERE</span>  event_name <span class="kw">LIKE</span> <span class="str">'%London Insurance Forum%'</span>;</pre>
         </div>
 
@@ -1533,7 +1533,7 @@ WHERE  event_name LIKE '%London Insurance Forum%'
   column_name,
   <span class="fn">SUBSTRING</span>(comment, <span class="num">1</span>, <span class="num">120</span>) <span class="kw">AS</span> comment_preview
 <span class="kw">FROM</span>   information_schema.columns
-<span class="kw">WHERE</span>  table_catalog = <span class="str">'aon_mdl_test'</span>
+<span class="kw">WHERE</span>  table_catalog = <span class="str">'enterprise_mdl_test'</span>
   <span class="kw">AND</span>  table_schema  = <span class="str">'marketing'</span>
   <span class="kw">AND</span>  table_name    = <span class="str">'lead_attributes_it'</span>
   <span class="kw">AND</span>  comment <span class="kw">IS NOT NULL</span>
@@ -1551,7 +1551,7 @@ WHERE  event_name LIKE '%London Insurance Forum%'
 <section class="timeline-section">
   <div class="timeline-inner">
     <div class="section-label">Implementation Path</div>
-    <h2 class="section-title" style="margin-bottom:32px">Sprint-aligned to AON MDL. Three phases.</h2>
+    <h2 class="section-title" style="margin-bottom:32px">Sprint-aligned to Enterprise MDL. Three phases.</h2>
     <div class="timeline">
       <div class="timeline-item">
         <div class="timeline-phase">Phase 1 · Sprints 8–10</div>
@@ -1561,7 +1561,7 @@ WHERE  event_name LIKE '%London Insurance Forum%'
           <li>Write UC COMMENTs on lead_source, lead_status_code</li>
           <li>Create marketing_sourced_pipeline Metric View</li>
           <li>Create mql_volume Metric View (canonical derivation)</li>
-          <li>Validate against existing Aon Connect reports</li>
+          <li>Validate against existing Sales CRM reports</li>
         </ul>
       </div>
       <div class="timeline-item">
@@ -1592,7 +1592,7 @@ WHERE  event_name LIKE '%London Insurance Forum%'
 
 <footer>
   <div class="footer-brand">the SI · Context Engineering Practice</div>
-  <div class="footer-meta">AON Marketing Data Lake · the SI Discovery · Oct 2026 · synthetic data only</div>
+  <div class="footer-meta">Enterprise MDL · CE Discovery · Oct 2026 · synthetic data only</div>
 </footer>
 
 <script>
@@ -1614,7 +1614,7 @@ const DEMOS = [
         <div>
           <div class="conflict-label">Filter: <span style="font-family:var(--font-mono);font-size:11px">lead_source = 'Marketing'</span></div>
           <div class="conflict-val val-red">$21.2M <span style="font-size:12px;color:var(--fg3)">(22% of pipeline)</span></div>
-          <div class="conflict-note">Single-value filter on Aon Connect, misses campaigns</div>
+          <div class="conflict-note">Single-value filter on Sales CRM, misses campaigns</div>
         </div>
       </div>
       <div class="before-gap">⚠️ Neither team is wrong. The problem is there is no agreed rule — the definition lives nowhere.</div>`,
@@ -1633,11 +1633,11 @@ const DEMOS = [
     ce2: `<div class="ce-metric-name">Genie Knowledge Store instruction</div><pre class="ce-sql"><span class="kw">INSTRUCTION</span>: <span class="str">"Marketing-sourced pipeline requires the
 agreed lead_source allowlist. Use Metric View
 marketing_sourced_pipeline. Do NOT write a raw
-filter — Eloqua and Aon Connect stamp different
+filter — Eloqua and Sales CRM stamp different
 values for the same lead."</span></pre>`,
     ce3: `<div class="ce-metric-name">Unity Catalog Lineage</div>
 <div class="ce-lineage"><span class="lk">✓</span> mv_marketing_pipeline → lead_attributes_it.lead_source → opportunity_attributes_iit.opty_amount_usd</div>
-<div class="ce-lineage" style="margin-top:8px"><span class="lk">✓</span> Owner: Marketing Ops · Last reviewed: 2026-10-15 · Genie Space: aon-marketing-mdl-prod</div>
+<div class="ce-lineage" style="margin-top:8px"><span class="lk">✓</span> Owner: Marketing Ops · Last reviewed: 2026-10-15 · Genie Space: enterprise-marketing-mdl-prod</div>
 <div class="ce-lineage" style="margin-top:8px"><span class="lk">✓</span> Power BI Semantic Bridge reads same Metric View — no duplicate definition in BI layer</div>`,
     dtitle: 'Q3 2026 — Marketing-Sourced Pipeline by Channel',
     dmeta: 'marketing.mdl · mv_marketing_pipeline · 903 leads',
@@ -1700,7 +1700,7 @@ Conversion field: lead_comverted_date
       ['EMEA Risk Insights Series 2026','<span class="td-accent">124</span>','<span class="td-success">38</span>','<span class="td-success">30.6%</span>','<span class="td-mono">Email Campaign</span>'],
       ['FS Sector Breakfast — London','<span class="td-accent">87</span>','<span class="td-success">31</span>','<span class="td-success">35.6%</span>','<span class="td-mono">Event</span>'],
       ['Climate Risk Webinar Series','<span class="td-accent">92</span>','<span class="td-warn">22</span>','<span class="td-warn">23.9%</span>','<span class="td-mono">Webinar</span>'],
-      ['Aon Leaders Forum — Paris','<span class="td-accent">65</span>','<span class="td-success">28</span>','<span class="td-success">43.1%</span>','<span class="td-mono">Event</span>'],
+      ['Enterprise Leaders Forum — Paris','<span class="td-accent">65</span>','<span class="td-success">28</span>','<span class="td-success">43.1%</span>','<span class="td-mono">Event</span>'],
       ['<span class="td-accent">Total EMEA Q3</span>','<span class="td-accent">368</span>','<span class="td-accent">119</span>','<span class="td-accent">32.3%</span>','']
     ]
   },

@@ -4,7 +4,7 @@
   <meta name="author" content="Amit Dixit">
   <link rel="icon" type="image/png" href="/images/inbravo.png">
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
-<title>AON Marketing Intelligence</title>
+<title>CE Engagement Story</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -417,11 +417,11 @@ footer {
     <div class="nav-brand">
       <div class="nav-logo">A</div>
       <div>
-        <div class="nav-name">AON Marketing Data Lake</div>
+        <div class="nav-name">Enterprise Marketing Data Lake</div>
         <div class="nav-sub">Context Engineering · Sprint 8 · October 2026</div>
       </div>
     </div>
-    <div class="nav-badge">AON × the SI</div>
+    <div class="nav-badge">Client × the SI</div>
   </div>
 </nav>
 
@@ -438,7 +438,7 @@ footer {
       <span class="num-good">3 rules to write.</span>
     </h1>
     <p class="hero-desc">
-      AON built one of the most rigorous marketing KPI charters we have seen at a $14B company.
+      The client built one of the most rigorous marketing KPI charters we have seen at a $14B company.
       Every formula documented. Every persona mapped. The data exists in Databricks.<br><br>
       Three business rules were never encoded in the platform. They block every commercial KPI
       the CMO needs for the board. Context Engineering writes them once — and every tool reads them forever.
@@ -518,7 +518,7 @@ footer {
           <p style="font-size:13px;color:var(--ink2);margin-top:14px;line-height:1.6;">
             Allocates budget across LinkedIn, content syndication, webinars, and in-person events.
             Cost per MQL by channel is her single most important signal — but MQL means different things
-            in Eloqua vs Aon Connect vs the MDL. Every campaign comparison is fiction. She uses Genie in Databricks.
+            in Eloqua vs Sales CRM vs the MDL. Every campaign comparison is fiction. She uses Genie in Databricks.
           </p>
         </div>
       </div>
@@ -544,7 +544,7 @@ footer {
           </div>
           <p style="font-size:13px;color:var(--ink2);margin-top:14px;line-height:1.6;">
             Runs EMEA's event programme: forums, roundtables, executive dinners. Cvent registration data
-            exists in Eloqua as a Custom Data Object. Pipeline data exists in Aon Connect. Nobody has
+            exists in Eloqua as a Custom Data Object. Pipeline data exists in Sales CRM. Nobody has
             documented the five-hop join between them. Marcus cannot run an event ROI report. He uses Claude.
           </p>
         </div>
@@ -558,9 +558,9 @@ footer {
 <section class="band">
   <div class="inner">
     <span class="eyebrow">The KPI Charter</span>
-    <h2 class="section-head">What AON needs to measure — and what's actually live.</h2>
+    <h2 class="section-head">What the client needs to measure — and what's actually live.</h2>
     <p class="section-sub">
-      Ten of the highest-priority KPIs from AON's working document. Every formula is agreed. Every source system is identified. Stage 2 means the data exists — the definition has never been encoded.
+      Ten of the highest-priority KPIs from the client's working document. Every formula is agreed. Every source system is identified. Stage 2 means the data exists — the definition has never been encoded.
     </p>
     <div class="divider" style="margin-top:32px;"></div>
 
@@ -615,12 +615,12 @@ footer {
         <div class="blocker-body" id="b1-body" hidden>
           <div class="blocker-content">
             <p>
-              AON's marketing attribution question has two answers because the MDL has two <code style="font-family:var(--ff-mono);font-size:12px">lead_source</code> fields — and no agreed rule for which one to use.
+              The client's marketing attribution question has two answers because the MDL has two <code style="font-family:var(--ff-mono);font-size:12px">lead_source</code> fields — and no agreed rule for which one to use.
               Marketing uses <code style="font-family:var(--ff-mono);font-size:12px">C_Lead_Source___Original1</code> from Eloqua, which captures the original first-touch channel at the moment the lead was created.
-              Sales uses <code style="font-family:var(--ff-mono);font-size:12px">lead_source</code> from Aon Connect, which reflects the current field value — updated whenever a rep takes ownership of a lead.
+              Sales uses `lead_source` from Sales CRM, which reflects the current field value — updated whenever a rep takes ownership of a lead.
             </p>
             <p>
-              Neither field is wrong. They measure different things: Eloqua records what marketing did first; Aon Connect records what the business decided later. Without an agreed rule encoded in the platform, every dashboard author picks their own field, and every report produces a different number.
+              Neither field is wrong. They measure different things: Eloqua records what marketing did first; Sales CRM records what the business decided later. Without an agreed rule encoded in the platform, every dashboard author picks their own field, and every report produces a different number.
             </p>
 
             <div class="conflict-box">
@@ -630,9 +630,9 @@ footer {
                 <div class="conflict-note">Uses C_Lead_Source___Original1<br>Field: Eloqua, set at lead creation</div>
               </div>
               <div class="conflict-side azure">
-                <div class="conflict-label">Sales' view · Aon Connect current</div>
+                <div class="conflict-label">Sales' view · Sales CRM current</div>
                 <div class="conflict-value azure-val">$21.2M</div>
-                <div class="conflict-note">Uses lead_source from Aon Connect<br>Field: updated when rep takes ownership</div>
+                <div class="conflict-note">Uses lead_source from Sales CRM<br>Field: updated when rep takes ownership</div>
               </div>
               <div class="conflict-side" style="border-color:rgba(15,123,81,0.2)">
                 <div class="conflict-label">Governed answer · CE encoded</div>
@@ -642,7 +642,7 @@ footer {
             </div>
 
             <div class="blocker-quote">
-              <strong>Enterprise Architecture comment · AON MDL Working Document</strong>
+              <strong>Enterprise Architecture comment · MDL Working Document</strong>
               "Requires an agreed rule for what counts as 'marketing sourced' at the record level. Currently in the marketing influenced dashboard but definition needs to be agreed with potential logic changes required."
             </div>
 
@@ -676,14 +676,14 @@ footer {
           <div class="blocker-content">
             <p>
               A Marketing Qualified Lead is the most important quantity in marketing operations — it governs budget allocation, sales handoff, and conversion rate reporting.
-              AON does not have a stable MQL definition. The MDL has no <code style="font-family:var(--ff-mono);font-size:12px">is_mql</code> flag. To count MQLs, every tool must derive the value from two fields: <code style="font-family:var(--ff-mono);font-size:12px">lead_status_code = 'QUALIFIED' AND lead_stage = 'MQL'</code> — but nobody documented that rule, so every report implements it differently.
+              The client does not have a stable MQL definition. The MDL has no <code style="font-family:var(--ff-mono);font-size:12px">is_mql</code> flag. To count MQLs, every tool must derive the value from two fields: <code style="font-family:var(--ff-mono);font-size:12px">lead_status_code = 'QUALIFIED' AND lead_stage = 'MQL'</code> — but nobody documented that rule, so every report implements it differently.
             </p>
             <p>
               The EA comment raises an additional complication: "Sales Accepted" is also a valid SQL stage — not just Converted. So MQL-to-SQL conversion rate is computed with different denominators and numerators depending on who runs it. The metric that governs Priya's entire channel allocation is fiction.
             </p>
 
             <div class="blocker-quote">
-              <strong>Enterprise Architecture comment · AON MDL Working Document</strong>
+              <strong>Enterprise Architecture comment · MDL Working Document</strong>
               "Is there alignment between Marketing and the business on the criteria that defines a qualified lead? No explicit MQL flag in the dictionaries; MQL must be defined from lead_status_code / lead_stage values and Eloqua status. Additionally, 'Sales Accepted' is also a lead stage — not just Converted. Language used needs clarification."
             </div>
 
@@ -708,7 +708,7 @@ footer {
           <div class="blocker-num">4</div>
           <div class="blocker-meta">
             <div class="blocker-title">The Invisible Event</div>
-            <div class="blocker-sub">Cvent data exists in Eloqua. Pipeline exists in Aon Connect. The five-hop join between them has never been documented. Event ROI is currently incalculable.</div>
+            <div class="blocker-sub">Cvent data exists in Eloqua. Pipeline exists in Sales CRM. The five-hop join between them has never been documented. Event ROI is currently incalculable.</div>
           </div>
           <div class="blocker-kpi-count">4 KPIs blocked</div>
           <div class="blocker-caret" id="b3-caret">▼</div>
@@ -741,7 +741,7 @@ footer {
             </div>
 
             <div class="blocker-quote">
-              <strong>Enterprise Architecture comment · AON MDL Working Document</strong>
+              <strong>Enterprise Architecture comment · MDL Working Document</strong>
               "Requires an agreed attribution window (e.g. 30/60/90 days) and the ability to match an opportunity back to an attendee via account/contact. Partially mapped: pipeline side mapped; per-event cost is outside the data model."
             </div>
 
@@ -883,7 +883,7 @@ footer {
           <div class="chat-a">
             <span class="answer-big">36.1% · $34.8M</span>
             Marketing-sourced pipeline from $96.2M total Q3 pipeline. Based on agreed allowlist: Event, Content Syndication, Paid Social, Webinar, Email Campaign — encoded in Unity Catalog October 2026.
-            <span class="answer-note" style="display:block;margin-top:6px;">Source: mv_marketing_pipeline · aon_mdl · marketing</span>
+            <span class="answer-note" style="display:block;margin-top:6px;">Source: mv_marketing_pipeline · enterprise_mdl · marketing</span>
           </div>
           <div class="chat-q">"Break it down by channel."</div>
           <div class="chat-a">
@@ -898,7 +898,7 @@ footer {
         <div class="payoff-source-desc">
           Power BI Copilot reads from this Metric View via the Tabular Editor 3 Semantic Bridge. The attribution allowlist is read from the Unity Catalog column comment — not stored in Power BI. When the rule changes, every tool sees the update immediately.
         </div>
-        <code class="payoff-source-mv">measure: marketing_sourced_pipeline<br>field: C_Lead_Source___Original1<br>allowlist: Event · Content Syndication<br>          Paid Social · Webinar · Email Campaign<br>source: aon_mdl_test.marketing.lead_attributes_it</code>
+        <code class="payoff-source-mv">measure: marketing_sourced_pipeline<br>field: C_Lead_Source___Original1<br>allowlist: Event · Content Syndication<br>          Paid Social · Webinar · Email Campaign<br>source: enterprise_mdl_test.marketing.lead_attributes_it</code>
       </div>
     </div>
 
@@ -926,7 +926,7 @@ footer {
         <div class="payoff-source-desc">
           Genie One reads the Metric View definition plus the Genie Knowledge Store instruction before generating any SQL. It never guesses the MQL rule — it reads the encoded definition. Priya gets consistent numbers whether she asks today or next quarter.
         </div>
-        <code class="payoff-source-mv">measure: mql_volume<br>instruction: "MQL derivation: lead_status_code<br>= QUALIFIED AND lead_stage = MQL.<br>Do not attempt to derive manually."<br>source: aon_mdl_test.marketing.mv_marketing_pipeline</code>
+        <code class="payoff-source-mv">measure: mql_volume<br>instruction: "MQL derivation: lead_status_code<br>= QUALIFIED AND lead_stage = MQL.<br>Do not attempt to derive manually."<br>source: enterprise_mdl_test.marketing.mv_marketing_pipeline</code>
       </div>
     </div>
 
@@ -954,7 +954,7 @@ footer {
         <div class="payoff-source-desc">
           Claude calls the Genie MCP endpoint at <code style="font-family:var(--ff-mono);font-size:11px">/ai-gateway/mcp-services/system.ai.genie_one_mcp</code>. Genie reads the Metric View, which encodes the five-hop Cvent join chain and the 90-day window. Marcus gets a defensible number without building a single JOIN.
         </div>
-        <code class="payoff-source-mv">measure: post_event_pipeline_90d<br>window: 90 days from event_start_date<br>join_chain: SYS_Cvent_Event → campaigns<br>           → members → leads → opps<br>source: aon_mdl_test.marketing.mv_event_attribution</code>
+        <code class="payoff-source-mv">measure: post_event_pipeline_90d<br>window: 90 days from event_start_date<br>join_chain: SYS_Cvent_Event → campaigns<br>           → members → leads → opps<br>source: enterprise_mdl_test.marketing.mv_event_attribution</code>
       </div>
     </div>
 
@@ -996,7 +996,7 @@ footer {
               <rect x="10" y="30" width="120" height="40" rx="4" fill="#EBF1FB" stroke="#B0C8E8" stroke-width="1"/>
               <text x="70" y="55" text-anchor="middle" fill="#1B5EAB" font-size="11" font-weight="500">Eloqua (MDL)</text>
               <rect x="10" y="84" width="120" height="40" rx="4" fill="#EBF1FB" stroke="#B0C8E8" stroke-width="1"/>
-              <text x="70" y="109" text-anchor="middle" fill="#1B5EAB" font-size="11" font-weight="500">Aon Connect</text>
+              <text x="70" y="109" text-anchor="middle" fill="#1B5EAB" font-size="11" font-weight="500">Sales CRM</text>
               <rect x="10" y="138" width="120" height="40" rx="4" fill="#EBF1FB" stroke="#B0C8E8" stroke-width="1"/>
               <text x="70" y="163" text-anchor="middle" fill="#1B5EAB" font-size="11" font-weight="500">Cvent / ON24</text>
               <rect x="10" y="192" width="120" height="40" rx="4" fill="#EBF1FB" stroke="#B0C8E8" stroke-width="1"/>
@@ -1097,13 +1097,13 @@ footer {
          │           <span class="c-cm">┌───────────────────▼────────────────────────┐</span>
          │           <span class="c-cm">│  UNITY CDP  ·  Customer Data Platform      │</span>
          │           <span class="c-cm">│  "Is this Eloqua contact the same person   │</span>
-         │           <span class="c-cm">│   as this Aon Connect contact?"            │</span>
+         │           <span class="c-cm">│   as this Sales CRM contact?"            │</span>
          │           <span class="c-cm">│  Cross-system identity resolution          │</span>
          │           <span class="c-cm">└───────────────────┬────────────────────────┘</span>
          │                               │
          ▼                               │
   <span class="c-field">┌──────────────────┐</span>                │
-  <span class="c-field">│   AON CONNECT    │</span>◀───────────────┘
+  <span class="c-field">│   SALES CRM    │</span>◀───────────────┘
   <span class="c-field">│  Oracle Sales    │</span>   Eloqua syncs lead → Sales reps take ownership
   <span class="c-field">│  Cloud  (CRM)    │</span>
   <span class="c-field">│                  │</span>
@@ -1120,7 +1120,7 @@ footer {
      <span class="c-num">║  Eloqua field:      C_Lead_Source___Original1         ║</span>
      <span class="c-num">║  → first touch · set by marketing · never changes     ║</span>
      <span class="c-num">║                                                       ║</span>
-     <span class="c-num">║  Aon Connect field: lead_source                       ║</span>
+     <span class="c-num">║  Sales CRM field: lead_source                       ║</span>
      <span class="c-num">║  → current value · set by sales rep · can change      ║</span>
      <span class="c-num">║                                                       ║</span>
      <span class="c-num">║  SAME LEAD.  DIFFERENT FIELD.  DIFFERENT ANSWER.      ║</span>
@@ -1176,7 +1176,7 @@ SQL also includes leads at Sales_Accepted status (not just Converted).'</span>;
   <span class="c-kw">ALTER COLUMN</span> <span class="c-field">C_Lead_Source___Original1</span>
   <span class="c-kw">COMMENT</span> <span class="c-str">'First-touch lead source captured by Eloqua at lead creation.
 This is the authoritative field for marketing attribution — NOT
-lead_source from Aon Connect (which reflects sales-rep updates).
+lead_source from Sales CRM (which reflects sales-rep updates).
 Allowlist: Event · Content Syndication · Paid Social · Webinar · Email Campaign'</span>;</pre>
           </div>
         </div>
@@ -1190,7 +1190,7 @@ Allowlist: Event · Content Syndication · Paid Social · Webinar · Email Campa
 catalog: aon_mdl_test
 schema: marketing
 comment: >
-  Marketing pipeline and MQL metrics for AON MDL.
+  Marketing pipeline and MQL metrics for Enterprise MDL.
   Encodes the agreed attribution allowlist (Oct 2026) and MQL
   derivation rule so every BI tool returns identical numbers.
 
@@ -1298,7 +1298,7 @@ measures:
 w = WorkspaceClient()
 
 space = w.genie.create(GenieSpace(
-    title=<span class="c-str">"AON Marketing Data Lake — CE"</span>,
+    title=<span class="c-str">"Enterprise Marketing Data Lake — CE"</span>,
     warehouse_id=<span class="c-str">"&lt;your-sql-warehouse-id&gt;"</span>,
 ))
 space_id = space.space_id
@@ -1332,7 +1332,7 @@ INSTRUCTIONS = [
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">the SI · Context Engineering Practice</div>
-    <div class="footer-meta">AON Marketing Data Lake · Discovery · Oct 2026 · synthetic data only</div>
+    <div class="footer-meta">Enterprise Marketing Data Lake · Discovery · Oct 2026 · synthetic data only</div>
   </div>
 </footer>
 
@@ -1340,7 +1340,7 @@ INSTRUCTIONS = [
 /* ── KPI Data ── */
 const KPIS = [
   { p:'executive', pL:'Executive', name:'Marketing-sourced pipeline',        type:'KPI',        s:2, bN:1, bL:'Attribution War', impact:'Primary CMO accountability metric. Justifies the entire marketing budget to the board. Q3 gap: $58.4M vs $21.2M.', val:'$34.8M governed' },
-  { p:'executive', pL:'Executive', name:'Marketing-attributed pipeline',      type:'KPI',        s:2, bN:1, bL:'Attribution War', impact:'Broader than sourced — any opportunity marketing touched. Requires identity resolution across Eloqua and Aon Connect.', val:'Requires identity res.' },
+  { p:'executive', pL:'Executive', name:'Marketing-attributed pipeline',      type:'KPI',        s:2, bN:1, bL:'Attribution War', impact:'Broader than sourced — any opportunity marketing touched. Requires identity resolution across Eloqua and Sales CRM.', val:'Requires identity res.' },
   { p:'executive', pL:'Executive', name:'Marketing pipeline as % of total',   type:'KPI',        s:2, bN:1, bL:'Attribution War', impact:'The quarterly board number. Derived directly from the two rows above — blocked until attribution war resolves.', val:'36.1% governed' },
   { p:'executive', pL:'Executive', name:'MQL volume',                         type:'KPI',        s:1, bN:2, bL:'MQL Mirage',      impact:'Headline lead quality number. Stage 1 but unreliable — no is_mql flag, derivation rule differs by system.', val:'368 EMEA governed' },
   { p:'executive', pL:'Executive', name:'MQL → SQL conversion rate',          type:'Diagnostic', s:1, bN:2, bL:'MQL Mirage',      impact:'Measures whether Marketing\'s leads are good enough for Sales to accept. Numerator and denominator both disputed.', val:'32.3% governed' },
