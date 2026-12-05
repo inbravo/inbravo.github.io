@@ -7,108 +7,58 @@
   <style>
   /* ─── TOKENS ─── */
   :root {
-    --bg:          #EEF2F8;
-    --surface:     #FFFFFF;
+    --bg: var(--bg-primary);
+    --surface: var(--bg-white);
     --surface-2:   #F4F7FC;
     --ink:         #0E1523;
     --ink-2:       #4A5A72;
     --ink-3:       #8A9BB5;
-    --border:      #C8D4E8;
+    --border: var(--border-color);
     --border-2:    #DDE5F2;
-    --accent:      #1653F0;
-    --accent-dim:  #EBF0FE;
+    --accent: var(--accent-amber);
+    --accent-dim: var(--amber-bg);
     --contra:      #D97706;
     --contra-bg:   #FFF8EB;
     --contra-border:#F59E0B;
 
     /* cloud badges */
-    --aws:   #FF9900; --aws-bg:   #FFF4E0;
-    --azure: #0078D4; --azure-bg: #EBF5FF;
-    --gcp:   #34A853; --gcp-bg:   #EAFAF0;
-    --ibm:   #054ADA; --ibm-bg:   #EAF0FF;
-    --oracle:#C74634; --oracle-bg:#FEF0EE;
-    --priv:  #6B7A92; --priv-bg:  #EEF2F8;
+    --aws:   #FF9900;
+    --aws-bg:   #FFF4E0;
+    --azure: #0078D4;
+    --azure-bg: #EBF5FF;
+    --gcp:   #34A853;
+    --gcp-bg:   #EAFAF0;
+    --ibm:   #054ADA;
+    --ibm-bg:   #EAF0FF;
+    --oracle:#C74634;
+    --oracle-bg:#FEF0EE;
+    --priv:  #6B7A92;
+    --priv-bg:  #EEF2F8;
 
     /* platform badges */
-    --dbr:    #FF3621; --dbr-bg:   #FFF0EE;
-    --snow:   #1A8FBF; --snow-bg:  #EAF6FB;
-    --fabric: #742774; --fabric-bg:#F7EEF7;
-    --gcpnat: #34A853; --gcpnat-bg:#EAFAF0;
-    --vtx:    #4285F4; --vtx-bg:   #EBF2FF;
+    --dbr:    #FF3621;
+    --dbr-bg:   #FFF0EE;
+    --snow:   #1A8FBF;
+    --snow-bg:  #EAF6FB;
+    --fabric: #742774;
+    --fabric-bg:#F7EEF7;
+    --gcpnat: #34A853;
+    --gcpnat-bg:#EAFAF0;
+    --vtx:    #4285F4;
+    --vtx-bg:   #EBF2FF;
 
     /* confidence */
-    --hi:  #15803D; --hi-bg:  #DCFCE7;
-    --med: #B45309; --med-bg: #FEF3C7;
-    --lo:  #B91C1C; --lo-bg:  #FEE2E2;
+    --hi:  #15803D;
+    --hi-bg:  #DCFCE7;
+    --med: #B45309;
+    --med-bg: #FEF3C7;
+    --lo:  #B91C1C;
+    --lo-bg:  #FEE2E2;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg:          #0B0F1A;
-      --surface:     #111827;
-      --surface-2:   #0F1520;
-      --ink:         #DCE4F2;
-      --ink-2:       #8B9AB5;
-      --ink-3:       #4B5A72;
-      --border:      #1E2D42;
-      --border-2:    #172030;
-      --accent:      #4E7FFF;
-      --accent-dim:  #0D1930;
-      --contra:      #F59E0B;
-      --contra-bg:   #1C1508;
-      --contra-border:#D97706;
+  
 
-      --aws:   #FFB84D; --aws-bg:   #1C1200;
-      --azure: #47A9FF; --azure-bg: #001828;
-      --gcp:   #5DBF78; --gcp-bg:   #001808;
-      --ibm:   #5B8FFF; --ibm-bg:   #001028;
-      --oracle:#FF7B6A; --oracle-bg:#1C0600;
-      --priv:  #8B9BB5; --priv-bg:  #0F1520;
-
-      --dbr:    #FF6B5B; --dbr-bg:   #1C0600;
-      --snow:   #4BBFE8; --snow-bg:  #001C28;
-      --fabric: #B060B0; --fabric-bg:#180818;
-      --gcpnat: #5DBF78; --gcpnat-bg:#001808;
-      --vtx:    #6DA8FF; --vtx-bg:   #001228;
-
-      --hi:  #4ADE80; --hi-bg:  #052E16;
-      --med: #FCD34D; --med-bg: #292003;
-      --lo:  #F87171; --lo-bg:  #2D0A0A;
-    }
-  }
-
-  :root[data-theme="dark"] {
-    --bg:          #0B0F1A;
-    --surface:     #111827;
-    --surface-2:   #0F1520;
-    --ink:         #DCE4F2;
-    --ink-2:       #8B9AB5;
-    --ink-3:       #4B5A72;
-    --border:      #1E2D42;
-    --border-2:    #172030;
-    --accent:      #4E7FFF;
-    --accent-dim:  #0D1930;
-    --contra:      #F59E0B;
-    --contra-bg:   #1C1508;
-    --contra-border:#D97706;
-
-    --aws:   #FFB84D; --aws-bg:   #1C1200;
-    --azure: #47A9FF; --azure-bg: #001828;
-    --gcp:   #5DBF78; --gcp-bg:   #001808;
-    --ibm:   #5B8FFF; --ibm-bg:   #001028;
-    --oracle:#FF7B6A; --oracle-bg:#1C0600;
-    --priv:  #8B9BB5; --priv-bg:  #0F1520;
-
-    --dbr:    #FF6B5B; --dbr-bg:   #1C0600;
-    --snow:   #4BBFE8; --snow-bg:  #001C28;
-    --fabric: #B060B0; --fabric-bg:#180818;
-    --gcpnat: #5DBF78; --gcpnat-bg:#001808;
-    --vtx:    #6DA8FF; --vtx-bg:   #001228;
-
-    --hi:  #4ADE80; --hi-bg:  #052E16;
-    --med: #FCD34D; --med-bg: #292003;
-    --lo:  #F87171; --lo-bg:  #2D0A0A;
-  }
+  
 
 
   /* ─── THEME TOGGLE ─── */
@@ -132,7 +82,6 @@
   body {
     font-family: 'IBM Plex Sans', system-ui, sans-serif;
     font-size: 13px;
-    background: var(--bg);
     color: var(--ink);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -540,7 +489,7 @@
     }
     .card:hover { box-shadow: 0 4px 16px rgba(42,33,24,.1); }
     .card-strip { height: 4px; flex-shrink: 0; }
-    .card-strip.indigo { background: #6366F1; }
+    .card-strip.indigo { background: var(--accent-amber); }
     .card-strip.green  { background: #10B981; }
 
     .card-body { padding: 16px; flex: 1; }
@@ -570,7 +519,7 @@
       transition: opacity 0.15s;
     }
     .btn-open:hover { opacity: 0.85; text-decoration: none; color: var(--bg-white); }
-    .btn-open.indigo { background: #6366F1; }
+    .btn-open.indigo { background: var(--accent-amber); }
     .btn-open.green  { background: #10B981; }
     .btn-open svg { width: 11px; height: 11px; }
 
@@ -674,7 +623,7 @@
     }
     .card:hover { box-shadow: 0 4px 16px rgba(42,33,24,.1); }
     .card-strip { height: 4px; flex-shrink: 0; }
-    .card-strip.indigo { background: #6366F1; }
+    .card-strip.indigo { background: var(--accent-amber); }
     .card-strip.green  { background: #10B981; }
 
     .card-body { padding: 16px; flex: 1; }
@@ -704,7 +653,7 @@
       transition: opacity 0.15s;
     }
     .btn-open:hover { opacity: 0.85; text-decoration: none; color: var(--bg-white); }
-    .btn-open.indigo { background: #6366F1; }
+    .btn-open.indigo { background: var(--accent-amber); }
     .btn-open.green  { background: #10B981; }
     .btn-open svg { width: 11px; height: 11px; }
 
