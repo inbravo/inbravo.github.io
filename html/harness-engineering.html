@@ -190,6 +190,7 @@
       overflow-x: auto;
       margin: 0 0 20px;
       line-height: 1.6;
+      white-space: pre;
     }
     .he-code .c { color: var(--text-secondary); }
     .he-code .k { color: #93c5fd; }
@@ -340,6 +341,7 @@
       <div class="he-tab" onclick="showTab('mcp')">MCP &amp; Tools</div>
       <div class="he-tab" onclick="showTab('memory')">Memory Systems</div>
       <div class="he-tab" onclick="showTab('orchestration')">Orchestration</div>
+      <div class="he-tab" onclick="showTab('patterns')">Design Patterns</div>
     </div>
 
     <!-- ══════════════════════════════════════════════════════
@@ -374,22 +376,22 @@
       <div class="he-section-title">The Agent Stack — Four Layers</div>
 
       <div class="he-layers">
-        <div class="he-layer" style="background:#1e1b4b;">
+        <div class="he-layer" style="background:#3B2A14;">
           <div class="he-layer-num">4</div>
           <div class="he-layer-name">Orchestration Layer</div>
           <div class="he-layer-desc">Multi-step reasoning loop. Plans, calls tools, observes results, decides next action. Implements ReAct, Plan-and-Execute, or multi-agent routing.</div>
         </div>
-        <div class="he-layer" style="background:#312e81;">
+        <div class="he-layer" style="background:#5C3D11;">
           <div class="he-layer-num">3</div>
           <div class="he-layer-name">Tool / MCP Layer</div>
           <div class="he-layer-desc">Function schemas exposed to the model. MCP servers, API wrappers, database connectors. Defines what actions are available and how results are returned.</div>
         </div>
-        <div class="he-layer" style="background:#4338ca;">
+        <div class="he-layer" style="background:#7A4F14;">
           <div class="he-layer-num">2</div>
           <div class="he-layer-name">Memory Layer</div>
           <div class="he-layer-desc">In-context window, episodic (conversation history), semantic (vector retrieval), procedural (fine-tuned behaviours). Governs what the agent remembers across calls and sessions.</div>
         </div>
-        <div class="he-layer" style="background:#4f46e5;">
+        <div class="he-layer" style="background:#B87D2A;">
           <div class="he-layer-num">1</div>
           <div class="he-layer-name">Context Layer (Discipline 01)</div>
           <div class="he-layer-desc">Semantic models, ontologies, governed metrics. Provided by Context Engineering — the harness consumes this layer but does not own it.</div>
@@ -884,6 +886,110 @@ mcp = FastMCP(<span class="s">"financial-tools"</span>)
       </table>
 
     </div><!-- /tab-orchestration -->
+
+    <div id="tab-patterns" class="he-panel">
+
+      <div class="he-section-title">35 Agent Design Patterns — Overview</div>
+      <div class="he-acc">Reusable patterns across 8 categories. Each pattern is composable with the harness layers above. <a href="agent-patterns.html" style="color:var(--accent-amber);">Full detail + diagrams →</a></div>
+
+      <!-- Cat 1: Reasoning -->
+      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">01 · Reasoning Mechanics</div>
+      <table class="he-table">
+        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td><strong>Tool Use</strong></td><td>Agent calls external functions; harness routes, executes, and returns typed results.</td></tr>
+          <tr><td>02</td><td><strong>ReAct</strong></td><td>Interleaved Reason → Act → Observe loop until task is complete or budget exhausted.</td></tr>
+          <tr><td>03</td><td><strong>Reflection</strong></td><td>Agent critiques its own output and rewrites before returning the final answer.</td></tr>
+          <tr><td>04</td><td><strong>Plan-and-Execute</strong></td><td>Separate planner decomposes the task; executor runs each step independently.</td></tr>
+          <tr><td>05</td><td><strong>Chain-of-Verification (CoVe)</strong></td><td>Generates verification questions, answers them, then revises the original response.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Cat 2: Topology -->
+      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">02 · Topology</div>
+      <table class="he-table">
+        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>06</td><td><strong>Framework Swap</strong></td><td>Identical agent logic runs on LangChain, LlamaIndex, or raw SDK without code changes.</td></tr>
+          <tr><td>07</td><td><strong>Role-Based Crew</strong></td><td>Named agents with fixed roles collaborate under a shared task goal.</td></tr>
+          <tr><td>08</td><td><strong>Orchestrator-Worker</strong></td><td>Orchestrator assigns subtasks to specialist workers; aggregates results.</td></tr>
+          <tr><td>09</td><td><strong>Parallel Fan-out</strong></td><td>Same prompt sent to N agents concurrently; results merged or voted on.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Cat 3: Tool & Context -->
+      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">03 · Tool &amp; Context Integration</div>
+      <table class="he-table">
+        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td><strong>MCP Tools</strong></td><td>Tools exposed via Model Context Protocol — discoverable, typed, server-hosted.</td></tr>
+          <tr><td>11</td><td><strong>RAG-as-Tool</strong></td><td>Retrieval wrapped as a tool call; agent decides when to retrieve vs. reason from memory.</td></tr>
+          <tr><td>12</td><td><strong>Memory</strong></td><td>Episodic, semantic, and procedural memory injected into context window per turn.</td></tr>
+          <tr><td>13</td><td><strong>GraphRAG</strong></td><td>Knowledge graph traversal enriches retrieved chunks with structured entity relationships.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Cat 4: Evaluation -->
+      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">04 · Evaluation &amp; Observability</div>
+      <table class="he-table">
+        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>14</td><td><strong>LLM-as-Judge</strong></td><td>A second model scores the first model's output on defined rubric criteria.</td></tr>
+          <tr><td>15</td><td><strong>Trace-and-Score</strong></td><td>Every agent turn is logged as a structured trace; scores attached for regression testing.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Cat 5: Decision Economics -->
+      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">05 · Decision Economics</div>
+      <table class="he-table">
+        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>16</td><td><strong>CPCD — Cost-Per-Correct-Decision</strong></td><td>Normalises accuracy against token spend to find the economically optimal model/prompt.</td></tr>
+          <tr><td>17</td><td><strong>Pareto Frontier</strong></td><td>Maps accuracy vs. cost across configurations; selects the non-dominated frontier.</td></tr>
+          <tr><td>18</td><td><strong>Decision Budget</strong></td><td>Hard cap on tokens or tool calls per task; harness enforces and gracefully degrades.</td></tr>
+          <tr><td>19</td><td><strong>Cost-Tier Routing</strong></td><td>Simple queries routed to cheap models; complex ones escalated to capable models.</td></tr>
+          <tr><td>20</td><td><strong>Degradation Curve</strong></td><td>Models accuracy drop as budget shrinks so the system can predict quality before committing.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Cat 6: Safety -->
+      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">06 · Safety, Control &amp; Governance</div>
+      <table class="he-table">
+        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>21</td><td><strong>HITL — Human-in-the-Loop</strong></td><td>Harness pauses execution at defined checkpoints; human approves before proceeding.</td></tr>
+          <tr><td>22</td><td><strong>Guardrails</strong></td><td>Input/output filters enforce content, format, and policy constraints at the harness layer.</td></tr>
+          <tr><td>23</td><td><strong>Adversarial Stress</strong></td><td>Red-team prompts injected during testing to expose prompt-injection and jailbreak vectors.</td></tr>
+          <tr><td>24</td><td><strong>Dry-Run (Approval Gate)</strong></td><td>Agent plans the full action sequence; human reviews before any side-effects are committed.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Cat 7: Portability -->
+      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">07 · Portability</div>
+      <table class="he-table">
+        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>25</td><td><strong>Backend Swap</strong></td><td>Unified adapter interface so the same agent code runs on OpenAI, Anthropic, or Ollama.</td></tr>
+          <tr><td>26</td><td><strong>Model Fallback Chain</strong></td><td>Primary model failure triggers automatic fallback to secondary; harness manages retry logic.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- Cat 8: Self-Improvement -->
+      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">08 · Self-Improvement</div>
+      <table class="he-table">
+        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td>27</td><td><strong>Prompt Optimisation (DSPy)</strong></td><td>Harness auto-tunes prompt instructions against a labelled evaluation set.</td></tr>
+          <tr><td>28</td><td><strong>Self-Critique (Producer-Critique Loop)</strong></td><td>Producer agent drafts; critique agent scores; loop continues until threshold is met.</td></tr>
+          <tr><td>29</td><td><strong>Recursive Harness Optimisation (harness²)</strong></td><td>The harness itself is treated as an agent that rewrites its own configuration to improve scores.</td></tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:12px;padding:12px 16px;background:var(--bg-secondary);border-radius:6px;font-size:.75rem;color:var(--text-secondary);">
+        Patterns 30–35 cover advanced composites: <strong>Speculative Execution</strong>, <strong>Semantic Router</strong>, <strong>Context Compression</strong>, <strong>Tool-Result Caching</strong>, <strong>Async Fan-out with Merge</strong>, and <strong>Multi-Harness Federation</strong>. <a href="agent-patterns.html" style="color:var(--accent-amber);">See all 35 →</a>
+      </div>
+
+    </div><!-- /tab-patterns -->
 
   </div><!-- /he-wrap -->
 
