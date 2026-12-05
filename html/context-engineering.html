@@ -866,49 +866,49 @@
           </tr>
           <tr>
             <td>1</td>
-            <td>Column comments + PK/FK joins</td>
+            <td><a href="https://docs.databricks.com/aws/en/genie-agents/tune-quality" target="_blank" class="ref-link">Column comments + PK/FK joins ↗</a></td>
             <td>10.8%</td>
             <td>Correct denominator now (earned premium, not written). Still picks paid loss — no rule to prefer anything else. Small move, still wrong.</td>
           </tr>
           <tr>
             <td>2</td>
-            <td>Metric views — paid / incurred / ultimate LR</td>
+            <td><a href="https://docs.databricks.com/aws/en/uc-semantics/metric-views/" target="_blank" class="ref-link">Metric views ↗</a> — paid / incurred / ultimate LR</td>
             <td>28.5%</td>
             <td>Governs every loss ratio variant as a named measure. Agent picks case-incurred (the default for short-tail lines). Right formula, wrong variant for General Liability — IBNR is missing.</td>
           </tr>
           <tr>
             <td>3</td>
-            <td>Synonyms &amp; display names</td>
+            <td><a href="https://docs.databricks.com/aws/en/metric-views/data-modeling/semantic-metadata" target="_blank" class="ref-link">Synonyms &amp; display names ↗</a></td>
             <td>28.5%</td>
             <td>Adds reach, not accuracy. "AY LR", "booked loss ratio", "reported loss ratio" all resolve to the same measure. Three people asking in three dialects now land on the same number.</td>
           </tr>
           <tr>
             <td>4</td>
-            <td>Domains &amp; subdomains</td>
+            <td><a href="https://docs.databricks.com/aws/en/uc-semantics/domains" target="_blank" class="ref-link">Domains &amp; subdomains ↗</a></td>
             <td>28.5%</td>
             <td>Narrows the search space. Agent chooses from the Actuarial domain's assets, not every table in the workspace. Reliability, not new accuracy. Grows more important as the estate grows.</td>
           </tr>
           <tr>
             <td style="color:var(--accent-cyan,var(--accent-amber));font-weight:700;">5</td>
-            <td><strong>Genie Pages — governed default rule</strong></td>
+            <td><strong><a href="https://docs.databricks.com/aws/en/uc-semantics/pages" target="_blank" class="ref-link">Genie Pages ↗</a> — governed default rule</strong></td>
             <td style="color:var(--accent-green,#059669);font-weight:700;">52.1% &#9650;</td>
             <td><strong>The only rung where the answer becomes correct.</strong> The Loss Ratio Page states: "long-tail Commercial lines (GL, WC) are reported on an ultimate basis." Agent applies the rule, picks <code>ultimate_lr</code>, cites the Page. Metric views made the right answer computable; the Page made it authoritative.</td>
           </tr>
           <tr>
             <td>6</td>
-            <td>Certify gold source + deprecate legacy view</td>
+            <td><a href="https://docs.databricks.com/aws/en/data-governance/unity-catalog/certify-deprecate-data" target="_blank" class="ref-link">Certify gold source + deprecate legacy view ↗</a></td>
             <td>52.1% repeatable</td>
             <td>Without a trust signal, <code>loss_ratio_v1</code> (the Rung 0 view, returning 10.6%) looks as authoritative as the governed metric view. One <code>SET TAG deprecated</code> closes the gap. Makes Rung 5 reproducible instead of lucky.</td>
           </tr>
           <tr>
             <td>7</td>
-            <td>Agent instructions + verified answers</td>
+            <td><a href="https://docs.databricks.com/aws/en/genie-agents/set-up" target="_blank" class="ref-link">Agent instructions ↗</a> + verified answers</td>
             <td>Follow-ups correct</td>
             <td>The first follow-up is where most demos fall apart. Instructions cover ex-cat, net-of-reinsurance, calendar-year basis. "ALWAYS name the basis. NEVER use paid_lr for a profitability question. EARNED PREMIUM IS THE ONLY DENOMINATOR."</td>
           </tr>
           <tr>
             <td>8</td>
-            <td>Benchmark suite — 30 trap questions</td>
+            <td><a href="https://docs.databricks.com/aws/en/genie/benchmarks" target="_blank" class="ref-link">Benchmark suite ↗</a> — 30 trap questions</td>
             <td>52.1% provable</td>
             <td>Turns "the demo looked good" into a measurement. Each benchmark question is paired with the correct SQL result. Re-run after every change to data, ontology, or model — see whether quality moved. Teams skip this first; architects ask about it first.</td>
           </tr>
