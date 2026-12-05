@@ -706,12 +706,23 @@
 
     <div class="ce-grid">
       <div class="ce-card">
-        <div class="ce-card-title">Modeled Pool — Governed &amp; Authoritative</div>
-        <div class="ce-card-body">Manually curated by data &amp; governance teams. Highest authority — always outranks the Learned pool. Contains: Metric Views (YAML measure definitions), Genie Pages (governed defaults and business rules), UC Domains &amp; subdomains, Certification tags, Agent instructions. These never change without a human decision.</div>
+        <div class="ce-card-title">Modeled Ontology — Governed &amp; Authoritative</div>
+        <div class="ce-card-body">Manually curated by data &amp; governance teams. Highest authority — always outranks the Learned ontology. Contains: Metric Views (YAML measure definitions), Genie Pages (governed defaults and business rules), UC Domains &amp; subdomains, Certification tags, Agent instructions. These never change without a human decision.<br><br><strong>Best for:</strong> Revenue, regulated metrics, board-level KPIs — the handful of numbers that can't be wrong.</div>
       </div>
       <div class="ce-card">
-        <div class="ce-card-title">Learned Pool — Auto-inferred from Usage</div>
-        <div class="ce-card-body">Auto-extracted from every SQL query that runs against Unity Catalog: Genie Agents, dbt models, dashboards, notebooks, Power BI via OAuth M2M. Each snippet is scored: source quality weight &times; usage frequency weight &times; freshness score. The more the organisation uses Databricks, the richer this pool becomes.</div>
+        <div class="ce-card-title">Learned Ontology — Auto-inferred from Usage</div>
+        <div class="ce-card-body">Continuously extracted from every SQL query, dashboard, notebook, and Genie Agent that runs against Unity Catalog. Each extracted piece is stored as an <strong>Ontology Snippet</strong> and connected through an enterprise context graph. Each snippet is scored by OntoRank for relevance and authority.<br><br><strong>Best for:</strong> The long tail of definitions, relationships, and institutional knowledge — too numerous to model by hand.</div>
+      </div>
+    </div>
+
+    <!-- OntoRank callout -->
+    <div style="border:1px solid rgba(14,116,144,.35);border-radius:6px;padding:14px 16px;margin:0 0 24px;background:rgba(14,116,144,.05);">
+      <div style="font-size:0.70rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent-cyan,#0e7490);margin-bottom:8px;">OntoRank — How Genie Decides What to Trust</div>
+      <p class="ce-p" style="margin:0 0 8px;">When modeled and learned ontology disagree — or two learned sources disagree — <strong>OntoRank</strong> resolves the conflict. It is Genie's authority-ranking engine, built on the same idea as PageRank: score every candidate context snippet by its relevance and authority for this specific question.</p>
+      <div style="font-size:0.72rem;color:var(--text-primary);line-height:1.8;">
+        <strong>Signals used:</strong> Certification status · provenance · usage frequency · freshness · source/author authority · connections to other trusted assets<br>
+        <strong>Permission-aware at retrieval time:</strong> Two users asking the same question get different answers — each grounded in exactly the context that person is authorised to see. Access control is solved as part of relevance, not as a separate post-filter step.<br>
+        <strong>Hierarchy:</strong> Modeled ontology (human-asserted) always carries stronger authority signals than learned Ontology Snippets.
       </div>
     </div>
 
@@ -1101,12 +1112,99 @@
 
     <div class="ce-verdict"><strong>Bottom line:</strong> Classical RDF/OWL/SPARQL systems have genuine petabyte-scale problems — the architecture is wrong for the scale. Databricks Genie Ontology sidesteps this entirely by keeping the ontology as a small metadata layer and delegating all data-scale work to Delta Lake and SQL Warehouses. The two should not be conflated. If someone cites "ontology doesn't scale" as a criticism of Genie, the correct response is that Genie's architecture is specifically designed to avoid that class of problem.</div>
 
+    <!-- ── Six-Layer Maturity Path ───────────────────────────── -->
+    <div class="ce-h2">The Six-Layer Maturity Path — Operationalising Genie Ontology</div>
+    <p class="ce-p">The official Databricks readiness framework (Oct 2026 executive guide). Not a one-time project — a progressive operating model built one domain at a time. <strong>Start using Genie on day one with whatever context already exists; each layer makes answers more accurate, consistent, and defensible.</strong></p>
+
+    <p class="ce-p" style="margin-bottom:4px;"><strong>Four executive decisions before the technical layers begin:</strong></p>
+    <div style="font-size:0.72rem;color:var(--text-primary);line-height:1.9;margin-bottom:16px;padding-left:12px;">
+      1 · Choose where to start — a high-value domain where the organisation already knows what "correct" looks like<br>
+      2 · Identify what can't be wrong — which metrics require explicit governance in the modeled ontology<br>
+      3 · Assess what Genie can already learn from — existing dashboards, queries, notebooks, Genie agents<br>
+      4 · Define how trust will be measured — questions, sources, owners, and acceptance criteria before expanding
+    </div>
+
+    <div class="feat-table-wrap">
+      <table class="feat-table">
+        <thead>
+          <tr>
+            <th style="width:9%;">Layer</th>
+            <th style="width:22%;">Name</th>
+            <th style="width:40%;">What to do</th>
+            <th>Databricks tool</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat-name">0</td>
+            <td><strong>Data Foundation</strong></td>
+            <td>Consistent grain, conformed dimensions, golden records. No amount of metadata fixes a broken model — entity resolution must come first. <em>Customer under three different IDs → agent double-counts in every report.</em></td>
+            <td>Delta Lake Medallion · Delta Live Tables entity resolution</td>
+          </tr>
+          <tr>
+            <td class="feat-name">1</td>
+            <td><strong>Enrich Metadata</strong></td>
+            <td>Write descriptions for the tables people actually query. Apply governed tags to classify sensitive and business-critical data. Use <strong>dbxmetagen</strong> to draft descriptions at scale (LLM + human review before anything lands in Unity Catalog).</td>
+            <td>Unity Catalog · dbxmetagen accelerator</td>
+          </tr>
+          <tr>
+            <td class="feat-name">2</td>
+            <td><strong>Semantic Layer</strong></td>
+            <td>Define measures once as code using <strong>Metric Views</strong>. Declare PK/FK relationships. Add display names, synonyms, formats. Use <strong>Pages</strong> to capture authoritative terms. Use <strong>Domains</strong> to organise by business area. <em>Genie Code can draft Metric Views and Pages from plain-language instructions, or pull in existing BI semantic models from Tableau or Power BI.</em></td>
+            <td>UC Metric Views · UC Pages · UC Domains</td>
+          </tr>
+          <tr>
+            <td class="feat-name">3</td>
+            <td><strong>Curate Context-Rich Assets</strong></td>
+            <td>The learned ontology ingests from dashboards, notebooks, queries, and Genie Agents. <strong>Certifying</strong> the handful that matter most tells OntoRank which context to trust when sources disagree. Deprecate stale assets — certifying everything indiscriminately makes the signal meaningless.</td>
+            <td>Unity Catalog certification · deprecation</td>
+          </tr>
+          <tr>
+            <td class="feat-name">4</td>
+            <td><strong>Governance Layer</strong></td>
+            <td>Unity Catalog privilege model runs <em>inside the retrieval loop</em> — context a user is not authorised to see is never eligible to inform the answer. Stronger guarantee than generating first and filtering after. Add row-level security, column masking, attribute-based access control for fine-grained needs. Use <strong>Unity Gateway</strong> to govern model access, rate limits, logging, and cost controls.</td>
+            <td>Unity Catalog RBAC · Unity Gateway</td>
+          </tr>
+          <tr>
+            <td class="feat-name">5</td>
+            <td><strong>Evaluate &amp; Improve</strong></td>
+            <td>Define a representative question set per domain with expected answers, authoritative sources, and acceptance criteria. Run Genie Agent benchmarks before launch and after every substantive change. Close the feedback loop at the right layer: wrong definition → fix the <strong>Page</strong>; wrong metric → fix the <strong>Metric View</strong>; wrong source → fix <strong>UC certification</strong>; wrong agent answer → fix <strong>Genie agent instructions</strong>.</td>
+            <td>Genie Agent benchmarks · Genie Agent monitor · UC audit logs</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Case study + outcome stats -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px;">
+      <div style="border:1px solid rgba(5,150,105,.35);border-radius:6px;padding:14px 16px;background:rgba(5,150,105,.05);">
+        <div style="font-size:0.70rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent-green,#059669);margin-bottom:8px;">Case Study — Global Risk Advisory Firm</div>
+        <div style="font-size:0.72rem;color:var(--text-primary);line-height:1.8;">
+          CFO organisation P&amp;L Genie agent:<br>
+          ▸ Uncurated: <strong>58%</strong> on own accuracy benchmark — usable, not boardroom-ready<br>
+          ▸ After certifying critical metrics + defining analyst terms: <strong>95%</strong><br>
+          ▸ Scaled to 750–1,000 users within months; on track for 3,000–5,000 by 2027
+        </div>
+      </div>
+      <div style="border:1px solid rgba(100,116,139,.35);border-radius:6px;padding:14px 16px;background:rgba(100,116,139,.05);">
+        <div style="font-size:0.70rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:8px;">Structured Rollout Outcomes · Databricks 2026</div>
+        <div style="font-size:0.72rem;color:var(--text-primary);line-height:1.8;">
+          Months after go-live, structured-rollout accounts vs. those that skipped:<br>
+          ▸ <strong>3×</strong> active business users<br>
+          ▸ <strong>3×</strong> agents in production<br>
+          ▸ <strong>4×</strong> captured business context<br>
+          Generic agents: 25–52% accuracy. With enterprise context layer: <strong>&gt;84%</strong>.
+        </div>
+      </div>
+    </div>
+
     <div style="margin-top:16px;">
       <div class="ce-h3">Sources</div>
       <div class="ref-list">
         <a class="ref-link" href="https://viralmdesai.github.io/genie-ontology-insurance/" target="_blank">Viral M Desai — Genie Insurance Walkthrough &#8599;</a>
         <a class="ref-link" href="https://docs.databricks.com/en/genie/index.html" target="_blank">Databricks Genie docs &#8599;</a>
         <a class="ref-link" href="https://docs.databricks.com/en/ai-bi/metric-views.html" target="_blank">Metric Views &#8599;</a>
+        <a class="ref-link" href="https://www.databricks.com/sites/default/files/2026-10/databricks-operationalizing-context-layer-genie-ontology-readiness-assessment-ebook.pdf" target="_blank">Databricks — Operationalising the Enterprise Context Layer (Oct 2026) &#8599;</a>
       </div>
     </div>
 

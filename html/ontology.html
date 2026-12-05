@@ -589,7 +589,8 @@
         <div class="plat-name">Databricks Genie Ontology</div>
         <div class="plat-status status-prev">Public Preview · Sep 2026</div>
         <div class="plat-line">Metadata layer inside <strong>Unity Catalog</strong> — metric views, domains, Pages, certification tags, agent instructions, and benchmark suites</div>
-        <div class="plat-line">Genie uses the ontology to turn NL questions into verified SQL; modeled context takes precedence over inferred context</div>
+        <div class="plat-line">Two complementary halves: <strong>Modeled Ontology</strong> (governed core — Metric Views, Pages, Domains) and <strong>Learned Ontology</strong> (auto-extracted from queries, dashboards, notebooks, stored as <em>Ontology Snippets</em> in a context graph)</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">OntoRank</span> — authority-ranking engine (like PageRank for business context). Scores every candidate snippet by certification, provenance, usage, freshness, and source authority. Permission-aware at retrieval time — different users get different answers from the same question, each grounded in what they're authorised to see.</div>
         <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">The 9-Rung Ladder</span> (Viral M Desai · Insurance Implementation)</div>
         <div class="plat-line" style="font-size:0.70rem;line-height:1.8;color:var(--text-secondary,#aaa);">
           Rung 0 · Raw table, wrong metric → <strong style="color:#f66;">10.6%</strong><br>
@@ -602,7 +603,7 @@
           Rung 7 · Agent instructions (NEVER use paid_lr for profitability) → follow-ups correct<br>
           Rung 8 · Benchmark suite (30 trap questions) → 52.1% provable
         </div>
-        <div class="plat-line" style="margin-top:6px;color:#ffc53d;font-size:0.70rem;">⚑ Same model · same data · answer moves 10.6% → 52.1% from context alone</div>
+        <div class="plat-line" style="margin-top:6px;color:#ffc53d;font-size:0.70rem;">⚑ Generic agents: 25–52% accuracy. With enterprise context layer: &gt;84%. Structured rollout accounts: 3× users · 3× agents in production · 4× captured context. (Databricks, 2026)</div>
         <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Strength:</span> Iceberg-native · no OWL tooling · <a class="ref-link" href="https://viralmdesai.github.io/genie-ontology-insurance/" target="_blank" style="font-size:0.70rem;">live insurance walkthrough ↗</a></div>
       </div>
       <div class="plat-card">
