@@ -20,14 +20,14 @@
     .aie-hero-title {
       font-size: 1.6rem;
       font-weight: 800;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       margin: 0 0 10px;
       line-height: 1.2;
     }
-    .aie-hero-title span { color: var(--accent-cyan, #0891b2); }
+    .aie-hero-title span { color: var(--accent-cyan, var(--accent-amber)); }
     .aie-hero-sub {
       font-size: 0.84rem;
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       margin: 0 0 32px;
       line-height: 1.65;
       max-width: 560px;
@@ -52,9 +52,9 @@
       padding: 0 20px;
     }
     .aie-card {
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
       border-radius: 10px;
-      background: var(--bg-secondary, #f8fafc);
+      background: var(--bg-secondary);
       padding: 22px 20px 18px;
       position: relative;
       transition: box-shadow 0.15s;
@@ -71,13 +71,13 @@
     .aie-card-title {
       font-size: 1.0rem;
       font-weight: 800;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       margin: 0 0 4px;
     }
     .aie-card-strap {
       font-size: 0.72rem;
       font-weight: 600;
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
       text-transform: uppercase;
       letter-spacing: 0.06em;
       margin: 0 0 12px;
@@ -99,15 +99,15 @@
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 3px;
-      border: 1px solid var(--border-color, #e2e8f0);
-      color: var(--text-secondary, #475569);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
       background: var(--bg-secondary, #f1f5f9);
     }
     .aie-card-link {
       display: inline-block;
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
       text-decoration: none;
       border: 1px solid rgba(8,145,178,.30);
       padding: 5px 14px;
@@ -127,10 +127,10 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       margin: 0 0 12px;
       padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color);
     }
     .aie-related-grid {
       display: flex;
@@ -139,7 +139,7 @@
     }
     .aie-related-link {
       font-size: 0.75rem;
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
       border: 1px solid rgba(8,145,178,.25);
       padding: 4px 12px;
       border-radius: 4px;
@@ -163,13 +163,13 @@
   <div class="aie-triangle-wrap">
     <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;display:block;margin:0 auto;font-family:inherit;">
       <defs>
-        <marker id="ta" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--accent-cyan,#0891b2)"/></marker>
+        <marker id="ta" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--accent-cyan,var(--accent-amber))"/></marker>
       </defs>
 
       <!-- Context Engineering box — left -->
       <rect x="20" y="80" width="200" height="130" rx="8" fill="rgba(8,145,178,.07)" stroke="rgba(8,145,178,.35)" stroke-width="1.5"/>
-      <text x="120" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-cyan,#0891b2)">Context Engineering</text>
-      <text x="120" y="124" text-anchor="middle" font-size="10" fill="var(--text-secondary,#475569)">"What the agent knows"</text>
+      <text x="120" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-cyan,var(--accent-amber))">Context Engineering</text>
+      <text x="120" y="124" text-anchor="middle" font-size="10" fill="var(--text-secondary,var(--text-secondary))">"What the agent knows"</text>
       <text x="120" y="145" text-anchor="middle" font-size="9" fill="var(--text-primary,#334155)">Semantic layers · Ontologies</text>
       <text x="120" y="159" text-anchor="middle" font-size="9" fill="var(--text-primary,#334155)">Databricks · Snowflake · Fabric</text>
       <text x="120" y="173" text-anchor="middle" font-size="9" fill="var(--text-primary,#334155)">Governed defaults · MVOs</text>
@@ -177,8 +177,8 @@
 
       <!-- Harness Engineering box — right -->
       <rect x="540" y="80" width="200" height="130" rx="8" fill="rgba(139,92,246,.07)" stroke="rgba(139,92,246,.35)" stroke-width="1.5"/>
-      <text x="640" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="#6d28d9">Harness Engineering</text>
-      <text x="640" y="124" text-anchor="middle" font-size="10" fill="var(--text-secondary,#475569)">"How the agent runs"</text>
+      <text x="640" y="108" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-amber)">Harness Engineering</text>
+      <text x="640" y="124" text-anchor="middle" font-size="10" fill="var(--text-secondary,var(--text-secondary))">"How the agent runs"</text>
       <text x="640" y="145" text-anchor="middle" font-size="9" fill="var(--text-primary,#334155)">MCP servers · Tool definitions</text>
       <text x="640" y="159" text-anchor="middle" font-size="9" fill="var(--text-primary,#334155)">Memory systems · Orchestration</text>
       <text x="640" y="173" text-anchor="middle" font-size="9" fill="var(--text-primary,#334155)">ReAct · LangGraph · CrewAI</text>
@@ -187,20 +187,20 @@
       <!-- Agent Testing box — bottom-centre -->
       <rect x="280" y="195" width="200" height="100" rx="8" fill="rgba(5,150,105,.07)" stroke="rgba(5,150,105,.35)" stroke-width="1.5"/>
       <text x="380" y="219" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent-green,#059669)">Agent Testing</text>
-      <text x="380" y="235" text-anchor="middle" font-size="10" fill="var(--text-secondary,#475569)">"How you prove it works"</text>
+      <text x="380" y="235" text-anchor="middle" font-size="10" fill="var(--text-secondary,var(--text-secondary))">"How you prove it works"</text>
       <text x="380" y="254" text-anchor="middle" font-size="9" fill="var(--text-primary,#334155)">Trajectory scoring · Eval frameworks</text>
       <text x="380" y="268" text-anchor="middle" font-size="9" fill="var(--text-primary,#334155)">CI/CD harness · NIST · ISO 42001</text>
       <text x="380" y="285" text-anchor="middle" font-size="9" font-weight="700" fill="rgba(5,150,105,.8)">Level 5: continuous regression</text>
 
       <!-- Arrows between boxes -->
       <line x1="220" y1="145" x2="535" y2="145" stroke="rgba(8,145,178,.4)" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#ta)"/>
-      <text x="377" y="138" text-anchor="middle" font-size="9" fill="var(--text-secondary,#64748b)">feeds context into</text>
+      <text x="377" y="138" text-anchor="middle" font-size="9" fill="var(--text-secondary,var(--text-secondary))">feeds context into</text>
 
       <line x1="220" y1="175" x2="275" y2="230" stroke="rgba(5,150,105,.4)" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#ta)"/>
-      <text x="225" y="218" font-size="9" fill="var(--text-secondary,#64748b)">validates</text>
+      <text x="225" y="218" font-size="9" fill="var(--text-secondary,var(--text-secondary))">validates</text>
 
       <line x1="540" y1="175" x2="485" y2="230" stroke="rgba(5,150,105,.4)" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#ta)"/>
-      <text x="498" y="218" font-size="9" fill="var(--text-secondary,#64748b)">validates</text>
+      <text x="498" y="218" font-size="9" fill="var(--text-secondary,var(--text-secondary))">validates</text>
     </svg>
   </div>
 

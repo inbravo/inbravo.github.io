@@ -22,14 +22,14 @@
     }
     .ont-tab {
       padding: 7px 20px;
-      border: 1px solid var(--border, #444);
+      border: 1px solid var(--border-color);
       border-bottom: none;
       border-radius: 6px 6px 0 0;
       cursor: pointer;
       font-size: 0.82rem;
       font-weight: 600;
-      color: var(--text-secondary, #999);
-      background: var(--bg-secondary, #1e1e1e);
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
       transition: color 0.15s, background 0.15s;
       letter-spacing: 0.03em;
     }
@@ -44,7 +44,7 @@
       max-width: 960px;
       margin: 0 auto 40px;
       padding: 22px 16px;
-      border: 1px solid var(--border, #444);
+      border: 1px solid var(--border-color);
       border-radius: 0 6px 6px 6px;
     }
     .ont-panel.active { display: block; }
@@ -55,9 +55,9 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
       margin: 24px 0 10px;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color);
       padding-bottom: 4px;
     }
     .ont-h2:first-child { margin-top: 0; }
@@ -76,18 +76,18 @@
       font-weight: 600;
       letter-spacing: 0.04em;
     }
-    .tag-cyan  { background: rgba(8,145,178,.10);  color: var(--accent-cyan,#0891b2);  border: 1px solid rgba(8,145,178,.3); }
+    .tag-cyan  { background: rgba(8,145,178,.10);  color: var(--accent-cyan,var(--accent-amber));  border: 1px solid rgba(8,145,178,.3); }
     .tag-green { background: rgba(5,150,105,.10);  color: var(--accent-green,#059669); border: 1px solid rgba(5,150,105,.3); }
     .tag-amber { background: rgba(180,130,0,.10);  color: #92650a;                     border: 1px solid rgba(180,130,0,.3); }
     .tag-red   { background: rgba(200,50,50,.10);  color: #b91c1c;                     border: 1px solid rgba(200,50,50,.3); }
-    .tag-grey  { background: rgba(100,116,139,.10);color: var(--text-secondary,#64748b);border: 1px solid rgba(100,116,139,.25); }
+    .tag-grey  { background: rgba(100,116,139,.10);color: var(--text-secondary,var(--text-secondary));border: 1px solid rgba(100,116,139,.25); }
 
     /* ── Five-layer stack (Technology tab) ───────────────────── */
     .stack-row {
       display: grid;
       grid-template-columns: 130px 1fr 1fr;
       gap: 0;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color);
       padding: 8px 0;
       font-size: 0.76rem;
       align-items: start;
@@ -95,11 +95,11 @@
     .stack-row:last-child { border-bottom: none; }
     .stack-label {
       font-weight: 700;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       padding-right: 12px;
     }
     .stack-std { color: var(--text-primary, #334155); }
-    .stack-note { color: var(--text-secondary, #475569); font-size: 0.72rem; }
+    .stack-note { color: var(--text-secondary); font-size: 0.72rem; }
 
     /* ── Platform card grid ───────────────────────────────────── */
     .plat-grid {
@@ -109,15 +109,15 @@
       margin-top: 10px;
     }
     .plat-card {
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
       padding: 14px 16px;
-      background: var(--bg-secondary, #f8fafc);
+      background: var(--bg-secondary);
     }
     .plat-name {
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       margin-bottom: 5px;
     }
     .plat-status {
@@ -139,7 +139,7 @@
     .plat-highlight {
       font-size: 0.72rem;
       font-weight: 700;
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
     }
 
     /* ── Insurance ontology entities table ───────────────────── */
@@ -153,26 +153,26 @@
       text-align: left;
       padding: 6px 10px;
       background: var(--bg-secondary, #f1f5f9);
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       font-weight: 600;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
       font-size: 0.70rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
     }
     .ent-table td {
       padding: 6px 10px;
-      border: 1px solid var(--border-color, #e2e8f0);
-      color: var(--text-primary, #1e293b);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
       vertical-align: top;
     }
     .ent-table tr:nth-child(even) td {
-      background: var(--bg-secondary, #f8fafc);
+      background: var(--bg-secondary);
     }
     .mono {
       font-family: 'Courier New', monospace;
       font-size: 0.70rem;
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
     }
 
     /* ── Accelerator agent cards ─────────────────────────────── */
@@ -187,10 +187,10 @@
       .plat-grid  { grid-template-columns: 1fr; }
     }
     .agent-card {
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
       padding: 16px;
-      background: var(--bg-secondary, #f8fafc);
+      background: var(--bg-secondary);
       position: relative;
     }
     .agent-card-top {
@@ -203,11 +203,11 @@
     .agent-title {
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
     }
     .agent-q {
       font-size: 0.72rem;
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       font-style: italic;
       margin: 0 0 10px;
       line-height: 1.5;
@@ -217,7 +217,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--text-muted, #64748b);
+      color: var(--text-muted, var(--text-secondary));
       margin: 10px 0 4px;
     }
     .entity-pill-row {
@@ -232,7 +232,7 @@
       padding: 2px 8px;
       border-radius: 12px;
       background: rgba(34,211,238,.10);
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
       border: 1px solid rgba(34,211,238,.25);
     }
     .rule-row {
@@ -240,13 +240,13 @@
       align-items: flex-start;
       gap: 6px;
       font-size: 0.72rem;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       margin: 3px 0;
       line-height: 1.5;
     }
     .rule-row::before {
       content: '→';
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
       flex-shrink: 0;
       margin-top: 0;
     }
@@ -268,11 +268,11 @@
       margin-top: 8px;
       border-radius: 0 4px 4px 0;
       line-height: 1.65;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
     }
     .agent-approach strong { color: #c55500; font-weight: 700; }
     /* In dark mode, strong labels can be brighter */
-    :root:not([data-theme="light"]) .agent-approach strong { color: #ff9a6c; }
+    
     .mvo-badge {
       font-size: 0.62rem;
       font-weight: 700;
@@ -297,12 +297,12 @@
     }
     .w3c-row > * {
       padding: 7px 10px;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color);
       vertical-align: top;
     }
-    .w3c-std { font-weight: 700; color: var(--accent-cyan, #0891b2); font-family: monospace; }
-    .w3c-role { color: var(--text-primary, #1e293b); }
-    .w3c-note { color: var(--text-secondary, #475569); font-size: 0.70rem; }
+    .w3c-std { font-weight: 700; color: var(--accent-cyan, var(--accent-amber)); font-family: monospace; }
+    .w3c-role { color: var(--text-primary); }
+    .w3c-note { color: var(--text-secondary); font-size: 0.70rem; }
 
     /* ── Compact link list ───────────────────────────────────── */
     .ref-list {
@@ -313,7 +313,7 @@
     }
     .ref-link {
       font-size: 0.72rem;
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
       border: 1px solid rgba(8,145,178,.25);
       padding: 2px 9px;
       border-radius: 4px;
@@ -341,7 +341,7 @@
   </div>
 
   <div align="center">
-    <p style="font-size:0.75rem;color:var(--text-secondary,#475569);margin:18px 0 0;">Ontology — knowledge structure for AI agents · Insurance focus · Oct 2026</p>
+    <p style="font-size:0.75rem;color:var(--text-secondary,var(--text-secondary));margin:18px 0 0;">Ontology — knowledge structure for AI agents · Insurance focus · Oct 2026</p>
   </div>
 
   <!-- Tab bar -->
@@ -366,36 +366,36 @@
       <table style="width:100%;border-collapse:collapse;font-size:0.74rem;min-width:460px;">
         <thead>
           <tr>
-            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary,#f1f5f9);color:var(--text-secondary,#475569);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color,#e2e8f0);width:20%;">Dimension</th>
-            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary,#f1f5f9);color:var(--text-secondary,#475569);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color,#e2e8f0);">Semantic Layer</th>
-            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary,#f1f5f9);color:var(--text-secondary,#475569);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color,#e2e8f0);">Context Layer</th>
+            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary,#f1f5f9);color:var(--text-secondary,var(--text-secondary));font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color,var(--border-color));width:20%;">Dimension</th>
+            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary,#f1f5f9);color:var(--text-secondary,var(--text-secondary));font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color,var(--border-color));">Semantic Layer</th>
+            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary,#f1f5f9);color:var(--text-secondary,var(--text-secondary));font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color,var(--border-color));">Context Layer</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);font-weight:700;color:var(--accent-cyan,#0891b2);">Primary consumer</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);color:var(--text-primary,#1e293b);">Human analysts via SQL &amp; BI tools</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);color:var(--text-primary,#1e293b);">AI agents via MCP, APIs, context graphs</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));font-weight:700;color:var(--accent-cyan,var(--accent-amber));">Primary consumer</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">Human analysts via SQL &amp; BI tools</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">AI agents via MCP, APIs, context graphs</td>
           </tr>
           <tr style="background:rgba(0,0,0,.013);">
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);font-weight:700;color:var(--accent-cyan,#0891b2);">Core question</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);color:var(--text-primary,#1e293b);">"What does this metric mean?"</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);color:var(--text-primary,#1e293b);">"How, when, under what rules can an agent use it?"</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));font-weight:700;color:var(--accent-cyan,var(--accent-amber));">Core question</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">"What does this metric mean?"</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">"How, when, under what rules can an agent use it?"</td>
           </tr>
           <tr>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);font-weight:700;color:var(--accent-cyan,#0891b2);">Contains</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);color:var(--text-primary,#1e293b);">Metric defs, dimensions, business glossary, relationships</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);color:var(--text-primary,#1e293b);">Governance rules, decision precedents, lineage, temporal validity</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));font-weight:700;color:var(--accent-cyan,var(--accent-amber));">Contains</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">Metric defs, dimensions, business glossary, relationships</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">Governance rules, decision precedents, lineage, temporal validity</td>
           </tr>
           <tr style="background:rgba(0,0,0,.013);">
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);font-weight:700;color:var(--accent-cyan,#0891b2);">Relationship</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);color:var(--text-primary,#1e293b);">Component inside the context layer</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);color:var(--text-primary,#1e293b);">Superset — wraps and enriches the semantic layer</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));font-weight:700;color:var(--accent-cyan,var(--accent-amber));">Relationship</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">Component inside the context layer</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">Superset — wraps and enriches the semantic layer</td>
           </tr>
           <tr>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);font-weight:700;color:var(--accent-cyan,#0891b2);">Platform name</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);color:var(--text-primary,#1e293b);">dbt Semantic Layer · Snowflake Semantic Views · Power BI semantic model</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,#e2e8f0);color:var(--text-primary,#1e293b);">Databricks Genie Ontology · Snowflake Cortex Context · Atlan Context Layer</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));font-weight:700;color:var(--accent-cyan,var(--accent-amber));">Platform name</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">dbt Semantic Layer · Snowflake Semantic Views · Power BI semantic model</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">Databricks Genie Ontology · Snowflake Cortex Context · Atlan Context Layer</td>
           </tr>
         </tbody>
       </table>
@@ -409,33 +409,33 @@
       <svg viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;display:block;margin:0 auto;font-family:inherit;">
         <defs>
           <marker id="ch-arr-ont" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto">
-            <path d="M0,0 L0,8 L8,4 z" fill="#475569"/>
+            <path d="M0,0 L0,8 L8,4 z" fill="var(--text-secondary)"/>
           </marker>
         </defs>
         <!-- Box 1: Taxonomy -->
         <rect x="8" y="20" width="130" height="50" rx="6" fill="rgba(100,116,139,.09)" stroke="rgba(100,116,139,.35)" stroke-width="1.5"/>
-        <text x="73" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="var(--text-secondary,#475569)">Taxonomy</text>
-        <text x="73" y="58" text-anchor="middle" font-size="9" fill="var(--text-secondary,#64748b)">is-a hierarchy · SKOS</text>
+        <text x="73" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="var(--text-secondary,var(--text-secondary))">Taxonomy</text>
+        <text x="73" y="58" text-anchor="middle" font-size="9" fill="var(--text-secondary,var(--text-secondary))">is-a hierarchy · SKOS</text>
         <!-- Box 2: Semantic Layer -->
         <rect x="8" y="90" width="130" height="50" rx="6" fill="rgba(8,145,178,.09)" stroke="rgba(8,145,178,.35)" stroke-width="1.5"/>
-        <text x="73" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-cyan,#0891b2)">Semantic Layer</text>
-        <text x="73" y="128" text-anchor="middle" font-size="9" fill="var(--accent-cyan,#0891b2)">analytical definitions</text>
+        <text x="73" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-cyan,var(--accent-amber))">Semantic Layer</text>
+        <text x="73" y="128" text-anchor="middle" font-size="9" fill="var(--accent-cyan,var(--accent-amber))">analytical definitions</text>
         <!-- Arrows to Ontology group -->
-        <line x1="138" y1="45" x2="190" y2="68" stroke="var(--text-secondary,#475569)" stroke-width="1.4" marker-end="url(#ch-arr-ont)"/>
-        <line x1="138" y1="115" x2="190" y2="102" stroke="var(--accent-cyan,#0891b2)" stroke-width="1.4" marker-end="url(#ch-arr-ont)"/>
+        <line x1="138" y1="45" x2="190" y2="68" stroke="var(--text-secondary,var(--text-secondary))" stroke-width="1.4" marker-end="url(#ch-arr-ont)"/>
+        <line x1="138" y1="115" x2="190" y2="102" stroke="var(--accent-cyan,var(--accent-amber))" stroke-width="1.4" marker-end="url(#ch-arr-ont)"/>
         <!-- Box 3: Ontology Schema -->
         <rect x="192" y="40" width="148" height="50" rx="6" fill="rgba(14,116,144,.12)" stroke="#0e7490" stroke-width="1.5"/>
-        <text x="266" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-cyan,#0891b2)">Ontology</text>
-        <text x="266" y="78" text-anchor="middle" font-size="9" fill="var(--accent-cyan,#0891b2)">Schema Layer · TBox · OWL 2</text>
+        <text x="266" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-cyan,var(--accent-amber))">Ontology</text>
+        <text x="266" y="78" text-anchor="middle" font-size="9" fill="var(--accent-cyan,var(--accent-amber))">Schema Layer · TBox · OWL 2</text>
         <!-- Box 4: Knowledge Graph -->
         <rect x="192" y="100" width="148" height="50" rx="6" fill="rgba(14,116,144,.07)" stroke="#0e7490" stroke-width="1.5"/>
-        <text x="266" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-cyan,#0891b2)">Knowledge Graph</text>
-        <text x="266" y="138" text-anchor="middle" font-size="9" fill="var(--accent-cyan,#0891b2)">Instance Layer · ABox · RDF</text>
+        <text x="266" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="var(--accent-cyan,var(--accent-amber))">Knowledge Graph</text>
+        <text x="266" y="138" text-anchor="middle" font-size="9" fill="var(--accent-cyan,var(--accent-amber))">Instance Layer · ABox · RDF</text>
         <!-- Dashed grouping outline -->
         <rect x="188" y="36" width="156" height="122" rx="8" fill="none" stroke="rgba(14,116,144,.25)" stroke-width="1" stroke-dasharray="4,3"/>
         <!-- Arrow group → Context Graph -->
-        <line x1="344" y1="97" x2="408" y2="97" stroke="var(--accent-cyan,#0891b2)" stroke-width="2" marker-end="url(#ch-arr-ont)"/>
-        <text x="376" y="90" text-anchor="middle" font-size="8" fill="var(--text-secondary,#64748b)">derives</text>
+        <line x1="344" y1="97" x2="408" y2="97" stroke="var(--accent-cyan,var(--accent-amber))" stroke-width="2" marker-end="url(#ch-arr-ont)"/>
+        <text x="376" y="90" text-anchor="middle" font-size="8" fill="var(--text-secondary,var(--text-secondary))">derives</text>
         <!-- Box 5: Context Graph -->
         <rect x="410" y="52" width="180" height="90" rx="7" fill="rgba(179,64,0,.10)" stroke="rgba(179,64,0,.45)" stroke-width="2"/>
         <text x="500" y="80" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">Context Graph</text>
@@ -447,7 +447,7 @@
       </svg>
     </div>
 
-    <p class="ont-p" style="font-size:0.74rem;color:var(--text-secondary,#475569);border-left:3px solid var(--accent-cyan,#0891b2);padding-left:10px;margin-bottom:20px;">
+    <p class="ont-p" style="font-size:0.74rem;color:var(--text-secondary,var(--text-secondary));border-left:3px solid var(--accent-cyan,var(--accent-amber));padding-left:10px;margin-bottom:20px;">
       <strong>Context Graph</strong> (Thoughtworks Tech Radar, Neo4j, IBM) = a <em>decision-specific slice</em> of the knowledge graph retrieved dynamically for a single agent query — with temporal edges and superseded facts invalidated. It is not the full knowledge graph; it is what the agent needs <em>right now</em>. Databricks Genie Ontology and Snowflake Cortex Context are both implementations of this pattern.
     </p>
 

@@ -14,33 +14,10 @@
 <style>
 /* layout: header + per-company transformation rows + cross-company pattern grid */
 :root {
-  color-scheme: light;
-  --bg:      #EDF1F7;
-  --surf:    #FFFFFF;
-  --bdr:     #DCE3ED;
-  --bdr2:    #BFC9D6;
-  --tx1:     #0B1826;
-  --tx2:     #3A4F66;
-  --tx3:     #8899AE;
-
-  --r-bg:    #FEE2E2;
-  --r-bdr:   #FECACA;
-  --r-tx:    #7F1D1D;
-  --r-dot:   #DC2626;
-
-  --t-bg:    #FEF3C7;
-  --t-bdr:   #FDE68A;
-  --t-tx:    #78350F;
-  --t-dot:   #D97706;
-
-  --p-bg:    #D1FAE5;
-  --p-bdr:   #6EE7B7;
-  --p-tx:    #064E3B;
-  --p-dot:   #059669;
-
-  --pat-bg:  #DBEAFE;
-  --pat-bdr: #BFDBFE;
-  --pat-tx:  #1E3A8A;
+  --bg: var(--bg-primary); --surf: var(--bg-white); --bdr: var(--border-color); --bdr2: var(--border-color);
+  --tx1: var(--text-primary); --tx2: var(--text-secondary); --tx3: var(--text-muted);
+  --r-bg: #FEE2E2; --r-bdr: #FECACA; --r-tx: #7F1D1D; --r-dot: #DC2626;
+  --t-bg: var(--amber-bg); --t-bdr: var(--amber-border); --t-tx: var(--text-primary); --t-dot: var(--accent-amber);
 }
 
 

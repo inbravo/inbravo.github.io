@@ -14,64 +14,14 @@
 <style>
 /* ── Tokens ─────────────────────────────────────────── */
 :root {
-  --bg:           #F4F6FA;
-  --surface:      #FFFFFF;
-  --surface-alt:  #EDF0F7;
-  --border:       #D1D9E6;
-  --text:         #0F172A;
-  --text-muted:   #5A6A82;
-  --accent:       #1B4FCC;
-  --accent-bright:#2563EB;
-  --accent-bg:    #EBF1FF;
-  --accent-sub:   #7C3AED;
-  --warn:         #B45309;
-  --warn-bg:      #FFFBEB;
-  --success:      #15803D;
-  --success-bg:   #F0FDF4;
-  --red:          #DC2626;
-  --red-bg:       #FEF2F2;
-  color-scheme: light;
+  --bg: var(--bg-primary); --surface: var(--bg-white); --surface-alt: var(--bg-secondary);
+  --border: var(--border-color); --text: var(--text-primary); --text-muted: var(--text-secondary);
+  --accent: var(--accent-amber); --accent-bright: var(--accent-amber); --accent-bg: var(--amber-bg);
+  --accent-sub: var(--accent-purple); --warn: var(--accent-amber); --warn-bg: var(--amber-bg);
+  --success: var(--accent-green); --success-bg: #F0FDF4; --red: #DC2626;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:           #070E1A;
-    --surface:      #0D1A2E;
-    --surface-alt:  #102033;
-    --border:       #1C3252;
-    --text:         #D8E6F8;
-    --text-muted:   #7A9CC0;
-    --accent:       #3B82F6;
-    --accent-bright:#60A5FA;
-    --accent-bg:    #0C1E42;
-    --accent-sub:   #A78BFA;
-    --warn:         #F59E0B;
-    --warn-bg:      #1A1100;
-    --success:      #34D399;
-    --success-bg:   #012918;
-    --red:          #F87171;
-    --red-bg:       #1A0606;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg:           #070E1A;
-  --surface:      #0D1A2E;
-  --surface-alt:  #102033;
-  --border:       #1C3252;
-  --text:         #D8E6F8;
-  --text-muted:   #7A9CC0;
-  --accent:       #3B82F6;
-  --accent-bright:#60A5FA;
-  --accent-bg:    #0C1E42;
-  --accent-sub:   #A78BFA;
-  --warn:         #F59E0B;
-  --warn-bg:      #1A1100;
-  --success:      #34D399;
-  --success-bg:   #012918;
-  --red:          #F87171;
-  --red-bg:       #1A0606;
-  color-scheme: dark;
-}
+
+
 
 /* ── Base ────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

@@ -14,34 +14,12 @@
 <style>
 /* ── Token system ───────────────────────────────────── */
 :root {
-  color-scheme: light;
-  --bg:   #EDF1F7;
-  --surf: #FFFFFF;
-  --surf2:#F4F7FB;
-  --tx1:  #0B1826;
-  --tx2:  #4B6280;
-  --tx3:  #8A9BB0;
-  --bd:   #D1D9E6;
-  --bd2:  #E8EEF5;
-  --t1:   #2563EB;
-  --t1s:  #EFF6FF;
-  /* dark demo band */
-  --dk:   #0B1826;
-  --dk2:  #111F30;
-  --dk3:  #1A2E45;
-  --dkt:  #C5D5E8;
-  --dkt2: #7A95B4;
-  --dka:  #4B90D9;
-  /* asset type badge tokens */
-  --c-case:#059669; --bg-case:#ECFDF5;
-  --c-prop:#0F766E; --bg-prop:#F0FDFA;
-  --c-sow: #D97706; --bg-sow: #FFFBEB;
-  --c-play:#7C3AED; --bg-play:#F5F3FF;
-  --c-deck:#2563EB; --bg-deck:#EFF6FF;
-  --c-bat: #DC2626; --bg-bat: #FEF2F2;
-  --c-disc:#0891B2; --bg-disc:#ECFEFF;
-  --c-arch:#9333EA; --bg-arch:#FAF5FF;
-  --c-know:#64748B; --bg-know:#F8FAFC;
+  --bg: var(--bg-primary); --surf: var(--bg-white); --surf2: var(--bg-secondary);
+  --tx1: var(--text-primary); --tx2: var(--text-secondary); --tx3: var(--text-muted);
+  --bd: var(--border-color); --bd2: var(--border-light);
+  --t1: var(--accent-amber); --t1s: var(--amber-bg);
+  --dk: var(--bg-secondary); --dk2: var(--bg-secondary); --dk3: var(--bg-secondary);
+  --dkt: var(--text-secondary); --dkt2: var(--text-muted);
 }
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}

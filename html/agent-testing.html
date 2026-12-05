@@ -24,7 +24,7 @@
       padding: 18px 20px 0;
       max-width: 960px;
       margin: 0 auto;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color);
     }
     .at-tab {
       padding: 8px 18px;
@@ -34,18 +34,18 @@
       text-transform: uppercase;
       cursor: pointer;
       border-radius: 6px 6px 0 0;
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       border: 1px solid transparent;
       border-bottom: none;
       transition: color 0.15s, background 0.15s;
       user-select: none;
     }
-    .at-tab:hover { color: var(--accent-cyan, #0891b2); }
+    .at-tab:hover { color: var(--accent-cyan, var(--accent-amber)); }
     .at-tab.active {
-      color: var(--accent-cyan, #0891b2);
-      background: var(--bg-secondary, #f8fafc);
-      border-color: var(--border-color, #e2e8f0);
-      border-bottom-color: var(--bg-secondary, #f8fafc);
+      color: var(--accent-cyan, var(--accent-amber));
+      background: var(--bg-secondary);
+      border-color: var(--border-color);
+      border-bottom-color: var(--bg-secondary);
       margin-bottom: -1px;
     }
     .at-panel { display: none; padding-top: 28px; }
@@ -55,16 +55,16 @@
     .at-h2 {
       font-size: 1.05rem;
       font-weight: 700;
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
       margin: 28px 0 10px;
       padding-bottom: 6px;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color);
       letter-spacing: 0.02em;
     }
     .at-h3 {
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       margin: 20px 0 8px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -85,7 +85,7 @@
       padding: 10px 14px;
       margin: 0 0 18px;
       font-size: 0.78rem;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       line-height: 1.6;
     }
     .at-alert strong { color: #b91c1c; }
@@ -98,10 +98,10 @@
       padding: 10px 14px;
       margin: 0 0 18px;
       font-size: 0.78rem;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       line-height: 1.6;
     }
-    .at-info strong { color: var(--accent-cyan, #0891b2); }
+    .at-info strong { color: var(--accent-cyan, var(--accent-amber)); }
 
     /* ── Concept cards grid ───────────────────────────────────── */
     .concept-grid {
@@ -111,15 +111,15 @@
       margin: 0 0 24px;
     }
     .concept-card {
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
-      background: var(--bg-secondary, #f8fafc);
+      background: var(--bg-secondary);
       padding: 14px 16px;
     }
     .concept-name {
       font-size: 0.80rem;
       font-weight: 700;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       margin: 0 0 6px;
     }
     .concept-desc {
@@ -138,7 +138,7 @@
       border-radius: 3px;
       margin: 0 0 7px;
     }
-    .tag-gen1 { background: rgba(8,145,178,.10); color: var(--accent-cyan, #0891b2); border: 1px solid rgba(8,145,178,.25); }
+    .tag-gen1 { background: rgba(8,145,178,.10); color: var(--accent-cyan, var(--accent-amber)); border: 1px solid rgba(8,145,178,.25); }
     .tag-gen2 { background: rgba(5,150,105,.10); color: var(--accent-green, #059669); border: 1px solid rgba(5,150,105,.25); }
     .tag-open  { background: rgba(180,130,0,.10); color: #92650a; border: 1px solid rgba(180,130,0,.28); }
     .tag-risk  { background: rgba(185,28,28,.08); color: #b91c1c; border: 1px solid rgba(185,28,28,.22); }
@@ -149,27 +149,27 @@
       grid-template-columns: 90px 1fr 1fr;
       gap: 0;
       font-size: 0.75rem;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
       border-radius: 7px;
       overflow: hidden;
       margin: 0 0 20px;
     }
     .maturity-row > * {
       padding: 8px 12px;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
-      color: var(--text-primary, #1e293b);
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-primary);
     }
     .maturity-row > *:last-of-type,
     .maturity-row > *:nth-last-of-type(2),
     .maturity-row > *:nth-last-of-type(3) { border-bottom: none; }
     .m-level {
       font-weight: 700;
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
       background: var(--bg-secondary, #f1f5f9);
-      border-right: 1px solid var(--border-color, #e2e8f0);
+      border-right: 1px solid var(--border-color);
     }
     .m-label { font-weight: 600; }
-    .m-note  { color: var(--text-secondary, #475569); }
+    .m-note  { color: var(--text-secondary); }
 
     /* ── Framework table ──────────────────────────────────────── */
     .fw-table-wrap { overflow-x: auto; margin: 0 0 24px; }
@@ -181,24 +181,24 @@
     }
     .fw-table th {
       background: var(--bg-secondary, #f1f5f9);
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       font-size: 0.68rem;
       padding: 8px 12px;
       text-align: left;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
     }
     .fw-table td {
       padding: 8px 12px;
-      border: 1px solid var(--border-color, #e2e8f0);
-      color: var(--text-primary, #1e293b);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
       vertical-align: top;
       line-height: 1.55;
     }
     .fw-table tr:nth-child(even) td { background: rgba(0,0,0,.015); }
-    .fw-name { font-weight: 700; color: var(--accent-cyan, #0891b2); }
+    .fw-name { font-weight: 700; color: var(--accent-cyan, var(--accent-amber)); }
     .fw-dead { opacity: 0.55; text-decoration: line-through; }
 
     /* ── Lab cards ────────────────────────────────────────────── */
@@ -209,15 +209,15 @@
       margin: 0 0 24px;
     }
     .lab-card {
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
-      background: var(--bg-secondary, #f8fafc);
+      background: var(--bg-secondary);
       padding: 16px;
     }
     .lab-name {
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       margin: 0 0 10px;
       display: flex;
       align-items: center;
@@ -228,13 +228,13 @@
       color: var(--text-primary, #334155);
       margin: 5px 0;
       padding-left: 10px;
-      border-left: 2px solid var(--accent-cyan, #0891b2);
+      border-left: 2px solid var(--accent-cyan, var(--accent-amber));
       line-height: 1.55;
     }
     .lab-stat strong { color: var(--accent-green, #059669); }
     .lab-note {
       font-size: 0.72rem;
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       margin: 8px 0 0;
       line-height: 1.6;
     }
@@ -249,38 +249,38 @@
     }
     .std-table th {
       background: var(--bg-secondary, #f1f5f9);
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       font-size: 0.68rem;
       padding: 8px 12px;
       text-align: left;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
     }
     .std-table td {
       padding: 8px 12px;
-      border: 1px solid var(--border-color, #e2e8f0);
-      color: var(--text-primary, #1e293b);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
       vertical-align: top;
       line-height: 1.55;
     }
-    .std-name { font-weight: 700; color: var(--accent-cyan, #0891b2); font-family: monospace; font-size: 0.78rem; }
+    .std-name { font-weight: 700; color: var(--accent-cyan, var(--accent-amber)); font-family: monospace; font-size: 0.78rem; }
     .std-live { color: var(--accent-green, #059669); font-weight: 700; font-size: 0.68rem; text-transform: uppercase; }
     .std-active { color: #92650a; font-weight: 700; font-size: 0.68rem; text-transform: uppercase; }
 
     /* ── Insurance callout ────────────────────────────────────── */
     .ins-card {
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
-      background: var(--bg-secondary, #f8fafc);
+      background: var(--bg-secondary);
       padding: 14px 16px;
       margin: 0 0 12px;
     }
     .ins-title {
       font-size: 0.80rem;
       font-weight: 700;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       margin: 0 0 6px;
     }
     .ins-body {
@@ -289,7 +289,7 @@
       line-height: 1.65;
       margin: 0;
     }
-    .ins-body strong { color: var(--accent-cyan, #0891b2); }
+    .ins-body strong { color: var(--accent-cyan, var(--accent-amber)); }
 
     /* ── Verdict box ──────────────────────────────────────────── */
     .verdict {
@@ -300,7 +300,7 @@
       padding: 10px 14px;
       margin: 18px 0;
       font-size: 0.78rem;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       line-height: 1.65;
     }
     .verdict strong { color: var(--accent-green, #059669); }
@@ -321,7 +321,7 @@
     /* ── Divider ──────────────────────────────────────────────── */
     .at-divider {
       border: none;
-      border-top: 1px solid var(--border-color, #e2e8f0);
+      border-top: 1px solid var(--border-color);
       margin: 28px 0;
     }
 
@@ -334,7 +334,7 @@
     }
     .ref-link {
       font-size: 0.72rem;
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
       border: 1px solid rgba(8,145,178,.25);
       padding: 2px 9px;
       border-radius: 4px;
@@ -352,18 +352,18 @@
       font-size: 0.75rem;
     }
     .guide-q {
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       font-style: italic;
       padding: 7px 10px;
-      background: var(--bg-secondary, #f8fafc);
+      background: var(--bg-secondary);
       border-radius: 4px;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
     }
     .guide-a {
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       font-weight: 600;
       padding: 7px 10px;
-      border-left: 2px solid var(--accent-cyan, #0891b2);
+      border-left: 2px solid var(--accent-cyan, var(--accent-amber));
     }
 
     @media (max-width: 560px) {
@@ -379,7 +379,7 @@
   </div>
 
   <div align="center">
-    <p style="font-size:0.75rem;color:var(--text-secondary,#475569);margin:18px 0 0;">Agent Testing &amp; Evaluation — frameworks, AI lab approaches, standards · Nov 2026</p>
+    <p style="font-size:0.75rem;color:var(--text-secondary,var(--text-secondary));margin:18px 0 0;">Agent Testing &amp; Evaluation — frameworks, AI lab approaches, standards · Nov 2026</p>
   </div>
 
   <!-- Tab bar -->
@@ -452,7 +452,7 @@
     <p class="at-p">The agent testing equivalent of Test-Driven Development. Write the eval before writing the fix. Because agents are non-deterministic, assertions need statistical thresholds, not binary pass/fail.</p>
 
     <div class="maturity-row" style="grid-template-columns:90px 1fr 1fr;">
-      <div class="m-level" style="background:var(--bg-secondary,#f1f5f9);border-right:1px solid var(--border-color,#e2e8f0);">Rule</div>
+      <div class="m-level" style="background:var(--bg-secondary,#f1f5f9);border-right:1px solid var(--border-color,var(--border-color));">Rule</div>
       <div class="m-label">What it means</div>
       <div class="m-note">Why it matters</div>
 

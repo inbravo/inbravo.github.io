@@ -24,7 +24,7 @@
       padding: 18px 20px 0;
       max-width: 960px;
       margin: 0 auto;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color);
       flex-wrap: wrap;
     }
     .ce-tab {
@@ -35,18 +35,18 @@
       text-transform: uppercase;
       cursor: pointer;
       border-radius: 6px 6px 0 0;
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       border: 1px solid transparent;
       border-bottom: none;
       transition: color 0.15s, background 0.15s;
       user-select: none;
     }
-    .ce-tab:hover { color: var(--accent-cyan, #0891b2); }
+    .ce-tab:hover { color: var(--accent-cyan, var(--accent-amber)); }
     .ce-tab.active {
-      color: var(--accent-cyan, #0891b2);
-      background: var(--bg-secondary, #f8fafc);
-      border-color: var(--border-color, #e2e8f0);
-      border-bottom-color: var(--bg-secondary, #f8fafc);
+      color: var(--accent-cyan, var(--accent-amber));
+      background: var(--bg-secondary);
+      border-color: var(--border-color);
+      border-bottom-color: var(--bg-secondary);
       margin-bottom: -1px;
     }
     .ce-panel { display: none; padding-top: 28px; }
@@ -56,16 +56,16 @@
     .ce-h2 {
       font-size: 1.05rem;
       font-weight: 700;
-      color: var(--accent-cyan, #0891b2);
+      color: var(--accent-cyan, var(--accent-amber));
       margin: 28px 0 10px;
       padding-bottom: 6px;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color);
       letter-spacing: 0.02em;
     }
     .ce-h3 {
       font-size: 0.82rem;
       font-weight: 700;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       margin: 18px 0 6px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -102,15 +102,15 @@
       margin: 0 0 24px;
     }
     .ce-card {
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
-      background: var(--bg-secondary, #f8fafc);
+      background: var(--bg-secondary);
       padding: 14px 16px;
     }
     .ce-card-title {
       font-size: 0.80rem;
       font-weight: 700;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       margin: 0 0 6px;
     }
     .ce-card-body {
@@ -125,7 +125,7 @@
       display: flex;
       flex-direction: column;
       gap: 0;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
       border-radius: 8px;
       overflow: hidden;
       margin: 0 0 20px;
@@ -135,7 +135,7 @@
       display: grid;
       grid-template-columns: 32px 130px 1fr 80px;
       align-items: stretch;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color);
     }
     .layer-row:last-child { border-bottom: none; }
     .layer-num {
@@ -145,14 +145,14 @@
       justify-content: center;
       font-weight: 800;
       font-size: 0.72rem;
-      color: var(--accent-cyan, #0891b2);
-      border-right: 1px solid var(--border-color, #e2e8f0);
+      color: var(--accent-cyan, var(--accent-amber));
+      border-right: 1px solid var(--border-color);
     }
     .layer-name {
       font-weight: 700;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       padding: 9px 12px;
-      border-right: 1px solid var(--border-color, #e2e8f0);
+      border-right: 1px solid var(--border-color);
     }
     .layer-desc {
       color: var(--text-primary, #334155);
@@ -162,13 +162,13 @@
     .layer-std {
       font-family: monospace;
       font-size: 0.68rem;
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       padding: 9px 10px;
-      border-left: 1px solid var(--border-color, #e2e8f0);
+      border-left: 1px solid var(--border-color);
       display: flex;
       align-items: center;
     }
-    .layer-active .layer-name { color: var(--accent-cyan, #0891b2); }
+    .layer-active .layer-name { color: var(--accent-cyan, var(--accent-amber)); }
     .layer-active .layer-num  { background: rgba(8,145,178,.12); }
 
     /* ── Feature table ────────────────────────────────────────── */
@@ -181,29 +181,29 @@
     }
     .feat-table th {
       background: var(--bg-secondary, #f1f5f9);
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       font-size: 0.68rem;
       padding: 8px 12px;
       text-align: left;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
     }
     .feat-table td {
       padding: 8px 12px;
-      border: 1px solid var(--border-color, #e2e8f0);
-      color: var(--text-primary, #1e293b);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
       vertical-align: top;
       line-height: 1.55;
     }
     .feat-table tr:nth-child(even) td { background: rgba(0,0,0,.013); }
-    .feat-name { font-weight: 700; color: var(--accent-cyan, #0891b2); }
+    .feat-name { font-weight: 700; color: var(--accent-cyan, var(--accent-amber)); }
 
     /* ── Code block ───────────────────────────────────────────── */
     .ce-code-wrap {
       background: var(--bg-secondary, #f1f5f9);
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
       border-radius: 7px;
       overflow-x: auto;
       margin: 0 0 20px;
@@ -213,20 +213,20 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--text-secondary, #475569);
+      color: var(--text-secondary);
       padding: 7px 14px 4px;
-      border-bottom: 1px solid var(--border-color, #e2e8f0);
+      border-bottom: 1px solid var(--border-color);
     }
     .ce-code-wrap pre {
       margin: 0;
       padding: 12px 14px;
       font-size: 0.72rem;
       line-height: 1.65;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       white-space: pre;
     }
-    .ce-comment { color: var(--text-secondary, #64748b); }
-    .ce-key    { color: var(--accent-cyan, #0891b2); }
+    .ce-comment { color: var(--text-secondary); }
+    .ce-key    { color: var(--accent-cyan, var(--accent-amber)); }
     .ce-str    { color: var(--accent-green, #059669); }
     .ce-num    { color: #92650a; }
 
@@ -253,7 +253,7 @@
       color: var(--text-primary, #334155);
       line-height: 1.6;
     }
-    .acc-label strong { color: var(--text-primary, #1e293b); }
+    .acc-label strong { color: var(--text-primary); }
 
     /* ── Warning / gap ────────────────────────────────────────── */
     .ce-warn {
@@ -264,7 +264,7 @@
       padding: 10px 14px;
       margin: 0 0 16px;
       font-size: 0.78rem;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       line-height: 1.65;
     }
     .ce-warn strong { color: #92650a; }
@@ -273,15 +273,15 @@
     .ce-verdict {
       background: rgba(8,145,178,.07);
       border: 1px solid rgba(8,145,178,.25);
-      border-left: 3px solid var(--accent-cyan, #0891b2);
+      border-left: 3px solid var(--accent-cyan, var(--accent-amber));
       border-radius: 5px;
       padding: 10px 14px;
       margin: 18px 0;
       font-size: 0.78rem;
-      color: var(--text-primary, #1e293b);
+      color: var(--text-primary);
       line-height: 1.65;
     }
-    .ce-verdict strong { color: var(--accent-cyan, #0891b2); }
+    .ce-verdict strong { color: var(--accent-cyan, var(--accent-amber)); }
 
     /* ── Comparison grid ──────────────────────────────────────── */
     .cmp-grid {
@@ -307,12 +307,12 @@
       font-size: 0.72rem;
       color: var(--text-primary, #334155);
       padding: 6px 9px;
-      border: 1px solid var(--border-color, #e2e8f0);
+      border: 1px solid var(--border-color);
       border-radius: 5px;
-      background: var(--bg-secondary, #f8fafc);
+      background: var(--bg-secondary);
       line-height: 1.5;
     }
-    .cmp-row strong { color: var(--text-primary, #1e293b); }
+    .cmp-row strong { color: var(--text-primary); }
 
     /* ── Status pill ──────────────────────────────────────────── */
     .pill-ga   { display:inline-block; font-size:0.62rem; font-weight:700; padding:1px 7px; border-radius:10px; background:rgba(5,150,105,.12); color:var(--accent-green,#059669); border:1px solid rgba(5,150,105,.25); }
@@ -323,7 +323,7 @@
     .ref-list { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
     .ref-link {
       font-size:0.72rem;
-      color:var(--accent-cyan,#0891b2);
+      color:var(--accent-cyan,var(--accent-amber));
       border:1px solid rgba(8,145,178,.25);
       padding:2px 9px;
       border-radius:4px;
@@ -332,7 +332,7 @@
     }
     .ref-link:hover { background:rgba(8,145,178,.10); }
 
-    .ce-divider { border:none; border-top:1px solid var(--border-color,#e2e8f0); margin:28px 0; }
+    .ce-divider { border:none; border-top:1px solid var(--border-color,var(--border-color)); margin:28px 0; }
 
     @media (max-width:620px) {
       .cmp-grid { grid-template-columns: 1fr; }
@@ -347,7 +347,7 @@
   </div>
 
   <div align="center">
-    <p style="font-size:0.75rem;color:var(--text-secondary,#475569);margin:18px 0 0;">Context Engineering — Databricks · Snowflake · Microsoft Fabric · Nov 2026</p>
+    <p style="font-size:0.75rem;color:var(--text-secondary,var(--text-secondary));margin:18px 0 0;">Context Engineering — Databricks · Snowflake · Microsoft Fabric · Nov 2026</p>
   </div>
 
   <!-- Tab bar -->
@@ -383,7 +383,7 @@
         <rect x="260" y="10" width="200" height="58" rx="7"
               fill="rgba(14,116,144,.09)" stroke="rgba(14,116,144,.4)" stroke-width="1.5"/>
         <text x="360" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#0e7490">Ontology</text>
-        <text x="360" y="52" text-anchor="middle" font-size="10" fill="#475569">Shared conceptual model</text>
+        <text x="360" y="52" text-anchor="middle" font-size="10" fill="var(--text-secondary)">Shared conceptual model</text>
 
         <!-- Arrow Ontology → Semantic Layer -->
         <line x1="300" y1="68" x2="195" y2="118" stroke="#0e7490" stroke-width="1.5" marker-end="url(#sl-arr)"/>
@@ -409,7 +409,7 @@
         <rect x="20" y="120" width="230" height="168" rx="8"
               fill="rgba(8,145,178,.07)" stroke="rgba(8,145,178,.35)" stroke-width="1.5"/>
         <text x="135" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#0e7490">Semantic Layer</text>
-        <text x="135" y="157" text-anchor="middle" font-size="9.5" fill="#475569" font-style="italic">for human analysts (+ agents)</text>
+        <text x="135" y="157" text-anchor="middle" font-size="9.5" fill="var(--text-secondary)" font-style="italic">for human analysts (+ agents)</text>
         <text x="34" y="175" font-size="9" fill="#334155">▸ Metric definitions</text>
         <text x="34" y="191" font-size="9" fill="#334155">▸ Business glossary</text>
         <text x="34" y="207" font-size="9" fill="#334155">▸ Dimension relationships</text>
@@ -486,40 +486,40 @@
       <svg viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;display:block;margin:0 auto;font-family:inherit;">
         <defs>
           <marker id="ch-arr" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto">
-            <path d="M0,0 L0,8 L8,4 z" fill="#475569"/>
+            <path d="M0,0 L0,8 L8,4 z" fill="var(--text-secondary)"/>
           </marker>
         </defs>
 
         <!-- Box 1: Taxonomy -->
         <rect x="8" y="20" width="130" height="50" rx="6" fill="rgba(100,116,139,.09)" stroke="rgba(100,116,139,.35)" stroke-width="1.5"/>
-        <text x="73" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">Taxonomy</text>
-        <text x="73" y="58" text-anchor="middle" font-size="9" fill="#64748b">is-a hierarchy</text>
+        <text x="73" y="42" text-anchor="middle" font-size="11" font-weight="800" fill="var(--text-secondary)">Taxonomy</text>
+        <text x="73" y="58" text-anchor="middle" font-size="9" fill="var(--text-secondary)">is-a hierarchy</text>
 
         <!-- Box 2: Semantic Layer -->
         <rect x="8" y="90" width="130" height="50" rx="6" fill="rgba(8,145,178,.09)" stroke="rgba(8,145,178,.35)" stroke-width="1.5"/>
         <text x="73" y="112" text-anchor="middle" font-size="11" font-weight="800" fill="#0e7490">Semantic Layer</text>
-        <text x="73" y="128" text-anchor="middle" font-size="9" fill="#0891b2">analytical definitions</text>
+        <text x="73" y="128" text-anchor="middle" font-size="9" fill="var(--accent-amber)">analytical definitions</text>
 
         <!-- Arrows from Taxonomy + Semantic → Ontology block -->
-        <line x1="138" y1="45" x2="190" y2="68" stroke="#475569" stroke-width="1.4" marker-end="url(#ch-arr)"/>
+        <line x1="138" y1="45" x2="190" y2="68" stroke="var(--text-secondary)" stroke-width="1.4" marker-end="url(#ch-arr)"/>
         <line x1="138" y1="115" x2="190" y2="102" stroke="#0e7490" stroke-width="1.4" marker-end="url(#ch-arr)"/>
 
         <!-- Box 3: Ontology (Schema Layer) -->
         <rect x="192" y="40" width="148" height="50" rx="6" fill="rgba(14,116,144,.12)" stroke="#0e7490" stroke-width="1.5"/>
         <text x="266" y="62" text-anchor="middle" font-size="11" font-weight="800" fill="#0e7490">Ontology</text>
-        <text x="266" y="78" text-anchor="middle" font-size="9" fill="#0891b2">Schema Layer · TBox</text>
+        <text x="266" y="78" text-anchor="middle" font-size="9" fill="var(--accent-amber)">Schema Layer · TBox</text>
 
         <!-- Box 4: Knowledge Graph (Instance Layer) -->
         <rect x="192" y="100" width="148" height="50" rx="6" fill="rgba(14,116,144,.07)" stroke="#0e7490" stroke-width="1.5"/>
         <text x="266" y="122" text-anchor="middle" font-size="11" font-weight="800" fill="#0e7490">Knowledge Graph</text>
-        <text x="266" y="138" text-anchor="middle" font-size="9" fill="#0891b2">Instance Layer · ABox</text>
+        <text x="266" y="138" text-anchor="middle" font-size="9" fill="var(--accent-amber)">Instance Layer · ABox</text>
 
         <!-- Bracket grouping Ontology + KG -->
         <rect x="188" y="36" width="156" height="122" rx="8" fill="none" stroke="rgba(14,116,144,.25)" stroke-width="1" stroke-dasharray="4,3"/>
 
         <!-- Arrow from group → Context Graph -->
         <line x1="344" y1="97" x2="408" y2="97" stroke="#0e7490" stroke-width="2" marker-end="url(#ch-arr)"/>
-        <text x="376" y="90" text-anchor="middle" font-size="8" fill="#475569">derives</text>
+        <text x="376" y="90" text-anchor="middle" font-size="8" fill="var(--text-secondary)">derives</text>
 
         <!-- Box 5: Context Graph -->
         <rect x="410" y="52" width="180" height="90" rx="7" fill="rgba(179,64,0,.10)" stroke="rgba(179,64,0,.45)" stroke-width="2"/>
@@ -807,7 +807,7 @@
              Top: x=86–670, Bottom: x=18–742, y=308–378
         ══════════════════════════════════════════════════════ -->
         <polygon points="86,308 670,308 742,378 18,378"
-                 fill="#0e7490" stroke="#0891b2" stroke-width="1.5"/>
+                 fill="#0e7490" stroke="var(--accent-amber)" stroke-width="1.5"/>
 
         <!-- stacked layers icon -->
         <rect x="44" y="328" width="36" height="7" rx="2" fill="rgba(255,255,255,.28)"/>
@@ -820,7 +820,7 @@
 
         <!-- ── Arrow gap 4: Data assets → Unity Catalog (38px gap y=378–416) ── -->
         <!-- 5 upward arrows + "mined from" label row -->
-        <text x="380" y="395" text-anchor="middle" font-size="8.5" fill="#475569" font-style="italic">source assets mined from your data estate</text>
+        <text x="380" y="395" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)" font-style="italic">source assets mined from your data estate</text>
         <line x1="128" y1="413" x2="128" y2="383" stroke="#0e7490" stroke-width="1.6" marker-end="url(#db-up)"/>
         <line x1="254" y1="413" x2="254" y2="383" stroke="#0e7490" stroke-width="1.6" marker-end="url(#db-up)"/>
         <line x1="380" y1="413" x2="380" y2="383" stroke="#0e7490" stroke-width="1.6" marker-end="url(#db-up)"/>
@@ -872,7 +872,7 @@
 
         <!-- Footer -->
         <line x1="20" y1="480" x2="740" y2="480" stroke="rgba(100,116,139,.2)" stroke-width="1"/>
-        <text x="380" y="496" text-anchor="middle" font-size="9.5" fill="#6d28d9" font-weight="700">Modeled = governed by humans · Learned = auto-inferred from usage · Together = Genie Ontology</text>
+        <text x="380" y="496" text-anchor="middle" font-size="9.5" fill="var(--accent-amber)" font-weight="700">Modeled = governed by humans · Learned = auto-inferred from usage · Together = Genie Ontology</text>
         <text x="380" y="512" text-anchor="middle" font-size="9" fill="#94a3b8">Source: Databricks Genie Ontology — Practical Guide (Vipul Choudhary · linkedin.com/pulse)</text>
       </svg>
     </div>
@@ -891,7 +891,7 @@
           <tr><td>2</td><td>Metric views: paid / incurred / ultimate LR</td><td>28.5%</td><td>Metric View</td></tr>
           <tr><td>3</td><td>Synonyms &amp; display names</td><td>28.5%</td><td>Display names</td></tr>
           <tr><td>4</td><td>Domains &amp; subdomains</td><td>28.5%</td><td>UC Domain</td></tr>
-          <tr><td style="color:var(--accent-cyan,#0891b2);font-weight:700;">5</td><td><strong>Genie Pages — governed default: long-tail → ultimate LR</strong></td><td style="color:var(--accent-green,#059669);font-weight:700;">52.1% ▲</td><td><strong>Genie Page</strong></td></tr>
+          <tr><td style="color:var(--accent-cyan,var(--accent-amber));font-weight:700;">5</td><td><strong>Genie Pages — governed default: long-tail → ultimate LR</strong></td><td style="color:var(--accent-green,#059669);font-weight:700;">52.1% ▲</td><td><strong>Genie Page</strong></td></tr>
           <tr><td>6</td><td>Certify source + deprecate legacy table</td><td>52.1% repeatable</td><td>Certification tag</td></tr>
           <tr><td>7</td><td>Agent instructions: NEVER use paid_lr for profitability</td><td>Follow-ups correct</td><td>Agent instruction</td></tr>
           <tr><td>8</td><td>Benchmark suite (30 trap questions)</td><td>52.1% provable</td><td>Genie Benchmark</td></tr>
@@ -980,12 +980,12 @@
       </defs>
 
       <!-- Background -->
-      <rect width="760" height="480" rx="10" fill="var(--bg-secondary,#f0f7ff)" stroke="var(--border-color,#e2e8f0)" stroke-width="1"/>
+      <rect width="760" height="480" rx="10" fill="var(--bg-secondary,#f0f7ff)" stroke="var(--border-color,var(--border-color))" stroke-width="1"/>
 
       <!-- Cortex Sense ellipse (top-left) -->
       <ellipse cx="210" cy="185" rx="168" ry="120" fill="rgba(41,182,246,0.10)" stroke="rgba(41,182,246,0.45)" stroke-width="1.5"/>
       <text x="210" y="262" text-anchor="middle" font-size="13" font-weight="700" fill="#0277a8">Cortex Sense</text>
-      <text x="210" y="277" text-anchor="middle" font-size="10" fill="#475569">Infers context across the estate.</text>
+      <text x="210" y="277" text-anchor="middle" font-size="10" fill="var(--text-secondary)">Infers context across the estate.</text>
 
       <!-- Input items left -->
       <rect x="38" y="102" width="80" height="22" rx="4" fill="rgba(41,182,246,0.12)" stroke="rgba(41,182,246,0.3)" stroke-width="1"/>
@@ -1006,12 +1006,12 @@
 
       <!-- Business Ontology ellipse (top-right) -->
       <ellipse cx="560" cy="185" rx="168" ry="120" fill="rgba(139,92,246,0.08)" stroke="rgba(139,92,246,0.35)" stroke-width="1.5"/>
-      <text x="560" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">Business Ontology</text>
-      <text x="560" y="275" text-anchor="middle" font-size="10" fill="#475569">Approves and owns business meaning.</text>
+      <text x="560" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-amber)">Business Ontology</text>
+      <text x="560" y="275" text-anchor="middle" font-size="10" fill="var(--text-secondary)">Approves and owns business meaning.</text>
 
       <!-- Ontology nodes -->
       <circle cx="560" cy="175" r="26" fill="rgba(139,92,246,0.18)" stroke="rgba(139,92,246,0.4)" stroke-width="1.5"/>
-      <text x="560" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">Customer</text>
+      <text x="560" y="179" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-amber)">Customer</text>
       <circle cx="490" cy="148" r="20" fill="rgba(41,182,246,0.15)" stroke="rgba(41,182,246,0.35)" stroke-width="1"/>
       <text x="490" y="152" text-anchor="middle" font-size="9" fill="#0277a8">Revenue</text>
       <circle cx="630" cy="148" r="20" fill="rgba(41,182,246,0.15)" stroke="rgba(41,182,246,0.35)" stroke-width="1"/>
@@ -1022,7 +1022,7 @@
       <text x="615" y="119" text-anchor="middle" font-size="9" fill="#0277a8">Product</text>
       <!-- approved badge -->
       <rect x="650" y="98" width="58" height="20" rx="10" fill="rgba(139,92,246,0.15)" stroke="rgba(139,92,246,0.35)" stroke-width="1"/>
-      <text x="679" y="112" text-anchor="middle" font-size="9" fill="#6d28d9">✓ Approved</text>
+      <text x="679" y="112" text-anchor="middle" font-size="9" fill="var(--accent-amber)">✓ Approved</text>
 
       <!-- Lines between nodes -->
       <line x1="535" y1="162" x2="510" y2="155" stroke="rgba(139,92,246,0.4)" stroke-width="1"/>
@@ -1033,7 +1033,7 @@
       <!-- Semantic Views ellipse (bottom-center) -->
       <ellipse cx="380" cy="390" rx="168" ry="68" fill="rgba(41,182,246,0.10)" stroke="rgba(41,182,246,0.40)" stroke-width="1.5"/>
       <text x="380" y="420" text-anchor="middle" font-size="13" font-weight="700" fill="#0277a8">Semantic Views</text>
-      <text x="380" y="435" text-anchor="middle" font-size="10" fill="#475569">Execute governed calculations.</text>
+      <text x="380" y="435" text-anchor="middle" font-size="10" fill="var(--text-secondary)">Execute governed calculations.</text>
       <!-- data icons -->
       <rect x="290" y="368" width="22" height="28" rx="3" fill="rgba(41,182,246,0.25)" stroke="rgba(41,182,246,0.45)" stroke-width="1"/>
       <rect x="318" y="362" width="22" height="34" rx="3" fill="rgba(41,182,246,0.20)" stroke="rgba(41,182,246,0.40)" stroke-width="1"/>
@@ -1067,15 +1067,15 @@
 
       <!-- Arrow: Cortex Sense → Business Ontology (Promote selected concepts) -->
       <path d="M355,100 Q380,70 405,100" stroke="#8b5cf6" stroke-width="1.2" stroke-dasharray="5,3" fill="none" marker-end="url(#arr2)"/>
-      <text x="380" y="68" text-anchor="middle" font-size="9" fill="#6d28d9">Promote selected concepts</text>
+      <text x="380" y="68" text-anchor="middle" font-size="9" fill="var(--accent-amber)">Promote selected concepts</text>
 
       <!-- Arrow: Business Ontology → Semantic Views (Representations) -->
       <path d="M560,305 Q500,370 460,370" stroke="#8b5cf6" stroke-width="1.2" stroke-dasharray="5,3" fill="none" marker-end="url(#arr2)"/>
-      <text x="530" y="360" font-size="9" fill="#6d28d9">Representations</text>
+      <text x="530" y="360" font-size="9" fill="var(--accent-amber)">Representations</text>
 
       <!-- Caption -->
-      <line x1="30" y1="462" x2="730" y2="462" stroke="var(--border-color,#e2e8f0)" stroke-width="1"/>
-      <text x="30" y="475" font-size="9" fill="#64748b">Complementary capabilities, not required setup steps. · Source: Snowflake Engineering Blog — Business Ontology &amp; Context</text>
+      <line x1="30" y1="462" x2="730" y2="462" stroke="var(--border-color,var(--border-color))" stroke-width="1"/>
+      <text x="30" y="475" font-size="9" fill="var(--text-secondary)">Complementary capabilities, not required setup steps. · Source: Snowflake Engineering Blog — Business Ontology &amp; Context</text>
     </svg>
     </div>
 

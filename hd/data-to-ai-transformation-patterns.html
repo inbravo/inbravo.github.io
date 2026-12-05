@@ -10,18 +10,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
 <style>
   :root {
-    --bg:        #F5F8FC;
-    --surface:   #FFFFFF;
-    --surface2:  #EBF1F8;
-    --border:    #D5E2EE;
-    --text:      #0E1E30;
-    --muted:     #5A7A96;
-    --accent:    #1E7DD6;
-    --amber:     #D97706;
-    --green:     #16A34A;
-    --red:       #DC2626;
-    --teal:      #0D9488;
-    --purple:    #7C3AED;
+    --bg: var(--bg-primary); --surface: var(--bg-white); --surface2: var(--bg-secondary);
+    --border: var(--border-color); --text: var(--text-primary); --muted: var(--text-secondary);
+    --accent: var(--accent-amber); --amber: var(--accent-amber);
+    --green: var(--accent-green); --red: #DC2626;
+    --teal: var(--accent-blue); --purple: var(--accent-purple);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }

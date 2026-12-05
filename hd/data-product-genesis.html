@@ -14,57 +14,16 @@
 <style>
 /* ── Layout: sticky nav + full-width bands, content max-w 1080px ── */
 :root {
-  --bg:        #F0F4FA;
-  --surf:      #FFFFFF;
-  --surf2:     #E6EFF8;
-  --surf3:     #D4E4F2;
-  --acc:       #0055B3;
-  --acc2:      #1472D4;
-  --acc-dim:   rgba(0,85,179,.09);
-  --grn:       #0B6B42;
-  --grn-bg:    rgba(11,107,66,.09);
-  --red:       #B91C1C;
-  --red-bg:    rgba(185,28,28,.09);
-  --amb:       #92400E;
-  --amb-bg:    rgba(146,64,14,.09);
-  --fg:        #0C1520;
-  --fg2:       #2D4460;
-  --fg3:       #5A7898;
-  --bdr:       #C0D4EC;
-  --bdr2:      #DCE9F6;
-  --sh:        0 1px 3px rgba(0,20,60,.07),0 5px 14px rgba(0,20,60,.04);
-  --sh2:       0 2px 8px rgba(0,20,60,.10),0 12px 30px rgba(0,20,60,.06);
-  --r:         11px;
-  --r2:        7px;
-  color-scheme: light;
+  --bg: var(--bg-primary); --surf: var(--bg-white); --surf2: var(--bg-secondary); --surf3: var(--bg-secondary);
+  --acc: var(--accent-amber); --acc2: var(--accent-amber); --acc-dim: rgba(184,125,42,.09);
+  --grn: var(--accent-green); --grn-bg: rgba(107,143,90,.09);
+  --red: #B91C1C; --red-bg: rgba(185,28,28,.09);
+  --amb: var(--accent-amber); --amb-bg: var(--amber-bg);
+  --fg: var(--text-primary); --fg2: var(--text-secondary);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg:#07101E; --surf:#0C1828; --surf2:#112035; --surf3:#1A3050;
-    --acc:#3B9EF0; --acc2:#5BB4F8; --acc-dim:rgba(59,158,240,.13);
-    --grn:#10B981; --grn-bg:rgba(16,185,129,.13);
-    --red:#F87171; --red-bg:rgba(248,113,113,.13);
-    --amb:#FBBF24; --amb-bg:rgba(251,191,36,.13);
-    --fg:#E0EAF8; --fg2:#8AAACE; --fg3:#4A6A8A;
-    --bdr:#1A3050; --bdr2:#102030;
-    --sh:0 1px 4px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.18);
-    --sh2:0 2px 10px rgba(0,0,0,.35),0 14px 36px rgba(0,0,0,.25);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg:#07101E; --surf:#0C1828; --surf2:#112035; --surf3:#1A3050;
-  --acc:#3B9EF0; --acc2:#5BB4F8; --acc-dim:rgba(59,158,240,.13);
-  --grn:#10B981; --grn-bg:rgba(16,185,129,.13);
-  --red:#F87171; --red-bg:rgba(248,113,113,.13);
-  --amb:#FBBF24; --amb-bg:rgba(251,191,36,.13);
-  --fg:#E0EAF8; --fg2:#8AAACE; --fg3:#4A6A8A;
-  --bdr:#1A3050; --bdr2:#102030;
-  --sh:0 1px 4px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.18);
-  --sh2:0 2px 10px rgba(0,0,0,.35),0 14px 36px rgba(0,0,0,.25);
-  color-scheme: dark;
-}
-:root[data-theme="light"] { color-scheme: light; }
+
+
+
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body {

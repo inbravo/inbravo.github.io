@@ -48,7 +48,7 @@
             padding: 5px 14px;
             border-radius: 20px;
             border: 1px solid #333;
-            background: #1a1a2e;
+            background: var(--bg-primary);
             color: #ccc;
             cursor: pointer;
             font-size: 0.78rem;
@@ -123,7 +123,7 @@
 
         .score-card-name {
             font-weight: 600;
-            color: #e2e8f0;
+            color: var(--border-color);
             font-size: 0.9rem;
             margin-bottom: 6px;
         }
@@ -152,7 +152,7 @@
             border: 1px solid #2a2a4a !important;
             border-radius: 8px !important;
             box-shadow: 0 4px 20px rgba(0,0,0,0.6) !important;
-            color: #e2e8f0 !important;
+            color: var(--border-color) !important;
         }
 
         .leaflet-popup-tip { background: #12122a !important; }
@@ -210,7 +210,7 @@
         .tag-uk        { background: rgba(139,92,246,0.15); color: #a78bfa; }
         .tag-home      { background: rgba(0,212,255,0.15);  color: #00d4ff; }
         .tag-city      { background: rgba(100,116,139,0.15);color: #94a3b8; }
-        .tag-waypoint  { background: rgba(100,116,139,0.1); color: #64748b; }
+        .tag-waypoint  { background: rgba(100,116,139,0.1); color: var(--text-secondary); }
 
         .section-label {
             font-size: 0.78rem;
@@ -264,7 +264,7 @@
             <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Avoid / Caution</div>
             <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div> Uttarakhand (can't buy)</div>
             <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div> Major City (market ref)</div>
-            <div class="legend-item"><div class="legend-dot" style="background:#475569"></div> Waypoint / Town</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--text-secondary)"></div> Waypoint / Town</div>
             <div class="legend-item">
                 <div style="width:13px;height:13px;background:#f0abfc;border:2px solid #a21caf;border-radius:2px;transform:rotate(45deg);flex-shrink:0;"></div>
                 10-Bigha Target Zone (numbered)
@@ -281,7 +281,7 @@
             <div class="legend-item"><div class="legend-dot" style="background:#84cc16"></div> Sugarcane</div>
             <div class="legend-item"><div class="legend-dot" style="background:#06b6d4"></div> Vegetables</div>
             <div class="legend-item"><div class="legend-dot" style="background:#d97706"></div> Wheat</div>
-            <div class="legend-item"><div class="legend-dot" style="background:#e2e8f0"></div> Dairy</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--border-color)"></div> Dairy</div>
         </div>
 
         <!-- Route Legend -->
@@ -820,7 +820,7 @@
       caution:   { fill: '#ef4444', border: '#b91c1c' },
       uk:        { fill: '#a78bfa', border: '#7c3aed' },
       city:      { fill: '#3b82f6', border: '#1d4ed8' },
-      waypoint:  { fill: '#475569', border: '#334155' },
+      waypoint:  { fill: 'var(--text-secondary)', border: '#334155' },
       zone:      { fill: '#f0abfc', border: '#a21caf' }
     };
 
@@ -989,7 +989,7 @@
       '🎋 Sugarcane':  { fill: '#84cc16', border: '#4d7c0f' },
       '🥦 Vegetables': { fill: '#06b6d4', border: '#0e7490' },
       '🌾 Wheat':      { fill: '#d97706', border: '#92400e' },
-      '🥛 Dairy':      { fill: '#e2e8f0', border: '#94a3b8' },
+      '🥛 Dairy':      { fill: 'var(--border-color)', border: '#94a3b8' },
       '🌿 Tulsi':      { fill: '#4ade80', border: '#16a34a' },
     };
 
@@ -998,7 +998,7 @@
     function makeCropIcon(loc, size) {
       if (!loc.crops || !loc.crops.length) return makeIcon(loc.type, size);
       const primary = loc.crops[0];
-      const c = cropColours[primary] || { fill: '#94a3b8', border: '#475569' };
+      const c = cropColours[primary] || { fill: '#94a3b8', border: 'var(--text-secondary)' };
       const r = size || 10;
       const emoji = primary.split(' ')[0];
       return L.divIcon({

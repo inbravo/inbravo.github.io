@@ -190,6 +190,8 @@
       line-height: 1.6;
       margin-bottom: 16px;
     }
+    .af-title a { color: #2A2118; text-decoration: none; }
+    .af-title a:hover { color: #B87D2A; }
     .af-tags { display: flex; gap: 5px; flex-wrap: wrap; }
     .af-tag {
       font-size: 10px;
@@ -198,13 +200,17 @@
       padding: 3px 8px;
       border-radius: 3px;
       background: #FDFAF5;
+      text-decoration: none;
+      cursor: pointer;
     }
+    .af-tag:hover { background: #EDD49A; }
     .af-arrow {
       position: absolute;
       bottom: 20px;
       right: 20px;
       font-size: 18px;
       color: #B87D2A;
+      text-decoration: none;
     }
     .ai-side { display: flex; flex-direction: column; gap: 10px; }
     .ai-card {
@@ -234,6 +240,8 @@
       margin-bottom: 5px;
     }
     .ac-desc { font-size: 12px; color: #6B5D4A; line-height: 1.4; }
+    .ac-title a { color: #2A2118; text-decoration: none; }
+    .ac-title a:hover { color: #B87D2A; }
     .ac-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 10px; }
     .ac-tag {
       font-size: 10px;
@@ -241,7 +249,10 @@
       background: #FBF0DC;
       padding: 2px 6px;
       border-radius: 3px;
+      text-decoration: none;
+      cursor: pointer;
     }
+    .ac-tag:hover { background: #EDD49A; }
 
     /* TWO-COL CONTENT */
     .two-col {
@@ -290,6 +301,55 @@
       transition: border-color .15s;
     }
     .strat-card:hover { border-color: #B87D2A; }
+
+    /* FIELD NOTES PALETTE */
+    .fn-featured {
+      background: #F0EBE0;
+      border: 1.5px solid #DDD6C8;
+      border-radius: 12px;
+      padding: 24px;
+      position: relative;
+    }
+    .fn-featured-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #2A2118;
+      margin-bottom: 6px;
+    }
+    .fn-featured-desc {
+      font-size: 12px;
+      color: #6B5D4A;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .fn-links { display: flex; flex-direction: column; gap: 0; }
+    .fn-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #E8E2D6;
+      text-decoration: none;
+      color: #2A2118;
+      font-size: 12px;
+      font-weight: 500;
+      transition: color .15s;
+    }
+    .fn-link:last-child { border-bottom: none; }
+    .fn-link:hover { color: #B87D2A; }
+    .fn-link-label { display: flex; align-items: center; gap: 8px; }
+    .fn-link-cat {
+      font-size: 9px;
+      color: #B87D2A;
+      background: #FBF0DC;
+      padding: 2px 6px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 600;
+    }
+    .fn-link-arr { font-size: 12px; color: #B87D2A; }
 
     /* BEYOND STRIP */
     .beyond {
@@ -397,38 +457,79 @@
   <div class="page-section">
     <div class="sec-label">AI Engineering</div>
     <div class="ai-grid">
-      <a href="html/ai-engineering.html" class="ai-featured">
+      <div class="ai-featured">
         <div class="af-sup">Primary hub</div>
-        <div class="af-title">AI Engineering</div>
+        <div class="af-title"><a href="html/ai-engineering.html">AI Engineering</a></div>
         <div class="af-desc">Context Engineering, Harness Engineering, Agent Testing — the three disciplines of production AI systems at scale.</div>
         <div class="af-tags">
-          <span class="af-tag">context-eng</span>
-          <span class="af-tag">harness-eng</span>
-          <span class="af-tag">agent-testing</span>
-          <span class="af-tag">ontology</span>
+          <a href="html/context-engineering.html" class="af-tag">context-eng</a>
+          <a href="html/harness-engineering.html" class="af-tag">harness-eng</a>
+          <a href="html/agent-testing.html" class="af-tag">agent-testing</a>
+          <a href="html/ontology.html" class="af-tag">ontology</a>
         </div>
-        <div class="af-arrow">→</div>
-      </a>
+        <a href="html/ai-engineering.html" class="af-arrow">→</a>
+      </div>
       <div class="ai-side">
-        <a href="hd/index.html" class="ai-card">
+        <div class="ai-card">
           <div class="ac-sup">Assets hub</div>
-          <div class="ac-title">CE &amp; AI Assets</div>
+          <div class="ac-title"><a href="hd/index.html">CE &amp; AI Assets</a></div>
           <div class="ac-desc">Playbooks, strategy briefs, demos, platform intelligence.</div>
           <div class="ac-tags">
-            <span class="ac-tag">ce-playbook</span>
-            <span class="ac-tag">agent-sdk</span>
-            <span class="ac-tag">ossie-roadmap</span>
+            <a href="hd/ce-assessment-playbook.html" class="ac-tag">ce-playbook</a>
+            <a href="hd/agent-sdk.html" class="ac-tag">agent-sdk</a>
+            <a href="hd/ossie-roadmap.html" class="ac-tag">ossie-roadmap</a>
           </div>
-        </a>
-        <a href="html/agent-patterns.html" class="ai-card">
+        </div>
+        <div class="ai-card">
           <div class="ac-sup">Reference</div>
-          <div class="ac-title">Agent Patterns</div>
+          <div class="ac-title"><a href="html/agent-patterns.html">Agent Patterns</a></div>
           <div class="ac-desc">35 agent design patterns with Mermaid diagrams.</div>
           <div class="ac-tags">
-            <span class="ac-tag">patterns</span>
-            <span class="ac-tag">design</span>
+            <a href="html/agent-patterns.html" class="ac-tag">patterns</a>
+            <a href="html/design.html" class="ac-tag">design</a>
           </div>
-        </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIELD NOTES & STRATEGY -->
+  <div class="page-section">
+    <div class="sec-label">Field Notes &amp; Strategy</div>
+    <div class="ai-grid">
+      <div class="fn-featured">
+        <div class="af-sup">Strategy &amp; Research</div>
+        <div class="fn-featured-title">CE Three-Play Motion</div>
+        <div class="fn-featured-desc">Three plays. One motion. The commercial framework for Context Engineering adoption at scale — from first conversation to enterprise rollout.</div>
+        <div class="af-tags">
+          <a href="hd/ce-three-plays.html" class="af-tag">ce-three-plays</a>
+          <a href="hd/ce-ie-strategy-brief.html" class="af-tag">ce/ie-strategy</a>
+          <a href="hd/accountable-ai-by-design.html" class="af-tag">accountable-ai</a>
+          <a href="hd/ai-stack.html" class="af-tag">ai-stack</a>
+        </div>
+        <a href="hd/ce-three-plays.html" class="af-arrow">→</a>
+      </div>
+      <div class="ai-side">
+        <div class="ai-card">
+          <div class="ac-sup">Platform &amp; Data</div>
+          <div class="ac-title"><a href="hd/databricks-intelligence-hub.html">Databricks Intelligence Hub</a></div>
+          <div class="ac-desc">AI direction, roadmap and semantic strategy for Databricks.</div>
+          <div class="ac-tags">
+            <a href="hd/databricks-intelligence-hub.html" class="ac-tag">databricks</a>
+            <a href="hd/fabric-2027.html" class="ac-tag">fabric-2027</a>
+            <a href="hd/data-product-genesis.html" class="ac-tag">data-genesis</a>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ac-sup">Research</div>
+          <div class="ac-title"><a href="hd/reactive-to-proactive.html">Reactive to Proactive</a></div>
+          <div class="ac-desc">Case studies, semantic portability research, and KAM product notes.</div>
+          <div class="ac-tags">
+            <a href="hd/reactive-to-proactive.html" class="ac-tag">r2p-patterns</a>
+            <a href="hd/semantic-portability.html" class="ac-tag">sem-portability</a>
+            <a href="hd/kam-description.html" class="ac-tag">kam</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>

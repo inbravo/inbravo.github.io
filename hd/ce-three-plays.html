@@ -10,47 +10,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500&display=swap">
 <style>
+/* map page-local vars to warm palette */
 :root {
-  --bg:       #F8F7F4;
-  --surface:  #FFFFFF;
-  --surface2: #F2F0EC;
-  --border:   #E5E2DA;
-  --border2:  #D4D0C8;
-  --text:     #1A1917;
-  --muted:    #6B6760;
-  --dim:      #A09D96;
+  --bg:       var(--bg-primary);
+  --surface:  var(--bg-white);
+  --surface2: var(--bg-secondary);
+  --border:   var(--border-color);
+  --border2:  var(--border-color);
+  --text:     var(--text-primary);
+  --muted:    var(--text-secondary);
+  --dim:      var(--text-muted);
 
-  /* play accents — all muted */
-  --p1:       #2A7A68;   /* muted emerald — Assessment */
-  --p1-bg:    #EEF6F4;
-  --p2a:      #3B6EA8;   /* muted steel blue — Ontology */
+  --p1:       var(--accent-amber);
+  --p1-bg:    var(--amber-bg);
+  --p2a:      var(--accent-blue);
   --p2a-bg:   #EDF2FA;
-  --p2b:      #6B5090;   /* muted purple — AgentOS */
+  --p2b:      var(--accent-purple);
   --p2b-bg:   #F3EFF8;
 
-  /* platform chips */
-  --dbx:      #B85934;   /* Databricks muted orange */
-  --dbx-bg:   #FAF0EB;
-  --sfk:      #2D6DAA;   /* Snowflake muted blue */
+  --dbx:      var(--accent-amber);
+  --dbx-bg:   var(--amber-bg);
+  --sfk:      var(--accent-blue);
   --sfk-bg:   #EBF2FA;
 
-  --hdr:      #1A1917;
   --shadow:   0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
   --shadow-hover: 0 4px 16px rgba(0,0,0,.1);
 }
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 13px; scroll-behavior: smooth; }
-body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
-h1,h2,h3,h4 { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.25; }
-a { color: inherit; }
-
-/* ── HEADER ── */
-.hdr { background: var(--hdr); color: #F1EFE9; padding: .65rem 1.5rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
-.hdr-brand { display: flex; align-items: center; gap: .65rem; }
-.hdr-badge { background: var(--p1); color: #fff; font-size: .62rem; font-weight: 700; padding: .15rem .45rem; border-radius: .2rem; letter-spacing: .05em; font-family: 'Plus Jakarta Sans', sans-serif; }
-.hdr-title { font-size: .9rem; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; }
-.hdr-meta { font-size: .7rem; color: #9C9890; }
+body { background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; }
 
 /* ── HERO ── */
 .hero { max-width: 720px; margin: 0 auto; padding: 2.5rem 1.5rem 1.5rem; }
@@ -182,15 +170,6 @@ a { color: inherit; }
 </head>
 <body>
   <div align="center"><div data-include="../html/header.html"></div></div>
-
-<!-- HEADER -->
-<header class="hdr">
-  <div class="hdr-brand">
-    <span class="hdr-badge">SI</span>
-    <span class="hdr-title">CE Practice · Three-Play Motion</span>
-  </div>
-  <div class="hdr-meta">Internal · Nov 2026</div>
-</header>
 
 <!-- HERO -->
 <section class="hero">

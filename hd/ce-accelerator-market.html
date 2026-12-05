@@ -10,21 +10,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   :root {
-    --bg:        #EFF5FB;
-    --surface:   #FFFFFF;
-    --surface2:  #E3ECF5;
-    --border:    #C5D8EC;
-    --border2:   #A8C5E0;
-    --text:      #0A1828;
-    --muted:     #4A7090;
-    --dim:       #8AAAC8;
-    --accent:    #0284C7;
-    --green:     #16A34A;
-    --amber:     #D97706;
-    --red:       #DC2626;
-    --violet:    #7C3AED;
-    --pink:      #DB2777;
-    --teal:      #0D9488;
+    --bg: var(--bg-primary); --surface: var(--bg-white); --surface2: var(--bg-secondary);
+    --border: var(--border-color); --border2: var(--border-color);
+    --text: var(--text-primary); --muted: var(--text-secondary); --dim: var(--text-muted);
+    --accent: var(--accent-amber);
+    --green: var(--accent-green); --amber: var(--accent-amber);
+    --red: #DC2626; --violet: var(--accent-purple);
+    --pink: #DB2777; --teal: var(--accent-blue);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {

@@ -12,30 +12,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500&display=swap">
 <style>
 :root{
-  --bg:#F8FAFC;--surface:#FFFFFF;--surface2:#F1F5F9;--border:#E2E8F0;
-  --text:#0F172A;--muted:#64748B;--dim:#94A3B8;
-  --accent:#0EA58A;--accent-dim:#ECFDF9;
-  --teal:#0284C7;--teal-dim:#E0F2FE;
-  --hdr:#0B1628;--hdr-text:#F1F5F9;
-  --shadow:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.04);
-  --shadow-hover:0 4px 12px rgba(0,0,0,.1),0 12px 32px rgba(0,0,0,.08);
+  --bg:var(--bg-primary);--surface:var(--bg-white);--surface2:var(--bg-secondary);--border:var(--border-color);
+  --text:var(--text-primary);--muted:var(--text-secondary);--dim:var(--text-muted);
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0B1628;--surface:#1E293B;--surface2:#0F172A;--border:#334155;
-  --text:#F1F5F9;--muted:#94A3B8;--dim:#64748B;
-  --accent-dim:#064E3B;--teal-dim:#0C4A6E;
-  --hdr:#060E1A;
-  --shadow:0 1px 3px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.2);
-  --shadow-hover:0 4px 12px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.3);
-}}
-:root[data-theme="dark"]{
-  --bg:#0B1628;--surface:#1E293B;--surface2:#0F172A;--border:#334155;
-  --text:#F1F5F9;--muted:#94A3B8;--dim:#64748B;
-  --accent-dim:#064E3B;--teal-dim:#0C4A6E;
-  --hdr:#060E1A;
-  --shadow:0 1px 3px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.2);
-  --shadow-hover:0 4px 12px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.3);
-}
+
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:13px;scroll-behavior:smooth}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
@@ -379,14 +360,14 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.2}
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#334155,#475569)"></div>
+    <div class="card-strip" style="background:linear-gradient(90deg,#334155,var(--text-secondary))"></div>
     <div class="card-body">
       <div class="card-icon">🗺️</div>
       <div class="card-title">Ossie Roadmap</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Oct 2026</span>
-      <a href="ossie-roadmap.html" class="btn-open" style="background:linear-gradient(90deg,#334155,#475569);color:#fff">
+      <a href="ossie-roadmap.html" class="btn-open" style="background:linear-gradient(90deg,#334155,var(--text-secondary));color:#fff">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>

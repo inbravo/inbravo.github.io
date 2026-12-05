@@ -18,13 +18,9 @@
    LAYOUT · dark header · 2-col card grid · CSS-Grid Gantt
 ───────────────────────────────────────────────────── */
 :root {
-  --bg:   #EDF1F7;
-  --surf: #FFFFFF;
-  --bdr:  #DCE3ED;
-  --bdr2: #BFC9D6;
-  --tx1:  #0B1826;
-  --tx2:  #3A4F66;
-  --tx3:  #8899AE;
+  --bg: var(--bg-primary); --surf: var(--bg-white); --bdr: var(--border-color); --bdr2: var(--border-color);
+  --tx1: var(--text-primary); --tx2: var(--text-secondary); --tx3: var(--text-muted);
+
   --t1: #059669;
   --t2: #0D9488;
   --t3: #0891B2;
@@ -50,7 +46,7 @@ body {
 
 /* ── HEADER ── */
 .hdr {
-  background: #0B1826;
+  background: var(--bg-secondary);
   color: white;
   padding-block: 32px 28px;
   padding-left:  max(36px, env(safe-area-inset-left,  0px));
@@ -528,7 +524,7 @@ body {
 /* ── PAGE NAV ── */
 .page-nav {
   position: sticky; top: 0; z-index: 100;
-  background: #0B1826;
+  background: var(--bg-secondary);
   border-bottom: 1px solid rgba(255,255,255,0.09);
   display: flex; overflow-x: auto; scrollbar-width: none;
   padding-left:  max(36px, env(safe-area-inset-left,  0px));
