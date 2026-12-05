@@ -700,180 +700,143 @@
       <div class="acc-label"><strong>Accuracy with Genie Pages (Rung 5)</strong><br>Up from 10.6% on the same model and data. Same LLM · same Delta tables · governed context added. Source: Viral M Desai insurance implementation.</div>
     </div>
 
-    <!-- Databricks Genie Ontology pyramid diagram -->
-    <div style="max-width:760px;margin:8px auto 28px;overflow-x:auto;">
-      <svg viewBox="0 0 760 570" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:inherit;display:block;margin:0 auto;">
+    <!-- Genie Ontology end-to-end MCP flow diagram (vertical) -->
+    <div style="max-width:720px;margin:8px auto 28px;overflow-x:auto;">
+      <svg viewBox="0 0 700 980" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:inherit;display:block;margin:0 auto;">
         <defs>
-          <!-- Upward arrow (teal) -->
-          <marker id="db-up" markerWidth="9" markerHeight="9" refX="4.5" refY="7" orient="auto">
-            <path d="M0,9 L4.5,0 L9,9 z" fill="#0e7490"/>
+          <marker id="gf-dn" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto">
+            <path d="M0,0 L4,8 L8,0 z" fill="#0e7490"/>
           </marker>
-          <!-- Upward arrow (orange-red, for EC→Genie) -->
-          <marker id="db-up-r" markerWidth="9" markerHeight="9" refX="4.5" refY="7" orient="auto">
-            <path d="M0,9 L4.5,0 L9,9 z" fill="#b34000"/>
+          <marker id="gf-dn-g" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto">
+            <path d="M0,0 L4,8 L8,0 z" fill="#059669"/>
+          </marker>
+          <marker id="gf-dn-s" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto">
+            <path d="M0,0 L4,8 L8,0 z" fill="#64748b"/>
+          </marker>
+          <marker id="gf-lt" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto">
+            <path d="M8,0 L0,4 L8,8 z" fill="#94a3b8"/>
           </marker>
         </defs>
 
-        <!-- ══════════════════════════════════════════════════════
-             TIER 0 — Genie Ontology (apex)
-             Top: x=310–450 (140px), Bottom: x=242–518 (276px), y=20–80
-        ══════════════════════════════════════════════════════ -->
-        <polygon points="310,20 450,20 518,80 242,80"
-                 fill="#b34000" stroke="#922e00" stroke-width="1.5"/>
-        <text x="380" y="47" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Genie</text>
-        <text x="380" y="65" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Ontology</text>
+        <!-- ① External Agent ──────────────────────────────────────────── -->
+        <rect x="50" y="15" width="600" height="65" rx="8"
+              fill="rgba(100,116,139,.10)" stroke="rgba(100,116,139,.4)" stroke-width="1.5"/>
+        <text x="350" y="39" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">① External Agent</text>
+        <text x="350" y="56" text-anchor="middle" font-size="10" fill="#64748b">Claude · LangChain · LangGraph · Custom MCP Orchestrator</text>
+        <text x="350" y="71" text-anchor="middle" font-size="9.5" fill="#64748b">Natural-language question + UC OAuth M2M token</text>
 
-        <!-- ── Arrow gap 1: Enterprise Context → Genie Ontology (25px gap y=80–105) ── -->
-        <!-- Single centred arrow -->
-        <line x1="380" y1="104" x2="380" y2="85" stroke="#b34000" stroke-width="2" marker-end="url(#db-up-r)"/>
-        <!-- Label left of arrow -->
-        <text x="368" y="96" text-anchor="end" font-size="8.5" fill="#9a3412" font-weight="700">informs</text>
-        <text x="368" y="107" text-anchor="end" font-size="8.5" fill="#9a3412">Genie Ontology</text>
+        <!-- arrow ①→② -->
+        <line x1="350" y1="80" x2="350" y2="117" stroke="#0e7490" stroke-width="2" marker-end="url(#gf-dn)"/>
+        <text x="362" y="102" font-size="9" fill="#0e7490">MCP call</text>
 
-        <!-- ══════════════════════════════════════════════════════
-             TIER 1 — Enterprise Context
-             Top: x=242–518 (276px), Bottom: x=165–595 (430px), y=108–178
-        ══════════════════════════════════════════════════════ -->
-        <polygon points="242,108 518,108 595,178 165,178"
-                 fill="rgba(255,138,101,.18)" stroke="rgba(200,90,60,.5)" stroke-width="1.5"/>
+        <!-- ② Genie One MCP Server ────────────────────────────────────── -->
+        <rect x="50" y="120" width="600" height="95" rx="8"
+              fill="rgba(14,116,144,.12)" stroke="#0e7490" stroke-width="2"/>
+        <rect x="58" y="128" width="140" height="17" rx="4"
+              fill="rgba(14,116,144,.25)" stroke="#0e7490" stroke-width="1"/>
+        <text x="128" y="140" text-anchor="middle" font-size="9" font-weight="700" fill="#0e7490">① GENIE = MCP SERVER</text>
+        <text x="350" y="158" text-anchor="middle" font-size="13" font-weight="800" fill="#0e7490">Genie One MCP Server</text>
+        <text x="350" y="175" text-anchor="middle" font-size="10" fill="#0e7490">Validate UC OAuth token · Check permissions · Route to matched Genie Agent</text>
+        <text x="350" y="191" text-anchor="middle" font-size="9.5" fill="#64748b">Auth failure → error returned; identity carries through — SQL runs as the calling user</text>
+        <text x="350" y="206" text-anchor="middle" font-size="9" fill="#64748b">Single endpoint exposes every Genie Agent the caller has access to</text>
 
-        <!-- brain icon -->
-        <circle cx="305" cy="145" r="12" fill="rgba(200,90,60,.22)" stroke="rgba(200,90,60,.55)" stroke-width="1"/>
-        <circle cx="319" cy="140" r="9"  fill="rgba(200,90,60,.18)" stroke="rgba(200,90,60,.45)" stroke-width="1"/>
-        <circle cx="329" cy="149" r="7"  fill="rgba(200,90,60,.14)" stroke="rgba(200,90,60,.38)" stroke-width="1"/>
+        <!-- arrow ②→③ -->
+        <line x1="350" y1="215" x2="350" y2="252" stroke="#0e7490" stroke-width="2" marker-end="url(#gf-dn)"/>
+        <text x="362" y="237" font-size="9" fill="#0e7490">validate → route</text>
 
-        <text x="450" y="133" text-anchor="middle" font-size="13" font-weight="800" fill="#9a3412">Enterprise Context</text>
-        <text x="450" y="150" text-anchor="middle" font-size="10" fill="#7c2d12">Business Meaning · Relationships · Rules</text>
-        <text x="450" y="167" text-anchor="middle" font-size="9.5" fill="#9a3412" font-style="italic">Unified context layer fed to all Genie agents</text>
+        <!-- ③ Genie Agent ─────────────────────────────────────────────── -->
+        <rect x="50" y="255" width="600" height="65" rx="8"
+              fill="rgba(14,116,144,.09)" stroke="#0e7490" stroke-width="1.5"/>
+        <text x="350" y="279" text-anchor="middle" font-size="13" font-weight="800" fill="#0e7490">③ Genie Agent</text>
+        <text x="350" y="296" text-anchor="middle" font-size="10" fill="#334155">Receives routed question · Runs both retrieval branches in parallel</text>
+        <text x="350" y="311" text-anchor="middle" font-size="9.5" fill="#64748b">Domain-matched agent (finance · risk · HR · …)</text>
 
-        <!-- ── Arrow gap 2: Modeled + Learned → Enterprise Context (22px gap y=178–200) ── -->
-        <!-- Left arrow (Modeled) -->
-        <line x1="265" y1="198" x2="265" y2="183" stroke="#0e7490" stroke-width="1.8" marker-end="url(#db-up)"/>
-        <text x="253" y="195" text-anchor="end" font-size="8" fill="#0e7490" font-weight="700">authoritative</text>
-        <text x="253" y="206" text-anchor="end" font-size="8" fill="#0e7490">context</text>
-        <!-- Right arrow (Learned) -->
-        <line x1="495" y1="198" x2="495" y2="183" stroke="#0e7490" stroke-width="1.8" marker-end="url(#db-up)"/>
-        <text x="507" y="195" font-size="8" fill="#0e7490" font-weight="700">inferred</text>
-        <text x="507" y="206" font-size="8" fill="#0e7490">context</text>
+        <!-- split line ③ → ④L + ④R -->
+        <line x1="175" y1="320" x2="175" y2="320" stroke="none"/>
+        <line x1="175" y1="355" x2="175" y2="320" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="175" y1="320" x2="525" y2="320" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="525" y1="320" x2="525" y2="355" stroke="#64748b" stroke-width="1.5" marker-end="url(#gf-dn-s)"/>
+        <line x1="175" y1="355" x2="175" y2="355" stroke="#64748b" stroke-width="1.5" marker-end="url(#gf-dn-s)"/>
 
-        <!-- ══════════════════════════════════════════════════════
-             TIER 2L — Modeled Knowledge (left)
-             Top: x=165–376, Bottom: x=90–376, y=203–283
-        ══════════════════════════════════════════════════════ -->
-        <polygon points="165,203 376,203 376,283 90,283"
-                 fill="#1a3a50" stroke="#0e7490" stroke-width="1.5"/>
+        <!-- ④L Genie Ontology (internal) ─────────────────────────────── -->
+        <rect x="18" y="358" width="318" height="132" rx="8"
+              fill="rgba(100,116,139,.08)" stroke="rgba(100,116,139,.4)" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="177" y="381" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">④ Genie Ontology</text>
+        <text x="177" y="396" text-anchor="middle" font-size="9.5" fill="#64748b" font-style="italic">↑ internal — not MCP</text>
+        <text x="30" y="413" font-size="9" fill="#334155">▸ NL question → embedding match</text>
+        <text x="30" y="427" font-size="9" fill="#334155">▸ Authority rank: source quality × frequency × freshness</text>
+        <text x="30" y="441" font-size="9" fill="#334155">▸ Top-K snippets selected</text>
+        <text x="30" y="455" font-size="9" fill="#334155">▸ Metric views · Genie Pages · agent instructions</text>
+        <text x="30" y="469" font-size="9" fill="#059669" font-weight="700">▸ Modeled always outranks Learned</text>
+        <text x="30" y="481" font-size="8.5" fill="#94a3b8" font-style="italic">Accesses Genie Ontology directly within Databricks</text>
 
-        <!-- DB cylinder icon -->
-        <ellipse cx="130" cy="232" rx="15" ry="5" fill="rgba(14,116,144,.4)" stroke="#38bdf8" stroke-width="1"/>
-        <rect x="115" y="232" width="30" height="18" fill="rgba(14,116,144,.4)" stroke="#38bdf8" stroke-width="1"/>
-        <ellipse cx="130" cy="250" rx="15" ry="5" fill="rgba(14,116,144,.5)" stroke="#38bdf8" stroke-width="1"/>
+        <!-- ④R External MCP Tools ────────────────────────────────────── -->
+        <rect x="364" y="358" width="318" height="132" rx="8"
+              fill="rgba(180,100,0,.08)" stroke="rgba(180,100,0,.45)" stroke-width="1.5"/>
+        <rect x="372" y="364" width="138" height="17" rx="4"
+              fill="rgba(180,100,0,.18)" stroke="rgba(180,100,0,.45)" stroke-width="1"/>
+        <text x="441" y="376" text-anchor="middle" font-size="9" font-weight="700" fill="#92650a">② GENIE = MCP CLIENT</text>
+        <text x="523" y="395" text-anchor="middle" font-size="12" font-weight="800" fill="#92650a">External MCP Tools</text>
+        <text x="376" y="413" font-size="9" fill="#334155">▸ Google Drive · Jira · Confluence · Slack</text>
+        <text x="376" y="427" font-size="9" fill="#334155">▸ Outbound MCP calls — Genie Agent initiates</text>
+        <text x="376" y="441" font-size="9" fill="#334155">▸ Per-connector OAuth; results returned to agent</text>
+        <text x="376" y="455" font-size="9" fill="#334155">▸ Tool results injected alongside ontology snippets</text>
+        <text x="376" y="469" font-size="8.5" fill="#94a3b8" font-style="italic">Agent mode only — optional; runs in parallel with ④L</text>
 
-        <text x="248" y="230" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Modeled Knowledge</text>
-        <text x="248" y="246" text-anchor="middle" font-size="10" fill="#93c5fd">Governed &amp; Authoritative</text>
-        <text x="248" y="260" text-anchor="middle" font-size="9" fill="#7dd3fc">Metric Views · Genie Pages</text>
-        <text x="248" y="273" text-anchor="middle" font-size="9" fill="#7dd3fc">Domains · Certifications</text>
+        <!-- merge lines ④L + ④R → ⑤ -->
+        <line x1="177" y1="490" x2="177" y2="525" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="177" y1="525" x2="348" y2="525" stroke="#64748b" stroke-width="1.5" marker-end="url(#gf-dn-s)"/>
+        <line x1="523" y1="490" x2="523" y2="525" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="523" y1="525" x2="352" y2="525" stroke="#64748b" stroke-width="1.5"/>
 
-        <!-- ══════════════════════════════════════════════════════
-             TIER 2R — Learned Knowledge (right)
-             Top: x=380–595, Bottom: x=380–670, y=203–283
-        ══════════════════════════════════════════════════════ -->
-        <polygon points="380,203 595,203 670,283 380,283"
-                 fill="#1e5a68" stroke="#0e7490" stroke-width="1.5"/>
+        <!-- ⑤ Context Merge ────────────────────────────────────────────── -->
+        <rect x="50" y="528" width="600" height="72" rx="8"
+              fill="rgba(14,116,144,.07)" stroke="#0e7490" stroke-width="1.5"/>
+        <text x="350" y="551" text-anchor="middle" font-size="13" font-weight="800" fill="#0e7490">⑤ Context Merge</text>
+        <text x="350" y="568" text-anchor="middle" font-size="10" fill="#334155">Ontology snippets + MCP tool results merged into LLM context window</text>
+        <text x="350" y="584" text-anchor="middle" font-size="9.5" fill="#64748b">Genie Page rules → hard constraints prepended · agent instructions applied</text>
 
-        <!-- magnifying glass icon -->
-        <circle cx="634" cy="232" r="12" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
-        <line x1="643" y1="241" x2="652" y2="250" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+        <!-- arrow ⑤→⑥ -->
+        <line x1="350" y1="600" x2="350" y2="637" stroke="#0e7490" stroke-width="2" marker-end="url(#gf-dn)"/>
 
-        <text x="502" y="230" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Learned Knowledge</text>
-        <text x="502" y="246" text-anchor="middle" font-size="10" fill="#93c5fd">From Existing Assets</text>
-        <text x="502" y="260" text-anchor="middle" font-size="9" fill="#7dd3fc">Query History · SQL Snippets</text>
-        <text x="502" y="273" text-anchor="middle" font-size="9" fill="#7dd3fc">Dashboards · dbt · Authority Scores</text>
+        <!-- ⑥ LLM + SQL Generation ────────────────────────────────────── -->
+        <rect x="50" y="640" width="600" height="72" rx="8"
+              fill="rgba(109,40,217,.07)" stroke="rgba(109,40,217,.35)" stroke-width="1.5"/>
+        <text x="350" y="663" text-anchor="middle" font-size="13" font-weight="800" fill="#6d28d9">⑥ LLM + SQL Generation</text>
+        <text x="350" y="680" text-anchor="middle" font-size="10" fill="#334155">SQL grounded in metric view YAML · never bare columns · always named measures</text>
+        <text x="350" y="696" text-anchor="middle" font-size="9.5" fill="#64748b">No hallucinated joins — metric view expressions constrain the generation space</text>
 
-        <!-- Divider between the two halves -->
-        <line x1="378" y1="203" x2="378" y2="283" stroke="#0e7490" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <!-- arrow ⑥→⑦ -->
+        <line x1="350" y1="712" x2="350" y2="749" stroke="#0e7490" stroke-width="2" marker-end="url(#gf-dn)"/>
+        <text x="362" y="733" font-size="9" fill="#0e7490">SQL execute</text>
 
-        <!-- ── Arrow gap 3: Unity Catalog → Modeled + Learned (22px gap y=283–305) ── -->
-        <!-- Left arrow (into Modeled) -->
-        <line x1="230" y1="303" x2="230" y2="288" stroke="#0e7490" stroke-width="1.8" marker-end="url(#db-up)"/>
-        <text x="218" y="300" text-anchor="end" font-size="8" fill="#0e7490" font-weight="700">governed</text>
-        <text x="218" y="311" text-anchor="end" font-size="8" fill="#0e7490">definitions</text>
-        <!-- Right arrow (into Learned) -->
-        <line x1="522" y1="303" x2="522" y2="288" stroke="#0e7490" stroke-width="1.8" marker-end="url(#db-up)"/>
-        <text x="534" y="300" font-size="8" fill="#0e7490" font-weight="700">usage</text>
-        <text x="534" y="311" font-size="8" fill="#0e7490">patterns</text>
+        <!-- ⑦ SQL Warehouse ───────────────────────────────────────────── -->
+        <rect x="50" y="752" width="600" height="92" rx="8"
+              fill="rgba(14,116,144,.12)" stroke="#0e7490" stroke-width="2"/>
+        <text x="350" y="775" text-anchor="middle" font-size="13" font-weight="800" fill="#0e7490">⑦ SQL Warehouse · Delta Lake</text>
+        <text x="350" y="793" text-anchor="middle" font-size="10" font-weight="700" fill="#b34000">Runs as END USER identity — not the agent author's identity</text>
+        <text x="350" y="809" text-anchor="middle" font-size="10" fill="#334155">UC row-level security + column masking enforced per calling user</text>
+        <text x="350" y="825" text-anchor="middle" font-size="9.5" fill="#64748b">Every SQL run → UC query history → feeds learned layer saturation flywheel</text>
 
-        <!-- ══════════════════════════════════════════════════════
-             TIER 3 — Unity Catalog
-             Top: x=86–670, Bottom: x=18–742, y=308–378
-        ══════════════════════════════════════════════════════ -->
-        <polygon points="86,308 670,308 742,378 18,378"
-                 fill="#0e7490" stroke="var(--accent-amber)" stroke-width="1.5"/>
+        <!-- arrow ⑦→⑧ -->
+        <line x1="350" y1="844" x2="350" y2="881" stroke="#059669" stroke-width="2" marker-end="url(#gf-dn-g)"/>
+        <text x="362" y="865" font-size="9" fill="#059669">SQL result + NL</text>
 
-        <!-- stacked layers icon -->
-        <rect x="44" y="328" width="36" height="7" rx="2" fill="rgba(255,255,255,.28)"/>
-        <rect x="44" y="339" width="36" height="7" rx="2" fill="rgba(255,255,255,.20)"/>
-        <rect x="44" y="350" width="36" height="7" rx="2" fill="rgba(255,255,255,.13)"/>
+        <!-- ⑧ Answer Returned ─────────────────────────────────────────── -->
+        <rect x="50" y="884" width="600" height="68" rx="8"
+              fill="rgba(5,150,105,.09)" stroke="rgba(5,150,105,.4)" stroke-width="1.5"/>
+        <text x="350" y="907" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">⑧ Answer Returned</text>
+        <text x="350" y="924" text-anchor="middle" font-size="10" fill="#334155">SQL result + NL explanation → Genie Agent → Genie One MCP Server → External Agent</text>
+        <text x="350" y="940" text-anchor="middle" font-size="9.5" fill="#64748b">Structured MCP response — data + explanation ready to render or compose</text>
 
-        <text x="400" y="334" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">Unity Catalog</text>
-        <text x="400" y="351" text-anchor="middle" font-size="10.5" fill="#bae6fd">Semantics · Governance · Access</text>
-        <text x="400" y="368" text-anchor="middle" font-size="9" fill="#93c5fd">The governed foundation — owned by Data Engineering &amp; Governance teams</text>
+        <!-- dashed return path: ⑧ right → ② right -->
+        <path d="M650,918 L678,918 L678,162 L652,162"
+              stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3" fill="none" marker-end="url(#gf-lt)"/>
+        <text font-size="9" fill="#94a3b8" transform="translate(686,540) rotate(90)">answer flows back through MCP chain</text>
 
-        <!-- ── Arrow gap 4: Data assets → Unity Catalog (38px gap y=378–416) ── -->
-        <!-- 5 upward arrows + "mined from" label row -->
-        <text x="380" y="395" text-anchor="middle" font-size="8.5" fill="var(--text-secondary)" font-style="italic">source assets mined from your data estate</text>
-        <line x1="128" y1="413" x2="128" y2="383" stroke="#0e7490" stroke-width="1.6" marker-end="url(#db-up)"/>
-        <line x1="254" y1="413" x2="254" y2="383" stroke="#0e7490" stroke-width="1.6" marker-end="url(#db-up)"/>
-        <line x1="380" y1="413" x2="380" y2="383" stroke="#0e7490" stroke-width="1.6" marker-end="url(#db-up)"/>
-        <line x1="506" y1="413" x2="506" y2="383" stroke="#0e7490" stroke-width="1.6" marker-end="url(#db-up)"/>
-        <line x1="632" y1="413" x2="632" y2="383" stroke="#0e7490" stroke-width="1.6" marker-end="url(#db-up)"/>
-
-        <!-- ══════════════════════════════════════════════════════
-             DATA SOURCE BOXES (5 boxes y=418–470)
-             118px wide, 8px gap, start=69
-             Centres: 128, 254, 380, 506, 632
-        ══════════════════════════════════════════════════════ -->
-
-        <!-- Box 1: Dashboards -->
-        <rect x="69" y="418" width="118" height="52" rx="5"
-              fill="rgba(14,116,144,.10)" stroke="#0e7490" stroke-width="1.2"/>
-        <rect x="93" y="437" width="6" height="16" fill="#0e7490" rx="1"/>
-        <rect x="102" y="430" width="6" height="23" fill="#0e7490" rx="1"/>
-        <rect x="111" y="435" width="6" height="18" fill="#0e7490" rx="1"/>
-        <text x="128" y="461" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">Dashboards</text>
-
-        <!-- Box 2: SQL Queries -->
-        <rect x="195" y="418" width="118" height="52" rx="5"
-              fill="rgba(14,116,144,.10)" stroke="#0e7490" stroke-width="1.2"/>
-        <text x="225" y="441" font-size="13" font-weight="800" fill="#0e7490">&lt;/&gt;</text>
-        <text x="254" y="461" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">SQL Queries</text>
-
-        <!-- Box 3: Notebooks -->
-        <rect x="321" y="418" width="118" height="52" rx="5"
-              fill="rgba(14,116,144,.10)" stroke="#0e7490" stroke-width="1.2"/>
-        <rect x="355" y="427" width="22" height="28" rx="2" fill="none" stroke="#0e7490" stroke-width="1.5"/>
-        <line x1="360" y1="434" x2="372" y2="434" stroke="#0e7490" stroke-width="1"/>
-        <line x1="360" y1="440" x2="372" y2="440" stroke="#0e7490" stroke-width="1"/>
-        <line x1="360" y1="446" x2="372" y2="446" stroke="#0e7490" stroke-width="1"/>
-        <text x="380" y="461" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">Notebooks</text>
-
-        <!-- Box 4: Genie Agents -->
-        <rect x="447" y="418" width="118" height="52" rx="5"
-              fill="rgba(14,116,144,.10)" stroke="#0e7490" stroke-width="1.2"/>
-        <text x="479" y="444" font-size="16" fill="#0e7490">⚡</text>
-        <text x="506" y="461" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">Genie Agents</text>
-
-        <!-- Box 5: Other Assets -->
-        <rect x="573" y="418" width="118" height="52" rx="5"
-              fill="rgba(14,116,144,.10)" stroke="#0e7490" stroke-width="1.2"/>
-        <rect x="607" y="427" width="18" height="22" rx="2" fill="none" stroke="#0e7490" stroke-width="1.5"/>
-        <line x1="610" y1="433" x2="622" y2="433" stroke="#0e7490" stroke-width="1"/>
-        <line x1="610" y1="439" x2="622" y2="439" stroke="#0e7490" stroke-width="1"/>
-        <text x="632" y="461" text-anchor="middle" font-size="10" font-weight="700" fill="#0e7490">Other Assets</text>
-
-        <!-- Footer -->
-        <line x1="20" y1="480" x2="740" y2="480" stroke="rgba(100,116,139,.2)" stroke-width="1"/>
-        <text x="380" y="496" text-anchor="middle" font-size="9.5" fill="var(--accent-amber)" font-weight="700">Modeled = governed by humans · Learned = auto-inferred from usage · Together = Genie Ontology</text>
-        <text x="380" y="512" text-anchor="middle" font-size="9" fill="#94a3b8">Source: Databricks Genie Ontology — Practical Guide (Vipul Choudhary · linkedin.com/pulse)</text>
+        <!-- footer -->
+        <line x1="20" y1="962" x2="680" y2="962" stroke="rgba(100,116,139,.2)" stroke-width="1"/>
+        <text x="350" y="972" text-anchor="middle" font-size="9" fill="#94a3b8">① MCP SERVER = external agents connect inbound · ② MCP CLIENT = Genie Agent calls outbound tools</text>
       </svg>
     </div>
 
@@ -1131,6 +1094,89 @@
     <div class="ce-warn"><strong>Authority score formula:</strong> Every snippet in the Learned pool carries a composite score: <strong>source quality weight</strong> (dbt &gt; Genie Agent &gt; dashboard &gt; notebook) × <strong>usage frequency weight</strong> (run count in last 90 days) × <strong>freshness score</strong> (exponential decay from last run date). Modeled knowledge (metric views, Genie Pages) bypasses this scoring — it is always authoritative by definition.</div>
 
     <div class="ce-verdict"><strong>Databricks context engineering summary:</strong> Unity Catalog is the context store. Metric Views define the semantic layer. Genie Pages encode governed defaults. Agent instructions constrain reasoning. Genie One MCP Server opens the entire governed context layer to external agents. The 9-rung ladder is a repeatable implementation recipe — apply it in any domain, not just insurance.</div>
+
+    <div class="ce-h2">Petabyte Scale — Classical Ontology vs Genie's Architecture</div>
+    <p class="ce-p">A common question: does the ontology approach break at petabyte scale? The answer depends entirely on which architecture you mean. Classical RDF/OWL/SPARQL systems have genuine petabyte-scale problems. Databricks Genie Ontology is built to avoid them entirely.</p>
+
+    <div class="ce-h3">Classical RDF / OWL / SPARQL — Real Limitations at Scale</div>
+
+    <div class="feat-table-wrap">
+      <table class="feat-table">
+        <thead>
+          <tr><th style="width:28%">Limitation</th><th style="width:72%">Why it limits petabyte-scale analytics</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat-name">Graph traversal cost</td>
+            <td>Following edges (<code>?a → ?b → ?c</code>) requires index lookups at each hop. At petabyte scale, hop cost multiplies. SQL columnar engines scan and filter — they don't traverse. Graph traversal and analytical aggregation are fundamentally different access patterns.</td>
+          </tr>
+          <tr>
+            <td class="feat-name">SPARQL planner immaturity</td>
+            <td>SPARQL query optimisers are decades behind SQL optimisers — no cost-based planning, no vectorised execution, no partition pruning at the Delta/Parquet level. The same join that Spark executes in seconds takes minutes in a triple store.</td>
+          </tr>
+          <tr>
+            <td class="feat-name">OWL inference at scale</td>
+            <td>Forward-chaining inference (materialising all entailments) over billions of triples is O(n²) or worse. Ontology reasoners are rarely run live against large datasets for this reason. Inference is a batch, offline operation at scale.</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Distribution model mismatch</td>
+            <td>Most RDF stores use B-tree indexes optimised for OLTP-style lookups — not the columnar, partition-aware, distributed model of Spark / Delta Lake. Scaling horizontally requires purpose-built systems (TigerGraph, Amazon Neptune) with significant engineering overhead.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ce-h3">Databricks Genie Ontology — Why This Does Not Apply</div>
+    <p class="ce-p">The architectural separation is the key: in Genie, the ontology is a metadata layer, not a data store or query engine. The classic scale problem assumes the ontology <em>holds and traverses</em> your data. Genie's ontology only <em>describes how to query</em> your data.</p>
+
+    <div class="feat-table-wrap">
+      <table class="feat-table">
+        <thead>
+          <tr><th style="width:30%">Component</th><th style="width:35%">What it stores</th><th style="width:35%">Scale characteristics</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat-name">Metric views / Genie Pages</td>
+            <td>YAML definitions — kilobytes per file, stored in Unity Catalog</td>
+            <td>Trivially small. No scale concern.</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Learned snippet index</td>
+            <td>Embeddings of SQL fragments extracted from UC query history</td>
+            <td>ANN search over millions of vectors — well-understood, Databricks Vector Search handles it.</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Delta Lake (actual data)</td>
+            <td>Business data — petabyte scale</td>
+            <td>SQL Warehouses + Photon engine. Petabyte analytics is Databricks' core competency.</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Genie query execution</td>
+            <td>SQL generated by LLM, executed against Delta</td>
+            <td>Scales exactly as well as any other SQL query. No graph traversal involved.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ce-h3">Real Scale Concerns in Genie's Architecture</div>
+    <p class="ce-p">Being honest about where real constraints do exist — none of them are "classic ontology graph traversal" problems:</p>
+    <div class="ce-grid">
+      <div class="ce-card">
+        <div class="ce-card-title">Learned layer index growth</div>
+        <div class="ce-card-body">If UC query history holds billions of logged queries, snippet extraction and embedding becomes a heavy batch job. This is a data engineering scale problem, not graph traversal. Solved with periodic batch extraction, not live reasoning.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">Vector search at scale</div>
+        <div class="ce-card-body">As the ontology knowledge pool grows to millions of snippets, ANN search cost grows. Well-understood — Databricks Vector Search handles this. It is a real engineering consideration at very large organisations.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">Context window budget</div>
+        <div class="ce-card-body">The bottleneck at query time is not petabyte-scale data — it is how many ranked snippets fit in the LLM's context window. Top-K bounds this. The scale of the underlying Delta tables is irrelevant to context window size.</div>
+      </div>
+    </div>
+
+    <div class="ce-warn"><strong>Bottom line:</strong> "Ontology doesn't scale" is a valid criticism of classical RDF/SPARQL systems used as a data query layer. It is not a valid criticism of Genie Ontology, which is a small metadata layer that delegates all data-scale work to Delta Lake and SQL Warehouses. If someone raises this objection to a Genie-based architecture, the correct response is that the two architectures are not analogous.</div>
 
     <div class="ref-list">
       <a class="ref-link" href="https://viralmdesai.github.io/genie-ontology-insurance/" target="_blank">Viral M Desai — Genie Insurance Walkthrough ↗</a>
