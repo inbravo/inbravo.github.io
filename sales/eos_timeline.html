@@ -5,6 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Legacy Stack EoS Timeline</title>
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+  <!-- page-specific CSS restored from original -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500&display=swap">
+  <style>
+:root{
+  --bg:#F8FAFC;--surface:#FFFFFF;--surface2:#F1F5F9;--border:#E2E8F0;
+  --text:#0F172A;--muted:#64748B;--dim:#94A3B8;
+  --accent:#6366F1;--accent-dim:#EEF2FF;
+  --hdr:#0F172A;--hdr-text:#F1F5F9;
+  --shadow:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.04);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F172A;--surface:#1E293B;--surface2:#0F172A;--border:#334155;
+  --text:#F1F5F9;--muted:#94A3B8;--dim:#64748B;--accent-dim:#1E1B4B;
+  --hdr:#0A0F1E;
+  --shadow:0 1px 3px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.2);
+}}
+:root[data-theme="dark"]{
+  --bg:#0F172A;--surface:#1E293B;--surface2:#0F172A;--border:#334155;
+  --text:#F1F5F9;--muted:#94A3B8;--dim:#64748B;--accent-dim:#1E1B4B;
+  --hdr:#0A0F1E;
+  --shadow:0 1px 3px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:13px;scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
+h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.2}
+
+.hdr{background:var(--hdr);color:var(--hdr-text);padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:sticky;top:0;z-index:100}
+.hdr-brand{display:flex;align-items:center;gap:.75rem}
+.hdr-badge{background:#6366F1;color:#fff;font-size:.65rem;font-weight:700;padding:.15rem .45rem;border-radius:.25rem;letter-spacing:.05em;font-family:'Plus Jakarta Sans',sans-serif}
+.hdr-title{font-size:.95rem;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;color:var(--hdr-text)}
+.hdr-meta{display:flex;align-items:center;gap:.75rem;font-size:.72rem;color:#94A3B8}
+.theme-btn{background:none;border:1px solid #334155;color:#94A3B8;border-radius:.375rem;padding:.25rem .6rem;cursor:pointer;font-size:.8rem;transition:border-color .15s,color .15s;font-family:inherit}
+.theme-btn:hover{border-color:#6366F1;color:var(--hdr-text)}
+
+.stats-strip{display:flex;gap:0;border-bottom:1px solid var(--border);background:var(--surface)}
+.stat-card{flex:1;padding:1rem 1.25rem;border-right:1px solid var(--border)}
+.stat-card:last-child{border-right:none}
+.stat-n{font-size:1.65rem;font-weight:800;font-family:'Plus Jakarta Sans',sans-serif;line-height:1;margin-bottom:.25rem}
+.stat-n.red{color:#EF4444}
+.stat-n.orange{color:#F97316}
+.stat-n.indigo{color:#6366F1}
+.stat-l{font-size:.72rem;color:var(--muted);line-height:1.4}
+
+.canvas-section{padding:1.25rem 1.25rem 0;overflow-x:auto}
+.canvas-wrap{position:relative;min-width:640px}
+.tl-sticky-hdr{position:sticky;top:44px;z-index:50;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#hdr-canvas{display:block;width:100%}
+#eos-canvas{display:block;width:100%;cursor:crosshair}
+
+.tooltip{position:absolute;pointer-events:none;display:none;background:var(--surface);border:1px solid var(--border);border-radius:.5rem;padding:.65rem .85rem;font-size:.72rem;box-shadow:var(--shadow);max-width:260px;z-index:10;line-height:1.5}
+.tooltip-name{font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;margin-bottom:.25rem;font-size:.78rem}
+.tooltip-date{font-size:.65rem;color:var(--muted);margin-bottom:.35rem}
+.tooltip-detail{color:var(--text);margin-bottom:.35rem}
+.tooltip-target{font-size:.65rem;color:var(--accent)}
+.tooltip-dora{display:inline-block;background:#EEF2FF;color:#4338CA;font-size:.6rem;font-weight:700;padding:.1rem .35rem;border-radius:.2rem;margin-top:.25rem;font-family:'Plus Jakarta Sans',sans-serif}
+:root[data-theme="dark"] .tooltip-dora{background:#1E1B4B;color:#A5B4FC}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tooltip-dora{background:#1E1B4B;color:#A5B4FC}}
+
+.legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;padding:.75rem 1.25rem;border-top:1px solid var(--border);font-size:.68rem;color:var(--muted)}
+.leg{display:flex;align-items:center;gap:.35rem}
+.leg-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.leg-dia{width:9px;height:9px;flex-shrink:0;transform:rotate(45deg)}
+.leg-dash{width:20px;height:2px;flex-shrink:0;border-top:2px dashed}
+
+.sources{padding:.75rem 1.25rem 1.5rem;font-size:.65rem;color:var(--dim);line-height:2;border-top:1px solid var(--border)}
+.sources a{color:var(--accent)}
+</style>
 
   <style>
     /* ── Sales page structural layout — colours from inbravo.css vars ── */
