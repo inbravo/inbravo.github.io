@@ -322,6 +322,53 @@
     }
     .ref-link:hover { background: rgba(8,145,178,.10); }
 
+    /* ── Standards code blocks ───────────────────────────────── */
+    .ont-code-wrap {
+      background: var(--bg-secondary, #0d1117);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 0 0 22px;
+    }
+    .ont-code-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .ont-code-wrap pre {
+      margin: 0;
+      padding: 12px 14px;
+      font-size: 0.69rem;
+      line-height: 1.72;
+      color: #c9d1d9;
+      font-family: 'Courier New', Courier, monospace;
+    }
+    .oc-cmt  { color: #6e7681; font-style: italic; }
+    .oc-pfx  { color: #79c0ff; font-weight: 700; }
+    .oc-cls  { color: #ffa657; }
+    .oc-prop { color: #d2a8ff; }
+    .oc-lit  { color: #a5d6ff; }
+    .oc-lbl  { color: #7ee787; }
+    .oc-rule { color: #ff7b72; }
+    .oc-kw   { color: #ff7b72; font-weight: 700; }
+
+    /* ── Standards intro callout ─────────────────────────────── */
+    .std-callout {
+      background: rgba(14,116,144,.07);
+      border: 1px solid rgba(14,116,144,.25);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.74rem;
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+    .std-callout strong { color: var(--accent-cyan, var(--accent-amber)); }
+
     /* ── Contested metric table ───────────────────────────────── */
     .metric-banner {
       font-size: 0.68rem;
@@ -348,6 +395,7 @@
   <div class="ont-tabs">
     <div class="ont-tab active" onclick="showTab('tech')">Technology</div>
     <div class="ont-tab" onclick="showTab('ins')">Insurance</div>
+    <div class="ont-tab" onclick="showTab('std')">Standards &amp; Examples</div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════════
@@ -1062,12 +1110,274 @@
 
   </div><!-- /tab-ins -->
 
-  <div data-include="footer.html"></div>
+  <!-- ══════════════════════════════════════════════════════════
+       TAB 3 — STANDARDS & EXAMPLES
+  ══════════════════════════════════════════════════════════ -->
+  <div class="ont-panel" id="tab-std">
+
+    <div class="std-callout">
+      <strong>Four standards, one file, same entity throughout.</strong><br>
+      RDF / OWL 2 / SKOS / SHACL are always used together — written in Turtle (.ttl) syntax. Every example below describes the same thing: an insurance <code>Claim</code> linked to a <code>Policy</code>. Reading them in order shows what each standard adds.
+    </div>
+
+    <!-- ── 1. Turtle / RDF ───────────────────────────────────── -->
+    <div class="ont-h2">1 · Turtle — The File Format Everything Is Written In</div>
+    <p class="ont-p">Turtle (.ttl) is a text format for writing RDF triples. A triple is <code>subject → predicate → object</code>. That's the entire data model. OWL, SKOS, and SHACL are all written as RDF triples in Turtle files.</p>
+    <p class="ont-p">Read each line as: <em>"[this thing] [has property] [this value]."</em></p>
+
+    <div class="ont-code-wrap">
+      <div class="ont-code-label">Turtle · RDF · insurance-facts.ttl</div>
+      <pre><span class="oc-cmt"># Declare namespaces — short aliases for long URIs</span>
+<span class="oc-pfx">@prefix ins:</span>  &lt;http://example.org/insurance#&gt; .
+<span class="oc-pfx">@prefix xsd:</span>  &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+<span class="oc-cmt"># One RDF resource: Claim C-1041</span>
+<span class="oc-cls">ins:claim-C1041</span>  <span class="oc-kw">a</span> <span class="oc-cls">ins:Claim</span> ;                       <span class="oc-cmt"># type declaration</span>
+    <span class="oc-prop">ins:claimId</span>     <span class="oc-lit">"C-1041"</span> ;
+    <span class="oc-prop">ins:dateOfLoss</span>  <span class="oc-lit">"2025-07-15"</span>^^xsd:date ;          <span class="oc-cmt"># typed literal</span>
+    <span class="oc-prop">ins:lossAmount</span>  <span class="oc-lit">48500.00</span> ;
+    <span class="oc-prop">ins:coveredBy</span>   <span class="oc-cls">ins:policy-P7821</span> .                <span class="oc-cmt"># relationship → another resource</span>
+
+<span class="oc-cmt"># ; means "same subject, next predicate"</span>
+<span class="oc-cmt"># .  ends a subject block</span>
+<span class="oc-cmt"># a  is shorthand for rdf:type ("is a")</span></pre>
+    </div>
+    <p class="ont-p" style="color:var(--text-secondary);font-size:0.72rem;">This is raw <strong>ABox data</strong> — instance facts about individuals. All four statements about <code>claim-C1041</code> are separate RDF triples sharing the same subject. This file alone has no rules or constraints — it only records facts.</p>
+
+    <!-- ── 2. OWL 2 ──────────────────────────────────────────── -->
+    <div class="ont-h2">2 · OWL 2 — Class Hierarchy and Inference Rules</div>
+    <p class="ont-p">OWL 2 defines the <em>types</em> of things and how they relate. It answers: "What is a Policy?", "Is a GeneralLiabilityPolicy a subtype of LongTailPolicy?", "Must a Policy have exactly one inception date?" A <strong>reasoner</strong> (like HermiT) can then infer new facts automatically without you writing them explicitly.</p>
+
+    <div class="ont-code-wrap">
+      <div class="ont-code-label">OWL 2 · Class Definitions · insurance-schema.ttl</div>
+      <pre><span class="oc-pfx">@prefix ins:</span>  &lt;http://example.org/insurance#&gt; .
+<span class="oc-pfx">@prefix owl:</span>  &lt;http://www.w3.org/2002/07/owl#&gt; .
+<span class="oc-pfx">@prefix rdfs:</span> &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+<span class="oc-cmt"># ── Class declarations (TBox — the schema layer) ──────────────────</span>
+<span class="oc-cls">ins:Policy</span>  <span class="oc-kw">a</span> <span class="oc-cls">owl:Class</span> .
+<span class="oc-cls">ins:Claim</span>   <span class="oc-kw">a</span> <span class="oc-cls">owl:Class</span> .
+<span class="oc-cls">ins:Reserve</span> <span class="oc-kw">a</span> <span class="oc-cls">owl:Class</span> .
+
+<span class="oc-cmt"># ── Subclass hierarchy ────────────────────────────────────────────</span>
+<span class="oc-cls">ins:LongTailPolicy</span>         <span class="oc-prop">rdfs:subClassOf</span> <span class="oc-cls">ins:Policy</span> .
+<span class="oc-cls">ins:GeneralLiabilityPolicy</span> <span class="oc-prop">rdfs:subClassOf</span> <span class="oc-cls">ins:LongTailPolicy</span> .
+
+<span class="oc-cmt"># A reasoner INFERS: GeneralLiabilityPolicy subClassOf Policy</span>
+<span class="oc-cmt"># You write A→B and B→C once; the reasoner derives A→C automatically.</span>
+
+<span class="oc-cmt"># ── Cardinality restriction: Policy must have exactly one InceptionDate ──</span>
+<span class="oc-cls">ins:Policy</span> <span class="oc-prop">rdfs:subClassOf</span> [
+    <span class="oc-kw">a</span> <span class="oc-cls">owl:Restriction</span> ;
+    <span class="oc-prop">owl:onProperty</span>  <span class="oc-cls">ins:inceptionDate</span> ;
+    <span class="oc-prop">owl:cardinality</span> <span class="oc-lit">1</span>
+] .
+
+<span class="oc-cmt"># ── Property declaration: coveredBy links a Claim to a Policy ────</span>
+<span class="oc-cls">ins:coveredBy</span> <span class="oc-kw">a</span> <span class="oc-cls">owl:ObjectProperty</span> ;
+    <span class="oc-prop">rdfs:domain</span> <span class="oc-cls">ins:Claim</span> ;        <span class="oc-cmt"># left side of the relationship</span>
+    <span class="oc-prop">rdfs:range</span>  <span class="oc-cls">ins:Policy</span> .       <span class="oc-cmt"># right side must be a Policy</span></pre>
+    </div>
+    <p class="ont-p" style="color:var(--text-secondary);font-size:0.72rem;">This is <strong>TBox</strong> — the schema (Type Box). No actual claims or policies live here, only the rules about what they look like. The ABox facts from Example 1 must conform to this schema. OWL uses <strong>open-world semantics</strong>: if something is not stated, it is unknown — not false. SHACL below closes that world for validation.</p>
+
+    <!-- ── 3. SKOS ───────────────────────────────────────────── -->
+    <div class="ont-h2">3 · SKOS — Vocabulary and Synonym Map</div>
+    <p class="ont-p">SKOS has no logic — it has language. It maps every synonym, abbreviation, and jargon term that people use to the one canonical concept. Without it, an actuary saying "AY LR", an underwriter saying "booked ultimate", and a finance analyst saying "development loss ratio" reach three different answers.</p>
+
+    <div class="ont-code-wrap">
+      <div class="ont-code-label">SKOS · Controlled Vocabulary · insurance-vocab.ttl</div>
+      <pre><span class="oc-pfx">@prefix ins:</span>  &lt;http://example.org/insurance#&gt; .
+<span class="oc-pfx">@prefix skos:</span> &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+
+<span class="oc-cmt"># ── Loss Ratio concept tree ───────────────────────────────────────</span>
+<span class="oc-cls">ins:LossRatio</span> <span class="oc-kw">a</span> <span class="oc-cls">skos:Concept</span> ;
+    <span class="oc-prop">skos:prefLabel</span>  <span class="oc-lbl">"Loss Ratio"</span> ;
+    <span class="oc-prop">skos:definition</span> <span class="oc-lbl">"Losses divided by earned premium. Multiple variants exist — always name the basis."</span> .
+
+<span class="oc-cls">ins:UltimateLossRatio</span> <span class="oc-kw">a</span> <span class="oc-cls">skos:Concept</span> ;
+    <span class="oc-prop">skos:prefLabel</span>  <span class="oc-lbl">"Ultimate Loss Ratio"</span> ;            <span class="oc-cmt"># canonical term</span>
+    <span class="oc-prop">skos:altLabel</span>   <span class="oc-lbl">"Development LR"</span> ;                 <span class="oc-cmt"># actuary says this</span>
+    <span class="oc-prop">skos:altLabel</span>   <span class="oc-lbl">"Booked Ultimate"</span> ;                <span class="oc-cmt"># finance says this</span>
+    <span class="oc-prop">skos:altLabel</span>   <span class="oc-lbl">"AY LR"</span> ;                           <span class="oc-cmt"># operations says this</span>
+    <span class="oc-prop">skos:definition</span> <span class="oc-lbl">"(Paid + IBNR) ÷ Earned Premium. Authoritative for long-tail lines (GL, WC)."</span> ;
+    <span class="oc-prop">skos:broader</span>    <span class="oc-cls">ins:LossRatio</span> .                     <span class="oc-cmt"># parent concept</span>
+
+<span class="oc-cls">ins:PaidLossRatio</span> <span class="oc-kw">a</span> <span class="oc-cls">skos:Concept</span> ;
+    <span class="oc-prop">skos:prefLabel</span>  <span class="oc-lbl">"Paid Loss Ratio"</span> ;
+    <span class="oc-prop">skos:altLabel</span>   <span class="oc-lbl">"Cash LR"</span> ;
+    <span class="oc-prop">skos:definition</span> <span class="oc-lbl">"Paid losses only ÷ earned premium. STRUCTURALLY TOO LOW for long-tail lines."</span> ;
+    <span class="oc-prop">skos:broader</span>    <span class="oc-cls">ins:LossRatio</span> .
+
+<span class="oc-cmt"># ── Claim vocabulary ─────────────────────────────────────────────</span>
+<span class="oc-cls">ins:IBNR</span> <span class="oc-kw">a</span> <span class="oc-cls">skos:Concept</span> ;
+    <span class="oc-prop">skos:prefLabel</span>  <span class="oc-lbl">"IBNR"</span> ;
+    <span class="oc-prop">skos:altLabel</span>   <span class="oc-lbl">"Incurred But Not Reported"</span> ;
+    <span class="oc-prop">skos:altLabel</span>   <span class="oc-lbl">"Pure IBNR"</span> ;
+    <span class="oc-prop">skos:definition</span> <span class="oc-lbl">"Actuarial estimate of losses that have occurred but are not yet fully in the system."</span> .</pre>
+    </div>
+    <p class="ont-p" style="color:var(--text-secondary);font-size:0.72rem;"><strong>skos:broader / skos:narrower</strong> builds the hierarchy ("Ultimate LR is a kind of Loss Ratio"). <strong>skos:altLabel</strong> is the synonym map. No inference engine needed — SKOS is just a lookup table for language. Genie Pages on Databricks, Snowflake Cortex synonyms, and Fabric IQ Ontology all implement this pattern.</p>
+
+    <!-- ── 4. SHACL ──────────────────────────────────────────── -->
+    <div class="ont-h2">4 · SHACL — Validation Rules and Agent Guardrails</div>
+    <p class="ont-p">OWL says what things <em>are</em>. SHACL says what a valid instance must <em>look like</em>. SHACL uses closed-world semantics: if a required field is missing, it is a <em>violation</em> — not an unknown. It is the bouncer between raw data and an AI agent.</p>
+
+    <div class="ont-code-wrap">
+      <div class="ont-code-label">SHACL · Validation Shapes · insurance-shapes.ttl</div>
+      <pre><span class="oc-pfx">@prefix sh:</span>  &lt;http://www.w3.org/ns/shacl#&gt; .
+<span class="oc-pfx">@prefix ins:</span> &lt;http://example.org/insurance#&gt; .
+<span class="oc-pfx">@prefix xsd:</span> &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+<span class="oc-cmt"># ── ClaimShape: every ins:Claim must pass all three rules ─────────</span>
+<span class="oc-cls">ins:ClaimShape</span> <span class="oc-kw">a</span> <span class="oc-cls">sh:NodeShape</span> ;
+    <span class="oc-prop">sh:targetClass</span> <span class="oc-cls">ins:Claim</span> ;
+
+    <span class="oc-cmt"># Rule 1 — dateOfLoss is required and must be a date</span>
+    <span class="oc-prop">sh:property</span> [
+        <span class="oc-prop">sh:path</span>     <span class="oc-cls">ins:dateOfLoss</span> ;
+        <span class="oc-prop">sh:minCount</span> <span class="oc-lit">1</span> ;
+        <span class="oc-prop">sh:datatype</span> xsd:date ;
+        <span class="oc-prop">sh:message</span>  <span class="oc-lbl">"Every Claim must have a date of loss."</span>
+    ] ;
+
+    <span class="oc-cmt"># Rule 2 — lossAmount cannot be negative</span>
+    <span class="oc-prop">sh:property</span> [
+        <span class="oc-prop">sh:path</span>         <span class="oc-cls">ins:lossAmount</span> ;
+        <span class="oc-prop">sh:minInclusive</span> <span class="oc-lit">0</span> ;
+        <span class="oc-prop">sh:message</span>      <span class="oc-lbl">"Loss amount cannot be negative."</span>
+    ] ;
+
+    <span class="oc-cmt"># Rule 3 — claim must link to a Policy (not just any resource)</span>
+    <span class="oc-prop">sh:property</span> [
+        <span class="oc-prop">sh:path</span>     <span class="oc-cls">ins:coveredBy</span> ;
+        <span class="oc-prop">sh:minCount</span> <span class="oc-lit">1</span> ;
+        <span class="oc-prop">sh:class</span>    <span class="oc-cls">ins:Policy</span> ;
+        <span class="oc-prop">sh:message</span>  <span class="oc-lbl">"Claim must reference a valid Policy."</span>
+    ] .
+
+<span class="oc-cmt"># ── PolicyShape: inception date before expiry ─────────────────────</span>
+<span class="oc-cls">ins:PolicyShape</span> <span class="oc-kw">a</span> <span class="oc-cls">sh:NodeShape</span> ;
+    <span class="oc-prop">sh:targetClass</span> <span class="oc-cls">ins:Policy</span> ;
+    <span class="oc-prop">sh:property</span> [
+        <span class="oc-prop">sh:path</span>     <span class="oc-cls">ins:inceptionDate</span> ;
+        <span class="oc-prop">sh:minCount</span> <span class="oc-lit">1</span> ;
+        <span class="oc-prop">sh:datatype</span> xsd:date ;
+        <span class="oc-prop">sh:message</span>  <span class="oc-lbl">"Policy must have an inception date."</span>
+    ] ;
+    <span class="oc-prop">sh:sparql</span> [                              <span class="oc-cmt"># SPARQL-based cross-field rule</span>
+        <span class="oc-prop">sh:message</span> <span class="oc-lbl">"Inception date must be before expiry date."</span> ;
+        <span class="oc-prop">sh:select</span>  <span class="oc-lbl">"""
+            SELECT $this WHERE {
+                $this ins:inceptionDate ?start ;
+                      ins:expiryDate   ?end .
+                FILTER (?start >= ?end)
+            }"""</span>
+    ] .</pre>
+    </div>
+    <p class="ont-p" style="color:var(--text-secondary);font-size:0.72rem;">A SHACL validation run returns a <strong>validation report</strong> listing every violation by node, path, value, and message. In the Underwriting Triage Agent (Insurance tab), the Minimum Required Data checklist <em>is</em> a SHACL shape. In the Catastrophe Exposure Agent, the geocode-status constraint is a SHACL rule. Any data that fails is quarantined before an agent reads it.</p>
+
+    <!-- ── 5. All four together ───────────────────────────────── -->
+    <div class="ont-h2">5 · All Four Standards in One File</div>
+    <p class="ont-p">In practice, a single <code>.ttl</code> file contains all four sections. The namespaces at the top declare which standards are in use. The sections are mixed freely — this is what an actual insurance ontology file looks like stripped to its skeleton.</p>
+
+    <div class="ont-code-wrap">
+      <div class="ont-code-label">Combined · insurance-ontology.ttl · all four standards</div>
+      <pre><span class="oc-cmt"># ─── 1. NAMESPACES — short aliases for the four W3C standards ─────</span>
+<span class="oc-pfx">@prefix ins:</span>  &lt;http://example.org/insurance#&gt; .
+<span class="oc-pfx">@prefix owl:</span>  &lt;http://www.w3.org/2002/07/owl#&gt; .
+<span class="oc-pfx">@prefix rdfs:</span> &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+<span class="oc-pfx">@prefix skos:</span> &lt;http://www.w3.org/2004/02/skos/core#&gt; .
+<span class="oc-pfx">@prefix sh:</span>   &lt;http://www.w3.org/ns/shacl#&gt; .
+<span class="oc-pfx">@prefix xsd:</span>  &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+<span class="oc-cmt"># ─── 2. OWL — class hierarchy (TBox: schema layer) ────────────────</span>
+<span class="oc-cls">ins:Policy</span>                 <span class="oc-kw">a</span> <span class="oc-cls">owl:Class</span> .
+<span class="oc-cls">ins:Claim</span>                  <span class="oc-kw">a</span> <span class="oc-cls">owl:Class</span> .
+<span class="oc-cls">ins:LongTailPolicy</span>         <span class="oc-prop">rdfs:subClassOf</span> <span class="oc-cls">ins:Policy</span> .
+<span class="oc-cls">ins:GeneralLiabilityPolicy</span> <span class="oc-prop">rdfs:subClassOf</span> <span class="oc-cls">ins:LongTailPolicy</span> .
+<span class="oc-cmt"># Reasoner infers: GeneralLiabilityPolicy subClassOf Policy ✓</span>
+
+<span class="oc-cmt"># ─── 3. SKOS — vocabulary (synonym map) ───────────────────────────</span>
+<span class="oc-cls">ins:UltimateLossRatio</span> <span class="oc-kw">a</span> <span class="oc-cls">skos:Concept</span> ;
+    <span class="oc-prop">skos:prefLabel</span> <span class="oc-lbl">"Ultimate Loss Ratio"</span> ;
+    <span class="oc-prop">skos:altLabel</span>  <span class="oc-lbl">"Development LR"</span> , <span class="oc-lbl">"Booked Ultimate"</span> , <span class="oc-lbl">"AY LR"</span> ;
+    <span class="oc-prop">skos:definition</span> <span class="oc-lbl">"(Paid + IBNR) ÷ Earned Premium. Use for long-tail lines."</span> ;
+    <span class="oc-prop">skos:broader</span>   <span class="oc-cls">ins:LossRatio</span> .
+
+<span class="oc-cmt"># ─── 4. SHACL — validation guardrails ────────────────────────────</span>
+<span class="oc-cls">ins:ClaimShape</span> <span class="oc-kw">a</span> <span class="oc-cls">sh:NodeShape</span> ;
+    <span class="oc-prop">sh:targetClass</span> <span class="oc-cls">ins:Claim</span> ;
+    <span class="oc-prop">sh:property</span> [ <span class="oc-prop">sh:path</span> <span class="oc-cls">ins:dateOfLoss</span> ; <span class="oc-prop">sh:minCount</span> <span class="oc-lit">1</span> ; <span class="oc-prop">sh:datatype</span> xsd:date ] ;
+    <span class="oc-prop">sh:property</span> [ <span class="oc-prop">sh:path</span> <span class="oc-cls">ins:lossAmount</span> ; <span class="oc-prop">sh:minInclusive</span> <span class="oc-lit">0</span> ] ;
+    <span class="oc-prop">sh:property</span> [ <span class="oc-prop">sh:path</span> <span class="oc-cls">ins:coveredBy</span>  ; <span class="oc-prop">sh:minCount</span> <span class="oc-lit">1</span> ; <span class="oc-prop">sh:class</span> <span class="oc-cls">ins:Policy</span> ] .
+
+<span class="oc-cmt"># ─── 5. RDF / Turtle — instance facts (ABox: data layer) ─────────</span>
+<span class="oc-cls">ins:policy-P7821</span> <span class="oc-kw">a</span> <span class="oc-cls">ins:GeneralLiabilityPolicy</span> ;
+    <span class="oc-prop">ins:inceptionDate</span> <span class="oc-lit">"2025-01-01"</span>^^xsd:date ;
+    <span class="oc-prop">ins:expiryDate</span>    <span class="oc-lit">"2026-01-01"</span>^^xsd:date .
+
+<span class="oc-cls">ins:claim-C1041</span> <span class="oc-kw">a</span> <span class="oc-cls">ins:Claim</span> ;
+    <span class="oc-prop">ins:dateOfLoss</span>  <span class="oc-lit">"2025-07-15"</span>^^xsd:date ;
+    <span class="oc-prop">ins:lossAmount</span>  <span class="oc-lit">48500.00</span> ;
+    <span class="oc-prop">ins:coveredBy</span>   <span class="oc-cls">ins:policy-P7821</span> .    <span class="oc-cmt"># ← SHACL rule 3 passes ✓</span>
+<span class="oc-cmt"># SHACL validates this instance against ClaimShape → no violations ✓</span></pre>
+    </div>
+
+    <!-- ── What each standard does in one line ───────────────── -->
+    <div class="ont-h2">Summary — What Each Standard Adds</div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.74rem;">
+        <thead>
+          <tr>
+            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);width:14%;">Standard</th>
+            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);width:16%;">File / Tool</th>
+            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);">What it adds</th>
+            <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);width:22%;">What happens without it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);font-weight:700;color:var(--accent-cyan,var(--accent-amber));">Turtle / RDF</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);"><code>.ttl</code> file</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-primary);">The serialization format. Subject → predicate → object triples. Everything else is written in this syntax.</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-secondary);">No standard format — JSON, CSV, XML each need custom parsers.</td>
+          </tr>
+          <tr style="background:rgba(0,0,0,.013);">
+            <td style="padding:7px 10px;border:1px solid var(--border-color);font-weight:700;color:var(--accent-cyan,var(--accent-amber));">OWL 2</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);"><code>.ttl</code> + reasoner</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-primary);">Class hierarchy, cardinality, inference. Write A→B, B→C once; reasoner derives A→C. Open-world semantics.</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-secondary);">No inference. Must repeat rules at every level of the hierarchy manually.</td>
+          </tr>
+          <tr>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);font-weight:700;color:var(--accent-cyan,var(--accent-amber));">SKOS</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);"><code>.ttl</code> vocabulary</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-primary);">Synonym map. "AY LR", "Development LR", "Booked Ultimate" all resolve to one concept. No logic — just language.</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-secondary);">Same question phrased differently by different teams returns different answers.</td>
+          </tr>
+          <tr style="background:rgba(0,0,0,.013);">
+            <td style="padding:7px 10px;border:1px solid var(--border-color);font-weight:700;color:var(--accent-cyan,var(--accent-amber));">SHACL</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);"><code>.ttl</code> + validator</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-primary);">Closed-world validation. Missing required field = violation, not unknown. Rejects bad data before an agent reads it.</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color);color:var(--text-secondary);">Garbage data reaches the agent. No guardrail between ETL errors and AI answers.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ont-h2">References</div>
+    <div class="ref-list">
+      <a class="ref-link" href="https://www.w3.org/TR/turtle/" target="_blank">W3C Turtle Spec ↗</a>
+      <a class="ref-link" href="https://www.w3.org/TR/owl2-primer/" target="_blank">OWL 2 Primer ↗</a>
+      <a class="ref-link" href="https://www.w3.org/TR/skos-primer/" target="_blank">SKOS Primer ↗</a>
+      <a class="ref-link" href="https://www.w3.org/TR/shacl/" target="_blank">SHACL Spec ↗</a>
+      <a class="ref-link" href="https://github.com/inbravo/ontology-foundry" target="_blank">ontology-foundry · Insurance OWL + SHACL ↗</a>
+    </div>
+
+  </div><!-- /tab-std -->
 
   <script>
     function showTab(id) {
       document.querySelectorAll('.ont-tab').forEach(function(t, i) {
-        var ids = ['tech','ins'];
+        var ids = ['tech','ins','std'];
         t.classList.toggle('active', ids[i] === id);
       });
       document.querySelectorAll('.ont-panel').forEach(function(p) {
