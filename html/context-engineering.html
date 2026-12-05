@@ -850,50 +850,133 @@
 
     <!-- ── 9-Rung accuracy ladder ──────────────────────────────── -->
     <div class="ce-h2">The 9-Rung Accuracy Ladder</div>
-    <p class="ce-p">The ladder is the implementation recipe. Each rung adds one type of governed context to Unity Catalog — no model changes, no new data. The jump at Rung 5 (Genie Pages) is the proof point: a single governed default rule moved accuracy from 10.6% to 52.1%.</p>
+    <p class="ce-p">A teaching device — not an official Databricks term — that separates each piece of the Genie Ontology and shows what it adds. Same data, same model, same question throughout. <strong>Only four rungs change the number.</strong> The rest build reach, reliability, and provability — and teams consistently underinvest in them.</p>
 
     <div class="feat-table-wrap">
       <table class="feat-table">
         <thead>
-          <tr><th>Rung</th><th>Context type added</th><th>Accuracy</th><th>UC object</th></tr>
+          <tr><th style="width:5%">Rung</th><th style="width:32%">Context added</th><th style="width:14%">Result</th><th style="width:49%">What this rung actually does</th></tr>
         </thead>
         <tbody>
-          <tr><td>0</td><td>None — raw table, no context</td><td style="color:#b91c1c;font-weight:700;">10.6%</td><td>Delta table</td></tr>
-          <tr><td>1</td><td>Column comments + PK/FK joins</td><td>10.8%</td><td>Column metadata</td></tr>
-          <tr><td>2</td><td>Metric views: paid / incurred / ultimate LR</td><td>28.5%</td><td>Metric View</td></tr>
-          <tr><td>3</td><td>Synonyms &amp; display names</td><td>28.5%</td><td>Display names</td></tr>
-          <tr><td>4</td><td>Domains &amp; subdomains</td><td>28.5%</td><td>UC Domain</td></tr>
-          <tr><td style="color:var(--accent-cyan,var(--accent-amber));font-weight:700;">5</td><td><strong>Genie Pages — governed default: long-tail lines &#8594; use ultimate_lr</strong></td><td style="color:var(--accent-green,#059669);font-weight:700;">52.1% &#9650;</td><td><strong>Genie Page</strong></td></tr>
-          <tr><td>6</td><td>Certify gold source + deprecate legacy table</td><td>52.1% repeatable</td><td>Certification tag</td></tr>
-          <tr><td>7</td><td>Agent instructions: NEVER use paid_lr for profitability</td><td>Follow-ups correct</td><td>Agent instruction</td></tr>
-          <tr><td>8</td><td>Benchmark suite — 30 trap questions as regression harness</td><td>52.1% provable</td><td>Genie Benchmark</td></tr>
+          <tr>
+            <td>0</td>
+            <td>None — raw tables only</td>
+            <td style="color:#b91c1c;font-weight:700;">10.6% ✗</td>
+            <td>Agent finds a legacy view <code>loss_ratio_v1</code>, uses paid loss ÷ written premium. Two arithmetic errors. Looks like good news.</td>
+          </tr>
+          <tr>
+            <td>1</td>
+            <td>Column comments + PK/FK joins</td>
+            <td>10.8%</td>
+            <td>Correct denominator now (earned premium, not written). Still picks paid loss — no rule to prefer anything else. Small move, still wrong.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Metric views — paid / incurred / ultimate LR</td>
+            <td>28.5%</td>
+            <td>Governs every loss ratio variant as a named measure. Agent picks case-incurred (the default for short-tail lines). Right formula, wrong variant for General Liability — IBNR is missing.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Synonyms &amp; display names</td>
+            <td>28.5%</td>
+            <td>Adds reach, not accuracy. "AY LR", "booked loss ratio", "reported loss ratio" all resolve to the same measure. Three people asking in three dialects now land on the same number.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Domains &amp; subdomains</td>
+            <td>28.5%</td>
+            <td>Narrows the search space. Agent chooses from the Actuarial domain's assets, not every table in the workspace. Reliability, not new accuracy. Grows more important as the estate grows.</td>
+          </tr>
+          <tr>
+            <td style="color:var(--accent-cyan,var(--accent-amber));font-weight:700;">5</td>
+            <td><strong>Genie Pages — governed default rule</strong></td>
+            <td style="color:var(--accent-green,#059669);font-weight:700;">52.1% &#9650;</td>
+            <td><strong>The only rung where the answer becomes correct.</strong> The Loss Ratio Page states: "long-tail Commercial lines (GL, WC) are reported on an ultimate basis." Agent applies the rule, picks <code>ultimate_lr</code>, cites the Page. Metric views made the right answer computable; the Page made it authoritative.</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Certify gold source + deprecate legacy view</td>
+            <td>52.1% repeatable</td>
+            <td>Without a trust signal, <code>loss_ratio_v1</code> (the Rung 0 view, returning 10.6%) looks as authoritative as the governed metric view. One <code>SET TAG deprecated</code> closes the gap. Makes Rung 5 reproducible instead of lucky.</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Agent instructions + verified answers</td>
+            <td>Follow-ups correct</td>
+            <td>The first follow-up is where most demos fall apart. Instructions cover ex-cat, net-of-reinsurance, calendar-year basis. "ALWAYS name the basis. NEVER use paid_lr for a profitability question. EARNED PREMIUM IS THE ONLY DENOMINATOR."</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Benchmark suite — 30 trap questions</td>
+            <td>52.1% provable</td>
+            <td>Turns "the demo looked good" into a measurement. Each benchmark question is paired with the correct SQL result. Re-run after every change to data, ontology, or model — see whether quality moved. Teams skip this first; architects ask about it first.</td>
+          </tr>
         </tbody>
       </table>
     </div>
 
-    <!-- ── Metric View YAML ────────────────────────────────────── -->
-    <div class="ce-h2">Metric View YAML — The Semantic Layer Definition</div>
-    <p class="ce-p">A metric view is a YAML file checked into version control and registered in Unity Catalog. It is the canonical definition of every named measure the agent can use. No bare column access — agents reference measures by name. The absence of a bare <code>loss_ratio</code> field is intentional: it forces measure variant selection rather than allowing the LLM to guess.</p>
+    <!-- ── Insurance GL example ────────────────────────────────── -->
+    <div class="ce-h2">Insurance Example — One Question, Six Defensible Answers</div>
+    <p class="ce-p">The ladder numbers come from a P&amp;C book of business. The question: <em>"What was our loss ratio for General Liability, accident year 2025?"</em> Six defensible answers — all from the same rows, all arithmetically correct. Only one is the house answer for a long-tail line.</p>
 
-    <div class="ce-code-wrap">
-      <div class="ce-code-label">Unity Catalog &middot; Metric View YAML &middot; v1.1</div>
-      <pre><span class="ce-key">version</span>: 1.1
-<span class="ce-key">source</span>: <span class="ce-str">catalog.schema.gld_fact_underwriting_result_monthly</span>
-
-<span class="ce-key">measures</span>:
-  - <span class="ce-key">name</span>: <span class="ce-str">paid_lr</span>
-    <span class="ce-key">expr</span>: <span class="ce-str">SUM(source.ay_paid_loss) / NULLIF(SUM(source.earned_premium), 0)</span>
-    <span class="ce-key">display_name</span>: <span class="ce-str">'Paid Loss Ratio'</span>
-  - <span class="ce-key">name</span>: <span class="ce-str">incurred_lr</span>
-    <span class="ce-key">expr</span>: <span class="ce-str">SUM(source.ay_case_incurred) / NULLIF(SUM(source.earned_premium), 0)</span>
-    <span class="ce-key">display_name</span>: <span class="ce-str">'Case-Incurred Loss Ratio'</span>
-  - <span class="ce-key">name</span>: <span class="ce-str">ultimate_lr</span>
-    <span class="ce-key">expr</span>: <span class="ce-str">SUM(source.ay_ultimate_loss) / NULLIF(SUM(source.earned_premium), 0)</span>
-    <span class="ce-key">display_name</span>: <span class="ce-str">'Ultimate Loss Ratio'</span>
-
-<span class="ce-comment"># No bare 'loss_ratio' — forces variant selection
-# Genie Page (Rung 5): long-tail lines &#8594; MEASURE(ultimate_lr)</span></pre>
+    <div class="feat-table-wrap">
+      <table class="feat-table">
+        <thead>
+          <tr><th style="width:40%">Underlying dollars — GL · AY 2025</th><th style="width:60%">Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="feat-name">Earned premium</td><td>$8,255,321</td></tr>
+          <tr><td class="feat-name">Written premium</td><td>$8,389,311 — wrong denominator, Rung 0 error</td></tr>
+          <tr><td class="feat-name">Paid loss</td><td>$892,495 — only 21% of ultimate; most claims still open</td></tr>
+          <tr><td class="feat-name">Case-incurred (paid + case reserves)</td><td>$2,354,721</td></tr>
+          <tr><td class="feat-name">IBNR — actuarial estimate</td><td>$1,950,376 — claims incurred but not yet fully in system</td></tr>
+          <tr><td class="feat-name">Ultimate loss (case-incurred + IBNR)</td><td>$4,305,097</td></tr>
+        </tbody>
+      </table>
     </div>
+
+    <div class="feat-table-wrap" style="margin-top:12px;">
+      <table class="feat-table">
+        <thead>
+          <tr><th style="width:10%">Answer</th><th style="width:38%">What it computes</th><th style="width:52%">Why it is or isn't right for GL</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:#b91c1c;font-weight:700;">10.6%</td>
+            <td>Paid loss ÷ written premium (legacy view)</td>
+            <td>Two errors: wrong loss basis + wrong denominator. Rung 0. Looks like the best line in the book — that is precisely the problem.</td>
+          </tr>
+          <tr>
+            <td>10.8%</td>
+            <td>Paid loss ÷ earned premium</td>
+            <td>Correct denominator (Rung 1). Paid measures claims progress, not profitability. Severely understated for any immature long-tail year.</td>
+          </tr>
+          <tr>
+            <td>28.5%</td>
+            <td>Case-incurred ÷ earned premium</td>
+            <td>Governed default for short-tail lines (Rung 2). Excludes IBNR — which is 23.6 of the 52.1 points for GL. Wrong variant for long-tail.</td>
+          </tr>
+          <tr>
+            <td>30.4%</td>
+            <td>Net case-incurred ÷ net earned premium</td>
+            <td>Reinsurance-adjusted case-incurred. Valid for ceded analysis, still missing IBNR. Not the profitability answer.</td>
+          </tr>
+          <tr>
+            <td>33.9%</td>
+            <td>Calendar year losses ÷ earned premium</td>
+            <td>Mixes accident years — losses booked in 2025 from any accident year. Distorts year-on-year comparison.</td>
+          </tr>
+          <tr>
+            <td style="color:var(--accent-green,#059669);font-weight:700;">52.1% &#10003;</td>
+            <td>Ultimate loss ÷ earned premium</td>
+            <td><strong>Correct for General Liability.</strong> At 12 months, only 21% of ultimate has been paid. Rung 5 (Genie Page) is the only rung that makes the agent choose this basis.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ce-warn"><strong>The ranking that flips:</strong> On a paid basis, GL looks like the best line in the book at 10.8% — well below private passenger auto at 32.9%. On an ultimate basis, GL is 52.1% and auto is 42.0%. The ranking inverts. Workers Compensation tells the same story. A portfolio growth decision based on paid loss ratios for long-tail lines would be directly harmful.</div>
 
     <!-- ── MCP & Agentic Context Injection ────────────────────── -->
     <div class="ce-h2">MCP &amp; Agentic Context Injection</div>
