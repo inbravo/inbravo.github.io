@@ -393,15 +393,15 @@
 
   <!-- Tab bar -->
   <div class="ont-tabs">
-    <div class="ont-tab active" onclick="showTab('tech')">Technology</div>
+    <div class="ont-tab active" onclick="showTab('std')">Standards &amp; Examples</div>
+    <div class="ont-tab" onclick="showTab('tech')">Technology</div>
     <div class="ont-tab" onclick="showTab('ins')">Insurance</div>
-    <div class="ont-tab" onclick="showTab('std')">Standards &amp; Examples</div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════════
        TAB 1 — TECHNOLOGY
   ══════════════════════════════════════════════════════════ -->
-  <div class="ont-panel active" id="tab-tech">
+  <div class="ont-panel" id="tab-tech">
 
     <div class="ont-h2">What is an Ontology?</div>
     <p class="ont-p">An ontology is a shared, machine-readable description of a domain: the things that exist, how they relate, and the rules that govern them. For AI agents, it closes the gap between an LLM that guesses ("paid loss seems like a loss ratio") and one that applies a verified rule ("long-tail lines use the ultimate basis, not the paid basis").</p>
@@ -1143,7 +1143,7 @@
   <!-- ══════════════════════════════════════════════════════════
        TAB 3 — STANDARDS & EXAMPLES
   ══════════════════════════════════════════════════════════ -->
-  <div class="ont-panel" id="tab-std">
+  <div class="ont-panel active" id="tab-std">
 
     <div class="std-callout">
       <strong>Four standards, one file, same entity throughout.</strong><br>
@@ -1412,7 +1412,7 @@
   <script>
     function showTab(id) {
       document.querySelectorAll('.ont-tab').forEach(function(t, i) {
-        var ids = ['tech','ins','std'];
+        var ids = ['std','tech','ins'];
         t.classList.toggle('active', ids[i] === id);
       });
       document.querySelectorAll('.ont-panel').forEach(function(p) {
