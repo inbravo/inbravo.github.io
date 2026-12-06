@@ -1,24 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg-primary:    #F5F2EC;
-  --bg-secondary:  #EEE9DF;
-  --bg-white:      #FDFAF5;
-  --accent-amber:  #B87D2A;
-  --amber-bg:      #FBF0DC;
-  --amber-border:  #EDD49A;
-  --text-primary:  #2A2118;
-  --text-secondary:#6B5D4A;
-  --text-muted:    #A8977F;
-  --border-color:  #DDD6C8;
-  --border-light:  #E8E2D6;
+  --bg-primary:    #F7F6F3;
+  --bg-secondary:  #ECEAE5;
+  --bg-white:      #FFFFFF;
+  --accent-amber:  #8B6B3D;
+  --amber-bg:      #F2EDE4;
+  --amber-border:  #D6C9B0;
+  --text-primary:  #1C1C1C;
+  --text-secondary:#555555;
+  --text-muted:    #9E9E9E;
+  --border-color:  #E0DDD8;
+  --border-light:  #E8E5E0;
   /* compatibility aliases */
-  --accent-cyan:   #B87D2A;
+  --accent-cyan:   #8B6B3D;
   --accent-green:  #6B8F5A;
   --accent-purple: #7A6A9A;
   --accent-blue:   #5A7A9A;
-  --bg-card:       #FDFAF5;
-  --bg-card-hover: #F5F0E8;
+  --bg-card:       #FFFFFF;
+  --bg-card-hover: #F5F3EF;
   --radius: 10px;
   --transition: all 0.2s ease;
 }

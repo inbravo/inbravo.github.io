@@ -41,9 +41,7 @@
 
   /* ── NAV ── */
   nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    position: relative;
     background: var(--nav-bg);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
@@ -997,20 +995,11 @@
   <a href="#whitespace">White Space</a>
   <a href="#quickstarts">Quick Starts</a>
   <a href="#sources">Sources</a>
-  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
-    <span id="themeIcon">🌙</span> Dark
-  </button>
+  
 </nav>
 
 <script>
-  function toggleTheme() {
-    var root = document.documentElement;
-    var isDark = root.getAttribute('data-theme') === 'dark';
-    var next = isDark ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    document.getElementById('themeIcon').textContent = next === 'dark' ? '☀' : '🌙';
-    document.getElementById('themeToggle').lastChild.textContent = ' ' + (next === 'dark' ? 'Light' : 'Dark');
-    try { localStorage.setItem('kpi-brief-theme', next); } catch(e) {}
+   catch(e) {}
   }
   // Sync icon to saved preference on load
   (function() {

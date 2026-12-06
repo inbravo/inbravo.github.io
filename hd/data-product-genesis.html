@@ -41,9 +41,8 @@ a{color:var(--acc);text-decoration:none}
 
 /* ── Nav ── */
 .topbar {
-  position:sticky; top:env(safe-area-inset-top,0px); z-index:100;
+  position:relative;
   background:var(--surf); border-bottom:1px solid var(--bdr);
-  box-shadow:var(--sh);
 }
 .topbar-inner {
   max-width:1080px; margin:0 auto;
@@ -65,23 +64,14 @@ a{color:var(--acc);text-decoration:none}
   transition:background .15s,color .15s;
 }
 .navlinks a:hover{background:var(--acc-dim);color:var(--acc)}
-.theme-toggle {
-  margin-left:auto; flex-shrink:0;
-  background:var(--surf2); border:1px solid var(--bdr);
-  border-radius:20px; padding:5px 13px;
-  font-size:12px; font-weight:600; color:var(--fg2);
-  cursor:pointer; font-family:'Outfit',sans-serif;
-  transition:background .15s,color .15s;
-}
-.theme-toggle:hover{background:var(--acc-dim);color:var(--acc)}
 
 /* ── Bands ── */
-.band { padding-block:52px; }
-.band-alt { background:var(--surf); border-top:1px solid var(--bdr2); border-bottom:1px solid var(--bdr2); }
+.band { padding-block:52px; scroll-margin-top:64px; }
+.band-alt { background:var(--surf); border-top:1px solid var(--bdr2); border-bottom:1px solid var(--bdr2); scroll-margin-top:64px; }
 .inner { max-width:1080px; margin:0 auto; }
 
 /* ── Hero ── */
-.hero { background:var(--surf); border-bottom:1px solid var(--bdr); padding-block:52px; }
+.hero { background:var(--surf); border-bottom:1px solid var(--bdr); padding-block:52px; scroll-margin-top:64px; }
 .eyebrow {
   font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:500;
   letter-spacing:.1em; text-transform:uppercase; color:var(--acc); margin-bottom:14px;
@@ -296,7 +286,6 @@ footer {
       <a href="#outputs">4 Outputs</a>
       <a href="#risks">Risks</a>
     </div>
-    <button class="theme-toggle" id="themeBtn" aria-label="Toggle colour theme">🌙 Dark</button>
   </div>
 </nav>
 
@@ -1374,29 +1363,6 @@ custom:
 
 <script>
 (function () {
-  // ── Theme toggle ──────────────────────────────────────────────────────
-  var btn = document.getElementById('themeBtn');
-  var root = document.documentElement;
-
-  function applyTheme(dark) {
-    if (dark) {
-      root.setAttribute('data-theme', 'dark');
-      btn.textContent = '☀ Light';
-    } else {
-      root.setAttribute('data-theme', 'light');
-      btn.textContent = '🌙 Dark';
-    }
-    try { localStorage.setItem('dpge-theme', dark ? 'dark' : 'light'); } catch(e){}
-  }
-
-  var saved = 'light';
-  try { saved = localStorage.getItem('dpge-theme') || 'light'; } catch(e){}
-  applyTheme(saved === 'dark');
-
-  btn.addEventListener('click', function () {
-    applyTheme(root.getAttribute('data-theme') !== 'dark');
-  });
-
   // ── Phase accordion ───────────────────────────────────────────────────
   window.togglePhase = function (id) {
     var el = document.getElementById(id);

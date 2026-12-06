@@ -24,15 +24,14 @@ a{color:var(--blue);text-decoration:none}
 code,pre{font-family:'JetBrains Mono',monospace}
 
 /* ─── HEADER ─────────────────────────────────────────────── */
-.site-header{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.site-header{position:relative;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .site-logo{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em;white-space:nowrap}
 .site-logo span{color:var(--text-muted);font-weight:400}
 .note-pills{display:flex;gap:6px;flex-wrap:wrap;flex:1}
 .note-pill{padding:5px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;white-space:nowrap;font-family:inherit}
 .note-pill:hover{border-color:var(--accent);color:var(--text)}
 .note-pill.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.theme-toggle{padding:5px 12px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:12px;cursor:pointer;font-family:inherit;transition:all .15s}
-.theme-toggle:hover{border-color:var(--accent);color:var(--text)}
+
 
 /* ─── LAYOUT ─────────────────────────────────────────────── */
 .note-view{display:none;max-width:960px;margin:0 auto;padding:32px 24px 80px}
@@ -156,7 +155,7 @@ pre.diagram{background:var(--surface2);border:1px solid var(--border);border-rad
     <button class="note-pill" onclick="switchNote(6)">N6 · AgentOS</button>
     <button class="note-pill" onclick="switchNote(7)">N7 · Patterns</button>
   </nav>
-  <button class="theme-toggle" onclick="toggleTheme()">☀ Light</button>
+  
 </header>
 
 <!-- ══════════════════════════════════════════════════════════
@@ -1335,13 +1334,7 @@ function jumpTo(id) {
 function toggleCard(id) {
   document.getElementById(id).classList.toggle('open');
 }
-function toggleTheme() {
-  const html = document.documentElement;
-  const btn = document.querySelector('.theme-toggle');
-  if(html.dataset.theme === 'dark') {
-    html.dataset.theme = 'light';
-    btn.textContent = '☾ Dark';
-  } else {
+ else {
     html.dataset.theme = 'dark';
     btn.textContent = '☀ Light';
   }

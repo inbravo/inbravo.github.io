@@ -51,8 +51,8 @@ strong { font-weight: 600; }
 
 /* ── Nav ─────────────────────────────────────────────── */
 .top-nav {
-  position: sticky;
-  top: env(safe-area-inset-top, 0px);
+  position: relative;
+  
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   padding: 11px max(20px, env(safe-area-inset-left, 0px));
@@ -415,7 +415,7 @@ strong { font-weight: 600; }
 
 <nav class="top-nav">
   <span class="nav-label">AI Engineering Stack · Oct 2026</span>
-  <button class="theme-btn" id="theme-toggle">🌙 Dark</button>
+  
 </nav>
 
 <!-- ── PAGE ─────────────────────────────────────────── -->

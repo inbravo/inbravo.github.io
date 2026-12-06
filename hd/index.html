@@ -28,8 +28,6 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.2}
 .hdr-badge{background:#0EA58A;color:#fff;font-size:.65rem;font-weight:700;padding:.15rem .45rem;border-radius:.25rem;letter-spacing:.05em;font-family:'Plus Jakarta Sans',sans-serif}
 .hdr-title{font-size:.95rem;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;color:var(--hdr-text)}
 .hdr-meta{display:flex;align-items:center;gap:.75rem;font-size:.72rem;color:#94A3B8}
-.theme-btn{background:none;border:1px solid #334155;color:#94A3B8;border-radius:.375rem;padding:.2rem .55rem;cursor:pointer;font-size:.8rem;transition:border-color .15s,color .15s;font-family:inherit}
-.theme-btn:hover{border-color:#0EA58A;color:var(--hdr-text)}
 
 /* ── HERO ── */
 .hero{padding:1.5rem 1.5rem .75rem;text-align:center;max-width:560px;margin:0 auto}
@@ -74,7 +72,6 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.2}
   </div>
   <div class="hdr-meta">
     <span>CE Practice · 2026</span>
-    <button class="theme-btn" id="themeBtn">🌙</button>
   </div>
 </header>
 
@@ -392,22 +389,6 @@ h1,h2,h3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.2}
 
 <footer class="page-footer">the SI · Customer Engagement Hub · Internal · Not for distribution · Nov 2026</footer>
 
-<script>
-const btn = document.getElementById('themeBtn');
-const root = document.documentElement;
-function applyTheme(t) {
-  root.dataset.theme = t;
-  btn.textContent = t === 'dark' ? '☀️' : '🌙';
-  try { localStorage.setItem('kpi-ce-theme', t); } catch(e){}
-}
-btn.addEventListener('click', () => {
-  applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
-});
-try {
-  const _saved = localStorage.getItem('kpi-ce-theme');
-  applyTheme(_saved || 'light');
-} catch(e) { applyTheme('light'); }
-</script>
 
 
   <div data-include="../html/footer.html"></div>

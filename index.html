@@ -8,414 +8,294 @@
   <meta name="author" content="Amit Dixit">
   <link rel="icon" type="image/png" href="images/inbravo.png">
   <link rel="stylesheet" type="text/css" href="css/inbravo.css">
-  <link rel="stylesheet" href="css/lightbox.css">
   <script src="js/jquery-1.11.3.min.js"></script>
-  <script src="js/lightbox.js"></script>
   <script src="js/csi.min.js"></script>
   <script src="js/inbravo.js"></script>
   <title>InBravo's Field Logbook</title>
   <style>
-    /* ── INDEX-SPECIFIC STYLES ── */
-    body { background: #F5F2EC; }
+    body { background: var(--bg-primary); margin: 0; }
 
     /* MASTHEAD */
     .mast {
-      padding: 16px 32px;
+      padding: 14px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid #DDD6C8;
-      background: #F5F2EC;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-primary);
     }
-    .mast-left { display: flex; align-items: baseline; gap: 0; }
-    .mast-name {
-      font-family: 'Syne', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      color: #2A2118;
-      letter-spacing: -.2px;
-    }
-    .mast-sep { color: #DDD6C8; margin: 0 12px; font-size: 13px; }
-    .mast-tagline { font-size: 11px; color: #A8977F; font-style: italic; }
-    .mast-right { display: flex; gap: 4px; align-items: center; }
-    .mast-right a {
-      font-size: 11px;
-      color: #A8977F;
-      text-decoration: none;
-      padding: 5px 10px;
-      border-radius: 5px;
-      font-weight: 500;
-    }
-    .mast-right a:hover { background: #EEE9DF; color: #2A2118; }
+    .mast-tagline { font-size: 13px; color: var(--text-muted); font-style: italic; }
     .mast-cta {
-      background: #B87D2A !important;
-      color: #fff !important;
-      border-radius: 5px;
-      font-weight: 600 !important;
+      font-size: 11px;
+      color: var(--accent-amber);
+      text-decoration: none;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      font-weight: 600;
     }
-    .mast-cta:hover { background: #9B6820 !important; color: #fff !important; }
+    .mast-cta:hover { opacity: .75; }
 
     /* HERO */
-    .hero-wrap {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid #DDD6C8;
-    }
-    .hero-left {
-      padding: 44px 36px;
-      border-right: 1px solid #DDD6C8;
-    }
-    .hero-eyebrow {
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: #A8977F;
-      margin-bottom: 10px;
-    }
-    .hero-realname {
-      font-family: 'Syne', sans-serif;
-      font-size: 13px;
+    .hero { padding: 48px 32px 52px; border-bottom: 1px solid var(--border-color); }
+    .hero-author {
+      font-size: 12px;
       font-weight: 700;
-      color: #B87D2A;
-      letter-spacing: .04em;
+      color: var(--accent-amber);
+      letter-spacing: .06em;
+      text-transform: uppercase;
       margin-bottom: 14px;
     }
     .hero-h {
-      font-family: 'DM Serif Display', serif;
-      font-size: 50px;
-      line-height: .95;
-      color: #2A2118;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 64px;
+      font-weight: 600;
+      line-height: 1.0;
+      color: var(--text-primary);
       letter-spacing: -.5px;
       margin: 0;
     }
-    .hero-h em { font-style: italic; color: #B87D2A; }
-    .hero-right {
-      padding: 44px 36px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 28px;
-    }
-    .hero-quote {
-      font-family: 'DM Serif Display', serif;
-      font-size: 17px;
-      line-height: 1.5;
-      color: #6B5D4A;
-      font-style: italic;
-      padding-left: 16px;
-      border-left: 2px solid #EDD49A;
-      margin: 0;
-    }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .hs-item {
-      padding: 14px;
-      background: #EEE9DF;
-      border-radius: 8px;
-      text-decoration: none;
-      display: block;
-    }
-    .hs-item.hs-amber {
-      background: #FBF0DC;
-      border: 1px solid #EDD49A;
-      cursor: pointer;
-      transition: background .15s;
-    }
-    .hs-item.hs-amber:hover { background: #F5E4B5; }
-    .hs-num {
-      font-family: 'Syne', sans-serif;
-      font-size: 28px;
-      font-weight: 800;
-      color: #2A2118;
-      line-height: 1;
-    }
-    .hs-item.hs-amber .hs-num { color: #B87D2A; }
-    .hs-label { font-size: 11px; color: #A8977F; margin-top: 3px; }
+    .hero-h em { font-style: italic; color: var(--accent-amber); }
 
-    /* SECTION WRAPPER */
-    .page-section { padding: 28px 36px; border-bottom: 1px solid #DDD6C8; }
+    /* SECTIONS */
+    .page-section { padding: 32px 32px; border-bottom: 1px solid var(--border-color); }
     .sec-label {
       font-size: 10px;
       font-weight: 600;
-      letter-spacing: .12em;
+      letter-spacing: .13em;
       text-transform: uppercase;
-      color: #A8977F;
+      color: var(--text-muted);
       margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-color);
     }
 
-    /* AI GRID */
-    .ai-grid {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 12px;
+    /* FULL-WIDTH CARD */
+    .hub-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 26px 30px;
     }
-    .ai-featured {
-      background: #FBF0DC;
-      border: 1.5px solid #EDD49A;
-      border-radius: 12px;
-      padding: 24px;
-      position: relative;
-      cursor: pointer;
-      text-decoration: none;
-      display: block;
-      transition: border-color .15s;
+    .hub-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 22px;
     }
-    .ai-featured:hover { border-color: #B87D2A; }
-    .af-sup {
+    .hub-sup {
       font-size: 10px;
-      color: #B87D2A;
       letter-spacing: .1em;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      color: var(--accent-amber);
       font-weight: 600;
+      margin-bottom: 4px;
     }
-    .af-title {
+    .hub-title {
       font-family: 'Syne', sans-serif;
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 700;
-      color: #2A2118;
-      letter-spacing: -.4px;
-      margin-bottom: 8px;
-    }
-    .af-desc {
-      font-size: 12px;
-      color: #6B5D4A;
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
-    .af-title a { color: #2A2118; text-decoration: none; }
-    .af-title a:hover { color: #B87D2A; }
-    .af-tags { display: flex; gap: 5px; flex-wrap: wrap; }
-    .af-tag {
-      font-size: 10px;
-      color: #B87D2A;
-      border: 1px solid #EDD49A;
-      padding: 3px 8px;
-      border-radius: 3px;
-      background: #FDFAF5;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .af-tag:hover { background: #EDD49A; }
-    .af-arrow {
-      position: absolute;
-      bottom: 20px;
-      right: 20px;
-      font-size: 18px;
-      color: #B87D2A;
-      text-decoration: none;
-    }
-    .ai-side { display: flex; flex-direction: column; gap: 10px; }
-    .ai-card {
-      background: #FDFAF5;
-      border-radius: 10px;
-      padding: 16px;
-      border: 1px solid #E8E2D6;
-      cursor: pointer;
-      flex: 1;
-      text-decoration: none;
-      display: block;
-      transition: border-color .15s;
-    }
-    .ai-card:hover { border-color: #B87D2A; }
-    .ac-sup {
-      font-size: 10px;
-      color: #A8977F;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .ac-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: #2A2118;
+      color: var(--text-primary);
+      letter-spacing: -.02em;
       margin-bottom: 5px;
     }
-    .ac-desc { font-size: 12px; color: #6B5D4A; line-height: 1.4; }
-    .ac-title a { color: #2A2118; text-decoration: none; }
-    .ac-title a:hover { color: #B87D2A; }
-    .ac-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 10px; }
-    .ac-tag {
-      font-size: 10px;
-      color: #B87D2A;
-      background: #FBF0DC;
-      padding: 2px 6px;
-      border-radius: 3px;
-      text-decoration: none;
-      cursor: pointer;
+    .hub-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      max-width: 520px;
     }
-    .ac-tag:hover { background: #EDD49A; }
-
-    /* TWO-COL CONTENT */
-    .two-col {
+    .hub-arrow {
+      font-size: 16px;
+      color: var(--accent-amber);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .hub-groups {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid #DDD6C8;
+      gap: 22px;
     }
-    .col-left { padding: 28px 36px; border-right: 1px solid #DDD6C8; }
-    .col-right { padding: 28px 36px; }
-
-    /* ROW ITEMS (tech list) */
-    .row-item {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid #E8E2D6;
-      cursor: pointer;
-      text-decoration: none;
-    }
-    .row-item:last-child { border-bottom: none; }
-    .row-item:hover .ri-title { color: #B87D2A; }
-    .ri-n { font-size: 10px; color: #DDD6C8; min-width: 18px; }
-    .ri-body { flex: 1; }
-    .ri-title { font-size: 13px; font-weight: 500; color: #2A2118; letter-spacing: -.2px; transition: color .15s; }
-    .ri-sub { font-size: 11px; color: #A8977F; margin-top: 1px; }
-    .ri-tags { display: flex; gap: 4px; flex-shrink: 0; flex-wrap: wrap; }
-    .ri-tag {
+    .hub-groups.g3 { grid-template-columns: repeat(3, 1fr); }
+    .hub-groups.g4 { grid-template-columns: repeat(4, 1fr); }
+    .g-label {
       font-size: 10px;
-      color: #A8977F;
-      background: #EEE9DF;
-      padding: 2px 6px;
-      border-radius: 3px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border-color);
     }
-    .ri-arrow { font-size: 11px; color: #DDD6C8; }
-
-    /* STRAT CARD */
-    .strat-card {
-      background: #FDFAF5;
-      border-radius: 10px;
-      padding: 16px;
-      border: 1px solid #E8E2D6;
-      cursor: pointer;
-      text-decoration: none;
-      display: block;
-      transition: border-color .15s;
+    .g-label .soon {
+      display: inline-block;
+      background: var(--bg-secondary);
+      color: var(--text-muted);
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 6px;
+      letter-spacing: .04em;
+      vertical-align: middle;
+      margin-left: 4px;
     }
-    .strat-card:hover { border-color: #B87D2A; }
-
-    /* FIELD NOTES PALETTE */
-    .fn-featured {
-      background: #F0EBE0;
-      border: 1.5px solid #DDD6C8;
-      border-radius: 12px;
-      padding: 24px;
-      position: relative;
-    }
-    .fn-featured-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      color: #2A2118;
-      margin-bottom: 6px;
-    }
-    .fn-featured-desc {
+    .g-link {
       font-size: 12px;
-      color: #6B5D4A;
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
-    .fn-links { display: flex; flex-direction: column; gap: 0; }
-    .fn-link {
+      color: var(--text-primary);
+      text-decoration: none;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid #E8E2D6;
-      text-decoration: none;
-      color: #2A2118;
-      font-size: 12px;
-      font-weight: 500;
+      align-items: flex-start;
+      gap: 7px;
+      margin-bottom: 8px;
+      line-height: 1.4;
       transition: color .15s;
     }
-    .fn-link:last-child { border-bottom: none; }
-    .fn-link:hover { color: #B87D2A; }
-    .fn-link-label { display: flex; align-items: center; gap: 8px; }
-    .fn-link-cat {
-      font-size: 9px;
-      color: #B87D2A;
-      background: #FBF0DC;
-      padding: 2px 6px;
-      border-radius: 3px;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      font-weight: 600;
+    .g-link::before {
+      content: '';
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--border-color);
+      flex-shrink: 0;
+      margin-top: 5px;
     }
-    .fn-link-arr { font-size: 12px; color: #B87D2A; }
+    .g-link:hover { color: var(--accent-amber); }
+    .g-link.dim { color: var(--border-color); font-style: italic; }
+    .g-link.dim::before { background: var(--border-light); }
+    .hub-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+      font-style: italic;
+    }
+    .ybadge {
+      display: inline-block;
+      background: var(--amber-bg);
+      color: var(--accent-amber);
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 8px;
+      letter-spacing: .05em;
+      vertical-align: middle;
+      margin-left: 5px;
+    }
+
+    /* TWO-CARD GRID */
+    .two-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .sub-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+    .sub-sup {
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .sub-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .sub-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    /* OTHERS — row list */
+    .others-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ot-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      text-decoration: none;
+      transition: border-color .15s;
+    }
+    .ot-row:hover { border-color: var(--accent-amber); }
+    .ot-n { font-size: 10px; color: var(--border-color); font-weight: 600; min-width: 18px; }
+    .ot-b { flex: 1; }
+    .ot-t { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+    .ot-s { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+    .ot-tag {
+      font-size: 10px;
+      padding: 2px 6px;
+      background: var(--amber-bg);
+      border-radius: 8px;
+      color: var(--accent-amber);
+      white-space: nowrap;
+    }
 
     /* BEYOND STRIP */
     .beyond {
-      padding: 18px 36px;
+      padding: 16px 32px;
       display: flex;
       gap: 6px;
       align-items: center;
       flex-wrap: wrap;
-      border-bottom: 1px solid #DDD6C8;
+      border-bottom: 1px solid var(--border-color);
     }
     .beyond-label {
       font-size: 10px;
       font-weight: 600;
       letter-spacing: .1em;
       text-transform: uppercase;
-      color: #A8977F;
+      color: var(--text-muted);
       margin-right: 8px;
       flex-shrink: 0;
     }
     .b-chip {
       font-size: 12px;
-      color: #6B5D4A;
-      background: #EEE9DF;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
       padding: 5px 12px;
       border-radius: 20px;
-      cursor: pointer;
       border: 1px solid transparent;
       text-decoration: none;
       transition: border-color .15s, color .15s;
     }
-    .b-chip:hover { border-color: #EDD49A; color: #2A2118; }
+    .b-chip:hover { border-color: var(--border-color); color: var(--text-primary); }
 
     /* FOOTER */
     .foot {
-      padding: 16px 36px;
+      padding: 16px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #F5F2EC;
     }
-    .foot-left { font-size: 11px; color: #A8977F; }
+    .foot-left { font-size: 11px; color: var(--text-muted); }
     .foot-right { display: flex; gap: 4px; }
     .foot-right a {
       font-size: 11px;
-      color: #A8977F;
+      color: var(--text-muted);
       text-decoration: none;
       padding: 4px 8px;
       border-radius: 4px;
     }
-    .foot-right a:hover { color: #2A2118; background: #EEE9DF; }
+    .foot-right a:hover { color: var(--text-primary); background: var(--bg-secondary); }
 
-    /* RESPONSIVE */
     @media (max-width: 768px) {
-      .hero-wrap { grid-template-columns: 1fr; }
-      .hero-left { border-right: none; border-bottom: 1px solid #DDD6C8; padding: 32px 24px; }
-      .hero-right { padding: 28px 24px; }
-      .hero-h { font-size: 36px; }
-      .ai-grid { grid-template-columns: 1fr; }
-      .two-col { grid-template-columns: 1fr; }
-      .col-left { border-right: none; border-bottom: 1px solid #DDD6C8; padding: 24px; }
-      .col-right { padding: 24px; }
-      .page-section { padding: 24px; }
-      .mast { padding: 14px 20px; }
-      .mast-tagline { display: none; }
-      .beyond { padding: 16px 24px; }
-      .foot { flex-direction: column; gap: 8px; text-align: center; padding: 16px 24px; }
+      .mast { padding: 12px 20px; }
+      .hero { padding: 36px 20px 40px; }
+      .hero-h { font-size: 38px; }
+      .page-section { padding: 24px 20px; }
+      .hub-groups.g3, .hub-groups.g4 { grid-template-columns: 1fr; }
+      .two-cards { grid-template-columns: 1fr; }
+      .others-grid { grid-template-columns: 1fr; }
+      .beyond { padding: 14px 20px; }
+      .foot { flex-direction: column; gap: 8px; padding: 16px 20px; text-align: center; }
     }
   </style>
 </head>
@@ -423,179 +303,165 @@
 
   <!-- MASTHEAD -->
   <header class="mast">
-    <div class="mast-left">
-      <span class="mast-name">InBravo</span>
-      <span class="mast-sep">/</span>
-      <span class="mast-tagline">Two decades in — still surprised by what's possible</span>
-    </div>
-    <div class="mast-right">
-      <a href="#work">work</a>
-      <a href="#beyond">beyond</a>
-      <a href="https://www.linkedin.com/in/inbravo" target="_blank" class="mast-cta">LinkedIn ↗</a>
-    </div>
+    <span class="mast-tagline">Two decades in — still surprised by what's possible</span>
+    <a href="https://www.linkedin.com/in/inbravo" target="_blank" class="mast-cta">LinkedIn ↗</a>
   </header>
 
   <!-- HERO -->
-  <div class="hero-wrap" id="work">
-    <div class="hero-left">
-      <div class="hero-realname">Amit Dixit</div>
-      <h1 class="hero-h">InBravo's<br><em>Field</em><br>Logbook</h1>
-    </div>
-    <div class="hero-right">
-      <p class="hero-quote">"Built on the philosophy of continuous learning — technical depth made visible and navigable."</p>
-      <div class="hero-stats">
-        <div class="hs-item"><div class="hs-num">21+</div><div class="hs-label">Years experience</div></div>
-        <div class="hs-item"><div class="hs-num">50+</div><div class="hs-label">Topics covered</div></div>
-        <div class="hs-item"><div class="hs-num">1k+</div><div class="hs-label">Notes &amp; snippets</div></div>
-        <a href="/docs/resume/amit-dixit.pdf" target="_blank" class="hs-item hs-amber"><div class="hs-num">↗</div><div class="hs-label">View resume</div></a>
-      </div>
-    </div>
+  <div class="hero">
+    <div class="hero-author">Amit Dixit</div>
+    <h1 class="hero-h">InBravo's<br><em>Field</em><br>Logbook</h1>
   </div>
 
   <!-- AI ENGINEERING -->
   <div class="page-section">
     <div class="sec-label">AI Engineering</div>
-    <div class="ai-grid">
-      <div class="ai-featured">
-        <div class="af-sup">Primary hub</div>
-        <div class="af-title"><a href="html/ai-engineering.html">AI Engineering</a></div>
-        <div class="af-desc">Context Engineering, Harness Engineering, Agent Testing — the three disciplines of production AI systems at scale.</div>
-        <div class="af-tags">
-          <a href="html/context-engineering.html" class="af-tag">context-eng</a>
-          <a href="html/harness-engineering.html" class="af-tag">harness-eng</a>
-          <a href="html/agent-testing.html" class="af-tag">agent-testing</a>
-          <a href="html/ontology.html" class="af-tag">ontology</a>
-          <a href="html/mcp.html" class="af-tag">mcp</a>
+    <div class="hub-card">
+      <div class="hub-card-top">
+        <div>
+          <div class="hub-sup">Primary Hub</div>
+          <div class="hub-title">The Three Disciplines</div>
+          <div class="hub-desc">Context Engineering · Harness Engineering · Agent Testing — the craft of production AI systems at scale.</div>
         </div>
-        <a href="html/ai-engineering.html" class="af-arrow">→</a>
+        <a class="hub-arrow" href="html/ai-engineering.html">→</a>
       </div>
-      <div class="ai-side">
-        <div class="ai-card">
-          <div class="ac-sup">Assets hub</div>
-          <div class="ac-title"><a href="hd/index.html">CE &amp; AI Assets</a></div>
-          <div class="ac-desc">Playbooks, strategy briefs, demos, platform intelligence.</div>
-          <div class="ac-tags">
-            <a href="hd/ce-assessment-playbook.html" class="ac-tag">ce-playbook</a>
-            <a href="hd/agent-sdk.html" class="ac-tag">agent-sdk</a>
-            <a href="hd/ossie-roadmap.html" class="ac-tag">ossie-roadmap</a>
-          </div>
+      <div class="hub-groups g3">
+        <div>
+          <div class="g-label">Core Disciplines</div>
+          <a class="g-link" href="html/context-engineering.html">Context Engineering</a>
+          <a class="g-link" href="html/harness-engineering.html">Harness Engineering</a>
+          <a class="g-link" href="html/agent-testing.html">Agent Testing</a>
         </div>
-        <div class="ai-card">
-          <div class="ac-sup">Reference</div>
-          <div class="ac-title"><a href="html/agent-patterns.html">Agent Patterns</a></div>
-          <div class="ac-desc">35 agent design patterns with Mermaid diagrams.</div>
-          <div class="ac-tags">
-            <a href="html/agent-patterns.html" class="ac-tag">patterns</a>
-            <a href="html/design.html" class="ac-tag">design</a>
-          </div>
+        <div>
+          <div class="g-label">Patterns & Design</div>
+          <a class="g-link" href="html/agent-patterns.html">Agent Patterns</a>
+          <a class="g-link" href="html/harness-engineering.html#tab-patterns">Design Patterns</a>
+          <a class="g-link" href="html/algo.html">Algorithms</a>
+        </div>
+        <div>
+          <div class="g-label">Reference & Infra</div>
+          <a class="g-link" href="html/ontology.html">Ontology</a>
+          <a class="g-link" href="html/mcp.html">MCP</a>
+          <a class="g-link" href="html/llm.html">LLM</a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- FIELD NOTES & STRATEGY -->
+  <!-- FIELD NOTES -->
   <div class="page-section">
-    <div class="sec-label">Field Notes &amp; Strategy</div>
-    <div class="ai-grid">
-      <div class="fn-featured">
-        <div class="af-sup">Strategy &amp; Research</div>
-        <div class="fn-featured-title">CE Three-Play Motion</div>
-        <div class="fn-featured-desc">Three plays. One motion. The commercial framework for Context Engineering adoption at scale — from first conversation to enterprise rollout.</div>
-        <div class="af-tags">
-          <a href="hd/ce-three-plays.html" class="af-tag">ce-three-plays</a>
-          <a href="hd/ce-ie-strategy-brief.html" class="af-tag">ce/ie-strategy</a>
-          <a href="hd/accountable-ai-by-design.html" class="af-tag">accountable-ai</a>
-          <a href="hd/ai-stack.html" class="af-tag">ai-stack</a>
+    <div class="sec-label">Field Notes</div>
+    <div class="hub-card">
+      <div class="hub-card-top">
+        <div>
+          <div class="hub-sup">Practitioner Journal · field/2026 <span class="ybadge">2026</span></div>
+          <div class="hub-title">Field Notes</div>
+          <div class="hub-desc">Engineering, as it happens in the field.</div>
         </div>
-        <a href="hd/ce-three-plays.html" class="af-arrow">→</a>
+        <a class="hub-arrow" href="hd/index.html">→</a>
       </div>
-      <div class="ai-side">
-        <div class="ai-card">
-          <div class="ac-sup">Platform &amp; Data</div>
-          <div class="ac-title"><a href="hd/databricks-intelligence-hub.html">Databricks Intelligence Hub</a></div>
-          <div class="ac-desc">AI direction, roadmap and semantic strategy for Databricks.</div>
-          <div class="ac-tags">
-            <a href="hd/databricks-intelligence-hub.html" class="ac-tag">databricks</a>
-            <a href="hd/fabric-2027.html" class="ac-tag">fabric-2027</a>
-            <a href="hd/data-product-genesis.html" class="ac-tag">data-genesis</a>
-          </div>
+      <div class="hub-groups g4">
+        <div>
+          <div class="g-label">Context Engineering</div>
+          <a class="g-link" href="hd/ce-three-plays.html">Three-Play Motion</a>
+          <a class="g-link" href="hd/ce-ie-strategy-brief.html">IE Strategy Brief</a>
+          <a class="g-link" href="hd/ce-2027-growth-plan.html">2027 Growth Plan</a>
+          <a class="g-link" href="hd/ce-assessment-playbook.html">Assessment Playbook</a>
+          <a class="g-link" href="hd/ce-engagement-story.html">Engagement Story</a>
+          <a class="g-link" href="hd/ce-field-brief.html">Field Brief</a>
+          <a class="g-link" href="hd/ce-dialogue-demo.html">Dialogue Demo</a>
         </div>
-        <div class="ai-card">
-          <div class="ac-sup">Research</div>
-          <div class="ac-title"><a href="hd/reactive-to-proactive.html">Reactive to Proactive</a></div>
-          <div class="ac-desc">Case studies, semantic portability research, and KAM product notes.</div>
-          <div class="ac-tags">
-            <a href="hd/reactive-to-proactive.html" class="ac-tag">r2p-patterns</a>
-            <a href="hd/semantic-portability.html" class="ac-tag">sem-portability</a>
-            <a href="hd/kam-description.html" class="ac-tag">kam</a>
-          </div>
+        <div>
+          <div class="g-label">Harness Engineering <span class="soon">coming</span></div>
+          <a class="g-link dim" href="#">Notes in progress</a>
         </div>
+        <div>
+          <div class="g-label">Agent Testing <span class="soon">coming</span></div>
+          <a class="g-link dim" href="#">Notes in progress</a>
+        </div>
+        <div>
+          <div class="g-label">Assets</div>
+          <a class="g-link" href="hd/index.html">CE &amp; AI Assets ↗</a>
+          <a class="g-link" href="hd/agent-sdk.html">Agent SDK</a>
+          <a class="g-link" href="hd/ossie-roadmap.html">OSSIE Roadmap</a>
+        </div>
+      </div>
+      <div class="hub-note">Field Notes follow the same disciplines as AI Engineering — what I know, applied in practice.</div>
+    </div>
+  </div>
+
+  <!-- APPLIED INTELLIGENCE -->
+  <div class="page-section">
+    <div class="sec-label">Applied Intelligence</div>
+    <div class="two-cards">
+      <div class="sub-card">
+        <div class="sub-sup">Platform</div>
+        <div class="sub-title">Platform Intelligence</div>
+        <div class="sub-desc">Databricks, Fabric and data platform direction.</div>
+        <a class="g-link" href="hd/databricks-intelligence-hub.html">Databricks Intelligence Hub</a>
+        <a class="g-link" href="hd/fabric-2027.html">Fabric 2027</a>
+        <a class="g-link" href="hd/data-product-genesis.html">Data Product Genesis</a>
+        <a class="g-link" href="hd/bi-disruption.html">BI Disruption</a>
+      </div>
+      <div class="sub-card">
+        <div class="sub-sup">Thought Leadership</div>
+        <div class="sub-title">Research &amp; Positioning</div>
+        <div class="sub-desc">AI accountability, stack thinking and methodology.</div>
+        <a class="g-link" href="hd/accountable-ai-by-design.html">Accountable AI by Design</a>
+        <a class="g-link" href="hd/ai-stack.html">AI Stack</a>
+        <a class="g-link" href="hd/reactive-to-proactive.html">Reactive to Proactive</a>
+        <a class="g-link" href="hd/kam-description.html">KAM Description</a>
       </div>
     </div>
   </div>
 
-  <!-- TECHNICAL + STRATEGY -->
-  <div class="two-col">
-    <div class="col-left">
-      <div class="sec-label">Technical Expertise</div>
-      <a href="html/design.html" class="row-item">
-        <span class="ri-n">01</span>
-        <div class="ri-body"><div class="ri-title">Software Architecture</div><div class="ri-sub">Design patterns · SOLID · Distributed systems</div></div>
-        <div class="ri-tags"><span class="ri-tag">patterns</span><span class="ri-tag">strategy</span></div>
-        <span class="ri-arrow">→</span>
+  <!-- OTHERS -->
+  <div class="page-section">
+    <div class="sec-label">Others</div>
+    <div class="others-grid">
+      <a class="ot-row" href="html/design.html">
+        <span class="ot-n">01</span>
+        <div class="ot-b"><div class="ot-t">Software Architecture</div><div class="ot-s">Design patterns · SOLID · Distributed systems</div></div>
+        <span class="ot-tag">patterns</span>
       </a>
-      <a href="html/databricks.html" class="row-item">
-        <span class="ri-n">02</span>
-        <div class="ri-body"><div class="ri-title">Data Engineering</div><div class="ri-sub">Lakehouse · Spark · Databricks · ETL</div></div>
-        <div class="ri-tags"><span class="ri-tag">databricks</span><span class="ri-tag">spark</span></div>
-        <span class="ri-arrow">→</span>
+      <a class="ot-row" href="html/databricks.html">
+        <span class="ot-n">02</span>
+        <div class="ot-b"><div class="ot-t">Data Engineering</div><div class="ot-s">Lakehouse · Spark · Databricks · ETL</div></div>
+        <span class="ot-tag">databricks</span>
       </a>
-      <a href="html/aws.html" class="row-item">
-        <span class="ri-n">03</span>
-        <div class="ri-body"><div class="ri-title">Cloud &amp; Infrastructure</div><div class="ri-sub">AWS · DevOps · Cloud-native · Security</div></div>
-        <div class="ri-tags"><span class="ri-tag">aws</span><span class="ri-tag">devops</span></div>
-        <span class="ri-arrow">→</span>
+      <a class="ot-row" href="html/aws.html">
+        <span class="ot-n">03</span>
+        <div class="ot-b"><div class="ot-t">Cloud &amp; Infrastructure</div><div class="ot-s">AWS · DevOps · Cloud-native · Security</div></div>
+        <span class="ot-tag">aws</span>
       </a>
-      <a href="html/jvm.html" class="row-item">
-        <span class="ri-n">04</span>
-        <div class="ri-body"><div class="ri-title">JVM Ecosystem</div><div class="ri-sub">Java · Scala · GC · Concurrency</div></div>
-        <div class="ri-tags"><span class="ri-tag">jvm</span><span class="ri-tag">java</span></div>
-        <span class="ri-arrow">→</span>
+      <a class="ot-row" href="html/jvm.html">
+        <span class="ot-n">04</span>
+        <div class="ot-b"><div class="ot-t">JVM Ecosystem</div><div class="ot-s">Java · Scala · GC · Concurrency</div></div>
+        <span class="ot-tag">jvm</span>
       </a>
-      <a href="html/llm.html" class="row-item">
-        <span class="ri-n">05</span>
-        <div class="ri-body"><div class="ri-title">AI &amp; Machine Learning</div><div class="ri-sub">LLMs · Semantic layers · Foundations</div></div>
-        <div class="ri-tags"><span class="ri-tag">llm</span><span class="ri-tag">semantic</span></div>
-        <span class="ri-arrow">→</span>
+      <a class="ot-row" href="html/llm.html">
+        <span class="ot-n">05</span>
+        <div class="ot-b"><div class="ot-t">ML Foundations</div><div class="ot-s">Embeddings · Semantic · Foundations</div></div>
+        <span class="ot-tag">ml</span>
       </a>
-      <a href="html/algo.html" class="row-item">
-        <span class="ri-n">06</span>
-        <div class="ri-body"><div class="ri-title">Computer Science</div><div class="ri-sub">Algorithms · DSA · System fundamentals</div></div>
-        <div class="ri-tags"><span class="ri-tag">dsa</span><span class="ri-tag">web</span></div>
-        <span class="ri-arrow">→</span>
-      </a>
-    </div>
-    <div class="col-right">
-      <div class="sec-label">Strategy &amp; Sales</div>
-      <a href="sales/sales.html" class="strat-card">
-        <div class="ac-sup">Intelligence</div>
-        <div class="ac-title">Sales Intelligence</div>
-        <div class="ac-desc">EMEA market intelligence, sector growth analysis, pipeline tools and regulatory pressure maps.</div>
-        <div class="ac-tags"><span class="ac-tag">sales hub</span></div>
+      <a class="ot-row" href="html/algo.html">
+        <span class="ot-n">06</span>
+        <div class="ot-b"><div class="ot-t">Computer Science</div><div class="ot-s">Algorithms · DSA · System fundamentals</div></div>
+        <span class="ot-tag">dsa</span>
       </a>
     </div>
   </div>
 
   <!-- BEYOND CODE -->
-  <div class="beyond" id="beyond">
+  <div class="beyond">
     <span class="beyond-label">Beyond code</span>
-    <a href="html/mcycles.html" class="b-chip">🏍️ Motorcycles</a>
-    <a href="html/photography.html" class="b-chip">📷 Photography</a>
-    <a href="html/horology.html" class="b-chip">⌚ Horology</a>
-    <a href="html/travel.html" class="b-chip">🌍 Exploration</a>
-    <a href="html/agrofarm.html" class="b-chip">🌿 Agro Farming</a>
-    <a href="html/movies.html" class="b-chip">🎬 Entertainment</a>
-    <a href="html/psych.html" class="b-chip">🧠 Learning &amp; Wellness</a>
+    <a href="html/mcycles.html" class="b-chip">Motorcycles</a>
+    <a href="html/photography.html" class="b-chip">Photography</a>
+    <a href="html/horology.html" class="b-chip">Horology</a>
+    <a href="html/travel.html" class="b-chip">Exploration</a>
+    <a href="html/agrofarm.html" class="b-chip">Agro Farming</a>
+    <a href="html/movies.html" class="b-chip">Entertainment</a>
+    <a href="html/psych.html" class="b-chip">Learning &amp; Wellness</a>
   </div>
 
   <!-- FOOTER -->
