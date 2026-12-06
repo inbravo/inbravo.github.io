@@ -447,6 +447,7 @@
       <button class="fi-tab active" data-group="ae" onclick="showTab('ae','ae-context',this)">Context Engineering</button>
       <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-harness',this)">Harness Engineering</button>
       <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-eval',this)">Evaluation Engineering</button>
+      <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-papers',this)">Research Papers</button>
       <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-infra',this)">Infra &amp; Reference</button>
     </div>
 
@@ -534,6 +535,28 @@
       </div>
     </div>
 
+    <!-- Research Papers panel -->
+    <div class="fi-panel" id="ae-papers" data-group="ae">
+      <div class="thread-row">
+        <span class="thread-label concept">Concept</span>
+        <div class="thread-links">
+          <a class="g-link" href="html/papers.html">Research Papers</a>
+          <div class="g-sub">Annotated reading list — agent assurance, ontology, context engineering, BFSI AI</div>
+        </div>
+      </div>
+      <div class="thread-row">
+        <span class="thread-label field">Field</span>
+        <div class="thread-links">
+          <a class="g-link" href="html/papers.html#agent-assurance">Agent Assurance</a>
+          <div class="g-sub">Pre-deployment trust certification, ReAct, Toolformer</div>
+          <a class="g-link" href="html/papers.html#ontology-kg">Ontology &amp; KG</a>
+          <div class="g-sub">OWL 2, SHACL, FIBO — formal standards</div>
+          <a class="g-link" href="html/papers.html#bfsi-ai">BFSI AI</a>
+          <div class="g-sub">BCBS 239, IFRS 17 — regulatory anchors</div>
+        </div>
+      </div>
+    </div>
+
     <!-- Infra & Reference panel -->
     <div class="fi-panel" id="ae-infra" data-group="ae">
       <div class="thread-row">
@@ -547,8 +570,6 @@
           <div class="g-sub">Model internals, capabilities, context, and selection</div>
           <a class="g-link" href="html/algo.html">Algorithms</a>
           <div class="g-sub">CS fundamentals — search, graph, sorting, complexity</div>
-          <a class="g-link" href="html/papers.html">Research Papers</a>
-          <div class="g-sub">Annotated reading list — agent assurance, ontology, BFSI AI</div>
         </div>
       </div>
     </div>
