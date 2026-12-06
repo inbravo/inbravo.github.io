@@ -769,178 +769,6 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
   ══════════════════════════════════════════════════════════ -->
   <div class="ont-panel" id="tab-ins">
 
-    <div class="ont-h2">Core Entity Hierarchy (ACORD-aligned)</div>
-    <table class="ent-table">
-      <thead>
-        <tr>
-          <th>Entity</th>
-          <th>Key Attributes</th>
-          <th>Relationships</th>
-          <th>Standard</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Party</strong></td>
-          <td>PartyID, Role, TaxID, VirtualParty flag (AI/IoT)</td>
-          <td>Insured, Claimant, Broker, Reinsurer</td>
-          <td><span class="ont-tag tag-cyan">ACORD v2.9</span></td>
-        </tr>
-        <tr>
-          <td><strong>Policy</strong></td>
-          <td>PolicyNumber, InceptionDate, ExpiryDate, WrittenPremium</td>
-          <td>→ Party (Insured) · → Coverage · → RiskObject</td>
-          <td><span class="ont-tag tag-cyan">ACORD</span></td>
-        </tr>
-        <tr>
-          <td><strong>Coverage</strong></td>
-          <td>CoverageType, Limit, Deductible, Peril, Exclusions</td>
-          <td>→ Policy · → Claim</td>
-          <td><span class="ont-tag tag-cyan">ACORD</span></td>
-        </tr>
-        <tr>
-          <td><strong>Claim</strong></td>
-          <td>ClaimID, DateOfLoss, ReportedDate, LossAmount, Status</td>
-          <td>→ Policy · → Coverage · → Party (Claimant) · → Reserve</td>
-          <td><span class="ont-tag tag-cyan">ACORD</span></td>
-        </tr>
-        <tr>
-          <td><strong>Reserve</strong></td>
-          <td>ReserveType (Case/IBNR/LAE), Amount, ValuationDate</td>
-          <td>→ Claim · → AccidentYear</td>
-          <td><span class="ont-tag tag-grey">Internal</span></td>
-        </tr>
-        <tr>
-          <td><strong>Contract Group</strong></td>
-          <td>GroupID, OnboardingYear, MeasurementModel (BBA/PAA/VFA)</td>
-          <td>→ Policy · → CSM · → CoverageUnit</td>
-          <td><span class="ont-tag tag-amber">IFRS 17</span></td>
-        </tr>
-        <tr>
-          <td><strong>Treaty</strong></td>
-          <td>TreatyType (QS/XL/Fac), CessionPct, Retention, Limit</td>
-          <td>→ Reinsurer (Party) · → Cession · → Recovery</td>
-          <td><span class="ont-tag tag-cyan">ACORD RI</span></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="ont-h2">Contested Metrics — the Disambiguation Problem</div>
-    <div class="metric-banner">
-      ⚠ &nbsp;An AI agent answering "What is our loss ratio?" can return 6 different numbers — all arithmetically correct, all semantically different. The ontology must encode <strong>which variant applies when</strong>, or the answer is always wrong.
-    </div>
-    <table class="ent-table">
-      <thead>
-        <tr><th>Metric</th><th>Formula</th><th>When to Use</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Reported LR</strong></td>
-          <td><span class="mono">Reported Losses / Earned Premium</span></td>
-          <td>Short-tail lines (Motor, Property)</td>
-        </tr>
-        <tr>
-          <td><strong>Ultimate LR</strong></td>
-          <td><span class="mono">(Paid + IBNR + IBNER) / Earned Premium</span></td>
-          <td>Long-tail lines (Liability, Workers' Comp)</td>
-        </tr>
-        <tr>
-          <td><strong>Attritional LR</strong></td>
-          <td><span class="mono">Losses excl. Cat &amp; Large / Earned Premium</span></td>
-          <td>Underlying performance ex-volatile events</td>
-        </tr>
-        <tr>
-          <td><strong>Cat LR</strong></td>
-          <td><span class="mono">Cat Losses (net RI) / Earned Premium</span></td>
-          <td>Natural catastrophe monitoring</td>
-        </tr>
-        <tr>
-          <td><strong>Net LR</strong></td>
-          <td><span class="mono">Net Losses (after RI recovery) / Net Earned Premium</span></td>
-          <td>Reinsurance performance; Solvency II SCR</td>
-        </tr>
-        <tr>
-          <td><strong>IFRS 17 LR</strong></td>
-          <td><span class="mono">Insurance Service Expense / Insurance Revenue</span></td>
-          <td>IFRS 17 P&amp;L reporting only — not comparable to GAAP LR</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="ont-h2">Regulatory Forcing Functions</div>
-    <div class="plat-grid">
-      <div class="plat-card">
-        <div class="plat-name">IFRS 17 · Contractual Service Margin</div>
-        <div class="plat-status status-ga">Live Jan 2023 · Global (excl. US)</div>
-        <div class="plat-line">Three measurement models: <strong>BBA/GMM</strong> (default) · <strong>PAA</strong> (short-duration) · <strong>VFA</strong> (participating)</div>
-        <div class="plat-line">CSM is the unearned profit liability — released into revenue as Coverage Units are served</div>
-        <div class="plat-line">Requires assumption versioning: each reporting period the model must record <em>current</em> vs <em>locked-in</em> assumptions</div>
-        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Ontology need:</span> ContractGroup, CSM, CoverageUnit, MeasurementModel entity</div>
-      </div>
-      <div class="plat-card">
-        <div class="plat-name">Lloyd's CDR · Core Data Record</div>
-        <div class="plat-status status-ga">Mandatory · Full risk lifecycle end-2026</div>
-        <div class="plat-line">Blueprint Two digital data standard for the London market; ACORD-aligned</div>
-        <div class="plat-line">Covers bind → endorsement → premium → claims → settlement in a single CDR</div>
-        <div class="plat-line">MRC (Market Reform Contract) data fields map 1-to-1 to ACORD entities</div>
-        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Ontology need:</span> CDR as subclass of Policy, with UMR (Unique Market Reference) as identifier</div>
-      </div>
-      <div class="plat-card">
-        <div class="plat-name">Solvency II · XBRL Taxonomy</div>
-        <div class="plat-status status-prev">EIOPA 2.10.0 · Q1 2027</div>
-        <div class="plat-line">QRT (Quantitative Reporting Templates) map to OWL classes; each data point is a XBRL fact</div>
-        <div class="plat-line">UK diverged post-Brexit: Bank of England Insurance Taxonomy (BEIT) is the UK standard</div>
-        <div class="plat-line">SCR (Solvency Capital Requirement) entity relates to Net LR, Technical Provisions, Own Funds</div>
-        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Ontology need:</span> SCR, MCR, TechnicalProvisions, OwnFunds entities with XBRL data point labels</div>
-      </div>
-      <div class="plat-card">
-        <div class="plat-name">ACORD · Information Model v2.9</div>
-        <div class="plat-status status-ga">Sep 2026 · Jul 2026 Virtual Party update</div>
-        <div class="plat-line">De facto insurance data standard — covers P&amp;C, Life, Reinsurance, Surety</div>
-        <div class="plat-line">Jul 2026: <strong>Virtual Party</strong> entity added for AI agents and IoT devices as first-class parties</div>
-        <div class="plat-line">Member-gated access; Lloyd's CDR, Solvency II, and most insurtech APIs align to ACORD</div>
-        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Reference:</span> <a class="ref-link" href="https://www.acord.org" target="_blank" style="font-size:0.70rem;">acord.org</a></div>
-      </div>
-    </div>
-
-    <div class="ont-h2">Actuarial Reserve Structures</div>
-    <table class="ent-table">
-      <thead>
-        <tr><th>Structure</th><th>Method</th><th>Entities Required</th><th>Use When</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>Loss Development Triangle</strong></td>
-          <td>Historical paid/reported by AY × development age</td>
-          <td>AccidentYear, DevelopmentAge, CumulativePaid</td>
-          <td>Foundation for all reserve methods</td>
-        </tr>
-        <tr>
-          <td><strong>Chain Ladder</strong></td>
-          <td>Link ratios × latest diagonal</td>
-          <td>Triangle + LinkRatio</td>
-          <td>Mature accident years with credible history</td>
-        </tr>
-        <tr>
-          <td><strong>Bornhuetter-Ferguson (BF)</strong></td>
-          <td>A priori expected × (1 − % reported) + reported losses</td>
-          <td>Triangle + ExpectedLossRatio</td>
-          <td>Immature AYs or sparse data</td>
-        </tr>
-        <tr>
-          <td><strong>Tail Factor</strong></td>
-          <td>Link ratio beyond last observed development age</td>
-          <td>TailFactor (external benchmark or curve-fit)</td>
-          <td>Long-tail lines (WC, GL, Med Mal)</td>
-        </tr>
-        <tr>
-          <td><strong>IBNR</strong></td>
-          <td>Ultimate − Reported (CL or BF)</td>
-          <td>Reserve (type=IBNR)</td>
-          <td>All lines; regulatory and IFRS 17 balance sheet</td>
-        </tr>
-      </tbody>
-    </table>
 
     <div class="ont-h2">Agentic Accelerator · Minimum Viable Ontology per Use Case</div>
 
@@ -1238,6 +1066,179 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
       <div class="rule-row">Each MVO is a separate ontology file — not a module of a big one. Compose at runtime if needed.</div>
       <div class="rule-row">Platform adapter (Databricks YAML / Snowflake YAML / Fabric) is a <em>projection</em> of the MVO, not a new ontology.</div>
     </div>
+
+    <div class="ont-h2">Core Entity Hierarchy (ACORD-aligned)</div>
+    <table class="ent-table">
+      <thead>
+        <tr>
+          <th>Entity</th>
+          <th>Key Attributes</th>
+          <th>Relationships</th>
+          <th>Standard</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Party</strong></td>
+          <td>PartyID, Role, TaxID, VirtualParty flag (AI/IoT)</td>
+          <td>Insured, Claimant, Broker, Reinsurer</td>
+          <td><span class="ont-tag tag-cyan">ACORD v2.9</span></td>
+        </tr>
+        <tr>
+          <td><strong>Policy</strong></td>
+          <td>PolicyNumber, InceptionDate, ExpiryDate, WrittenPremium</td>
+          <td>→ Party (Insured) · → Coverage · → RiskObject</td>
+          <td><span class="ont-tag tag-cyan">ACORD</span></td>
+        </tr>
+        <tr>
+          <td><strong>Coverage</strong></td>
+          <td>CoverageType, Limit, Deductible, Peril, Exclusions</td>
+          <td>→ Policy · → Claim</td>
+          <td><span class="ont-tag tag-cyan">ACORD</span></td>
+        </tr>
+        <tr>
+          <td><strong>Claim</strong></td>
+          <td>ClaimID, DateOfLoss, ReportedDate, LossAmount, Status</td>
+          <td>→ Policy · → Coverage · → Party (Claimant) · → Reserve</td>
+          <td><span class="ont-tag tag-cyan">ACORD</span></td>
+        </tr>
+        <tr>
+          <td><strong>Reserve</strong></td>
+          <td>ReserveType (Case/IBNR/LAE), Amount, ValuationDate</td>
+          <td>→ Claim · → AccidentYear</td>
+          <td><span class="ont-tag tag-grey">Internal</span></td>
+        </tr>
+        <tr>
+          <td><strong>Contract Group</strong></td>
+          <td>GroupID, OnboardingYear, MeasurementModel (BBA/PAA/VFA)</td>
+          <td>→ Policy · → CSM · → CoverageUnit</td>
+          <td><span class="ont-tag tag-amber">IFRS 17</span></td>
+        </tr>
+        <tr>
+          <td><strong>Treaty</strong></td>
+          <td>TreatyType (QS/XL/Fac), CessionPct, Retention, Limit</td>
+          <td>→ Reinsurer (Party) · → Cession · → Recovery</td>
+          <td><span class="ont-tag tag-cyan">ACORD RI</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="ont-h2">Contested Metrics — the Disambiguation Problem</div>
+    <div class="metric-banner">
+      ⚠ &nbsp;An AI agent answering "What is our loss ratio?" can return 6 different numbers — all arithmetically correct, all semantically different. The ontology must encode <strong>which variant applies when</strong>, or the answer is always wrong.
+    </div>
+    <table class="ent-table">
+      <thead>
+        <tr><th>Metric</th><th>Formula</th><th>When to Use</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Reported LR</strong></td>
+          <td><span class="mono">Reported Losses / Earned Premium</span></td>
+          <td>Short-tail lines (Motor, Property)</td>
+        </tr>
+        <tr>
+          <td><strong>Ultimate LR</strong></td>
+          <td><span class="mono">(Paid + IBNR + IBNER) / Earned Premium</span></td>
+          <td>Long-tail lines (Liability, Workers' Comp)</td>
+        </tr>
+        <tr>
+          <td><strong>Attritional LR</strong></td>
+          <td><span class="mono">Losses excl. Cat &amp; Large / Earned Premium</span></td>
+          <td>Underlying performance ex-volatile events</td>
+        </tr>
+        <tr>
+          <td><strong>Cat LR</strong></td>
+          <td><span class="mono">Cat Losses (net RI) / Earned Premium</span></td>
+          <td>Natural catastrophe monitoring</td>
+        </tr>
+        <tr>
+          <td><strong>Net LR</strong></td>
+          <td><span class="mono">Net Losses (after RI recovery) / Net Earned Premium</span></td>
+          <td>Reinsurance performance; Solvency II SCR</td>
+        </tr>
+        <tr>
+          <td><strong>IFRS 17 LR</strong></td>
+          <td><span class="mono">Insurance Service Expense / Insurance Revenue</span></td>
+          <td>IFRS 17 P&amp;L reporting only — not comparable to GAAP LR</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="ont-h2">Regulatory Forcing Functions</div>
+    <div class="plat-grid">
+      <div class="plat-card">
+        <div class="plat-name">IFRS 17 · Contractual Service Margin</div>
+        <div class="plat-status status-ga">Live Jan 2023 · Global (excl. US)</div>
+        <div class="plat-line">Three measurement models: <strong>BBA/GMM</strong> (default) · <strong>PAA</strong> (short-duration) · <strong>VFA</strong> (participating)</div>
+        <div class="plat-line">CSM is the unearned profit liability — released into revenue as Coverage Units are served</div>
+        <div class="plat-line">Requires assumption versioning: each reporting period the model must record <em>current</em> vs <em>locked-in</em> assumptions</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Ontology need:</span> ContractGroup, CSM, CoverageUnit, MeasurementModel entity</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-name">Lloyd's CDR · Core Data Record</div>
+        <div class="plat-status status-ga">Mandatory · Full risk lifecycle end-2026</div>
+        <div class="plat-line">Blueprint Two digital data standard for the London market; ACORD-aligned</div>
+        <div class="plat-line">Covers bind → endorsement → premium → claims → settlement in a single CDR</div>
+        <div class="plat-line">MRC (Market Reform Contract) data fields map 1-to-1 to ACORD entities</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Ontology need:</span> CDR as subclass of Policy, with UMR (Unique Market Reference) as identifier</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-name">Solvency II · XBRL Taxonomy</div>
+        <div class="plat-status status-prev">EIOPA 2.10.0 · Q1 2027</div>
+        <div class="plat-line">QRT (Quantitative Reporting Templates) map to OWL classes; each data point is a XBRL fact</div>
+        <div class="plat-line">UK diverged post-Brexit: Bank of England Insurance Taxonomy (BEIT) is the UK standard</div>
+        <div class="plat-line">SCR (Solvency Capital Requirement) entity relates to Net LR, Technical Provisions, Own Funds</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Ontology need:</span> SCR, MCR, TechnicalProvisions, OwnFunds entities with XBRL data point labels</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-name">ACORD · Information Model v2.9</div>
+        <div class="plat-status status-ga">Sep 2026 · Jul 2026 Virtual Party update</div>
+        <div class="plat-line">De facto insurance data standard — covers P&amp;C, Life, Reinsurance, Surety</div>
+        <div class="plat-line">Jul 2026: <strong>Virtual Party</strong> entity added for AI agents and IoT devices as first-class parties</div>
+        <div class="plat-line">Member-gated access; Lloyd's CDR, Solvency II, and most insurtech APIs align to ACORD</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Reference:</span> <a class="ref-link" href="https://www.acord.org" target="_blank" style="font-size:0.70rem;">acord.org</a></div>
+      </div>
+    </div>
+
+    <div class="ont-h2">Actuarial Reserve Structures</div>
+    <table class="ent-table">
+      <thead>
+        <tr><th>Structure</th><th>Method</th><th>Entities Required</th><th>Use When</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Loss Development Triangle</strong></td>
+          <td>Historical paid/reported by AY × development age</td>
+          <td>AccidentYear, DevelopmentAge, CumulativePaid</td>
+          <td>Foundation for all reserve methods</td>
+        </tr>
+        <tr>
+          <td><strong>Chain Ladder</strong></td>
+          <td>Link ratios × latest diagonal</td>
+          <td>Triangle + LinkRatio</td>
+          <td>Mature accident years with credible history</td>
+        </tr>
+        <tr>
+          <td><strong>Bornhuetter-Ferguson (BF)</strong></td>
+          <td>A priori expected × (1 − % reported) + reported losses</td>
+          <td>Triangle + ExpectedLossRatio</td>
+          <td>Immature AYs or sparse data</td>
+        </tr>
+        <tr>
+          <td><strong>Tail Factor</strong></td>
+          <td>Link ratio beyond last observed development age</td>
+          <td>TailFactor (external benchmark or curve-fit)</td>
+          <td>Long-tail lines (WC, GL, Med Mal)</td>
+        </tr>
+        <tr>
+          <td><strong>IBNR</strong></td>
+          <td>Ultimate − Reported (CL or BF)</td>
+          <td>Reserve (type=IBNR)</td>
+          <td>All lines; regulatory and IFRS 17 balance sheet</td>
+        </tr>
+      </tbody>
+    </table>
 
     <div class="ont-h2">References &amp; Further Reading</div>
     <div class="ref-list">
