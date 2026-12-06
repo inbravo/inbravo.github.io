@@ -785,7 +785,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
       <div class="agent-card">
         <div class="agent-card-top">
           <div class="agent-title">Loss Ratio Agent</div>
-          <div class="mvo-badge">3 entities · 1 rule</div>
+          <div class="mvo-badge">4 entities · 1 rule</div>
         </div>
         <div class="agent-q">"What was our attritional loss ratio for Property Q3 2026?"</div>
         <div class="agent-section-label">Minimum Entities</div>
@@ -824,9 +824,9 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
           <span class="entity-pill">Insured (Party)</span>
         </div>
         <div class="agent-section-label">Decision Rules</div>
-        <div class="rule-row">OccurrenceDate must fall within [InceptionDate, ExpiryDate] of Policy</div>
+        <div class="rule-row">Occurrence-form: OccurrenceDate must fall within [InceptionDate, ExpiryDate]; claims-made form (D&amp;O, E&amp;O): ReportingDate must fall within the policy period</div>
         <div class="rule-row">Peril must exist in Coverage.IncludedPerils and NOT in Coverage.Exclusions</div>
-        <div class="rule-row">Route: if covered → assign adjuster; if borderline → SIU flag; if not covered → denial letter</div>
+        <div class="rule-row">Route: if covered → assign adjuster; if borderline coverage → escalate to senior adjuster / coverage counsel; if not covered → denial letter</div>
         <div class="agent-approach">
           <strong>Pattern:</strong> Structured policy lookup + rule matching; RAG over coverage wording PDF for exclusion detection<br>
           <strong>Stack:</strong> MCP tool wrapping Guidewire PolicyCenter or Duck Creek; vector store for coverage language (exclusions live in unstructured wording)<br>
@@ -852,7 +852,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         </div>
         <div class="agent-section-label">Decision Rules</div>
         <div class="rule-row">Shared Party (same TaxID, phone, or address) across ≥3 Claims in ≤90 days → fraud ring flag</div>
-        <div class="rule-row">Same RepairShop on ≥5 Claims in 30 days → provider fraud flag</div>
+        <div class="rule-row">RepairShop claim rate significantly exceeds expected frequency for that shop's volume (relative-rate flag, not an absolute count — high-volume shops handle dozens of claims per week)</div>
         <div class="rule-row">ACORD Virtual Party (Jul 2026): AI agent itself is a Party — audit trail required</div>
         <div class="agent-approach">
           <strong>Pattern:</strong> Multi-hop graph traversal — the ONLY agent in this library that genuinely requires a graph database; SQL cannot efficiently traverse 3+ hops<br>
@@ -905,7 +905,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
           <span class="entity-pill">ReportingPeriod</span>
         </div>
         <div class="agent-section-label">Decision Rules</div>
-        <div class="rule-row">Select MeasurementModel: PAA if contract duration ≤1yr OR claims occur evenly; else BBA</div>
+        <div class="rule-row">Select MeasurementModel: PAA if contract duration ≤1yr OR if the entity reasonably expects PAA would not materially differ from GMM (IFRS 17 §53); else GMM (General Measurement Model)</div>
         <div class="rule-row">CSM release = (CoverageUnits in period / Total CoverageUnits remaining) × Opening CSM</div>
         <div class="rule-row">Assumption change in period → split CSM movement into experience vs assumption variance</div>
         <div class="agent-approach">
@@ -932,8 +932,8 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
           <span class="entity-pill">RenewalDate</span>
         </div>
         <div class="agent-section-label">Decision Rules</div>
-        <div class="rule-row">Premium increase &gt;15% YoY → HIGH churn risk (price shock)</div>
-        <div class="rule-row">ClaimCount ≥2 in 3 years AND prior-year premium increase → MEDIUM risk (adverse risk perception)</div>
+        <div class="rule-row">Premium increase &gt;15% YoY → HIGH churn risk (price shock) — illustrative threshold; calibrate per portfolio and market conditions</div>
+        <div class="rule-row">ClaimCount ≥2 in 3 years AND prior-year premium increase → MEDIUM risk — illustrative; claim severity and type affect actual churn signal</div>
         <div class="rule-row">Score = weighted sum; output: RETAIN (offer discount), MONITOR, or LET LAPSE</div>
         <div class="agent-approach">
           <strong>Pattern:</strong> ML gradient-boosting score surfaced as an ontology KPI — the model runs offline; the agent reads the score, not the model<br>
@@ -960,7 +960,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
           <span class="entity-pill">ExpectedLossRatio</span>
         </div>
         <div class="agent-section-label">Decision Rules</div>
-        <div class="rule-row">AY reported ≥60% developed → Chain Ladder (credible history dominates)</div>
+        <div class="rule-row">AY reported ≥60% developed → Chain Ladder (credible history dominates) — 60% is an illustrative heuristic, not an actuarial standard; threshold varies by line and practitioner</div>
         <div class="rule-row">AY reported &lt;60% developed → Bornhuetter-Ferguson (a priori ELR blended in)</div>
         <div class="rule-row">IBNR = Ultimate (selected method) − Reported; compare to booked reserve</div>
         <div class="agent-approach">
@@ -1017,7 +1017,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="agent-section-label">Decision Rules</div>
         <div class="rule-row">Map each internal model output field → EIOPA XBRL taxonomy data point label (e.g., S.05.01.01.01)</div>
         <div class="rule-row">UK firms: use Bank of England Insurance Taxonomy (BEIT), not EIOPA taxonomy</div>
-        <div class="rule-row">Validation: TechnicalProvisions (best estimate + RM) + OwnFunds ≥ SCR + MCR</div>
+        <div class="rule-row">Solvency test: Eligible Own Funds ≥ SCR; separately, Eligible Basic Own Funds ≥ MCR — TechnicalProvisions are a balance-sheet liability, not a solvency buffer</div>
         <div class="agent-approach">
           <strong>Pattern:</strong> Ontology-to-XBRL crosswalk — EIOPA publishes the target ontology as an XBRL taxonomy; the agent maps internal model fields to taxonomy data point labels via R2RML<br>
           <strong>Stack:</strong> EIOPA XBRL taxonomy (or BEIT for UK) as the target ontology; Altova MapForce or custom R2RML for field mapping; GitOps to track taxonomy version changes (EIOPA releases annually)<br>
@@ -1045,7 +1045,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="agent-section-label">Decision Rules</div>
         <div class="rule-row">Gross TIV = sum of RiskObject.ReplacementValue for all risks where peril zone intersects hurricane zone and policy is in-force</div>
         <div class="rule-row">Net TIV = Gross TIV × (1 − cat XL cession rate for layer containing this peril-zone aggregate)</div>
-        <div class="rule-row">PML at 1-in-250yr = external cat model output (RMS Miu / AIR Touchstone) bound as ontology KPI — not computed in the ontology</div>
+        <div class="rule-row">PML at 1-in-200yr (Solvency II / Lloyd's standard) or 1-in-250yr (A.M. Best convention) = external cat model output bound as ontology KPI — not computed in the ontology; specify return period to regulator before quoting</div>
         <div class="rule-row">ACORD Virtual Party rule: if cat model is an AI agent, log it as a VirtualParty with a timestamped audit trail</div>
         <div class="agent-approach">
           <strong>Pattern:</strong> Geospatial aggregation + external catastrophe model API integration; the ontology anchors the exposure; the cat model is called externally and its output is written back as a KPI triple<br>
@@ -1110,7 +1110,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         </tr>
         <tr>
           <td><strong>Contract Group</strong></td>
-          <td>GroupID, OnboardingYear, MeasurementModel (BBA/PAA/VFA)</td>
+          <td>GroupID, OnboardingYear, MeasurementModel (GMM/PAA/VFA)</td>
           <td>→ Policy · → CSM · → CoverageUnit</td>
           <td><span class="ont-tag tag-amber">IFRS 17</span></td>
         </tr>
@@ -1265,7 +1265,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
       <div class="agent-card">
         <div class="agent-card-top">
           <div class="agent-title">AML Ring Detection Agent</div>
-          <div class="mvo-badge">5 entities · 2 rules</div>
+          <div class="mvo-badge">5 entities · 3 rules</div>
         </div>
         <div class="agent-q">"Are accounts A-1041, A-1098, A-2213 linked to a common beneficial owner?"</div>
         <div class="agent-section-label">Minimum Entities</div>
@@ -1277,7 +1277,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
           <span class="entity-pill">SharedIdentifier</span>
         </div>
         <div class="agent-section-label">Decision Rules</div>
-        <div class="rule-row">FIBO BeneficialOwner = 25%+ ownership threshold per FATF Recommendation 24 — not a free-text flag</div>
+        <div class="rule-row">FIBO BeneficialOwner = ownership threshold per FATF Recommendation 24 — FATF sets no mandatory percentage; most jurisdictions use 25% (UK PSC register) but some use 10% (India, HK high-risk); never hard-code 25% without confirming the applicable jurisdiction</div>
         <div class="rule-row">3+ hop path to common BeneficialOwner in ≤120 days → ring flag; UBO chain may be 5–6 hops through shell companies</div>
         <div class="rule-row">Same registered address or TaxID across ≥3 accounts in ≤90 days → secondary ring signal</div>
         <div class="agent-approach">
@@ -1293,7 +1293,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
       <div class="agent-card">
         <div class="agent-card-top">
           <div class="agent-title">Operational Workflow Agent</div>
-          <div class="mvo-badge">4 entities · 1 OWL reasoner</div>
+          <div class="mvo-badge">4 entities · 1 OWL inference layer</div>
         </div>
         <div class="agent-q">"Which operations process applies to this transaction type at this branch?"</div>
         <div class="agent-section-label">Minimum Entities</div>
@@ -1338,7 +1338,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="agent-approach">
           <strong>Pattern:</strong> FIBO Business Entities module for legal entity hierarchy; GLEIF LEI API for real-time ownership resolution<br>
           <strong>Stack:</strong> FIBO-aligned knowledge graph (Accenture Digital Brain / snowflake-labs/ontology-on-snowflake); GLEIF LEI API; entity resolution before graph insertion<br>
-          <strong>Hard part:</strong> Same legal entity with two names or two registered addresses appears as two nodes; risk aggregation under BCBS 239 Principle 3 breaks; resolve LEI before aggregating any exposure<br>
+          <strong>Hard part:</strong> Same legal entity with two names or two registered addresses appears as two nodes; risk aggregation under BCBS 239 Principles 3 &amp; 4 breaks; resolve LEI before aggregating any exposure; GLEIF records update daily (3× per day) but require annual renewal — over 25% of records have lapsed renewal dates by 2026<br>
           <strong>Reference:</strong> <a class="ref-link" href="https://www.gleif.org/en/newsroom/blog/gleif-discusses-agentic-ai-and-the-role-of-the-vlei-in-payments" target="_blank" style="font-size:0.70rem;">GLEIF · Agentic AI in Payments · Agent Mandate Credential · Aug 2026 ↗</a>
         </div>
         <div class="agent-why">✓ Sufficient because: exposure aggregation requires entity hierarchy — no trade details, pricing, or actuarial methods needed. The ontology is the join key, not the calculation engine.</div>
@@ -1348,7 +1348,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
       <div class="agent-card">
         <div class="agent-card-top">
           <div class="agent-title">Multi-Domain Bank Routing Agent</div>
-          <div class="mvo-badge">5 domains · 23 nodes · 29 relationships</div>
+          <div class="mvo-badge">5 entities · 2 rules</div>
         </div>
         <div class="agent-q">"What was our Q3 2026 net interest margin for the retail credit card portfolio?"</div>
         <div class="agent-section-label">Minimum Entities</div>
@@ -1447,7 +1447,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         </div>
         <div class="agent-section-label">Decision Rules</div>
         <div class="rule-row">Stage 3 migration → lifetime ECL (not 12-month); Stage 3 PD = 100% by convention regardless of model output</div>
-        <div class="rule-row">CET1 impact = ECL increase × (1 − corporate tax rate); RWA changes only if rating downgrades cross RW bucket boundary</div>
+        <div class="rule-row">CET1 impact ≈ ECL increase × (1 − corporate tax rate) ÷ RWA — Standardised Approach approximation; IRB banks face additional EL/provisions comparison (shortfall/excess mechanics)</div>
         <div class="rule-row">SICR trigger must come from the bank's own SICR policy (from ontology), not generic IFRS 9 prose — two banks can legitimately classify the same loan differently</div>
         <div class="agent-approach">
           <strong>Pattern:</strong> Ontological state machine — ECL Stage is a typed state with formal transition rules; wrong here cascades through every downstream capital calculation in every regulatory report<br>
@@ -1475,12 +1475,12 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
           <span class="entity-pill">AuditRecord</span>
         </div>
         <div class="agent-section-label">Decision Rules</div>
-        <div class="rule-row">MatchType (LEIMatch | NameMatch | AddressMatch) determines escalation path — LEIMatch (exact) → auto-block; NameMatch ≥85% → hold + escalate; AddressMatch alone → human review</div>
+        <div class="rule-row">MatchType (LEIMatch | NameMatch | AddressMatch) determines escalation path — LEIMatch (exact) → auto-block; NameMatch above institution-defined fuzzy threshold (commonly 80–90%; OFAC mandates no specific percentage) → hold + escalate; AddressMatch alone → human review</div>
         <div class="rule-row">ExemptionType only applies if JurisdictionRule explicitly permits it — exemption cannot be inferred from business context</div>
         <div class="rule-row">Every decision generates an AuditRecord — EU AI Act Annex III classifies AML/sanctions agents as High-Risk; auditable ontology grounding is a compliance requirement, not best practice</div>
         <div class="agent-approach">
           <strong>Pattern:</strong> FIBO Party + GLEIF LEI for entity grounding; MatchType is the ontological distinction that determines the escalation path before any human sees the alert<br>
-          <strong>Stack:</strong> FIBO Party entity types; GLEIF LEI API + vLEI Agent Mandate Credential; OFAC SDN API; audit trail per EU AI Act Annex III<br>
+          <strong>Stack:</strong> FIBO Party entity types; GLEIF LEI API + vLEI Agent Mandate Credential; OFAC SDN API (US), OFSI list (UK), EEAS Consolidated List (EU); audit trail per EU AI Act Annex III<br>
           <strong>Hard part:</strong> "Meridian Holdings" is a common name pattern — without LEI grounding, 60–70% false positive rate produces alert fatigue; compliance ops begins ignoring alerts; this is the real risk. Ontology converts NL name to canonical LEI before matching<br>
           <strong>Reference:</strong> <a class="ref-link" href="https://arxiv.org/abs/2606.04037" target="_blank" style="font-size:0.70rem;">arXiv 2606.04037 · AML Screening Agent · Shadow Pilot at Tier-2 Bank ↗</a>
         </div>
