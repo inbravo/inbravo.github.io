@@ -287,13 +287,10 @@ a:hover {
    pages inherit without needing CSS classes
    ══════════════════════════════════════════════ */
 
-/* Header warm styling */
-header {
+/* Header warm styling — scoped to .site-header only to avoid sticking page-level <header> elements */
+.site-header {
   background: var(--bg-primary);
   border-bottom: 1px solid var(--border-color);
-  position: sticky;
-  top: 0;
-  z-index: 100;
 }
 .header-top {
   background: var(--bg-secondary);
