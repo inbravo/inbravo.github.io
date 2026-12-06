@@ -1312,14 +1312,38 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
   ══════════════════════════════════════════════════════════ -->
   <div class="ce-panel ce-wrap" id="tab-snowflake">
 
-    <div class="plat-badge badge-snowflake">&#9679; Snowflake Cortex · Business Ontology</div>
+    <div class="plat-badge badge-snowflake">&#9679; Snowflake Cortex · Agents + Context Engineering</div>
     <div class="acc-banner">
       <div class="acc-number">24% → 86%</div>
-      <div class="acc-label"><strong>Cortex Sense accuracy lift — vendor internal benchmark</strong><br>Vanilla frontier coding agent: 24.1% task success. Same agent grounded with Cortex Sense: 86.3%. Average query cost: $1.76 → $0.59. Source: Snowflake internal evaluation (private preview, Jul 2026). Not independently validated.</div>
+      <div class="acc-label"><strong>Cortex Sense accuracy lift — vendor internal benchmark</strong><br>Vanilla frontier coding agent: 24.1% task success. Same agent grounded with Cortex Sense: 86.3%. Average query cost: $1.76 → $0.59. Source: Snowflake internal evaluation (private preview). Not independently validated.</div>
     </div>
 
+    <!-- ── Cortex Agents umbrella ───────────────────────────────── -->
+    <div class="ce-h2">Cortex Agents — The Recommended Entrypoint</div>
+    <p class="ce-p">Snowflake now recommends transitioning from standalone Cortex Analyst to <strong>Cortex Agents</strong> — a fully managed agentic platform that runs a plan → use-tools → reflect-and-respond loop over a configurable tool set, then exposes the whole thing through a Snowflake-managed MCP server endpoint. The Three Strengths diagram (below) describes the context model that feeds the agent; Cortex Agents is the orchestration layer that consumes all three.</p>
+
+    <div class="ce-grid">
+      <div class="ce-card">
+        <div class="ce-card-title">Cortex Analyst — Structured</div>
+        <div class="ce-card-body">NL→SQL against a Semantic View. Exact <code>verified_query</code> match bypasses LLM SQL generation entirely — highest accuracy path. Models: Claude Sonnet 4.6 → Sonnet 4.5 → GPT 4.1 → Arctic Text2SQL R1.5 → Mistral Large 2 + Llama 3.1 70b.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">Cortex Search — Unstructured</div>
+        <div class="ce-card-body">Hybrid vector + keyword + reranker retrieval over document corpora. Three modes: Direct retrieval (citations, no LLM), RAG, and Analytical search (preview) — runs AI_FILTER + AI_AGG + SQL over the retrieved set.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">MCP Server — Inbound</div>
+        <div class="ce-card-body">Snowflake-managed MCP endpoint exposes Cortex Agents, Analyst, Search, custom UDFs/SPs, and a sandboxed coding agent to any external agent (Claude, LangChain, custom) over Snowflake OAuth. No separate infrastructure.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">MCP Connectors — Outbound</div>
+        <div class="ce-card-body">Cortex Agents call external MCP servers (Jira, Salesforce, others) as tools. Combined with Code Execution (sandboxed Python) and Data to Chart, agents can answer across structured + unstructured + external sources in one pass.</div>
+      </div>
+    </div>
+
+    <!-- ── Three Strengths diagram ─────────────────────────────── -->
     <div class="ce-h2">Three Strengths. One Informed Agent.</div>
-    <p class="ce-p">Snowflake's context engineering model positions three complementary capabilities — not sequential steps — that together ground the Cortex Agent. Each can be used independently; the accuracy gains compound when used together.</p>
+    <p class="ce-p">Snowflake's context model positions three complementary capabilities — not sequential steps — that together ground the Cortex Agent. Each can be used independently; the accuracy gains compound when used together.</p>
 
     <!-- Inline SVG recreation of the Snowflake "Three Strengths" diagram -->
     <div style="overflow-x:auto;margin:0 0 20px;">
@@ -1429,8 +1453,9 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
     </svg>
     </div>
 
+    <!-- ── Cortex Analyst ──────────────────────────────────────── -->
     <div class="ce-h2">Cortex Analyst — Semantic Model as Context</div>
-    <p class="ce-p">Cortex Analyst is Snowflake's natural-language-to-SQL agent. Its accuracy is determined almost entirely by the quality of the semantic model passed at query time. Two formats are supported: a <strong>YAML file</strong> staged on Snowflake (original format) and a <strong>Semantic View</strong> — a first-class catalog object created with <code>CREATE SEMANTIC VIEW</code> that supports grants and lineage tracking. New work should use Semantic Views.</p>
+    <p class="ce-p">Cortex Analyst is Snowflake's NL-to-SQL agent. Its accuracy is determined almost entirely by the Semantic View passed at query time — a first-class catalog object (<code>CREATE SEMANTIC VIEW</code>) that supports grants and lineage tracking. The object model has four distinct constructs, a refinement from the legacy stage-based YAML's flat <code>measures</code> concept.</p>
 
     <div class="feat-table-wrap">
       <table class="feat-table">
@@ -1438,38 +1463,55 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
           <tr><th>Model section</th><th>What it defines</th><th>Context engineering role</th></tr>
         </thead>
         <tbody>
-          <tr><td><span class="feat-name">tables / base_table</span></td><td>Logical table mapped to a physical base table</td><td>Tells the model which tables are authoritative sources</td></tr>
-          <tr><td><span class="feat-name">dimensions</span></td><td>Categorical/time columns: name, synonyms, expr, description</td><td>Resolves naming ambiguity; "LR" → loss_ratio_pct; forces correct GROUP BY</td></tr>
-          <tr><td><span class="feat-name">measures</span></td><td>Named aggregation expressions + default_aggregation</td><td>Agent uses measure names; never writes raw SQL aggregation</td></tr>
-          <tr><td><span class="feat-name">relationships</span></td><td>JOIN conditions (many_to_one, join keys)</td><td>Prevents incorrect or missing joins</td></tr>
-          <tr><td><span class="feat-name">verified_queries</span></td><td>Curated question → validated SQL pairs; verified_at, verified_by</td><td>Highest-confidence path — exact match bypasses LLM SQL generation entirely. Also used as the evaluation set for Cortex Analyst Evaluations.</td></tr>
+          <tr><td><span class="feat-name">tables / base_table</span></td><td>Logical table mapped to a physical base table or SQL definition</td><td>Tells the agent which tables are authoritative sources; supports role-playing tables (same base, different logical names)</td></tr>
+          <tr><td><span class="feat-name">dimensions</span></td><td>Categorical/time attributes: name, expr, synonyms, is_enum, sample_values, cortex_search_service, labels</td><td>Resolves naming ambiguity ("LR" → loss_ratio_pct); <code>labels: [filter]</code> exposes as a WHERE clause dimension</td></tr>
+          <tr><td><span class="feat-name">facts</span></td><td>Row-level quantities with optional <code>private_access</code> modifier; helper building blocks for metrics</td><td>Keep sensitive intermediate calculations hidden from agent context while still using them in metric expressions</td></tr>
+          <tr><td><span class="feat-name">metrics</span></td><td>Named aggregation expressions (SUM, AVG, COUNT) with <code>non_additive_dimensions</code> and <code>using_relationships</code></td><td>Agent uses metric names; never writes raw aggregation SQL. Non-additive prevents incorrect cross-dimension summation</td></tr>
+          <tr><td><span class="feat-name">relationships</span></td><td>JOIN conditions (equality, ASOF, range, many-to-many via bridge); cardinality inferred</td><td>Prevents missing or incorrect joins; ASOF handles SCD lookups</td></tr>
+          <tr><td><span class="feat-name">verified_queries</span></td><td>Human-curated question → validated SQL pairs; verified_at, verified_by, use_as_onboarding_question</td><td>Highest-confidence path — exact question match bypasses LLM SQL generation entirely. Also ground truth for Cortex Analyst Evaluations</td></tr>
+          <tr><td><span class="feat-name">variables</span></td><td>Query-time parameters with name, data_type, default_value; passed as <code>VARIABLES name =&gt; value</code></td><td>Parameterised queries without hard-coding filters into SQL; avoids verified_query drift on time-relative questions</td></tr>
+          <tr><td><span class="feat-name">module_custom_instructions</span></td><td><code>sql_generation</code> (how SQL is built) and <code>question_categorization</code> (blocking topics, requesting missing detail)</td><td>Domain-specific SQL rules and guardrails at the module level; replaces legacy <code>custom_instructions</code></td></tr>
         </tbody>
       </table>
     </div>
 
-    <div class="ce-warn"><strong>verified_queries gotcha:</strong> SQL in a verified query must reference <em>logical</em> table and column names from the semantic model — not the physical dataset names. A verified query that uses the physical column name silently degrades accuracy; Cortex Analyst will not use it as a match even when the question is identical.</div>
+    <div class="ce-warn"><strong>verified_queries gotcha:</strong> SQL must reference <em>logical</em> names from the semantic view — not physical column names. A verified query using the physical name <code>GLD_FACT_UW_RESULT.AY_ULTIMATE_LOSS</code> silently fails to match, even when the question is identical.</div>
 
+    <!-- ── Semantic View YAML ───────────────────────────────────── -->
     <div class="ce-h2">Semantic View — Example Structure</div>
     <div class="ce-code-wrap">
-      <div class="ce-code-label">Snowflake · Semantic View (new format) · CREATE SEMANTIC VIEW</div>
+      <div class="ce-code-label">Snowflake · Semantic View · CREATE SEMANTIC VIEW (new object format)</div>
       <pre><span class="ce-key">name</span>: <span class="ce-str">underwriting_performance</span>
 <span class="ce-key">description</span>: <span class="ce-str">Underwriting result metrics by accident year and line of business</span>
 
 <span class="ce-key">tables</span>:
   - <span class="ce-key">name</span>: <span class="ce-str">gld_fact_underwriting_result</span>
-    <span class="ce-key">description</span>: <span class="ce-str">Gold-layer monthly underwriting result — certified source</span>
     <span class="ce-key">base_table</span>: { <span class="ce-key">database</span>: <span class="ce-str">ANALYTICS</span>, <span class="ce-key">schema</span>: <span class="ce-str">FINANCE</span>, <span class="ce-key">table</span>: <span class="ce-str">GLD_FACT_UW_RESULT</span> }
-    <span class="ce-key">measures</span>:
+    <span class="ce-key">dimensions</span>:
+      - <span class="ce-key">name</span>: <span class="ce-str">line_of_business</span>
+        <span class="ce-key">synonyms</span>: [<span class="ce-str">lob</span>, <span class="ce-str">business line</span>, <span class="ce-str">class of business</span>]
+        <span class="ce-key">expr</span>: <span class="ce-str">lob</span>
+        <span class="ce-key">is_enum</span>: <span class="ce-str">true</span>
+        <span class="ce-key">labels</span>: [<span class="ce-str">filter</span>]  <span class="ce-comment"># exposes as a WHERE clause dimension</span>
+    <span class="ce-key">facts</span>:
+      - <span class="ce-key">name</span>: <span class="ce-str">_paid_loss</span>
+        <span class="ce-key">expr</span>: <span class="ce-str">AY_PAID_LOSS</span>
+        <span class="ce-key">access_modifier</span>: <span class="ce-str">private_access</span>  <span class="ce-comment"># hidden from agent context, used in metrics</span>
+    <span class="ce-key">metrics</span>:
       - <span class="ce-key">name</span>: <span class="ce-str">paid_loss_ratio</span>
         <span class="ce-key">synonyms</span>: [<span class="ce-str">paid LR</span>, <span class="ce-str">cash loss ratio</span>]
-        <span class="ce-key">description</span>: <span class="ce-str">Paid losses / earned premium. Use for cash settlement analysis only.</span>
+        <span class="ce-key">description</span>: <span class="ce-str">Use for cash settlement analysis only.</span>
         <span class="ce-key">expr</span>: <span class="ce-str">SUM(AY_PAID_LOSS) / NULLIF(SUM(EARNED_PREMIUM), 0)</span>
-        <span class="ce-key">data_type</span>: <span class="ce-str">NUMBER</span>
       - <span class="ce-key">name</span>: <span class="ce-str">ultimate_loss_ratio</span>
         <span class="ce-key">synonyms</span>: [<span class="ce-str">ultimate LR</span>, <span class="ce-str">developed LR</span>]
         <span class="ce-key">description</span>: <span class="ce-str">Ultimate developed losses / earned premium. Use for profitability and long-tail lines.</span>
         <span class="ce-key">expr</span>: <span class="ce-str">SUM(AY_ULTIMATE_LOSS) / NULLIF(SUM(EARNED_PREMIUM), 0)</span>
-        <span class="ce-key">data_type</span>: <span class="ce-str">NUMBER</span>
+
+<span class="ce-key">variables</span>:
+  - <span class="ce-key">name</span>: <span class="ce-str">eval_year</span>
+    <span class="ce-key">data_type</span>: <span class="ce-str">NUMBER</span>
+    <span class="ce-key">default_value</span>: <span class="ce-str">2026</span>
+    <span class="ce-key">description</span>: <span class="ce-str">Accident year to evaluate. Override with VARIABLES eval_year =&gt; 2025.</span>
 
 <span class="ce-key">verified_queries</span>:
   - <span class="ce-key">name</span>: <span class="ce-str">wc_loss_ratio_prior_year</span>
@@ -1479,14 +1521,112 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
     <span class="ce-key">use_as_onboarding_question</span>: <span class="ce-str">true</span>
     <span class="ce-key">sql</span>: |
       <span class="ce-comment">-- Use LOGICAL names (gld_fact_underwriting_result.ultimate_loss_ratio)
-      -- NOT physical column names — required for Cortex Analyst matching</span>
+      -- NOT physical names — required for Cortex Analyst matching</span>
       SELECT ultimate_loss_ratio FROM gld_fact_underwriting_result
       WHERE line_of_business = 'WC'
-      AND accident_year = YEAR(CURRENT_DATE) - 1</pre>
+      AND accident_year = YEAR(CURRENT_DATE) - 1
+
+<span class="ce-key">module_custom_instructions</span>:
+  <span class="ce-key">sql_generation</span>: <span class="ce-str">"ALWAYS use ultimate_loss_ratio for General Liability lines. NEVER use paid_loss_ratio for profitability questions."</span>
+  <span class="ce-key">question_categorization</span>: <span class="ce-str">"If asked about claims reserving methodology, respond: 'Please contact the actuarial team directly.'"</span></pre>
     </div>
 
+    <!-- ── verified_query anatomy ──────────────────────────────── -->
+    <div class="ce-h2">verified_query — What Gets Stored</div>
+    <p class="ce-p">A <code>verified_query</code> is Snowflake's highest-confidence context unit: a human-curated question-to-SQL pair embedded in the Semantic View. When an exact question match occurs at query time, Cortex Analyst bypasses the LLM and executes the validated SQL directly. Unlike Databricks Genie Ontology Snippets (auto-extracted from query history by the platform), every verified_query is a deliberate human decision.</p>
+
+    <div style="border:1px solid rgba(41,182,246,.35);border-radius:8px;overflow:hidden;margin:0 0 24px;">
+      <div style="background:rgba(41,182,246,.12);padding:9px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:0.70rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#0277a8;">underwriting_performance.verified_queries</span>
+          <span style="font-size:0.68rem;color:var(--text-secondary);">· entry 1 of N</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(5,150,105,.12);color:#059669;border:1px solid rgba(5,150,105,.3);">&#10003; human-curated</span>
+          <span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(41,182,246,.10);color:#0277a8;border:1px solid rgba(41,182,246,.25);">exact-match bypass</span>
+        </div>
+      </div>
+      <div style="padding:9px 16px;border-bottom:1px solid var(--border-color,rgba(100,116,139,.2));">
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:center;">
+          <span style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);">name</span>
+          <code style="font-size:0.78rem;color:#0277a8;">wc_loss_ratio_prior_year</code>
+        </div>
+      </div>
+      <div style="padding:9px 16px;border-bottom:1px solid var(--border-color,rgba(100,116,139,.2));background:rgba(41,182,246,.04);">
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:center;">
+          <span style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);">question</span>
+          <span style="font-size:0.82rem;color:var(--text-primary);font-style:italic;">"What is the loss ratio for Workers Compensation?"</span>
+        </div>
+      </div>
+      <div style="padding:9px 16px;border-bottom:1px solid var(--border-color,rgba(100,116,139,.2));">
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:start;">
+          <span style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);padding-top:3px;">sql</span>
+          <pre style="margin:0;font-size:0.74rem;line-height:1.65;color:#0277a8;white-space:pre-wrap;font-family:var(--font-mono,monospace);">SELECT ultimate_loss_ratio
+FROM gld_fact_underwriting_result
+WHERE line_of_business = 'WC'
+AND accident_year = YEAR(CURRENT_DATE) - 1</pre>
+        </div>
+      </div>
+      <div style="padding:9px 16px;border-bottom:1px solid var(--border-color,rgba(100,116,139,.2));background:rgba(41,182,246,.04);">
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:center;">
+          <span style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);">logical refs</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span style="font-size:0.72rem;padding:2px 8px;border-radius:4px;background:rgba(41,182,246,.10);color:#0277a8;border:1px solid rgba(41,182,246,.25);">metric: ultimate_loss_ratio</span>
+            <span style="font-size:0.72rem;padding:2px 8px;border-radius:4px;background:rgba(41,182,246,.10);color:#0277a8;border:1px solid rgba(41,182,246,.25);">table: gld_fact_underwriting_result</span>
+            <span style="font-size:0.72rem;padding:2px 8px;border-radius:4px;background:rgba(41,182,246,.10);color:#0277a8;border:1px solid rgba(41,182,246,.25);">dim: line_of_business</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;">
+        <div style="padding:10px 16px;border-right:1px solid var(--border-color,rgba(100,116,139,.2));">
+          <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);margin-bottom:5px;">provenance</div>
+          <div style="font-size:0.74rem;color:var(--text-primary);line-height:1.85;">verified_by: Finance Analytics Team<br>verified_at: 2026-10-01<br>managed via: Semantic Studio</div>
+        </div>
+        <div style="padding:10px 16px;border-right:1px solid var(--border-color,rgba(100,116,139,.2));">
+          <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);margin-bottom:5px;">accuracy impact</div>
+          <div style="font-size:0.74rem;color:var(--text-primary);line-height:1.85;">exact match: <strong style="color:#059669;">LLM bypassed</strong><br>near match: guides SQL gen<br>also: Evaluations ground truth</div>
+        </div>
+        <div style="padding:10px 16px;">
+          <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);margin-bottom:5px;">discovery</div>
+          <div style="font-size:0.74rem;color:var(--text-primary);line-height:1.85;">use_as_onboarding_question: <strong>true</strong><br>surfaces to end users as<br>a suggested starting query</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-left:3px solid rgba(41,182,246,.5);padding:10px 14px;margin:0 0 28px;background:rgba(41,182,246,.06);border-radius:0 6px 6px 0;font-size:0.74rem;color:var(--text-primary);line-height:1.75;">
+      <strong style="color:#0277a8;">vs Databricks Genie Ontology Snippets:</strong> Genie auto-extracts snippets from every query that runs — the platform builds the ontology from usage patterns. Snowflake <code>verified_queries</code> are entirely human-authored; none are created automatically. Genie has OntoRank for authority scoring across hundreds of snippets; Snowflake's exact-match mechanism means quality over quantity. The tradeoff: Genie's learned ontology captures the long tail automatically; Snowflake's model only knows what someone took the time to curate.
+    </div>
+
+    <!-- ── Cortex Analyst Evaluations ─────────────────────────── -->
+    <div class="ce-h2">Cortex Analyst Evaluations — The Benchmark Suite</div>
+    <p class="ce-p">The Evaluations framework is Snowflake's formal way to measure whether Semantic View changes improve or regress accuracy. It runs <code>verified_queries</code> as ground truth — but removes them from a temporary copy of the semantic view so the model cannot just copy the answer. Runs via Snowsight (AI &amp; ML → Cortex Analyst → Evaluations) or SQL <code>EXECUTE_AI_EVALUATION</code>.</p>
+
+    <div class="layer-stack">
+      <div class="layer-row">
+        <div class="layer-name">① Create run</div>
+        <div class="layer-desc">Select the semantic view and the verified queries to test. One semantic view per run. Queries must have absolute dates — time-relative questions ("last year") drift between runs and produce inconsistent results.</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-name">② Isolate ground truth</div>
+        <div class="layer-desc">At run start, verified queries are removed from a temporary copy of the semantic view. The model answers from the semantic model alone — it cannot copy the validated SQL from the verified query list.</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-name">③ Generate + execute</div>
+        <div class="layer-desc">Cortex Analyst generates SQL for each test question and executes it on the warehouse. The result set is compared to the expected output from the verified query's SQL.</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-name">④ Judge</div>
+        <div class="layer-desc">Metric: <code>sql_correctness</code> v3 (current). Judges: <strong>Claude Sonnet 4.6</strong> (1M context) + GPT 5.4. v1 is EOL as of Oct 14 2026. Non-deterministic: run the same benchmark set multiple times before setting CI thresholds.</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-name">⑤ Improve loop</div>
+        <div class="layer-desc">Outputs: accuracy %, regressions (questions that newly failed), latency per query. Click "Improve" on a failed question → suggested semantic view changes → re-run to verify the fix did not regress others.</div>
+      </div>
+    </div>
+
+    <!-- ── Cortex Sense ────────────────────────────────────────── -->
     <div class="ce-h2">Cortex Sense — Runtime Context Inference</div>
-    <p class="ce-p">Cortex Sense is distinct from the semantic model. Where the semantic model defines <em>what things mean</em>, Cortex Sense <em>infers context</em> at runtime — scanning schemas, queries, dashboards, and transformations across the data estate to build a contextual understanding that is passed to the agent. It is the left ellipse in the Three Strengths diagram: broad context inferred from usage patterns, not curated by humans.</p>
+    <p class="ce-p">Cortex Sense is distinct from the Semantic View. Where the Semantic View defines <em>what things mean</em>, Cortex Sense <em>infers context</em> at runtime — scanning schemas, queries, dashboards, and transformations across the data estate to build a contextual understanding passed to the agent. It is the left ellipse in the Three Strengths diagram: broad context learned from usage patterns, not curated by humans. Private Preview as of 2026.</p>
 
     <div class="ce-grid">
       <div class="ce-card">
@@ -1498,8 +1638,8 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="ce-card-body">Inferred concepts can be promoted (by a human approver) into the Business Ontology — the right ellipse. This creates a governed feedback loop: usage patterns become approved definitions. The two-step approval prevents noise from becoming governing truth.</div>
       </div>
       <div class="ce-card">
-        <div class="ce-card-title">Status</div>
-        <div class="ce-card-body">Private Preview as of Jul 2026. The 24.1% → 86.3% accuracy stat and $1.76 → $0.59 cost reduction are from Snowflake's internal evaluation — not independently validated. Treat as directional, not benchmarkable against Databricks or Fabric figures.</div>
+        <div class="ce-card-title">Status and benchmark</div>
+        <div class="ce-card-body">Private Preview (Snowflake BUILD 2026). The 24.1% → 86.3% accuracy stat and $1.76 → $0.59 cost reduction are from Snowflake's own evaluation suite. Not independently validated and not directly comparable to Databricks or Fabric benchmark numbers.</div>
       </div>
       <div class="ce-card">
         <div class="ce-card-title">Context Engineering as practice</div>
@@ -1507,16 +1647,70 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
       </div>
     </div>
 
-    <div class="ce-h2">Cortex Search — Hybrid Retrieval</div>
-    <p class="ce-p">Cortex Search handles unstructured context — documents, notes, PDFs. It uses Arctic Embed M for vector retrieval combined with lexical search and a reranker. Internal NDCG@10 benchmark: Lexical 0.22 → Vector 0.49 → Hybrid 0.53 → Hybrid + reranker 0.59. Cortex Agents automatically route structured questions to Cortex Analyst and unstructured questions to Cortex Search.</p>
+    <!-- ── MCP Architecture ───────────────────────────────────── -->
+    <div class="ce-h2">MCP Architecture — Both Directions</div>
+    <p class="ce-p">Like Databricks Genie, Snowflake Cortex Agents operates as both an MCP server (external agents call in) and an MCP client (agents call out to external tools). Snowflake's managed MCP server requires no separate infrastructure to deploy or maintain.</p>
 
-    <div class="ce-verdict"><strong>Snowflake context engineering summary:</strong> Three complementary layers — Cortex Sense (inferred context), Business Ontology (approved definitions), Semantic Views (computed metrics) — converge on the Cortex Agent. The Semantic View's <code>verified_queries</code> block is the highest-confidence path; exact question matches bypass LLM SQL generation entirely. Accuracy tracks semantic model quality more than the underlying model — documented cases show 0% → 100% on a benchmark after adding domain rules and global filters.</div>
+    <div class="feat-table-wrap">
+      <table class="feat-table">
+        <thead>
+          <tr><th style="width:18%">Dimension</th><th style="width:41%">Snowflake = MCP SERVER (inbound)</th><th style="width:41%">Snowflake = MCP CLIENT (outbound)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Who initiates</td><td>External agent (Claude, LangChain, custom) connects to Snowflake</td><td>Cortex Agent calls out to registered MCP connectors</td></tr>
+          <tr><td>Mechanism</td><td>Snowflake-managed endpoint — <code>CREATE MCP SERVER FROM SPECIFICATION</code></td><td>MCP connectors configured in Cortex Agent spec (Jira, Salesforce, others)</td></tr>
+          <tr><td>Endpoint</td><td><code>…/api/v2/databases/{db}/schemas/{schema}/mcp-servers/{name}</code></td><td>Remote MCP server URL registered in connector config</td></tr>
+          <tr><td>Tool types</td><td>CORTEX_AGENT_RUN · CORTEX_ANALYST_MESSAGE · CORTEX_SEARCH_SERVICE_QUERY · SYSTEM_EXECUTE_SQL · GENERIC (UDFs/SPs) · CODING_AGENT</td><td>Whatever the external MCP server exposes (Jira issues, Salesforce records, etc.)</td></tr>
+          <tr><td>Auth</td><td>Snowflake OAuth (default) · External OAuth · PAT</td><td>Per-connector OAuth; tool results injected into agent context window</td></tr>
+          <tr><td>Governance note</td><td>Snowflake recommends exposing one Cortex Agent, not raw SYSTEM_EXECUTE_SQL — direct SQL bypasses Semantic View governance</td><td>Agent inherits caller's Snowflake role; USAGE grants required on each tool object</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="ce-p" style="font-size:0.74rem;color:var(--text-secondary);">Protocol: MCP 2025-11-25 · 15-min timeout per tools/call · recursion depth capped at 10 · rate limit 1,000 req/min per account (500 burst)</p>
+
+    <!-- ── Cortex Search ───────────────────────────────────────── -->
+    <div class="ce-h2">Cortex Search — Hybrid Retrieval</div>
+    <p class="ce-p">Cortex Search handles unstructured context — documents, notes, PDFs, support tickets. All three retrieval components run per query: vector search (semantic similarity), keyword search (lexical), and a semantic reranker. Internal NDCG@10: Lexical 0.22 → Vector 0.49 → Hybrid 0.53 → Hybrid + reranker 0.59. Cortex Agents automatically route structured questions to Cortex Analyst and unstructured to Cortex Search.</p>
+
+    <div class="feat-table-wrap">
+      <table class="feat-table">
+        <thead>
+          <tr><th>Embedding model</th><th>Dims</th><th>Context window</th><th>Language / notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="feat-name">snowflake-arctic-embed-m-v1.5</span> <em>(default)</em></td><td>768</td><td>512 tokens</td><td>English only · 110M params · fastest indexing</td></tr>
+          <tr><td><span class="feat-name">snowflake-arctic-embed-l-v2.0</span></td><td>1,024</td><td>512 tokens</td><td>Multilingual · 568M params</td></tr>
+          <tr><td><span class="feat-name">snowflake-arctic-embed-l-v2.0-8k</span></td><td>1,024</td><td>8,192 tokens</td><td>Multilingual · 568M params · long documents</td></tr>
+          <tr><td><span class="feat-name">voyage-multilingual-2</span></td><td>1,024</td><td>32,000 tokens</td><td>Multilingual · highest context window</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ce-grid">
+      <div class="ce-card">
+        <div class="ce-card-title">Direct retrieval / Enterprise search</div>
+        <div class="ce-card-body">Results returned with source citations, no LLM synthesis. Best for search UIs where the user wants to see the source document. The Cortex Search REST API can also be called directly from external agents via the inbound MCP server.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">RAG</div>
+        <div class="ce-card-body">Retrieved context passed to the LLM for synthesis. Standard pattern for question-answering over document corpora. Cortex Agents automatically choose this mode for unstructured questions when configured with a Cortex Search tool.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">Analytical search (Preview)</div>
+        <div class="ce-card-body">AI_FILTER narrows the corpus, then AI_EXTRACT + AI_AGG + SQL run on the candidates. Handles counts, aggregates and trends across document collections. Auto-routing sends simple questions to standard retrieval.</div>
+      </div>
+    </div>
+    <p class="ce-p" style="font-size:0.74rem;color:var(--text-secondary);">Index build note: recommended chunk size ≤ 512 tokens (~385 English words). Limits: 400M rows per service, 20 QPS per service, 140 QPS per account. Score customisation: numeric boosts, time decays, component weight adjustment, or disable reranking.</p>
+
+    <div class="ce-verdict"><strong>Snowflake context engineering summary:</strong> Cortex Agents is the recommended entrypoint — it orchestrates Analyst, Search, MCP connectors and sandboxed code execution through a single managed MCP endpoint. The Semantic View's <code>verified_queries</code> are the highest-confidence path: exact matches bypass LLM generation entirely and serve as ground truth for the Evaluations benchmark loop. Cortex Sense (private preview) infers context from usage patterns; Business Ontology is the governed approval layer above it. Accuracy tracks semantic model quality more than the underlying LLM — documented cases show 0% → 100% on a benchmark after adding <code>module_custom_instructions</code> and global filter dimensions.</div>
 
     <div class="ref-list">
-      <a class="ref-link" href="https://www.snowflake.com/en/blog/engineering/business-ontology-context/" target="_blank">Snowflake — Business Ontology &amp; Context ↗</a>
+      <a class="ref-link" href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents" target="_blank">Cortex Agents overview ↗</a>
+      <a class="ref-link" href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-mcp" target="_blank">Cortex Agents MCP server ↗</a>
       <a class="ref-link" href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst" target="_blank">Cortex Analyst docs ↗</a>
-      <a class="ref-link" href="https://docs.snowflake.com/en/user-guide/views-semantic/semantic-view-yaml-spec" target="_blank">Semantic View spec ↗</a>
-      <a class="ref-link" href="https://www.snowflake.com/en/artificial-intelligence/ai-engineering/context-engineering/" target="_blank">Snowflake — Context Engineering ↗</a>
+      <a class="ref-link" href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-analyst-evaluations" target="_blank">Cortex Analyst Evaluations ↗</a>
+      <a class="ref-link" href="https://docs.snowflake.com/en/user-guide/views-semantic/semantic-view-yaml-spec" target="_blank">Semantic View YAML spec ↗</a>
+      <a class="ref-link" href="https://www.snowflake.com/en/blog/engineering/business-ontology-context/" target="_blank">Snowflake — Business Ontology &amp; Context ↗</a>
       <a class="ref-link" href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-search/cortex-search-overview" target="_blank">Cortex Search ↗</a>
       <a class="ref-link" href="https://www.snowflake.com/engineering-blog/cortex-analyst-cortex-search-integration/" target="_blank">Analyst + Search integration ↗</a>
       <a class="ref-link" href="https://www.getdbt.com/blog/context-engineering-data-warehouse" target="_blank">dbt context engineering ↗</a>
