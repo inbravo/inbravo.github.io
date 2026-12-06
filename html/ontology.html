@@ -663,6 +663,95 @@
 <span style="color:#6e7681;"># ↑ Deliberately NO bare 'loss_ratio' measure — forces variant selection</span>
 <span style="color:#6e7681;"># Genie Page (Rung 5) sets rule: long-tail lines → MEASURE(ultimate_lr)</span></code></pre>
 
+    <!-- ── Ontology Snippet record ──────────────────────────────── -->
+    <div class="ont-h2">Ontology Snippet — What Gets Stored</div>
+    <p class="ont-p">Metric Views are the Modeled Ontology — human-curated. Ontology Snippets are the Learned side: auto-extracted every time Genie produces a correct answer. Each snippet is a row in Unity Catalog linking a natural-language question pattern to its resolved SQL template, scored by OntoRank.</p>
+
+    <div style="border:1px solid rgba(14,116,144,.35);border-radius:8px;overflow:hidden;margin:0 0 20px;">
+      <div style="background:rgba(14,116,144,.12);padding:9px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-cyan,#0e7490);">catalog.genie_ontology.snippets</span>
+          <span style="font-size:0.65rem;color:var(--text-secondary);">· row 1 of N</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <span style="font-size:0.65rem;padding:2px 7px;border-radius:20px;background:rgba(5,150,105,.12);color:#059669;border:1px solid rgba(5,150,105,.3);">&#10003; certified</span>
+          <span style="font-size:0.65rem;padding:2px 7px;border-radius:20px;background:rgba(14,116,144,.10);color:var(--accent-cyan,#0e7490);border:1px solid rgba(14,116,144,.25);">auto-extracted</span>
+        </div>
+      </div>
+
+      <div style="padding:8px 16px;border-bottom:1px solid var(--border-color);">
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;">
+          <span style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);">snippet_id</span>
+          <code style="font-size:0.76rem;color:var(--accent-cyan,#0e7490);">ont_snip_7a4c2f</code>
+        </div>
+      </div>
+
+      <div style="padding:8px 16px;border-bottom:1px solid var(--border-color);background:rgba(14,116,144,.04);">
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;">
+          <span style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);">question</span>
+          <span style="font-size:0.78rem;color:var(--text-primary);font-style:italic;">"What is the combined ratio for Commercial Auto in Q3 2026?"</span>
+        </div>
+      </div>
+
+      <div style="padding:8px 16px;border-bottom:1px solid var(--border-color);">
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start;">
+          <span style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);padding-top:3px;">sql_template</span>
+          <pre style="margin:0;font-size:0.70rem;line-height:1.6;white-space:pre-wrap;color:var(--accent-cyan,#0e7490);background:transparent;border:none;padding:0;font-family:var(--font-mono,monospace);">SELECT SUM(ay_case_incurred + expenses) / NULLIF(SUM(earned_premium), 0) AS combined_ratio
+FROM catalog.schema.<span style="color:#059669;">gld_fact_underwriting</span>
+WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = <span style="color:#d97706;">'{period}'</span></pre>
+        </div>
+      </div>
+
+      <div style="padding:8px 16px;border-bottom:1px solid var(--border-color);background:rgba(14,116,144,.04);">
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;">
+          <span style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);">ontology_refs</span>
+          <div style="display:flex;flex-wrap:wrap;gap:5px;">
+            <span style="font-size:0.68rem;padding:2px 7px;border-radius:4px;background:rgba(14,116,144,.10);color:var(--accent-cyan,#0e7490);border:1px solid rgba(14,116,144,.25);">metric_view: combined_ratio</span>
+            <span style="font-size:0.68rem;padding:2px 7px;border-radius:4px;background:rgba(14,116,144,.10);color:var(--accent-cyan,#0e7490);border:1px solid rgba(14,116,144,.25);">table: gld_fact_underwriting</span>
+            <span style="font-size:0.68rem;padding:2px 7px;border-radius:4px;background:rgba(14,116,144,.10);color:var(--accent-cyan,#0e7490);border:1px solid rgba(14,116,144,.25);">domain: commercial_lines</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:8px 16px;border-bottom:1px solid var(--border-color);">
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;">
+          <span style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);">parameters</span>
+          <span style="font-size:0.70rem;line-height:1.8;font-family:var(--font-mono,monospace);color:var(--text-primary);">{lob} → lob VARCHAR &nbsp;·&nbsp; {period} → VARCHAR pattern 'YYYY-QN'</span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;">
+        <div style="padding:9px 16px;border-right:1px solid var(--border-color);">
+          <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);margin-bottom:5px;">provenance</div>
+          <div style="font-size:0.70rem;color:var(--text-primary);line-height:1.85;">
+            source: genie_conversation<br>
+            author: analyst@co.com<br>
+            created: 2026-09-15 14:23Z
+          </div>
+        </div>
+        <div style="padding:9px 16px;border-right:1px solid var(--border-color);">
+          <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);margin-bottom:5px;">ontorank signals</div>
+          <div style="font-size:0.70rem;color:var(--text-primary);line-height:1.85;">
+            usage_count: <strong>47</strong><br>
+            freshness: <strong style="color:#059669;">0.92</strong> &nbsp;·&nbsp; authority: <strong style="color:#059669;">0.78</strong><br>
+            rank: <strong>top 5%</strong>
+          </div>
+        </div>
+        <div style="padding:9px 16px;">
+          <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);margin-bottom:5px;">curation</div>
+          <div style="font-size:0.70rem;color:var(--text-primary);line-height:1.85;">
+            certified_by: data_team<br>
+            last_reviewed: 2026-11-01<br>
+            version: v3
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-left:3px solid rgba(14,116,144,.5);padding:10px 14px;margin:0 0 24px;background:rgba(14,116,144,.06);border-radius:0 6px 6px 0;font-size:0.74rem;color:var(--text-primary);line-height:1.75;">
+      <strong style="color:var(--accent-cyan,#0e7490);">Note on the word "graph":</strong> Snippets are flat rows in Unity Catalog — not nodes in a graph database. The "enterprise context graph" Databricks refers to is the cross-reference network formed by <code>ontology_refs</code> linking snippets → metric views → tables → domains. OntoRank traverses this one hop at retrieval time. This is distinct from AWS Context, which uses a physical Neptune graph with typed nodes and multi-hop traversal.
+    </div>
+
     <div class="ont-h2">Open-Source Ontologies (GitHub)</div>
     <div class="ref-list">
       <a class="ref-link" href="https://viralmdesai.github.io/genie-ontology-insurance/" target="_blank">Viral M Desai · Genie Ontology for Insurers · Databricks insurance walkthrough</a>
