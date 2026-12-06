@@ -93,6 +93,7 @@
     .badge-databricks { background: rgba(255,60,0,.09); color: #c03000; border: 1px solid rgba(255,60,0,.22); }
     .badge-snowflake  { background: rgba(41,182,246,.10); color: #0277a8; border: 1px solid rgba(41,182,246,.28); }
     .badge-fabric     { background: rgba(0,120,212,.09); color: #005ba1; border: 1px solid rgba(0,120,212,.22); }
+    .badge-aws        { background: rgba(255,153,0,.10); color: #b45309; border: 1px solid rgba(255,153,0,.28); }
 
     /* ── Concept cards ────────────────────────────────────────── */
     .ce-grid {
@@ -347,7 +348,7 @@
   </div>
 
   <div align="center">
-    <p style="font-size:0.75rem;color:var(--text-secondary,var(--text-secondary));margin:18px 0 0;">Context Engineering — Databricks · Snowflake · Microsoft Fabric · Nov 2026</p>
+    <p style="font-size:0.75rem;color:var(--text-secondary,var(--text-secondary));margin:18px 0 0;">Context Engineering — Databricks · Snowflake · Microsoft Fabric · AWS Context · Dec 2026</p>
   </div>
 
   <!-- Tab bar -->
@@ -356,6 +357,7 @@
     <div class="ce-tab" onclick="showTab('databricks')">Databricks</div>
     <div class="ce-tab" onclick="showTab('snowflake')">Snowflake</div>
     <div class="ce-tab" onclick="showTab('fabric')">Microsoft Fabric</div>
+    <div class="ce-tab" onclick="showTab('awscontext')">AWS Context</div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════════
@@ -1511,8 +1513,432 @@
 
   </div>
 
+  <!-- ══════════════════════════════════════════════════════════
+       TAB 5 — AWS CONTEXT
+  ══════════════════════════════════════════════════════════ -->
+  <div class="ce-panel ce-wrap" id="tab-awscontext">
+
+    <div class="plat-badge badge-aws">&#9679; AWS Context — GA Dec 2026</div>
+
+    <div class="acc-banner">
+      <div style="display:flex;align-items:baseline;gap:12px;white-space:nowrap;">
+        <div class="acc-number">54%</div>
+        <div style="font-size:1.5rem;font-weight:800;color:var(--accent-green,#059669);">&#8594; 97%</div>
+      </div>
+      <div class="acc-label"><strong>Loan risk-of-default query accuracy — BBVA</strong><br>Baseline 54% &#8594; 89% with AWS Context &#8594; 97% after expert corrections via curation policies. Same data. Same question. Source: BBVA GA launch (Dec 2026).</div>
+    </div>
+
+    <!-- ── What it is ───────────────────────────────────────────── -->
+    <div class="ce-h2">AWS Context — A Governed Context Graph Between Agents and Data</div>
+    <p class="ce-p">AWS Context is not a chatbot wrapper or a semantic layer. It is a persistent, governed knowledge graph that sits between agents and enterprise data. Agents query one endpoint and receive cited, permission-scoped answers spanning structured databases, documents, apps, and business rules — without data ever moving out of source systems. The service indexes metadata and documents; when an answer needs live data it queries the source directly at query time.</p>
+    <p class="ce-p">Launched at GA on 1 Dec 2026 in US-East-1, US-West-2, and EU-West-1. Access via the AWS Management Console. Agents connect through the AWS Context MCP server — Claude Code and Kiro are explicitly named as integration partners.</p>
+
+    <!-- ── Core object model ────────────────────────────────────── -->
+    <div class="ce-h2">Core Object Model</div>
+    <div class="ce-grid">
+      <div class="ce-card">
+        <div class="ce-card-title">Agent Context</div>
+        <div class="ce-card-body">The top-level resource — an independent, bounded data estate your agents query. Has its own ARN. Up to 20 per AWS account. Built from: Connections + Ontologies + Curation Policies. Contains the live context graph.<br><br><strong>Analogy:</strong> like a Unity Catalog but graph-native and cross-source, with explicit ontology grounding.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">Connection</div>
+        <div class="ce-card-body">Credentials + configuration pointing at one source. Carries the IAM role the source requires. Set up once by IT/admin. Triggers ingestion on first connection and on a schedule.<br><br><strong>GA:</strong> Glue Data Catalog, Multimodal KB (SharePoint, Confluence, Salesforce…). <strong>Preview:</strong> Databricks Unity Catalog, Snowflake Horizon Catalog.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">Ontology</div>
+        <div class="ce-card-body">Defines entity classes (Customer, Order, Policy), properties, and relationship types (places&#8594;, forProduct&#8594;). Three system ontologies built-in: Enterprise, Business Process, Data.<br><br><strong>BYOO:</strong> import any OWL/RDF ontology built in the Context Ontology Accelerator (COA). COA scans data to generate a first-cut ontology with visual curation in the console.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">Curation Policy</div>
+        <div class="ce-card-body">Gates every proposed change to the context graph: auto-apply, hold for human review, or discard. <strong>Not</strong> access control — that is IAM. Each change becomes a changeset that evaluation scenarios can validate before promotion.<br><br><strong>Distinct from:</strong> access control (IAM) and retrieval (MCP Tools). The governance layer for knowledge quality.</div>
+      </div>
+    </div>
+
+    <!-- ── Context graph internals table ───────────────────────── -->
+    <div class="ce-h2">Inside the Context Graph</div>
+    <div class="feat-table-wrap">
+      <table class="feat-table">
+        <thead>
+          <tr><th style="width:22%">Node / Edge type</th><th style="width:52%">What it represents</th><th>Source</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat-name">Data nodes</td>
+            <td>Mirror source objects: database, table, column, document, attribute. No data is copied — these are metadata references.</td>
+            <td>All connections</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Ontology type nodes</td>
+            <td>Domain classes defined in the ontology (Customer, Claim, PolicyHolder…). The semantic vocabulary the graph is organised around.</td>
+            <td>Ontology resources</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Extracted entities</td>
+            <td>Named entities pulled from unstructured documents (SharePoint, Confluence, Salesforce…) via text analysis and extraction.</td>
+            <td>Multimodal KB connections</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Resolution nodes</td>
+            <td>Nodes AWS Context derives when resolving the same entity across multiple sources — e.g. "customer 12345" in Redshift = "account C-12345" in Salesforce.</td>
+            <td>Automatic graph building</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Linking edges</td>
+            <td>Typed, directional edges connecting all node types. Drive multi-hop traversal (Neptune). The relationships agents follow across domains.</td>
+            <td>Ontology + automatic + manual</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── Architecture flow SVG ────────────────────────────────── -->
+    <div class="ce-h2">Architecture — Query-Time Flow</div>
+    <div style="max-width:720px;margin:8px auto 28px;overflow-x:auto;">
+      <svg viewBox="0 0 700 820" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;font-family:inherit;display:block;margin:0 auto;">
+        <defs>
+          <marker id="ac-dn" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto">
+            <path d="M0,0 L4,8 L8,0 z" fill="#b45309"/>
+          </marker>
+          <marker id="ac-dn-g" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto">
+            <path d="M0,0 L4,8 L8,0 z" fill="#059669"/>
+          </marker>
+          <marker id="ac-dn-s" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto">
+            <path d="M0,0 L4,8 L8,0 z" fill="#64748b"/>
+          </marker>
+          <marker id="ac-lt" markerWidth="8" markerHeight="8" refX="1" refY="4" orient="auto">
+            <path d="M8,0 L0,4 L8,8 z" fill="#94a3b8"/>
+          </marker>
+        </defs>
+
+        <!-- ① External Agent -->
+        <rect x="50" y="15" width="600" height="65" rx="8" fill="rgba(100,116,139,.10)" stroke="rgba(100,116,139,.4)" stroke-width="1.5"/>
+        <text x="350" y="39" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">&#9312; External Agent</text>
+        <text x="350" y="56" text-anchor="middle" font-size="10" fill="#64748b">Claude Code &#183; Amazon Bedrock AgentCore &#183; AWS Quick &#183; Strands &#183; Kiro &#183; any MCP client</text>
+        <text x="350" y="71" text-anchor="middle" font-size="9.5" fill="#64748b">Natural-language question + IAM / SAML / OIDC identity</text>
+
+        <line x1="350" y1="80" x2="350" y2="117" stroke="#b45309" stroke-width="2" marker-end="url(#ac-dn)"/>
+        <text x="362" y="102" font-size="9" fill="#b45309">MCP call</text>
+
+        <!-- ② AWS Context MCP Tools -->
+        <rect x="50" y="120" width="600" height="90" rx="8" fill="rgba(180,100,0,.10)" stroke="#b45309" stroke-width="2"/>
+        <rect x="58" y="128" width="176" height="17" rx="4" fill="rgba(180,100,0,.22)" stroke="#b45309" stroke-width="1"/>
+        <text x="146" y="140" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">AWS CONTEXT MCP SERVER</text>
+        <text x="350" y="162" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">&#9313; AWS Context MCP Tools</text>
+        <text x="350" y="179" text-anchor="middle" font-size="10" fill="#334155">Search &amp; Traverse (Neptune multi-hop) &#183; Agentic Retrieval (NL&#8594;cited answer) &#183; Data Query (DuckDB cross-source)</text>
+        <text x="350" y="196" text-anchor="middle" font-size="9.5" fill="#64748b">PrivateLink-eligible &#183; Cross-account &#183; Identity propagated through every retrieval call</text>
+
+        <line x1="350" y1="210" x2="350" y2="247" stroke="#b45309" stroke-width="2" marker-end="url(#ac-dn)"/>
+        <text x="362" y="232" font-size="9" fill="#b45309">identity-scoped query</text>
+
+        <!-- ③ AWS Context Core -->
+        <rect x="50" y="250" width="600" height="130" rx="8" fill="rgba(180,100,0,.05)" stroke="#b45309" stroke-width="1.5" stroke-dasharray="5,3"/>
+        <text x="350" y="273" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309">&#9314; AWS Context Core</text>
+
+        <rect x="62" y="282" width="175" height="84" rx="6" fill="rgba(180,100,0,.10)" stroke="#b45309" stroke-width="1"/>
+        <text x="149" y="299" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Identity Gate</text>
+        <text x="68" y="314" font-size="8.5" fill="#334155">&#9658; IAM / SAML / OIDC</text>
+        <text x="68" y="328" font-size="8.5" fill="#334155">&#9658; Per-user data scoping at query time</text>
+        <text x="68" y="342" font-size="8.5" fill="#334155">&#9658; Row/column filter pass-through</text>
+        <text x="68" y="356" font-size="8.5" fill="#334155">&#9658; CloudTrail audit log</text>
+
+        <rect x="255" y="282" width="200" height="84" rx="6" fill="rgba(180,100,0,.10)" stroke="#b45309" stroke-width="1"/>
+        <text x="355" y="299" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Context Graph (Neptune)</text>
+        <text x="261" y="314" font-size="8.5" fill="#334155">&#9658; Data + Ontology + Entity nodes</text>
+        <text x="261" y="328" font-size="8.5" fill="#334155">&#9658; Typed directional edges</text>
+        <text x="261" y="342" font-size="8.5" fill="#334155">&#9658; Multi-hop traversal in one call</text>
+        <text x="261" y="356" font-size="8.5" fill="#334155">&#9658; Always cites sources</text>
+
+        <rect x="473" y="282" width="165" height="84" rx="6" fill="rgba(180,100,0,.10)" stroke="#b45309" stroke-width="1"/>
+        <text x="556" y="299" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Curation Policy</text>
+        <text x="479" y="314" font-size="8.5" fill="#334155">&#9658; Auto-apply / Review / Discard</text>
+        <text x="479" y="328" font-size="8.5" fill="#334155">&#9658; Evaluation assertions</text>
+        <text x="479" y="342" font-size="8.5" fill="#334155">&#9658; Feedback loop (Preview)</text>
+        <text x="479" y="356" font-size="8.5" fill="#334155">&#9658; CDLC lifecycle gate</text>
+
+        <!-- split to sources -->
+        <line x1="175" y1="395" x2="175" y2="380" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="175" y1="380" x2="525" y2="380" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="525" y1="380" x2="525" y2="395" stroke="#64748b" stroke-width="1.5" marker-end="url(#ac-dn-s)"/>
+        <line x1="175" y1="380" x2="175" y2="395" stroke="#64748b" stroke-width="1.5" marker-end="url(#ac-dn-s)"/>
+
+        <!-- ④L Structured Sources (GA) -->
+        <rect x="18" y="398" width="313" height="128" rx="8" fill="rgba(100,116,139,.08)" stroke="rgba(100,116,139,.4)" stroke-width="1.5"/>
+        <text x="175" y="420" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">&#9315; Structured Sources (GA)</text>
+        <text x="175" y="436" text-anchor="middle" font-size="9" fill="#64748b" font-style="italic">Glue Data Catalog — free graph creation + storage</text>
+        <text x="28" y="454" font-size="8.5" fill="#334155">&#9658; S3 &#183; S3 Table Buckets &#183; Aurora &#183; RDS &#183; Redshift</text>
+        <text x="28" y="468" font-size="8.5" fill="#334155">&#9658; DynamoDB &#183; Athena + business glossaries</text>
+        <text x="28" y="482" font-size="8.5" fill="#334155">&#9658; Data lineage &#183; metadata forms &#183; annotations</text>
+        <text x="28" y="496" font-size="8.5" fill="#334155">&#9658; ACL / row-security enforced at query time</text>
+        <text x="28" y="514" font-size="8" fill="#94a3b8" font-style="italic">Preview: RDS PostgreSQL/MySQL/MariaDB/SQL Server</text>
+        <text x="28" y="527" font-size="8" fill="#94a3b8" font-style="italic">SageMaker AI &#183; Kinesis &#183; MSK &#183; Firehose (Preview)</text>
+
+        <!-- ④R Multimodal + 3rd-party (GA) + Platform Preview -->
+        <rect x="369" y="398" width="313" height="128" rx="8" fill="rgba(100,116,139,.08)" stroke="rgba(100,116,139,.4)" stroke-width="1.5"/>
+        <text x="525" y="420" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">&#9315; Multimodal + Platform Sources</text>
+        <text x="525" y="436" text-anchor="middle" font-size="9" fill="#64748b" font-style="italic">Unstructured + 3rd-party apps + competitive platforms</text>
+        <text x="378" y="454" font-size="8.5" fill="#334155">&#9658; SharePoint &#183; OneDrive &#183; Google Drive &#183; Confluence</text>
+        <text x="378" y="468" font-size="8.5" fill="#334155">&#9658; Salesforce &#183; ServiceNow &#183; Zendesk &#183; Box</text>
+        <text x="378" y="482" font-size="8.5" fill="#334155">&#9658; ACL pass-through &#8212; no data movement required</text>
+        <text x="378" y="496" font-size="8.5" fill="#c03000" font-weight="700">&#9658; Databricks Unity Catalog &#8212; Preview &#9670;</text>
+        <text x="378" y="510" font-size="8.5" fill="#0277a8" font-weight="700">&#9658; Snowflake Horizon Catalog &#8212; Preview &#9670;</text>
+        <text x="378" y="527" font-size="8" fill="#94a3b8" font-style="italic">Platform previews: governed metrics + native policy enforcement</text>
+
+        <!-- merge -->
+        <line x1="175" y1="526" x2="175" y2="563" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="175" y1="563" x2="348" y2="563" stroke="#64748b" stroke-width="1.5" marker-end="url(#ac-dn-s)"/>
+        <line x1="525" y1="526" x2="525" y2="563" stroke="#64748b" stroke-width="1.5"/>
+        <line x1="525" y1="563" x2="352" y2="563" stroke="#64748b" stroke-width="1.5"/>
+
+        <!-- ⑤ DuckDB cross-source -->
+        <rect x="50" y="566" width="600" height="68" rx="8" fill="rgba(14,116,144,.09)" stroke="rgba(14,116,144,.35)" stroke-width="1.5"/>
+        <text x="350" y="589" text-anchor="middle" font-size="13" font-weight="800" fill="#0e7490">&#9316; DuckDB &#8212; Cross-Source Data Query</text>
+        <text x="350" y="607" text-anchor="middle" font-size="10" fill="#334155">ExecuteSql across structured sources &#8212; no data movement &#183; joins span systems &#183; results cited by source</text>
+        <text x="350" y="623" text-anchor="middle" font-size="9.5" fill="#64748b">Runs as the calling user's identity &#8212; not the agent author &#183; Identity scoping active</text>
+
+        <line x1="350" y1="634" x2="350" y2="671" stroke="#059669" stroke-width="2" marker-end="url(#ac-dn-g)"/>
+        <text x="362" y="656" font-size="9" fill="#059669">result + citations</text>
+
+        <!-- ⑥ Answer Returned -->
+        <rect x="50" y="674" width="600" height="80" rx="8" fill="rgba(5,150,105,.09)" stroke="rgba(5,150,105,.4)" stroke-width="1.5"/>
+        <text x="350" y="697" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">&#9317; Answer Returned &#8212; Cited, Permission-Scoped</text>
+        <text x="350" y="715" text-anchor="middle" font-size="10" fill="#334155">NL answer + source references + data nodes that produced it</text>
+        <text x="350" y="732" text-anchor="middle" font-size="9.5" fill="#64748b">Agents see only what their requesting user is authorised to see</text>
+        <text x="350" y="748" text-anchor="middle" font-size="9" fill="#64748b" font-style="italic">Every answer traces to sources, relationships, and paths that produced it</text>
+
+        <!-- dashed return path (right side) -->
+        <path d="M650,710 L678,710 L678,162 L652,162" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,3" fill="none" marker-end="url(#ac-lt)"/>
+        <text font-size="9" fill="#94a3b8" transform="translate(686,440) rotate(90)">MCP response back to agent</text>
+
+        <!-- Feedback loop arrow (left side) -->
+        <path d="M20,710 L4,710 L4,320 L18,320" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4,3" fill="none" marker-end="url(#ac-dn)"/>
+        <text font-size="8" fill="#b45309" transform="translate(2,540) rotate(270)">agent traces &#8594; feedback loop (Preview)</text>
+
+        <!-- Bottom legend -->
+        <line x1="20" y1="768" x2="680" y2="768" stroke="rgba(100,116,139,.2)" stroke-width="1"/>
+        <text x="350" y="780" text-anchor="middle" font-size="9" fill="#94a3b8">Context graph creation + storage for AWS structured data services: free &#183; $0.04/agent-unit for agentic ops &#183; $5/GB-month otherwise</text>
+        <text x="350" y="793" text-anchor="middle" font-size="8.5" fill="#94a3b8">&#9670; Preview = not GA &#183; GA regions: US-East-1 &#183; US-West-2 &#183; EU-West-1</text>
+      </svg>
+    </div>
+
+    <!-- ── CDLC ─────────────────────────────────────────────────── -->
+    <div class="ce-h2">CDLC &#8212; Context Development Life Cycle</div>
+    <p class="ce-p">The CDLC is a five-phase repeating loop governing how context changes are authored, built, reviewed, published, and maintained. Every proposed change &#8212; from automatic graph building, expert correction, or agent trace feedback &#8212; enters as a changeset and must pass through a curation policy before it is visible to any agent.</p>
+
+    <div class="layer-stack">
+      <div class="layer-row">
+        <div class="layer-num">1</div>
+        <div class="layer-name">Author</div>
+        <div class="layer-desc">Upload data dictionaries, query examples, retrieval instructions, OSSIE files (unified metrics store). Associate ontologies with business relationships. Import BYOO ontologies via COA. Set response mode (affects agent-unit consumption rate).</div>
+        <div class="layer-std">Customize</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-num">2</div>
+        <div class="layer-name">Build</div>
+        <div class="layer-desc">Automatic graph building runs continuously: maps unstructured assets to ontologies, discovers joins and partial-view relationships across sources, refines from query logs, imputes semantic annotations and glossary terms, identifies contradictions and duplicates. Always proposes &#8212; never writes directly to the graph.</div>
+        <div class="layer-std">Automatic</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-num">3</div>
+        <div class="layer-name">Review</div>
+        <div class="layer-desc">Curation policy gates every changeset: auto-apply, hold as a curation proposal for human review, or discard. Human-in-the-loop for sensitive domains. Evaluation scenarios (assertion-style) validate quality before promotion. MCP Tools available for programmatic review and mutation.</div>
+        <div class="layer-std">Governed</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-num">4</div>
+        <div class="layer-name">Publish</div>
+        <div class="layer-desc">Approved changesets promoted to the live context graph. Changes become immediately available to all agents using the same Agent Context. Explicit environment promotion path (dev &#8594; staging &#8594; prod).</div>
+        <div class="layer-std">Promote</div>
+      </div>
+      <div class="layer-row">
+        <div class="layer-num">5</div>
+        <div class="layer-name">Maintain</div>
+        <div class="layer-desc">Background jobs monitor data drift, contradictions, and stale annotations. Lineage signals prefer canonical documents over superseded versions. Feedback loop (Preview): agent session traces are mined for new entities and corrections, proposed as changesets for curator review. Expert answers improve the graph permanently.</div>
+        <div class="layer-std">Continuous</div>
+      </div>
+    </div>
+
+    <!-- ── Three retrieval modes ────────────────────────────────── -->
+    <div class="ce-h2">Three Retrieval Modes</div>
+    <div class="ce-grid">
+      <div class="ce-card">
+        <div class="ce-card-title">Search &amp; Traverse &#8212; Neptune</div>
+        <div class="ce-card-body"><strong>Search</strong> finds entry-point nodes in the graph by keyword or semantic match. <strong>Traverse</strong> follows typed relationship edges across domains in a single call &#8212; multi-hop, powered by Amazon Neptune.<br><br><strong>Use for:</strong> custom agent tools, relationship chains ("what other systems reference this policy?"), low-latency graph lookups.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">Agentic Retrieval &#8212; NL Answer</div>
+        <div class="ce-card-body">The primary agent interface. Breaks a natural-language question into sub-queries, retrieves from multiple connected sources, and returns a <strong>cited</strong> natural-language answer. Handles complex, cross-domain questions in one call.<br><br><strong>Use for:</strong> end-user questions via Bedrock AgentCore, AWS Quick, Claude Code. The BBVA 97% accuracy story uses this mode.</div>
+      </div>
+      <div class="ce-card">
+        <div class="ce-card-title">Data Query &#8212; DuckDB SQL</div>
+        <div class="ce-card-body">ExecuteSql against supported databases via a DuckDB-powered engine. Runs cross-source joins without moving data. Identity scoped &#8212; runs as the calling user's identity, not the agent author's.<br><br><strong>Use for:</strong> precise numerical retrieval, join-heavy queries, regulatory reporting where exact SQL output matters.</div>
+      </div>
+    </div>
+
+    <!-- ── Governance table ─────────────────────────────────────── -->
+    <div class="ce-h2">Governance &#8212; Identity, Compliance, Operations</div>
+    <div class="feat-table-wrap">
+      <table class="feat-table">
+        <thead>
+          <tr><th style="width:22%">Control</th><th style="width:63%">How it works</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat-name">Identity Propagation</td>
+            <td>Every retrieval request is scoped at query time to the requesting user's or agent's identity. Supported: AWS IAM Identity Center, IdP/SAML, third-party OIDC. IAM actions: SearchAgentContext, TraverseAgentContext, AgenticRetrieve, AgenticRetrieveStream, ExecuteSql. Agents see only entities that identity is authorised to see &#8212; same row-level security as the underlying source.</td>
+            <td><span class="pill-ga">GA</span></td>
+          </tr>
+          <tr>
+            <td class="feat-name">Cross-Account</td>
+            <td>Connects to a Glue Data Catalog or Managed Knowledge Base in another AWS account via a resource-based policy. No data copy required.</td>
+            <td><span class="pill-ga">GA</span></td>
+          </tr>
+          <tr>
+            <td class="feat-name">PrivateLink</td>
+            <td>Agents and applications in a VPC call AWS Context APIs and MCP tools through private endpoints &#8212; no internet traffic.</td>
+            <td><span class="pill-ga">GA</span></td>
+          </tr>
+          <tr>
+            <td class="feat-name">CloudTrail</td>
+            <td>Logs every AWS Context API call including caller identity, operation, and timestamp. Full audit trail for compliance teams.</td>
+            <td><span class="pill-ga">GA</span></td>
+          </tr>
+          <tr>
+            <td class="feat-name">CloudWatch</td>
+            <td>Publishes metrics and logs for ingestion, graph building, and retrieval health. Alarms configurable per threshold.</td>
+            <td><span class="pill-ga">GA</span></td>
+          </tr>
+          <tr>
+            <td class="feat-name">Customer Managed Key</td>
+            <td>Bring your own KMS key for encryption at rest.</td>
+            <td><span class="pill-prev">Coming Soon</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── Pricing ─────────────────────────────────────────────── -->
+    <div class="ce-h2">Pricing &#8212; Pay-As-You-Go, Free for AWS-Native Orgs</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:0 0 20px;">
+      <div style="border:1px solid rgba(5,150,105,.3);border-radius:7px;padding:14px;background:rgba(5,150,105,.05);">
+        <div style="font-size:1.6rem;font-weight:800;color:var(--accent-green,#059669);line-height:1;">Free</div>
+        <div style="font-size:0.72rem;color:var(--text-primary);margin-top:4px;font-weight:600;">Graph creation + storage for AWS structured data services</div>
+        <div style="font-size:0.70rem;color:var(--text-secondary);margin-top:4px;line-height:1.5;">Aurora &#183; RDS &#183; DynamoDB &#183; Redshift &#183; Athena &#183; S3. No limit on nodes created.</div>
+      </div>
+      <div style="border:1px solid var(--border-color);border-radius:7px;padding:14px;background:var(--bg-secondary);">
+        <div style="font-size:1.6rem;font-weight:800;color:var(--text-primary);line-height:1;">$0.04</div>
+        <div style="font-size:0.72rem;color:var(--text-primary);margin-top:4px;font-weight:600;">Per agent-unit (agentic operations)</div>
+        <div style="font-size:0.70rem;color:var(--text-secondary);margin-top:4px;line-height:1.5;">Covers: graph creation, retrieval, curation, feedback, search &amp; traversal agents.</div>
+      </div>
+      <div style="border:1px solid var(--border-color);border-radius:7px;padding:14px;background:var(--bg-secondary);">
+        <div style="font-size:1.6rem;font-weight:800;color:var(--text-primary);line-height:1;">$5</div>
+        <div style="font-size:0.72rem;color:var(--text-primary);margin-top:4px;font-weight:600;">Per GB-month (in-memory graph storage)</div>
+        <div style="font-size:0.70rem;color:var(--text-secondary);margin-top:4px;line-height:1.5;">For sources outside supported AWS structured data services. KB-increment billing per hour.</div>
+      </div>
+      <div style="border:1px solid rgba(180,130,0,.3);border-radius:7px;padding:14px;background:rgba(180,130,0,.05);">
+        <div style="font-size:1.6rem;font-weight:800;color:#92650a;line-height:1;">3,750</div>
+        <div style="font-size:0.72rem;color:var(--text-primary);margin-top:4px;font-weight:600;">Agent-unit trial &#8212; one-time, first 30 days</div>
+        <div style="font-size:0.70rem;color:var(--text-secondary);margin-top:4px;line-height:1.5;">~2,700 agentic retrieval calls, or 20,000 graph searches, or 125,000 traversals.</div>
+      </div>
+    </div>
+
+    <!-- ── Use cases ───────────────────────────────────────────── -->
+    <div class="ce-h2">Five Use Cases &#8212; Named Industry Examples</div>
+    <div class="feat-table-wrap">
+      <table class="feat-table">
+        <thead>
+          <tr><th style="width:35%">Use case</th><th>Industry example</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat-name">Ground agents in enterprise knowledge</td>
+            <td><strong>Financial services:</strong> bank assistant tells a customer they qualify for a fee waiver by linking account history with eligibility rules in product policies &#8212; the customer didn&#39;t know to ask.</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Automate multi-step workflows</td>
+            <td><strong>Manufacturing:</strong> supplier delays a turbine part &#8594; agent flags every affected repair order and planned outage by traversing supplier records, inventory, and production schedules in one graph query.</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Make AI decisions explainable and auditable</td>
+            <td><strong>Insurance:</strong> claims agent approves a water-damage claim and cites the exact policy clause and endorsement used. Auditors can replay every reasoning step end to end.</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Capture and reuse organisational expertise</td>
+            <td><strong>IT Ops:</strong> at 2 a.m., an on-call agent finds the same configuration change caused an outage last March and applies the same fix &#8212; because prior incident runbooks and change logs are linked in the graph (requires feedback loop, in Preview).</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Answer questions across your enterprise</td>
+            <td><strong>Retail:</strong> merchandiser asks why Northeast sales fell 12% &#8594; agent finds a promotion ran while the top seller was out of stock &#8212; crossing sales, inventory, and promotion calendars in one cited answer.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── Comparison vs Databricks Genie ──────────────────────── -->
+    <div class="ce-h2">AWS Context vs Databricks Genie &#8212; Key Contrasts</div>
+    <div class="feat-table-wrap">
+      <table class="feat-table">
+        <thead>
+          <tr><th style="width:22%">Dimension</th><th>AWS Context</th><th>Databricks Genie</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feat-name">Core abstraction</td>
+            <td>Ontology-based context graph &#8212; typed nodes + directional edges (OWL/RDF)</td>
+            <td>Semantic layer over Lakehouse &#8212; metric views, SQL-based, tabular</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Primary agent interface</td>
+            <td>MCP Tools (search, traverse, agentic retrieval, SQL). Graph-first, then answer.</td>
+            <td>Conversational NL&#8594;SQL (Genie One MCP Server). Answer-first, graph as internal context.</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Multi-source</td>
+            <td>Structured + unstructured (documents, apps) + 3rd-party in one unified graph</td>
+            <td>Primarily Unity Catalog structured sources; external via outbound MCP connectors</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Knowledge capture</td>
+            <td>Explicit ontologies (OWL/RDF), BYOO, CDLC curation, feedback loop from agent traces</td>
+            <td>Learned from SQL query history (Ontology Snippets) + modeled instructions (Genie Pages)</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Multi-hop reasoning</td>
+            <td>Native &#8212; Neptune graph traversal follows relationship edges across domains in one call</td>
+            <td>Via LLM planning across MCP tool calls &#8212; not a native graph operation</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Identity at retrieval</td>
+            <td>Scoped at query time per IAM/SAML/OIDC &#8212; same row-level security as source</td>
+            <td>UC OAuth M2M token &#8212; SQL runs as end user, row-level security via Delta/UC</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Economics &#8212; AWS-native</td>
+            <td><strong>Free</strong> graph creation + storage for all AWS structured data services</td>
+            <td>Databricks compute charges apply; no equivalent free tier for AWS-native sources</td>
+          </tr>
+          <tr>
+            <td class="feat-name">Competitive platform support</td>
+            <td>Databricks Unity Catalog + Snowflake Horizon as source connections (Preview)</td>
+            <td>Databricks-native; AWS is infrastructure, not an integration partner</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ce-verdict"><strong>AWS Context positioning:</strong> The right choice when: (1) the data estate is primarily AWS-native and the free-tier economics matter; (2) the agent needs to traverse relationships across structured + unstructured + 3rd-party apps in one query; (3) the team has ontology expertise or needs OWL/RDF-level formal reasoning; (4) regulatory traceability to source is non-negotiable; (5) you are already on Claude Code, Bedrock, or Strands. Databricks Genie is stronger when the data model is well-governed in Unity Catalog and the primary interface is conversational NL&#8594;SQL over Lakehouse data.</div>
+
+    <div class="ref-list">
+      <a class="ref-link" href="https://aws.amazon.com/data/context/" target="_blank">AWS Context product &#8599;</a>
+      <a class="ref-link" href="https://aws.amazon.com/data/context/features/" target="_blank">Feature reference &#8599;</a>
+      <a class="ref-link" href="https://docs.aws.amazon.com/context/" target="_blank">Documentation &#8599;</a>
+      <a class="ref-link" href="https://aws.amazon.com/data/context/pricing/" target="_blank">Pricing &#8599;</a>
+      <a class="ref-link" href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/" target="_blank">GA announcement &#8599;</a>
+    </div>
+
+  </div>
+
   <script>
-    const ids = ['concepts','databricks','snowflake','fabric'];
+    const ids = ['concepts','databricks','snowflake','fabric','awscontext'];
     function showTab(id) {
       ids.forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('active', t === id);

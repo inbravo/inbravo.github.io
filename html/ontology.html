@@ -471,7 +471,7 @@
           <tr>
             <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));font-weight:700;color:var(--accent-cyan,var(--accent-amber));">Platform name</td>
             <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">dbt Semantic Layer · Snowflake Semantic Views · Power BI semantic model</td>
-            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">Databricks Genie Ontology · Snowflake Cortex Context · Atlan Context Layer</td>
+            <td style="padding:7px 10px;border:1px solid var(--border-color,var(--border-color));color:var(--text-primary,var(--text-primary));">Databricks Genie Ontology · Snowflake Cortex Context · AWS Context · Atlan Context Layer</td>
           </tr>
         </tbody>
       </table>
@@ -524,7 +524,7 @@
     </div>
 
     <p class="ont-p" style="font-size:0.74rem;color:var(--text-secondary,var(--text-secondary));border-left:3px solid var(--accent-cyan,var(--accent-amber));padding-left:10px;margin-bottom:20px;">
-      <strong>Context Graph</strong> (Thoughtworks Tech Radar, Neo4j, IBM) = a <em>decision-specific slice</em> of the knowledge graph retrieved dynamically for a single agent query — with temporal edges and superseded facts invalidated. It is not the full knowledge graph; it is what the agent needs <em>right now</em>. Databricks Genie Ontology and Snowflake Cortex Context are both implementations of this pattern.
+      <strong>Context Graph</strong> (Thoughtworks Tech Radar, Neo4j, IBM) = a <em>decision-specific slice</em> of the knowledge graph retrieved dynamically for a single agent query — with temporal edges and superseded facts invalidated. It is not the full knowledge graph; it is what the agent needs <em>right now</em>. Databricks Genie Ontology, Snowflake Cortex Context, and AWS Context are all implementations of this pattern.
     </p>
 
     <div class="ont-h2">The Five-Layer Stack</div>
@@ -583,7 +583,7 @@
       </div>
     </div>
 
-    <div class="ont-h2">Platform Implementations · Oct 2026</div>
+    <div class="ont-h2">Platform Implementations · Dec 2026</div>
     <div class="plat-grid">
       <div class="plat-card">
         <div class="plat-name">Databricks Genie Ontology</div>
@@ -629,6 +629,17 @@
         <div class="plat-line">OWL + SPARQL on top of existing data warehouse — no ETL, no data copy</div>
         <div class="plat-line">Outputs SPARQL or SQL depending on target engine</div>
         <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Use case:</span> Multi-cloud insurer with data split across platforms</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-name">AWS Context</div>
+        <div class="plat-status status-ga">GA · Dec 2026</div>
+        <div class="plat-line">Governed context graph service connecting agents to structured databases, documents, and apps in one Neptune-backed graph — data stays in source systems</div>
+        <div class="plat-line">Three system ontologies built-in (Enterprise, Business Process, Data). <strong>BYOO:</strong> import any OWL/RDF ontology built in the Context Ontology Accelerator (COA) — COA scans data to generate a first-cut ontology with visual curation</div>
+        <div class="plat-line"><strong>CDLC</strong> (Context Development Life Cycle): five-phase loop — author &rarr; build &rarr; review &rarr; publish &rarr; maintain. Every change is a changeset gated by a curation policy before any agent sees it</div>
+        <div class="plat-line">MCP Tools expose three retrieval modes: Search &amp; Traverse (Neptune multi-hop), Agentic Retrieval (NL&rarr;cited answer), Data Query (DuckDB cross-source SQL). Identity propagated at query time per IAM/SAML/OIDC.</div>
+        <div class="plat-line" style="margin-top:6px;color:#ffc53d;font-size:0.70rem;">&#9873; BBVA: loan risk-of-default accuracy 54% &rarr; 97% after expert corrections via curation policies (GA launch, Dec 2026). 3M: accuracy on top questions doubled in preview; every answer traces to a certified source.</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Strength:</span> Free graph creation + storage for AWS-native sources (Aurora, RDS, DynamoDB, Redshift, Athena, S3) &middot; Databricks Unity Catalog + Snowflake Horizon as source connections (Preview) &middot; Claude Code is a named integration</div>
+        <div class="plat-line" style="margin-top:4px;"><span class="plat-highlight">Distinct from Genie:</span> OWL/RDF ontology-first vs SQL semantic layer; Neptune graph traversal vs NL&rarr;SQL; unstructured + structured + apps in one graph vs Unity Catalog structured sources</div>
       </div>
     </div>
 
