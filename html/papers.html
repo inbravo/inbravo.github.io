@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research Papers — Agent Assurance, Ontology, Context Engineering">
+  <meta name="author" content="Amit Dixit">
+  <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
+  <title>Papers · InBravo</title>
+  <style>
+    /* ── Tab chrome ──────────────────────────────────────────── */
+    .ont-tabs {
+      display: flex;
+      gap: 4px;
+      margin: 18px auto 0;
+      max-width: 960px;
+      padding: 0 8px;
+      flex-wrap: wrap;
+    }
+    .ont-tab {
+      padding: 7px 20px;
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      transition: color 0.15s, background 0.15s;
+      letter-spacing: 0.03em;
+    }
+    .ont-tab:hover { color: var(--text-primary, #e0e0e0); }
+    .ont-tab.active {
+      color: var(--accent-cyan, #00d4ff);
+      background: var(--bg-primary, #121212);
+      border-color: var(--accent-cyan, #00d4ff);
+    }
+    .ont-panel {
+      display: none;
+      max-width: 960px;
+      margin: 0 auto 40px;
+      padding: 22px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 0 6px 6px 6px;
+    }
+    .ont-panel.active { display: block; }
+
+    /* ── Shared content helpers ──────────────────────────────── */
+    .ont-h2 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cyan, var(--accent-amber));
+      margin: 24px 0 10px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 6px;
+    }
+    .ont-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-right: 4px;
+      text-transform: uppercase;
+    }
+    .tag-cyan  { background: rgba(0,212,255,0.12); color: #00d4ff; }
+    .tag-amber { background: rgba(255,180,0,0.12); color: #ffb400; }
+    .tag-green { background: rgba(0,220,100,0.12); color: #00dc64; }
+    .tag-grey  { background: rgba(160,160,160,0.12); color: #aaa; }
+    .tag-red   { background: rgba(255,80,80,0.12);  color: #ff5050; }
+    .tag-purple { background: rgba(160,100,255,0.12); color: #a064ff; }
+
+    /* ── Paper card ───────────────────────────────────────────── */
+    .paper-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 12px;
+    }
+    .paper-card {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 18px 20px;
+      background: var(--bg-secondary);
+      position: relative;
+    }
+    .paper-card:hover {
+      border-color: rgba(0,212,255,0.3);
+    }
+    .paper-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .paper-title a {
+      color: var(--accent-cyan, #00d4ff);
+      text-decoration: none;
+    }
+    .paper-title a:hover { text-decoration: underline; }
+    .paper-meta {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+    .paper-meta .meta-sep { margin: 0 6px; opacity: 0.4; }
+    .paper-abstract {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 12px;
+      border-left: 2px solid var(--border-color);
+      padding-left: 10px;
+    }
+    .paper-claims {
+      margin: 10px 0 12px;
+    }
+    .paper-claims-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .paper-claims ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .paper-claims ul li {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 4px;
+    }
+    .paper-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .paper-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .paper-link {
+      font-size: 0.70rem;
+      font-weight: 600;
+      color: var(--accent-cyan, #00d4ff);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border: 1px solid rgba(0,212,255,0.3);
+      border-radius: 4px;
+    }
+    .paper-link:hover { background: rgba(0,212,255,0.08); }
+    .paper-year-badge {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      letter-spacing: 0.06em;
+      opacity: 0.6;
+    }
+
+    /* ── Queue item (placeholder) ─────────────────────────────── */
+    .queue-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .queue-row:last-child { border-bottom: none; }
+    .queue-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .queue-title {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .queue-title strong {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div data-include="../hd/header.html"></div>
+
+  <!-- PAGE HEADER -->
+  <div style="max-width:960px;margin:28px auto 0;padding:0 16px;">
+    <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px;">
+      <a href="../index.html" style="color:var(--text-secondary);text-decoration:none;">Home</a>
+      <span style="margin:0 6px;opacity:0.4;">›</span>
+      Research Papers
+    </div>
+    <div style="font-size:1.5rem;font-weight:800;color:var(--text-primary);letter-spacing:-0.01em;margin-bottom:6px;">
+      Research Papers
+    </div>
+    <div style="font-size:0.82rem;color:var(--text-secondary);max-width:620px;">
+      Annotated reading list — agent assurance, ontology engineering, context grounding, and BFSI AI.
+      Papers that inform the field logbook.
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="ont-tabs">
+    <button class="ont-tab active" onclick="showOntTab('agent-assurance', this)">Agent Assurance</button>
+    <button class="ont-tab" onclick="showOntTab('ontology-kg', this)">Ontology &amp; KG</button>
+    <button class="ont-tab" onclick="showOntTab('context-engineering', this)">Context Engineering</button>
+    <button class="ont-tab" onclick="showOntTab('bfsi-ai', this)">BFSI AI</button>
+    <button class="ont-tab" onclick="showOntTab('reading-queue', this)">Reading Queue</button>
+  </div>
+
+  <!-- ── AGENT ASSURANCE ────────────────────────────────────── -->
+  <div class="ont-panel active" id="agent-assurance">
+
+    <div class="ont-h2">Pre-Deployment Assurance</div>
+    <div class="paper-grid">
+
+      <div class="paper-card">
+        <span class="paper-year-badge">2025</span>
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2606.04037" target="_blank">
+            Toward Pre-Deployment Assurance for Enterprise AI Agents: Ontology-Grounded Simulation and Trust Certification
+          </a>
+        </div>
+        <div class="paper-meta">
+          Toward Pre-Deployment Assurance for Enterprise AI Agents
+          <span class="meta-sep">·</span>
+          arXiv 2606.04037
+          <span class="meta-sep">·</span>
+          2025
+        </div>
+        <div class="paper-abstract">
+          Proposes a framework for evaluating enterprise AI agents before deployment using ontology-grounded simulation environments. The core thesis: agents operating over structured knowledge domains (finance, insurance, compliance) can be tested against a formal ontology of entities and rules, enabling deterministic assurance that an agent's behavior satisfies trust requirements before it is exposed to production data or real counterparties. Introduces the concept of a "trust certificate" — a versioned, auditable artefact that binds agent behavior to a named ontology version.
+        </div>
+        <div class="paper-claims">
+          <div class="paper-claims-label">Key Claims</div>
+          <ul>
+            <li>Ontology-grounded simulation catches failure modes that prompt-based evals miss — specifically, hallucinated entity relationships and spurious regulatory rule applications.</li>
+            <li>A SHACL validation layer acting as a simulation harness can be re-used as a production guardrail with zero additional instrumentation.</li>
+            <li>Trust certification is incremental: an agent certified over a narrow ontology scope (e.g., FIBO BE entities) can be expanded without re-certifying the full domain.</li>
+            <li>Formal OWL reasoning (HermiT/Pellet) during simulation surfaces implicit ontology inconsistencies before they become agent reasoning errors.</li>
+          </ul>
+        </div>
+        <div class="paper-footer">
+          <div class="paper-tags">
+            <span class="ont-tag tag-cyan">Agent Eval</span>
+            <span class="ont-tag tag-cyan">Ontology</span>
+            <span class="ont-tag tag-amber">SHACL</span>
+            <span class="ont-tag tag-purple">Trust</span>
+          </div>
+          <a class="paper-link" href="https://arxiv.org/abs/2606.04037" target="_blank">arXiv 2606.04037 ↗</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ont-h2">Agent Reasoning &amp; Acting</div>
+    <div class="paper-grid">
+
+      <div class="paper-card">
+        <span class="paper-year-badge">2022</span>
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2210.03629" target="_blank">
+            ReAct: Synergizing Reasoning and Acting in Language Models
+          </a>
+        </div>
+        <div class="paper-meta">
+          Yao, Zhao, Yu, Du, Shafran, Narasimhan, Cao
+          <span class="meta-sep">·</span>
+          arXiv 2210.03629
+          <span class="meta-sep">·</span>
+          ICLR 2023
+        </div>
+        <div class="paper-abstract">
+          Introduces ReAct — a prompting paradigm that interleaves chain-of-thought reasoning traces with action execution (tool calls, search, retrieval). The model generates both thought steps and environment actions in an alternating pattern, allowing it to update its reasoning in response to tool results. Outperforms chain-of-thought-only and action-only baselines on HotpotQA, FEVER, and ALFWorld benchmarks.
+        </div>
+        <div class="paper-claims">
+          <div class="paper-claims-label">Key Claims</div>
+          <ul>
+            <li>Interleaved reasoning and acting reduces hallucination by grounding each reasoning step in retrieved or computed evidence.</li>
+            <li>The thought-action-observation loop is the foundational pattern behind most modern agentic frameworks (LangChain, LlamaIndex, Anthropic Claude tool use).</li>
+            <li>Human interpretability: the reasoning trace is inspectable, making ReAct agents easier to audit than pure function-calling approaches.</li>
+          </ul>
+        </div>
+        <div class="paper-footer">
+          <div class="paper-tags">
+            <span class="ont-tag tag-cyan">Agent Architecture</span>
+            <span class="ont-tag tag-cyan">Reasoning</span>
+            <span class="ont-tag tag-grey">Foundational</span>
+          </div>
+          <a class="paper-link" href="https://arxiv.org/abs/2210.03629" target="_blank">arXiv 2210.03629 ↗</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-year-badge">2023</span>
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2302.04761" target="_blank">
+            Toolformer: Language Models Can Teach Themselves to Use Tools
+          </a>
+        </div>
+        <div class="paper-meta">
+          Schick, Dwivedi-Yu, Dessì, Raileanu, Lomeli, Zettlemoyer, Cancedda, Scialom
+          <span class="meta-sep">·</span>
+          arXiv 2302.04761
+          <span class="meta-sep">·</span>
+          NeurIPS 2023
+        </div>
+        <div class="paper-abstract">
+          Shows that language models can be fine-tuned to decide when to call an external API, what arguments to pass, and how to incorporate the result into the response — in a self-supervised manner, without human-annotated tool-use demonstrations. The model learns which tool calls reduce its own perplexity on continuation tokens, enabling scalable tool-use training.
+        </div>
+        <div class="paper-claims">
+          <div class="paper-claims-label">Key Claims</div>
+          <ul>
+            <li>Self-supervised tool-use training (using the model's own perplexity signal) scales without human annotation.</li>
+            <li>Tool use improves factual accuracy on knowledge-intensive tasks — the model calls external tools when its parametric knowledge is likely stale or uncertain.</li>
+            <li>The design decision on when to call a tool is learnable from data, not just a prompt engineering problem.</li>
+          </ul>
+        </div>
+        <div class="paper-footer">
+          <div class="paper-tags">
+            <span class="ont-tag tag-cyan">Tool Use</span>
+            <span class="ont-tag tag-cyan">Agent Architecture</span>
+            <span class="ont-tag tag-grey">Foundational</span>
+          </div>
+          <a class="paper-link" href="https://arxiv.org/abs/2302.04761" target="_blank">arXiv 2302.04761 ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── ONTOLOGY & KG ───────────────────────────────────────── -->
+  <div class="ont-panel" id="ontology-kg">
+
+    <div class="ont-h2">Knowledge Graphs &amp; OWL</div>
+    <div class="paper-grid">
+
+      <div class="paper-card">
+        <span class="paper-year-badge">2012</span>
+        <div class="paper-title">
+          <a href="https://www.w3.org/TR/owl2-primer/" target="_blank">
+            OWL 2 Web Ontology Language Primer (Second Edition)
+          </a>
+        </div>
+        <div class="paper-meta">
+          Hitzler, Krötzsch, Parsia, Patel-Schneider, Rudolph
+          <span class="meta-sep">·</span>
+          W3C Recommendation
+          <span class="meta-sep">·</span>
+          2012
+        </div>
+        <div class="paper-abstract">
+          The definitive reference for OWL 2 — the W3C standard for ontology modeling. Covers the three profiles (EL, QL, RL) and the full DL expressivity, with examples of class axioms, property restrictions, individuals, and annotations. The practical companion to the formal specification.
+        </div>
+        <div class="paper-claims">
+          <div class="paper-claims-label">Key Concepts</div>
+          <ul>
+            <li>OWL DL is decidable Description Logic — expressivity bounded to ensure reasoning terminates.</li>
+            <li>OWL 2 EL profile covers FIBO's core use cases (class hierarchies, role chains) while remaining polynomial-time for classification.</li>
+            <li>Open World Assumption (OWA): absence of a fact does not mean false — agents must handle incomplete knowledge explicitly.</li>
+            <li>Named graphs + OWL + SHACL together form the production ontology stack for enterprise agents.</li>
+          </ul>
+        </div>
+        <div class="paper-footer">
+          <div class="paper-tags">
+            <span class="ont-tag tag-cyan">OWL 2</span>
+            <span class="ont-tag tag-cyan">W3C Standard</span>
+            <span class="ont-tag tag-grey">Reference</span>
+          </div>
+          <a class="paper-link" href="https://www.w3.org/TR/owl2-primer/" target="_blank">W3C Rec ↗</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-year-badge">2017</span>
+        <div class="paper-title">
+          <a href="https://www.w3.org/TR/shacl/" target="_blank">
+            Shapes Constraint Language (SHACL)
+          </a>
+        </div>
+        <div class="paper-meta">
+          Knublauch, Kontokostas
+          <span class="meta-sep">·</span>
+          W3C Recommendation
+          <span class="meta-sep">·</span>
+          2017
+        </div>
+        <div class="paper-abstract">
+          Defines a language for validating RDF graphs against a set of conditions (shapes). A shape targets a set of nodes in an RDF graph and asserts constraints on those nodes and their relationships. SHACL validation produces a Validation Report — a structured artefact listing conformant or non-conformant nodes, constraint violations, and severity levels (Violation, Warning, Info).
+        </div>
+        <div class="paper-claims">
+          <div class="paper-claims-label">Key Concepts</div>
+          <ul>
+            <li>SHACL operates under Closed World Assumption (CWA) — unlike OWL — making it suitable as a data quality and agent guardrail layer.</li>
+            <li>sh:NodeShape and sh:PropertyShape are the two constraint targets; most enterprise use cases combine both.</li>
+            <li>SHACL-AF (Advanced Features) adds rules (sh:rule) that can derive new triples — bridging validation and inference.</li>
+            <li>In production agent stacks: OWL for domain modeling, SHACL for runtime validation of agent reads/writes.</li>
+          </ul>
+        </div>
+        <div class="paper-footer">
+          <div class="paper-tags">
+            <span class="ont-tag tag-amber">SHACL</span>
+            <span class="ont-tag tag-cyan">W3C Standard</span>
+            <span class="ont-tag tag-grey">Reference</span>
+          </div>
+          <a class="paper-link" href="https://www.w3.org/TR/shacl/" target="_blank">W3C Rec ↗</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ont-h2">Financial Ontology Standards</div>
+    <div class="paper-grid">
+
+      <div class="paper-card">
+        <span class="paper-year-badge">OMG</span>
+        <div class="paper-title">
+          <a href="https://spec.edmcouncil.org/fibo/" target="_blank">
+            FIBO: Financial Industry Business Ontology
+          </a>
+        </div>
+        <div class="paper-meta">
+          EDM Council / OMG
+          <span class="meta-sep">·</span>
+          Living Standard (quarterly releases)
+          <span class="meta-sep">·</span>
+          OWL 2 DL
+        </div>
+        <div class="paper-abstract">
+          The industry-standard OWL 2 ontology for financial entities and their relationships. Maintained jointly by the EDM Council and OMG. Key modules: BE (Business Entities — legal entities, ownership, parties), FBC (Financial Business and Commerce — products, instruments, markets), FND (Foundations — time, amounts, locations), LOAN (lending, facilities, covenants), SEC (securities and equities). Used as the semantic backbone for BCBS 239 compliance and cross-system entity resolution via LEI.
+        </div>
+        <div class="paper-claims">
+          <div class="paper-claims-label">Key Facts</div>
+          <ul>
+            <li>FIBO BE + GLEIF LEI (ISO 17442) together solve the same-entity problem for BCBS 239 Principle 3 (data accuracy) and Principle 4 (completeness).</li>
+            <li>FIBO FBC Instrument class hierarchy covers Bond, Equity, Derivative, Fund — enabling cross-product exposure aggregation without bespoke mappings.</li>
+            <li>FIBO LOAN Facility → Covenant chain is the formal basis for the covenant breach detection agent (OntoBench Wave 2 Banking).</li>
+            <li>Quarterly releases track regulatory changes — agents pinned to a FIBO version can be re-certified incrementally.</li>
+          </ul>
+        </div>
+        <div class="paper-footer">
+          <div class="paper-tags">
+            <span class="ont-tag tag-cyan">FIBO</span>
+            <span class="ont-tag tag-cyan">OWL 2</span>
+            <span class="ont-tag tag-amber">Banking</span>
+            <span class="ont-tag tag-green">GLEIF</span>
+          </div>
+          <a class="paper-link" href="https://spec.edmcouncil.org/fibo/" target="_blank">EDM Council ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── CONTEXT ENGINEERING ───────────────────────────────────── -->
+  <div class="ont-panel" id="context-engineering">
+
+    <div class="ont-h2">Prompting &amp; Context Grounding</div>
+    <div class="paper-grid">
+
+      <div class="paper-card">
+        <span class="paper-year-badge">2022</span>
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2201.11903" target="_blank">
+            Chain-of-Thought Prompting Elicits Reasoning in Large Language Models
+          </a>
+        </div>
+        <div class="paper-meta">
+          Wei, Wang, Schuurmans, Bosma, Ichter, Xia, Chi, Le, Zhou
+          <span class="meta-sep">·</span>
+          arXiv 2201.11903
+          <span class="meta-sep">·</span>
+          NeurIPS 2022
+        </div>
+        <div class="paper-abstract">
+          Demonstrates that providing a chain of intermediate reasoning steps as few-shot exemplars dramatically improves LLM performance on multi-step reasoning tasks (arithmetic, symbolic, commonsense). Chains of thought emerge at scale — only large models (≥100B parameters) show significant improvement. The paper establishes CoT as a standard prompting pattern for complex agent tasks.
+        </div>
+        <div class="paper-claims">
+          <div class="paper-claims-label">Key Claims</div>
+          <ul>
+            <li>CoT is an emergent capability — small models do not benefit, large models (100B+) show dramatic improvement on multi-step tasks.</li>
+            <li>Reasoning traces are human-inspectable, providing an interpretability layer absent from direct-answer prompting.</li>
+            <li>CoT is the predecessor to ReAct and all modern agentic prompting patterns — understanding it is prerequisite to understanding agent architectures.</li>
+          </ul>
+        </div>
+        <div class="paper-footer">
+          <div class="paper-tags">
+            <span class="ont-tag tag-cyan">Prompting</span>
+            <span class="ont-tag tag-cyan">Reasoning</span>
+            <span class="ont-tag tag-grey">Foundational</span>
+          </div>
+          <a class="paper-link" href="https://arxiv.org/abs/2201.11903" target="_blank">arXiv 2201.11903 ↗</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-year-badge">2023</span>
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2305.10601" target="_blank">
+            Large Language Models as Tool Makers
+          </a>
+        </div>
+        <div class="paper-meta">
+          Cai, Wang, Ma, Chen, Liang, He, Liu, Chen
+          <span class="meta-sep">·</span>
+          arXiv 2305.10601
+          <span class="meta-sep">·</span>
+          ICLR 2024
+        </div>
+        <div class="paper-abstract">
+          Proposes LATM (LLM As Tool Maker) — a two-step framework where a capable LLM first writes reusable tools (Python functions) for a task type, and a lighter LLM then uses those tools as a dispatcher. The tool-maker generates, tests, and stores tools; the dispatcher selects and applies them. This division of labour reduces cost while maintaining performance parity on complex tasks.
+        </div>
+        <div class="paper-claims">
+          <div class="paper-claims-label">Key Claims</div>
+          <ul>
+            <li>Tool creation generalizes across instances of the same task type — once a tool is written, it can be reused with no additional LLM calls per instance.</li>
+            <li>Dispatcher + tool library achieves 95%+ of full-model performance at a fraction of the cost.</li>
+            <li>The pattern directly informs MCP server design: pre-built, versioned tools registered for agent consumption.</li>
+          </ul>
+        </div>
+        <div class="paper-footer">
+          <div class="paper-tags">
+            <span class="ont-tag tag-cyan">Tool Use</span>
+            <span class="ont-tag tag-cyan">Agent Architecture</span>
+            <span class="ont-tag tag-amber">MCP relevance</span>
+          </div>
+          <a class="paper-link" href="https://arxiv.org/abs/2305.10601" target="_blank">arXiv 2305.10601 ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── BFSI AI ─────────────────────────────────────────────── -->
+  <div class="ont-panel" id="bfsi-ai">
+
+    <div class="ont-h2">Financial Risk &amp; Compliance</div>
+    <div class="paper-grid">
+
+      <div class="paper-card">
+        <span class="paper-year-badge">BCBS</span>
+        <div class="paper-title">
+          <a href="https://www.bis.org/publ/bcbs239.htm" target="_blank">
+            Principles for Effective Risk Data Aggregation and Risk Reporting (BCBS 239)
+          </a>
+        </div>
+        <div class="paper-meta">
+          Basel Committee on Banking Supervision
+          <span class="meta-sep">·</span>
+          BIS Publication
+          <span class="meta-sep">·</span>
+          January 2013
+        </div>
+        <div class="paper-abstract">
+          Fourteen principles governing how systemically important banks aggregate risk data and produce risk reports. Principle 3 (Accuracy and Integrity) and Principle 4 (Completeness) are the two most commonly violated — both traceable to the same root cause: entities identified by name rather than a canonical identifier (LEI). Banks that rely on name-matching for counterparty aggregation accumulate silent errors that only surface during stress scenarios.
+        </div>
+        <div class="paper-claims">
+          <div class="paper-claims-label">Key Principles for Agents</div>
+          <ul>
+            <li><strong>P3 — Accuracy and Integrity:</strong> Automated data extraction must reconcile to authoritative sources; name-based entity resolution is non-compliant.</li>
+            <li><strong>P4 — Completeness:</strong> Risk data must capture all material risk exposures; entity hierarchies resolved by LEI are the only standards-compliant approach.</li>
+            <li><strong>P6 — Adaptability:</strong> Systems must respond to ad-hoc risk reporting requests within defined SLAs — an argument for ontology-grounded agents over rigid SQL pipelines.</li>
+            <li>BCBS 239 enforcement failures (all G-SIBs still partial as of 2024 FSB review) are the market pull behind the FIBO+GLEIF agent pattern.</li>
+          </ul>
+        </div>
+        <div class="paper-footer">
+          <div class="paper-tags">
+            <span class="ont-tag tag-amber">BCBS 239</span>
+            <span class="ont-tag tag-amber">Regulatory</span>
+            <span class="ont-tag tag-cyan">Banking</span>
+          </div>
+          <a class="paper-link" href="https://www.bis.org/publ/bcbs239.htm" target="_blank">BIS ↗</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-year-badge">IASB</span>
+        <div class="paper-title">
+          <a href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-17-insurance-contracts/" target="_blank">
+            IFRS 17 Insurance Contracts
+          </a>
+        </div>
+        <div class="paper-meta">
+          International Accounting Standards Board
+          <span class="meta-sep">·</span>
+          IFRS Standard
+          <span class="meta-sep">·</span>
+          Effective 1 January 2023
+        </div>
+        <div class="paper-abstract">
+          Replaces IFRS 4 — the previous standard that allowed insurers to use local GAAP for insurance liabilities, producing incomparable financial statements across jurisdictions. IFRS 17 introduces three measurement models: the General Measurement Model (GMM, also called the Building Block Approach in draft stages), the Premium Allocation Approach (PAA), and the Variable Fee Approach (VFA) for participating contracts. The Contractual Service Margin (CSM) is the central mechanism — it absorbs day-one gains and releases them over coverage units as the insurer fulfils obligations.
+        </div>
+        <div class="paper-claims">
+          <div class="paper-claims-label">Key Concepts for Agents</div>
+          <ul>
+            <li><strong>GMM vs PAA eligibility:</strong> PAA allowed if coverage ≤1 year (§53a) OR reasonably expected PAA ≈ GMM result (§53b) — the §53b test is a material actuarial judgment, not an automatic rule.</li>
+            <li><strong>CSM release formula:</strong> CSM released = (Coverage units delivered in period / Total remaining coverage units) × Opening CSM — requires coverage unit tracking per group.</li>
+            <li><strong>Contract Group:</strong> The unit of account — contracts cannot span cohorts (issue year) or risk profiles. The ontology entity hierarchy must model groups, not individual policies, as the measurement unit.</li>
+            <li><strong>Onerous contracts:</strong> Loss component recognized immediately when group becomes onerous — requires real-time CSM monitoring agent.</li>
+          </ul>
+        </div>
+        <div class="paper-footer">
+          <div class="paper-tags">
+            <span class="ont-tag tag-amber">IFRS 17</span>
+            <span class="ont-tag tag-amber">Regulatory</span>
+            <span class="ont-tag tag-cyan">Insurance</span>
+          </div>
+          <a class="paper-link" href="https://www.ifrs.org/issued-standards/list-of-standards/ifrs-17-insurance-contracts/" target="_blank">IASB ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── READING QUEUE ──────────────────────────────────────────── -->
+  <div class="ont-panel" id="reading-queue">
+
+    <div class="ont-h2">On the Queue</div>
+    <div style="font-size:0.76rem;color:var(--text-secondary);margin-bottom:14px;">
+      Papers identified as relevant — not yet annotated.
+    </div>
+
+    <div class="queue-row">
+      <div class="queue-dot"></div>
+      <div class="queue-title">
+        <strong>AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation</strong>
+        — Wu et al., 2023 (arXiv 2308.08155) · Multi-agent coordination patterns
+      </div>
+    </div>
+    <div class="queue-row">
+      <div class="queue-dot"></div>
+      <div class="queue-title">
+        <strong>MemGPT: Towards LLMs as Operating Systems</strong>
+        — Packer et al., 2023 (arXiv 2310.08560) · Memory management for long-running agents
+      </div>
+    </div>
+    <div class="queue-row">
+      <div class="queue-dot"></div>
+      <div class="queue-title">
+        <strong>Gorilla: Large Language Model Connected with Massive APIs</strong>
+        — Patil et al., 2023 (arXiv 2305.15334) · API-grounded tool calling with retrieval
+      </div>
+    </div>
+    <div class="queue-row">
+      <div class="queue-dot"></div>
+      <div class="queue-title">
+        <strong>Knowledge Graph Question Answering in the Era of Large Language Models</strong>
+        — Pan et al., 2024 (arXiv 2401.09695) · KGQA survey — grounding LLMs over structured KGs
+      </div>
+    </div>
+    <div class="queue-row">
+      <div class="queue-dot"></div>
+      <div class="queue-title">
+        <strong>FIBO and the Financial Industry Semantic Web</strong>
+        — Bennett (EDM Council), 2013 · Original FIBO design paper
+      </div>
+    </div>
+    <div class="queue-row">
+      <div class="queue-dot"></div>
+      <div class="queue-title">
+        <strong>Toward a Financial Ontology for BCBS 239</strong>
+        — Industry whitepaper on GLEIF + FIBO as the canonical identity layer for risk aggregation
+      </div>
+    </div>
+    <div class="queue-row">
+      <div class="queue-dot"></div>
+      <div class="queue-title">
+        <strong>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</strong>
+        — Lewis et al., 2020 (arXiv 2005.11401) · Foundational RAG paper
+      </div>
+    </div>
+    <div class="queue-row">
+      <div class="queue-dot"></div>
+      <div class="queue-title">
+        <strong>Self-Refine: Iterative Refinement with Self-Feedback</strong>
+        — Madaan et al., 2023 (arXiv 2303.17651) · Agent self-correction without fine-tuning
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function showOntTab(panelId, btn) {
+      document.querySelectorAll('.ont-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.ont-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+
+  <div data-include="../hd/footer.html"></div>
+</body>
+</html>
