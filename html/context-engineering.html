@@ -1599,23 +1599,28 @@ AND accident_year = YEAR(CURRENT_DATE) - 1</pre>
 
     <div class="layer-stack">
       <div class="layer-row">
-        <div class="layer-name">① Create run</div>
+        <div class="layer-num">①</div>
+        <div class="layer-name">Create run</div>
         <div class="layer-desc">Select the semantic view and the verified queries to test. One semantic view per run. Queries must have absolute dates — time-relative questions ("last year") drift between runs and produce inconsistent results.</div>
       </div>
       <div class="layer-row">
-        <div class="layer-name">② Isolate ground truth</div>
+        <div class="layer-num">②</div>
+        <div class="layer-name">Isolate ground truth</div>
         <div class="layer-desc">At run start, verified queries are removed from a temporary copy of the semantic view. The model answers from the semantic model alone — it cannot copy the validated SQL from the verified query list.</div>
       </div>
       <div class="layer-row">
-        <div class="layer-name">③ Generate + execute</div>
+        <div class="layer-num">③</div>
+        <div class="layer-name">Generate + execute</div>
         <div class="layer-desc">Cortex Analyst generates SQL for each test question and executes it on the warehouse. The result set is compared to the expected output from the verified query's SQL.</div>
       </div>
       <div class="layer-row">
-        <div class="layer-name">④ Judge</div>
+        <div class="layer-num">④</div>
+        <div class="layer-name">Judge</div>
         <div class="layer-desc">Metric: <code>sql_correctness</code> v3 (current). Judges: <strong>Claude Sonnet 4.6</strong> (1M context) + GPT 5.4. v1 is EOL as of Oct 14 2026. Non-deterministic: run the same benchmark set multiple times before setting CI thresholds.</div>
       </div>
       <div class="layer-row">
-        <div class="layer-name">⑤ Improve loop</div>
+        <div class="layer-num">⑤</div>
+        <div class="layer-name">Improve loop</div>
         <div class="layer-desc">Outputs: accuracy %, regressions (questions that newly failed), latency per query. Click "Improve" on a failed question → suggested semantic view changes → re-run to verify the fix did not regress others.</div>
       </div>
     </div>
