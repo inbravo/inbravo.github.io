@@ -815,8 +815,12 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
       </div>
     </div>
 
-    <div class="ce-warn" style="margin:0 0 28px;">
+    <div class="ce-warn" style="margin:0 0 16px;">
       <strong>How this snippet was born:</strong> analyst asked Genie → Genie generated correct SQL → snippet auto-extracted → data team reviewed and certified → OntoRank scores it higher with every reuse. Uncertified snippets compete by usage frequency alone. Certified ones always outrank them on the same question pattern.
+    </div>
+
+    <div style="border-left:3px solid rgba(14,116,144,.5);padding:10px 14px;margin:0 0 28px;background:rgba(14,116,144,.06);border-radius:0 6px 6px 0;font-size:0.74rem;color:var(--text-primary);line-height:1.75;">
+      <strong style="color:var(--accent-cyan,#0e7490);">Note on the word "graph":</strong> Snippets are flat rows in Unity Catalog — not nodes in a graph database. The "enterprise context graph" Databricks refers to is the cross-reference network formed by <code>ontology_refs</code> linking snippets → metric views → tables → domains. OntoRank traverses this one hop at retrieval time. This is distinct from AWS Context (see that tab), which uses a physical Neptune graph with typed nodes and multi-hop traversal.
     </div>
 
     <!-- ── End-to-end MCP flow diagram ────────────────────────── -->
