@@ -160,6 +160,55 @@
     .g-link:hover { color: var(--accent-amber); }
     .g-link.dim { color: var(--border-color); font-style: italic; }
     .g-link.dim::before { background: var(--border-light); }
+    .g-link.tbd { color: var(--text-muted); }
+    .g-link.tbd::before { background: var(--border-light); }
+
+    /* inline subtitle under existing links */
+    .g-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin: -5px 0 7px 10px;
+      line-height: 1.4;
+    }
+
+    /* tooltip on TBD items */
+    .g-tip {
+      position: relative;
+      display: block;
+    }
+    .g-tip .tip-box {
+      display: none;
+      position: absolute;
+      left: calc(100% + 10px);
+      top: -4px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-style: italic;
+      width: 220px;
+      line-height: 1.55;
+      z-index: 20;
+      pointer-events: none;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+    }
+    .g-tip:hover .tip-box { display: block; }
+
+    .tbd-mark {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+      padding: 1px 5px;
+      border-radius: 4px;
+      letter-spacing: .04em;
+      margin-left: 4px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
     .hub-note {
       font-size: 11px;
       color: var(--text-muted);
@@ -357,18 +406,24 @@
           <a class="g-link" href="html/context-engineering.html">Context Engineering</a>
           <a class="g-link" href="html/harness-engineering.html">Harness Engineering</a>
           <a class="g-link" href="html/agent-testing.html">Agent Testing</a>
+          <a class="g-link tbd" href="#">Evaluation Design <span class="tbd-mark">TBD</span></a>
+          <a class="g-link tbd" href="#">Agentic Loops <span class="tbd-mark">TBD</span></a>
         </div>
         <div>
           <div class="g-label">Patterns & Design</div>
           <a class="g-link" href="html/agent-patterns.html">Agent Patterns</a>
           <a class="g-link" href="html/harness-engineering.html#tab-patterns">Design Patterns</a>
           <a class="g-link" href="html/algo.html">Algorithms</a>
+          <a class="g-link tbd" href="#">Prompt Patterns <span class="tbd-mark">TBD</span></a>
+          <a class="g-link tbd" href="#">Memory Patterns <span class="tbd-mark">TBD</span></a>
         </div>
         <div>
           <div class="g-label">Reference & Infra</div>
           <a class="g-link" href="html/ontology.html">Ontology</a>
           <a class="g-link" href="html/mcp.html">MCP</a>
           <a class="g-link" href="html/llm.html">LLM</a>
+          <a class="g-link tbd" href="#">Vector Stores <span class="tbd-mark">TBD</span></a>
+          <a class="g-link tbd" href="#">Observability <span class="tbd-mark">TBD</span></a>
         </div>
       </div>
     </div>
@@ -390,20 +445,61 @@
         <div>
           <div class="g-label">Context Engineering</div>
           <a class="g-link" href="hd/ce-three-plays.html">Three-Play Motion</a>
+          <div class="g-sub">Assessment → Ontology Accelerators → AgentOS</div>
           <a class="g-link" href="hd/ce-ie-strategy-brief.html">IE Strategy Brief</a>
+          <div class="g-sub">Market positioning for CE/IE entry — research-backed</div>
           <a class="g-link" href="hd/ce-2027-growth-plan.html">2027 Growth Plan</a>
+          <div class="g-sub">10-track plan to become a CE company: US, UK, Europe</div>
           <a class="g-link" href="hd/ce-assessment-playbook.html">Assessment Playbook</a>
+          <div class="g-sub">Fixed-price delivery — 4 weeks, $30–40K</div>
           <a class="g-link" href="hd/ce-engagement-story.html">Engagement Story</a>
+          <div class="g-sub">53 KPIs, 3 blocked rules, one sprint — CE fixes them</div>
           <a class="g-link" href="hd/ce-field-brief.html">Field Brief</a>
+          <div class="g-sub">15 things to know across context, agents, accountability</div>
           <a class="g-link" href="hd/ce-dialogue-demo.html">Dialogue Demo</a>
+          <div class="g-sub">Marketing data lake → governed intelligence on Databricks</div>
+          <div class="g-tip">
+            <a class="g-link tbd" href="#">The Prompt That Didn't Work <span class="tbd-mark">TBD</span></a>
+            <div class="tip-box">A field note on prompt failures that taught more than the successes — what broke, why, and what it changed.</div>
+          </div>
+          <div class="g-tip">
+            <a class="g-link tbd" href="#">Context Window as a Product <span class="tbd-mark">TBD</span></a>
+            <div class="tip-box">Treating the context window like a scarce resource — prioritisation, compression, and what gets cut.</div>
+          </div>
+          <div class="g-tip">
+            <a class="g-link tbd" href="#">When RAG Lies <span class="tbd-mark">TBD</span></a>
+            <div class="tip-box">Retrieval hallucinations, misleading similarity scores, and how governed context prevents them.</div>
+          </div>
         </div>
         <div>
-          <div class="g-label">Harness Engineering <span class="soon">coming</span></div>
-          <a class="g-link dim" href="#">Notes in progress</a>
+          <div class="g-label">Harness Engineering</div>
+          <div class="g-tip">
+            <a class="g-link tbd" href="#">The Harness I Wish I Had <span class="tbd-mark">TBD</span></a>
+            <div class="tip-box">Looking back at a production agent deployment — the scaffold that would have saved three weeks.</div>
+          </div>
+          <div class="g-tip">
+            <a class="g-link tbd" href="#">Observability for Agents <span class="tbd-mark">TBD</span></a>
+            <div class="tip-box">What to instrument, what to trace, and why agent logs are nothing like service logs.</div>
+          </div>
+          <div class="g-tip">
+            <a class="g-link tbd" href="#">Routing as Architecture <span class="tbd-mark">TBD</span></a>
+            <div class="tip-box">How the decision to route a task shapes the entire system — not a detail, a core design choice.</div>
+          </div>
         </div>
         <div>
-          <div class="g-label">Agent Testing <span class="soon">coming</span></div>
-          <a class="g-link dim" href="#">Notes in progress</a>
+          <div class="g-label">Agent Testing</div>
+          <div class="g-tip">
+            <a class="g-link tbd" href="#">You Can't Unit Test Judgement <span class="tbd-mark">TBD</span></a>
+            <div class="tip-box">Why deterministic tests fail on non-deterministic systems, and what trajectory scoring does instead.</div>
+          </div>
+          <div class="g-tip">
+            <a class="g-link tbd" href="#">Red-Teaming My Own Agent <span class="tbd-mark">TBD</span></a>
+            <div class="tip-box">A structured adversarial session against a production agent — what it exposed and how we hardened it.</div>
+          </div>
+          <div class="g-tip">
+            <a class="g-link tbd" href="#">When the Agent Was Right <span class="tbd-mark">TBD</span></a>
+            <div class="tip-box">The harder story: an eval said the agent was wrong, but it wasn't — rethinking the ground truth.</div>
+          </div>
         </div>
         <div>
           <div class="g-label">Assets</div>
@@ -425,18 +521,38 @@
         <div class="sub-title">Platform Intelligence</div>
         <div class="sub-desc">Databricks, Fabric and data platform direction.</div>
         <a class="g-link" href="hd/databricks-intelligence-hub.html">Databricks Intelligence Hub</a>
+        <div class="g-sub">AI/BI, Genie, and the intelligence layer on Databricks</div>
         <a class="g-link" href="hd/fabric-2027.html">Fabric 2027</a>
+        <div class="g-sub">Microsoft Fabric direction and the agentic data estate</div>
         <a class="g-link" href="hd/data-product-genesis.html">Data Product Genesis</a>
+        <div class="g-sub">From raw data to governed data products — the journey</div>
         <a class="g-link" href="hd/bi-disruption.html">BI Disruption</a>
+        <div class="g-sub">Why traditional BI is being replaced by agentic intelligence</div>
       </div>
       <div class="sub-card">
         <div class="sub-sup">Thought Leadership</div>
         <div class="sub-title">Research &amp; Positioning</div>
         <div class="sub-desc">AI accountability, stack thinking and methodology.</div>
         <a class="g-link" href="hd/accountable-ai-by-design.html">Accountable AI by Design</a>
+        <div class="g-sub">Governance, explainability, and accountability frameworks</div>
         <a class="g-link" href="hd/ai-stack.html">AI Stack</a>
+        <div class="g-sub">The full stack from data to agent — layers and decisions</div>
         <a class="g-link" href="hd/reactive-to-proactive.html">Reactive to Proactive</a>
+        <div class="g-sub">Moving from reactive analytics to proactive AI decisions</div>
         <a class="g-link" href="hd/kam-description.html">KAM Description</a>
+        <div class="g-sub">Key account management reframed for the age of AI</div>
+        <div class="g-tip">
+          <a class="g-link tbd" href="#">Stigler's Law, Applied to AI Cost <span class="tbd-mark">TBD</span></a>
+          <div class="tip-box">Every cost reduction in AI gets claimed by someone who didn't build it — a note on attribution and incentives.</div>
+        </div>
+        <div class="g-tip">
+          <a class="g-link tbd" href="#">The Day We Swapped the Model <span class="tbd-mark">TBD</span></a>
+          <div class="tip-box">What actually happened when we replaced one LLM with another mid-project — the real cost was not the API.</div>
+        </div>
+        <div class="g-tip">
+          <a class="g-link tbd" href="#">Return on Intelligence <span class="tbd-mark">TBD</span></a>
+          <div class="tip-box">A framework for measuring what AI actually delivers — beyond cost savings and token counts.</div>
+        </div>
       </div>
     </div>
   </div>
