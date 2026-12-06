@@ -12,8 +12,22 @@
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
     mermaid.initialize({ startOnLoad: true, theme: 'base',
-      themeVariables: { primaryColor: '#4a7ab5', primaryTextColor: '#fff',
-        primaryBorderColor: '#fff', lineColor: '#94a3b8', fontSize: '12px' }
+      themeVariables: {
+        primaryColor: '#4a7ab5',
+        primaryTextColor: '#ffffff',
+        primaryBorderColor: '#6b8bb5',
+        lineColor: '#94a3b8',
+        fontSize: '12px',
+        signalTextColor: '#c9d1d9',
+        signalColor: '#94a3b8',
+        noteBkgColor: '#fef3c7',
+        noteTextColor: '#1e293b',
+        noteBorderColor: '#d4a017',
+        actorBkg: '#4a7ab5',
+        actorTextColor: '#ffffff',
+        actorBorderColor: '#6b8bb5',
+        actorLineColor: '#94a3b8',
+      }
     });
   </script>
   <title>Model Context Protocol (MCP)</title>
@@ -72,7 +86,9 @@
     .he-code2-label { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary); margin-bottom: 6px; }
 
     /* diagram wrapper */
-    .he-diagram { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; margin-bottom: 20px; overflow-x: auto; }
+    .he-diagram { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 16px; margin-bottom: 20px; overflow-x: auto; }
+    .he-diagram svg { max-width: 100%; height: auto; display: block; }
+    .he-diagram .mermaid { max-width: 100%; }
 
     /* rule card */
     .he-rule { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); padding: 12px 14px; margin-bottom: 10px; }
@@ -226,7 +242,6 @@ sequenceDiagram
     participant S as server.py (FastMCP)
     C->>S: initialize {protocolVersion, capabilities}
     S->>C: initialized {serverInfo, tools[], resources[]}
-    Note over C,S: Client now knows all tools and resources
     C->>S: tools/call classify_incident {alert: "..."}
     S->>C: result {content: [{type: text, text: "{...}"}]}
     C->>S: tools/call gather_evidence {service: "payment-api"}
@@ -332,7 +347,6 @@ sequenceDiagram
     D->>F: [{version: v2.4.1, change: "sdk bump"}, ...]
     F->>I: stdout: result {content: [{type:text, text:"..."}]}
     I->>U: Results panel — JSON displayed
-    Note over I,F: 33ms round trip (all local stdio)
         </div>
       </div>
 
