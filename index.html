@@ -286,6 +286,23 @@
     }
     .foot-right a:hover { color: var(--text-primary); background: var(--bg-secondary); }
 
+    /* EPIGRAPH */
+    .epigraph {
+      padding: 28px 32px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .epigraph-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      max-width: 640px;
+      border-left: 2px solid var(--amber-border);
+      padding-left: 20px;
+      margin: 0;
+    }
+
     @media (max-width: 768px) {
       .mast { padding: 12px 20px; }
       .hero { padding: 36px 20px 40px; }
@@ -311,6 +328,15 @@
   <div class="hero">
     <div class="hero-author">Amit Dixit</div>
     <h1 class="hero-h">InBravo's<br><em>Field</em><br>Logbook</h1>
+  </div>
+
+  <!-- EPIGRAPH -->
+  <div class="epigraph">
+    <p class="epigraph-text">
+      Intelligence without economy is a railroad to nowhere —<br>
+      the question is never how much we can bring to a task,<br>
+      but how much the task is worth, and what it builds when it costs less.
+    </p>
   </div>
 
   <!-- AI ENGINEERING -->
