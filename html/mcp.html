@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Model Context Protocol (MCP) — basics to advanced. Tools, Resources, Prompts, wire protocol, FastMCP server, client patterns, OAuth, remote servers, and multi-agent composition.">
+  <link rel="icon" type="image/png" href="/images/inbravo.png">
+  <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'base',
+      themeVariables: { primaryColor: '#4a7ab5', primaryTextColor: '#fff',
+        primaryBorderColor: '#fff', lineColor: '#94a3b8', fontSize: '12px' }
+    });
+  </script>
+  <title>Model Context Protocol (MCP)</title>
+  <style>
+    .he-wrap       { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
+    .he-hero       { text-align: center; padding: 32px 0 24px; }
+    .he-hero-title { font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin: 0 0 8px; }
+    .he-hero-title span { color: var(--accent-amber); }
+    .he-hero-sub   { font-size: 0.84rem; color: var(--text-secondary); max-width: 560px; margin: 0 auto; line-height: 1.65; }
+    .he-hero-links { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .he-hero-link  { display: inline-flex; align-items: center; gap: 5px; font-size: .75rem; font-weight: 700; padding: 5px 14px; border-radius: 20px; border: 1.5px solid var(--accent-amber); color: var(--accent-amber); text-decoration: none; transition: background .14s, color .14s; }
+    .he-hero-link:hover { background: var(--accent-amber); color: #fff; }
+
+    .he-tabs  { display: flex; border-bottom: 2px solid var(--border-color); gap: 2px; margin-bottom: 28px; flex-wrap: wrap; }
+    .he-tab   { padding: 8px 15px; font-size: 0.75rem; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; color: var(--text-secondary); transition: color .12s; white-space: nowrap; }
+    .he-tab.active { color: var(--accent-amber); border-bottom-color: var(--accent-amber); }
+    .he-panel { display: none; }
+    .he-panel.active { display: block; }
+
+    .he-section-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin: 28px 0 14px; }
+    .he-section-title:first-child { margin-top: 0; }
+
+    .he-acc       { background: rgba(109,40,217,.07); border-left: 3px solid var(--accent-amber); border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 20px; font-size: .8rem; color: var(--text-primary); line-height: 1.65; }
+    .he-acc strong { color: var(--accent-amber); }
+
+    .he-grid2  { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .he-grid3  { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .he-card   { border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); padding: 14px 16px; }
+    .he-card-title { font-size: .8rem; font-weight: 800; color: var(--text-primary); margin: 0 0 6px; }
+    .he-card-body  { font-size: .75rem; color: var(--text-secondary); line-height: 1.6; margin: 0; }
+    .he-card-mono  { font-size: .72rem; font-family: monospace; color: var(--accent-amber); margin-top: 6px; }
+
+    .pill        { display: inline-block; font-size: .6rem; font-weight: 700; padding: 1px 7px; border-radius: 3px; text-transform: uppercase; letter-spacing: .04em; }
+    .pill-ga     { background: rgba(5,150,105,.1);  color: #047857; border: 1px solid rgba(5,150,105,.2); }
+    .pill-new    { background: rgba(109,40,217,.1); color: var(--accent-amber); border: 1px solid rgba(109,40,217,.2); }
+    .pill-adv    { background: rgba(239,68,68,.08); color: #b91c1c; border: 1px solid rgba(239,68,68,.2); }
+
+    /* compare table */
+    .he-compare { width: 100%; border-collapse: collapse; font-size: .78rem; margin-bottom: 24px; }
+    .he-compare th { text-align: left; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary); border-bottom: 2px solid var(--border-color); padding: 6px 10px; }
+    .he-compare td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); color: var(--text-primary); vertical-align: top; line-height: 1.55; }
+    .he-compare tr:last-child td { border-bottom: none; }
+    .he-compare td:first-child { font-weight: 700; color: var(--accent-amber); white-space: nowrap; }
+
+    /* code block */
+    .he-code { background: #0d1117; border: 1px solid var(--border-color); border-radius: 6px; padding: 14px 16px; font-family: monospace; font-size: .73rem; line-height: 1.7; color: #c9d1d9; overflow-x: auto; margin-bottom: 20px; white-space: pre; }
+    .he-code .kw  { color: #ff7b72; }
+    .he-code .fn  { color: #d2a8ff; }
+    .he-code .st  { color: #a5d6ff; }
+    .he-code .cm  { color: #8b949e; }
+    .he-code .de  { color: var(--accent-amber); }
+
+    /* side-by-side code */
+    .he-code2  { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+    @media(max-width:640px){ .he-code2 { grid-template-columns: 1fr; } }
+    .he-code2-label { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary); margin-bottom: 6px; }
+
+    /* diagram wrapper */
+    .he-diagram { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; margin-bottom: 20px; overflow-x: auto; }
+
+    /* rule card */
+    .he-rule { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); padding: 12px 14px; margin-bottom: 10px; }
+    .he-rule-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+    .he-rule-body { font-size: .78rem; color: var(--text-primary); line-height: 1.6; }
+    .he-rule-body strong { color: var(--accent-amber); }
+
+    /* link button */
+    .he-btn { display: inline-flex; align-items: center; gap: 5px; font-size: .73rem; font-weight: 700; padding: 4px 12px; border-radius: 5px; text-decoration: none; transition: opacity .12s; }
+    .he-btn:hover { opacity: .78; }
+    .he-btn-code { background: var(--accent-amber); color: #fff; }
+    .he-btn-docs { background: rgba(109,40,217,.10); color: var(--accent-amber); border: 1px solid rgba(109,40,217,.22); }
+    .he-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div data-include="/html/header.html"></div>
+
+  <div class="he-wrap">
+
+    <!-- ── HERO ─────────────────────────────────────────────────── -->
+    <div class="he-hero">
+      <div class="he-hero-title">Model Context <span>Protocol</span></div>
+      <div class="he-hero-sub">
+        An open protocol that lets any MCP client — Claude Desktop, LangChain, your own agent —
+        call tools and read resources from any MCP server, over a standard JSON-RPC transport.
+        Language-agnostic. Framework-agnostic. One wire format.
+      </div>
+      <div class="he-hero-links">
+        <a class="he-hero-link" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs3%5D-%5Bmcp-server%5D-%5Bfastmcp%5D-%5Bollama%5D" target="_blank">⚙ S3 harness-lab example</a>
+        <a class="he-hero-link" href="https://modelcontextprotocol.io" target="_blank">↗ MCP spec</a>
+        <a class="he-hero-link" href="https://github.com/jlowin/fastmcp" target="_blank">↗ FastMCP</a>
+      </div>
+    </div>
+
+    <!-- ── TAB BAR ───────────────────────────────────────────────── -->
+    <div class="he-tabs">
+      <div class="he-tab active" onclick="showTab('what',this)">1 · What is MCP</div>
+      <div class="he-tab"       onclick="showTab('wire',this)">2 · Wire Protocol</div>
+      <div class="he-tab"       onclick="showTab('server',this)">3 · Build a Server</div>
+      <div class="he-tab"       onclick="showTab('client',this)">4 · Connect a Client</div>
+      <div class="he-tab"       onclick="showTab('advanced',this)">5 · Advanced</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB 1: WHAT IS MCP
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-what" class="he-panel active">
+
+      <div class="he-acc">
+        <strong>The problem MCP solves:</strong> in LangChain a tool is a Python function decorated with <code>@tool</code>.
+        In CrewAI it's something else. In a custom agent it's yet another format.
+        Every framework reinvents the tool-calling contract, so a tool written for one framework
+        cannot be used by another without a rewrite.
+        MCP replaces all of this with <strong>one open wire format</strong> — JSON-RPC over stdio or SSE.
+        Any client that speaks MCP can call any server that speaks MCP.
+      </div>
+
+      <div class="he-section-title">The three primitives</div>
+      <div class="he-grid3">
+        <div class="he-card">
+          <div class="he-card-title">Tools</div>
+          <div class="he-card-body">Functions the LLM can call. The server declares the input schema; the LLM decides when to call and with what arguments. Results go back into the LLM's context.</div>
+          <div class="he-card-mono">tools/call</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">Resources</div>
+          <div class="he-card-body">Data the client can read by URI — logs, configs, database snapshots. The LLM browses them without a tool call. Analogous to GET in REST.</div>
+          <div class="he-card-mono">resources/read</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">Prompts</div>
+          <div class="he-card-body">Reusable, parameterised prompt templates the server exposes. The client fetches and renders them. Useful for standardising how a task is framed across clients.</div>
+          <div class="he-card-mono">prompts/get</div>
+        </div>
+      </div>
+
+      <div class="he-section-title">Client / Server architecture</div>
+      <div class="he-diagram">
+        <div class="mermaid">
+flowchart LR
+    subgraph CLIENT["MCP Client"]
+        LLM["LLM\n(decides routing)"]
+        APP["Host app\n(Claude Desktop / agent)"]
+        LLM <--> APP
+    end
+    subgraph TRANSPORT["Transport"]
+        STDIO["stdio\n(local process)"]
+        SSE["SSE / HTTP\n(remote server)"]
+    end
+    subgraph SERVER["MCP Server"]
+        T["Tools"]
+        R["Resources"]
+        P["Prompts"]
+    end
+    APP -- "JSON-RPC" --> STDIO & SSE
+    STDIO & SSE -- "JSON-RPC" --> T & R & P
+    style CLIENT fill:#1e3a5f,stroke:#4a7ab5,color:#fff
+    style TRANSPORT fill:#2a2a2a,stroke:#666,color:#ccc
+    style SERVER fill:#1a3a2a,stroke:#2e8b6e,color:#fff
+        </div>
+      </div>
+
+      <div class="he-section-title">Transport options</div>
+      <table class="he-compare">
+        <thead><tr><th>Transport</th><th>How it works</th><th>Use when</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>stdio</td>
+            <td>Client spawns server as a child process. JSON-RPC messages flow over stdin/stdout.</td>
+            <td>Local development, Claude Desktop, single-machine agent loops. Zero network config.</td>
+          </tr>
+          <tr>
+            <td>SSE / HTTP</td>
+            <td>Server runs as an HTTP process. Client connects to an SSE endpoint. Messages are HTTP requests + SSE events.</td>
+            <td>Remote servers, shared team tooling, cloud deployments, multi-client access.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="he-section-title">MCP vs plain tool-calling</div>
+      <table class="he-compare">
+        <thead><tr><th>Dimension</th><th>Plain tool-calling (LangChain @tool)</th><th>MCP</th></tr></thead>
+        <tbody>
+          <tr><td>Coupling</td><td>Tight — tool and agent share the same Python process</td><td>Loose — tool lives in a separate process or machine</td></tr>
+          <tr><td>Reuse</td><td>Framework-specific — LangChain tools can't be called by CrewAI</td><td>Any MCP client calls any MCP server</td></tr>
+          <tr><td>Language</td><td>Must match the agent's language</td><td>Server can be Python, TypeScript, Go — anything</td></tr>
+          <tr><td>Data access</td><td>Tools only — no native resource browsing</td><td>Tools + Resources + Prompts</td></tr>
+          <tr><td>Discovery</td><td>Hardcoded in agent code</td><td>Client fetches tool list at runtime via <code>tools/list</code></td></tr>
+        </tbody>
+      </table>
+
+    </div><!-- /tab-what -->
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB 2: WIRE PROTOCOL
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-wire" class="he-panel">
+
+      <div class="he-acc">
+        MCP is <strong>JSON-RPC 2.0 over a transport</strong>. Every interaction — tool call, resource read, capability handshake — is a JSON object sent over stdin/stdout (or HTTP). Understanding the wire format is understanding MCP.
+      </div>
+
+      <div class="he-section-title">Capability handshake (initialize)</div>
+      <div class="he-diagram">
+        <div class="mermaid">
+sequenceDiagram
+    participant C as MCP Client
+    participant S as server.py (FastMCP)
+    C->>S: initialize {protocolVersion, capabilities}
+    S->>C: initialized {serverInfo, tools[], resources[]}
+    Note over C,S: Client now knows all tools and resources
+    C->>S: tools/call classify_incident {alert: "..."}
+    S->>C: result {content: [{type: text, text: "{...}"}]}
+    C->>S: tools/call gather_evidence {service: "payment-api"}
+    S->>C: result {content: [{type: text, text: "{logs, metrics}"}]}
+    C->>S: resources/read incident://services
+    S->>C: contents [{uri, text: "[{service: ...}]"}]
+        </div>
+      </div>
+
+      <div class="he-section-title">tools/call — request and response</div>
+      <div class="he-code2">
+        <div>
+          <div class="he-code2-label">Request (client → server, over stdin)</div>
+          <div class="he-code">{
+  <span class="st">"jsonrpc"</span>: <span class="st">"2.0"</span>,
+  <span class="st">"id"</span>: 3,
+  <span class="st">"method"</span>: <span class="st">"tools/call"</span>,
+  <span class="st">"params"</span>: {
+    <span class="st">"name"</span>: <span class="st">"check_deploy_history"</span>,
+    <span class="st">"arguments"</span>: {
+      <span class="st">"service"</span>: <span class="st">"checkout-service"</span>
+    }
+  }
+}</div>
+        </div>
+        <div>
+          <div class="he-code2-label">Response (server → client, over stdout)</div>
+          <div class="he-code">{
+  <span class="st">"jsonrpc"</span>: <span class="st">"2.0"</span>,
+  <span class="st">"id"</span>: 3,
+  <span class="st">"result"</span>: {
+    <span class="st">"content"</span>: [{
+      <span class="st">"type"</span>: <span class="st">"text"</span>,
+      <span class="st">"text"</span>: <span class="st">"{\"service\": \"checkout-service\",
+  \"recent_deploys\": [
+    {\"version\": \"v2.4.1\",
+     \"change\": \"payment-sdk bump\"}
+  ]}"</span>
+    }]
+  }
+}</div>
+        </div>
+      </div>
+
+      <div class="he-section-title">resources/read — no tool call needed</div>
+      <div class="he-code2">
+        <div>
+          <div class="he-code2-label">Request</div>
+          <div class="he-code">{
+  <span class="st">"jsonrpc"</span>: <span class="st">"2.0"</span>,
+  <span class="st">"id"</span>: 4,
+  <span class="st">"method"</span>: <span class="st">"resources/read"</span>,
+  <span class="st">"params"</span>: {
+    <span class="st">"uri"</span>: <span class="st">"incident://services"</span>
+  }
+}</div>
+        </div>
+        <div>
+          <div class="he-code2-label">Response</div>
+          <div class="he-code">{
+  <span class="st">"jsonrpc"</span>: <span class="st">"2.0"</span>,
+  <span class="st">"id"</span>: 4,
+  <span class="st">"result"</span>: {
+    <span class="st">"contents"</span>: [{
+      <span class="st">"uri"</span>: <span class="st">"incident://services"</span>,
+      <span class="st">"mimeType"</span>: <span class="st">"application/json"</span>,
+      <span class="st">"text"</span>: <span class="st">"[{\"service\": \"payment-api\",
+  \"has_logs\": true, ...}]"</span>
+    }]
+  }
+}</div>
+        </div>
+      </div>
+
+      <div class="he-section-title">What the LLM sees — tool schema from your docstring</div>
+      <div class="he-acc">When the client calls <code>tools/list</code>, FastMCP returns a schema for each tool derived automatically from the Python function signature and docstring. This is what the LLM reads to decide whether and how to call a tool.</div>
+      <div class="he-code">{
+  <span class="st">"name"</span>: <span class="st">"check_deploy_history"</span>,
+  <span class="st">"description"</span>: <span class="st">"Return recent deployment records for a service.\n\nCall only when logs or metrics suggest a recent deploy caused the incident.\n\nArgs:\n    service: Service name (e.g. 'checkout-service')."</span>,
+  <span class="st">"inputSchema"</span>: {
+    <span class="st">"type"</span>: <span class="st">"object"</span>,
+    <span class="st">"properties"</span>: {
+      <span class="st">"service"</span>: { <span class="st">"type"</span>: <span class="st">"string"</span>,
+                   <span class="st">"description"</span>: <span class="st">"Service name..."</span> }
+    },
+    <span class="st">"required"</span>: [<span class="st">"service"</span>]
+  }
+}
+<span class="cm">↑ derived automatically from the Python def + docstring + type hints</span>
+<span class="cm">  Write a good docstring → the LLM makes better tool-calling decisions</span></div>
+
+      <div class="he-section-title">End-to-end flow — harness-lab S3 example</div>
+      <div class="he-diagram">
+        <div class="mermaid">
+sequenceDiagram
+    participant U as You (Inspector)
+    participant I as mcp dev (Inspector process)
+    participant F as FastMCP (server.py)
+    participant D as incident_store.py
+    U->>I: click Run Tool — check_deploy_history
+    I->>F: stdin: tools/call {name, arguments}
+    F->>D: DEPLOY_HISTORY.get("checkout-service")
+    D->>F: [{version: v2.4.1, change: "sdk bump"}, ...]
+    F->>I: stdout: result {content: [{type:text, text:"..."}]}
+    I->>U: Results panel — JSON displayed
+    Note over I,F: 33ms round trip (all local stdio)
+        </div>
+      </div>
+
+    </div><!-- /tab-wire -->
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB 3: BUILD A SERVER
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-server" class="he-panel">
+
+      <div class="he-acc">
+        <strong>FastMCP</strong> is bundled in the official MCP Python SDK (<code>mcp[cli]&gt;=1.0.0</code>).
+        It turns any Python function into an MCP tool with a single decorator.
+        The function signature and docstring become the tool schema automatically.
+      </div>
+
+      <div class="he-section-title">@mcp.tool() vs @tool (LangChain) — same function, different decorator</div>
+      <div class="he-code2">
+        <div>
+          <div class="he-code2-label">LangChain — in-process only</div>
+          <div class="he-code"><span class="kw">from</span> langchain_core.tools <span class="kw">import</span> tool
+
+<span class="de">@tool</span>
+<span class="kw">def</span> <span class="fn">check_deploy_history</span>(service: str) -> dict:
+    <span class="st">"""Return recent deploys for a service."""</span>
+    deploys = DEPLOY_HISTORY.get(service, [])
+    <span class="kw">return</span> {<span class="st">"service"</span>: service,
+            <span class="st">"recent_deploys"</span>: deploys}
+
+<span class="cm"># Called only by LangGraph / LangChain agents</span>
+<span class="cm"># Tightly coupled — same Python process</span></div>
+        </div>
+        <div>
+          <div class="he-code2-label">FastMCP — any MCP client</div>
+          <div class="he-code"><span class="kw">from</span> mcp.server.fastmcp <span class="kw">import</span> FastMCP
+
+mcp = FastMCP(<span class="st">"incident-investigator"</span>)
+
+<span class="de">@mcp.tool()</span>
+<span class="kw">def</span> <span class="fn">check_deploy_history</span>(service: str) -> dict:
+    <span class="st">"""Return recent deploys for a service."""</span>
+    deploys = DEPLOY_HISTORY.get(service, [])
+    <span class="kw">return</span> {<span class="st">"service"</span>: service,
+            <span class="st">"recent_deploys"</span>: deploys}
+
+<span class="cm"># Called by Claude Desktop, mcp dev, any agent</span>
+<span class="cm"># Separate process — loose coupling</span></div>
+        </div>
+      </div>
+
+      <div class="he-section-title">@mcp.resource() — expose data without a tool call</div>
+      <div class="he-code"><span class="de">@mcp.resource</span>(<span class="st">"incident://services"</span>)
+<span class="kw">def</span> <span class="fn">list_services</span>() -> str:
+    <span class="st">"""List all services in the evidence store."""</span>
+    <span class="kw">return</span> json.dumps([{<span class="st">"service"</span>: s, <span class="st">"has_logs"</span>: s <span class="kw">in</span> LOGS}
+                        <span class="kw">for</span> s <span class="kw">in</span> LOGS], indent=2)
+
+<span class="de">@mcp.resource</span>(<span class="st">"incident://runbooks/{category}"</span>)
+<span class="kw">def</span> <span class="fn">get_runbook</span>(category: str) -> str:
+    <span class="st">"""Return runbook for network / database / deployment."""</span>
+    <span class="kw">return</span> json.dumps(RUNBOOKS.get(category, {}), indent=2)
+
+<span class="cm"># Resources use URI templates — {category} is a path parameter</span>
+<span class="cm"># The LLM can browse these without a tool call (resources/read)</span></div>
+
+      <div class="he-section-title">Server entry point — transport selection</div>
+      <div class="he-code"><span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    mcp.run(transport=<span class="st">"stdio"</span>)   <span class="cm"># local dev, Claude Desktop</span>
+    <span class="cm"># mcp.run(transport="sse")    # remote / multi-client</span></div>
+
+      <div class="he-section-title">Design rules for MCP servers</div>
+      <div class="he-rule">
+        <div class="he-rule-icon">🔵</div>
+        <div class="he-rule-body"><strong>No LLM inside the server.</strong> The server is the tool and data layer. The intelligence lives in the client. If your server calls an LLM, it's doing the client's job.</div>
+      </div>
+      <div class="he-rule">
+        <div class="he-rule-icon">🔵</div>
+        <div class="he-rule-body"><strong>Deterministic tools.</strong> A tool that returns different results for the same input is hard for an LLM to reason about. Pure functions are ideal.</div>
+      </div>
+      <div class="he-rule">
+        <div class="he-rule-icon">🔵</div>
+        <div class="he-rule-body"><strong>Write docstrings for the LLM, not for humans.</strong> The docstring becomes the tool description the LLM reads to decide when to call the tool. Be explicit about preconditions and when <em>not</em> to call it.</div>
+      </div>
+      <div class="he-rule">
+        <div class="he-rule-icon">🔵</div>
+        <div class="he-rule-body"><strong>Prefer resources over tools for read-only data.</strong> Resources are cheaper for the client — no tool-call round-trip, no prompt pollution. Use tools only when the LLM needs to pass arguments.</div>
+      </div>
+
+      <div class="he-btns">
+        <a class="he-btn he-btn-code" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs3%5D-%5Bmcp-server%5D-%5Bfastmcp%5D-%5Bollama%5D" target="_blank">⚙ S3 server.py →</a>
+        <a class="he-btn he-btn-docs" href="https://github.com/modelcontextprotocol/python-sdk" target="_blank">MCP Python SDK →</a>
+      </div>
+
+    </div><!-- /tab-server -->
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB 4: CONNECT A CLIENT
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-client" class="he-panel">
+
+      <div class="he-acc">
+        Any MCP-compatible client can connect to your server. The three most useful during development are the <strong>mcp dev inspector</strong> (interactive), <strong>Claude Desktop</strong> (real LLM-driven calls), and <strong>langchain-mcp-adapters</strong> (programmatic agent loop).
+      </div>
+
+      <div class="he-section-title">1 · mcp dev inspector — interactive testing</div>
+      <div class="he-code">pip install <span class="st">'mcp[cli]'</span>
+mcp dev server.py</div>
+      <div class="he-grid2">
+        <div class="he-card">
+          <div class="he-card-title">Tools tab</div>
+          <div class="he-card-body">Lists all registered tools with their input schemas. Click any tool, fill in the arguments, hit Run — see the JSON result instantly.</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">Resources tab</div>
+          <div class="he-card-body">Lists all resource URIs. Click to read — returns the raw data the LLM would see when browsing without a tool call.</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">Protocol tab</div>
+          <div class="he-card-body">Shows every JSON-RPC message exchanged. Each row is one round trip: CLIENT → SERVER with latency and status. This is the actual MCP wire format.</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">Console tab</div>
+          <div class="he-card-body">Shows server-side stdout — your <code>log.info()</code> and <code>log.debug()</code> lines, import errors, and Python exceptions.</div>
+        </div>
+      </div>
+
+      <div class="he-section-title">2 · Claude Desktop — LLM-driven calls</div>
+      <div class="he-code"><span class="cm"># ~/Library/Application Support/Claude/claude_desktop_config.json</span>
+{
+  <span class="st">"mcpServers"</span>: {
+    <span class="st">"incident-investigator"</span>: {
+      <span class="st">"command"</span>: <span class="st">"python"</span>,
+      <span class="st">"args"</span>: [<span class="st">"/path/to/harness-lab/[s3]-[mcp-server]-[fastmcp]-[ollama]/server.py"</span>]
+    }
+  }
+}</div>
+      <div class="he-acc">Restart Claude Desktop after editing the config. The 4 tools appear in the tool picker. Type a P1 alert in the chat and Claude will call your server's tools live — same JSON-RPC wire, same Python functions, now driven by Claude instead of the inspector.</div>
+
+      <div class="he-section-title">3 · langchain-mcp-adapters — programmatic agent loop</div>
+      <div class="he-code"><span class="kw">from</span> langchain_mcp_adapters.client <span class="kw">import</span> MultiServerMCPClient
+<span class="kw">from</span> langgraph.prebuilt <span class="kw">import</span> create_react_agent
+<span class="kw">from</span> langchain_ollama <span class="kw">import</span> ChatOllama
+
+client = MultiServerMCPClient({
+    <span class="st">"incident-investigator"</span>: {
+        <span class="st">"command"</span>: <span class="st">"python"</span>,
+        <span class="st">"args"</span>: [<span class="st">"server.py"</span>],
+        <span class="st">"transport"</span>: <span class="st">"stdio"</span>,
+    }
+})
+
+<span class="cm"># MCP tools become LangChain tools automatically</span>
+tools = <span class="kw">await</span> client.get_tools()
+agent = create_react_agent(ChatOllama(model=<span class="st">"llama3.1:8b"</span>), tools)
+result = <span class="kw">await</span> agent.ainvoke({<span class="st">"messages"</span>: [(<span class="st">"user"</span>, alert)]})</div>
+
+      <div class="he-section-title">4 · Raw stdio test — no framework needed</div>
+      <div class="he-code"><span class="kw">import</span> subprocess, json
+
+proc = subprocess.Popen(
+    [<span class="st">"python"</span>, <span class="st">"server.py"</span>],
+    stdin=subprocess.PIPE, stdout=subprocess.PIPE
+)
+
+req = json.dumps({<span class="st">"jsonrpc"</span>: <span class="st">"2.0"</span>, <span class="st">"id"</span>: 1,
+                  <span class="st">"method"</span>: <span class="st">"tools/call"</span>,
+                  <span class="st">"params"</span>: {<span class="st">"name"</span>: <span class="st">"classify_incident"</span>,
+                               <span class="st">"arguments"</span>: {<span class="st">"alert"</span>: <span class="st">"OOM kill"</span>}}})
+proc.stdin.write((req + <span class="st">"\n"</span>).encode())
+proc.stdin.flush()
+response = json.loads(proc.stdout.readline())
+<span class="cm"># → {"jsonrpc": "2.0", "id": 1, "result": {"content": [...]}}</span></div>
+
+    </div><!-- /tab-client -->
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB 5: ADVANCED
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-advanced" class="he-panel">
+
+      <div class="he-acc">
+        <strong>Advanced MCP patterns:</strong> composing multiple servers, adding authentication, moving to remote SSE transport, embedding MCP servers in multi-agent systems, and enforcing the right security boundary between client and server.
+      </div>
+
+      <div class="he-section-title">Multi-server composition</div>
+      <div class="he-acc">One agent can connect to many MCP servers simultaneously. Each server owns a domain — the agent sees all their tools in a single combined tool list.</div>
+      <div class="he-diagram">
+        <div class="mermaid">
+flowchart LR
+    subgraph AGENT["LangGraph Agent"]
+        LLM["LLM"]
+        ADAPTER["langchain-mcp-adapters\n(merges all tool lists)"]
+        LLM <--> ADAPTER
+    end
+    subgraph SRV1["incident-investigator\nserver.py"]
+        T1["classify_incident\ngather_evidence\nlookup_runbook"]
+    end
+    subgraph SRV2["metrics-server\nmetrics.py"]
+        T2["query_prometheus\nget_slo_breach"]
+    end
+    subgraph SRV3["runbook-server\nrunbook.py"]
+        T3["search_runbooks\ncreate_incident_ticket"]
+    end
+    ADAPTER -- "stdio" --> SRV1
+    ADAPTER -- "stdio" --> SRV2
+    ADAPTER -- "SSE"   --> SRV3
+    style AGENT fill:#1e3a5f,stroke:#4a7ab5,color:#fff
+    style SRV1 fill:#1a3a2a,stroke:#2e8b6e,color:#fff
+    style SRV2 fill:#1a3a2a,stroke:#2e8b6e,color:#fff
+    style SRV3 fill:#3a2010,stroke:#c48a1a,color:#fff
+        </div>
+      </div>
+
+      <div class="he-section-title">Authentication — API keys and OAuth</div>
+      <div class="he-grid2">
+        <div class="he-card">
+          <div class="he-card-title">API key (stdio — local)</div>
+          <div class="he-card-body">Pass secrets via environment variables in the Claude Desktop config. The server reads them on startup. Never hardcode keys in server code.</div>
+          <div class="he-code" style="margin:8px 0 0;font-size:.68rem">{
+  "command": "python",
+  "args": ["server.py"],
+  "env": {
+    "API_KEY": "sk-..."
+  }
+}</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">OAuth 2.0 (SSE — remote)</div>
+          <div class="he-card-body">The MCP spec defines an OAuth 2.0 flow for remote SSE servers. The client redirects the user to the auth server; the resulting token is attached to every SSE request.</div>
+          <div class="he-code" style="margin:8px 0 0;font-size:.68rem">GET /sse HTTP/1.1
+Authorization: Bearer {token}
+
+<span class="cm"># FastMCP SSE with bearer check:</span>
+@app.middleware("http")
+async def auth(req, call_next):
+    token = req.headers.get("Authorization")
+    if not verify(token): return 401</div>
+        </div>
+      </div>
+
+      <div class="he-section-title">stdio vs SSE — when to switch</div>
+      <div class="he-diagram">
+        <div class="mermaid">
+flowchart TD
+    Q{{"Is the server\nshared by multiple clients\nor running remotely?"}}
+    Q -- No --> STDIO["stdio transport\nSimple · local · zero config\nClaude Desktop, mcp dev"]
+    Q -- Yes --> SSE["SSE / HTTP transport\nRemote · multi-client\nCloud, team tooling, CI"]
+    STDIO --> RUN["mcp.run(transport='stdio')"]
+    SSE   --> RUN2["mcp.run(transport='sse', port=8080)"]
+    style Q fill:#c48a1a,stroke:#fff,color:#fff
+    style STDIO fill:#1e3a5f,stroke:#4a7ab5,color:#fff
+    style SSE fill:#1a3a2a,stroke:#2e8b6e,color:#fff
+        </div>
+      </div>
+
+      <div class="he-section-title">MCP in multi-agent systems</div>
+      <div class="he-acc">In a multi-agent setup, MCP servers are the shared capability layer. The orchestrator delegates to sub-agents; sub-agents call MCP tools. The same server is reused across all agents with no code duplication.</div>
+      <div class="he-diagram">
+        <div class="mermaid">
+flowchart LR
+    ORCH["Orchestrator\nagent"]
+    SA1["Sub-agent A\n(triage)"]
+    SA2["Sub-agent B\n(root cause)"]
+    SA3["Sub-agent C\n(fix)"]
+    MCP["MCP Server\n(shared tools)"]
+    ORCH --> SA1 & SA2 & SA3
+    SA1 & SA2 & SA3 -- "tools/call\nresources/read" --> MCP
+    style ORCH fill:#4a7ab5,stroke:#fff,color:#fff
+    style SA1 fill:#2e8b6e,stroke:#fff,color:#fff
+    style SA2 fill:#2e8b6e,stroke:#fff,color:#fff
+    style SA3 fill:#2e8b6e,stroke:#fff,color:#fff
+    style MCP fill:#666,stroke:#fff,color:#fff
+        </div>
+      </div>
+
+      <div class="he-section-title">Security boundary</div>
+      <div class="he-rule">
+        <div class="he-rule-icon">🔴</div>
+        <div class="he-rule-body"><strong>Never trust the tool arguments blindly.</strong> The LLM constructs the arguments — validate them in your tool function before using them in a query or file operation.</div>
+      </div>
+      <div class="he-rule">
+        <div class="he-rule-icon">🔴</div>
+        <div class="he-rule-body"><strong>Scope what each tool can access.</strong> A tool that reads logs should not be able to delete them. Apply least-privilege inside each function.</div>
+      </div>
+      <div class="he-rule">
+        <div class="he-rule-icon">🔴</div>
+        <div class="he-rule-body"><strong>For remote SSE servers: always require authentication.</strong> An unauthenticated SSE endpoint is a public API — any caller can invoke your tools.</div>
+      </div>
+      <div class="he-rule">
+        <div class="he-rule-icon">🔴</div>
+        <div class="he-rule-body"><strong>Treat prompt injection as an MCP risk.</strong> If a tool returns data from an external source (a web page, a user message), that data could contain instructions the LLM might follow. Sanitise or quote-escape before returning.</div>
+      </div>
+      <div class="he-rule">
+        <div class="he-rule-icon">🔵</div>
+        <div class="he-rule-body"><strong>Keep secrets in env vars, never in tool results.</strong> A tool result goes straight into the LLM's context window — anything there could be leaked in the response.</div>
+      </div>
+
+    </div><!-- /tab-advanced -->
+
+  </div><!-- /he-wrap -->
+
+  <div data-include="/html/footer.html"></div>
+
+  <script>
+    function showTab(id, el) {
+      document.querySelectorAll('.he-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.he-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>
