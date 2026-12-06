@@ -388,7 +388,7 @@
   </div>
 
   <div align="center">
-    <p style="font-size:0.75rem;color:var(--text-secondary,var(--text-secondary));margin:18px 0 0;">Ontology — knowledge structure for AI agents · Insurance focus · Oct 2026</p>
+    <p style="font-size:0.75rem;color:var(--text-secondary,var(--text-secondary));margin:18px 0 0;">Ontology — knowledge structure for AI agents · Insurance &amp; Banking · Oct 2026</p>
   </div>
 
   <!-- Tab bar -->
@@ -396,6 +396,7 @@
     <div class="ont-tab active" onclick="showTab('std')">Standards &amp; Examples</div>
     <div class="ont-tab" onclick="showTab('tech')">Technology</div>
     <div class="ont-tab" onclick="showTab('ins')">Insurance</div>
+    <div class="ont-tab" onclick="showTab('bnk')">Banking</div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════════
@@ -1001,7 +1002,8 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="agent-approach">
           <strong>Pattern:</strong> Structured policy lookup + rule matching; RAG over coverage wording PDF for exclusion detection<br>
           <strong>Stack:</strong> MCP tool wrapping Guidewire PolicyCenter or Duck Creek; vector store for coverage language (exclusions live in unstructured wording)<br>
-          <strong>Hard part:</strong> Exclusions are in natural language in the policy wording — "flood damage caused by storm surge" may or may not be covered depending on exact wording; the agent must RAG the document, not just query the structured coverage table
+          <strong>Hard part:</strong> Exclusions are in natural language in the policy wording — "flood damage caused by storm surge" may or may not be covered depending on exact wording; the agent must RAG the document, not just query the structured coverage table<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://www.guidewire.com/about/press-center/press-releases/20261027/guidewire-delivers-the-open-secure-and-complete-core-platform-for-agentic-insurance" target="_blank" style="font-size:0.70rem;">Guidewire · Agentic Insurance Platform — Qusar FNOL agent (Oct 2026) ↗</a>
         </div>
         <div class="agent-why">✓ Sufficient because: no payment calculation is needed for triage — only policy/coverage matching and routing logic. No financial entities required.</div>
       </div>
@@ -1027,7 +1029,8 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="agent-approach">
           <strong>Pattern:</strong> Multi-hop graph traversal — the ONLY agent in this library that genuinely requires a graph database; SQL cannot efficiently traverse 3+ hops<br>
           <strong>Stack:</strong> GraphDB (SPARQL) or Neo4j (Cypher) for ring detection; GraphRAG over adjuster notes to surface soft signals (same narrative across claims)<br>
-          <strong>Hard part:</strong> Entity resolution — the same claimant with two phone numbers appears as two nodes; an unresolved graph produces false negatives and the ring is invisible; resolve identities before inserting any node
+          <strong>Hard part:</strong> Entity resolution — the same claimant with two phone numbers appears as two nodes; an unresolved graph produces false negatives and the ring is invisible; resolve identities before inserting any node<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://iireporter.com/acord-updates-reference-architecture-for-ai/" target="_blank" style="font-size:0.70rem;">ACORD · Virtual Party update — AI agents in CDM (Aug 2026) ↗</a>
         </div>
         <div class="agent-why">✓ Sufficient because: ring detection is purely a graph connectivity problem. No premium, no coverage, no actuarial data needed — just shared identifiers and claim frequency.</div>
       </div>
@@ -1053,7 +1056,8 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="agent-approach">
           <strong>Pattern:</strong> LLM extraction from broker submission PDFs → structured checklist validation via SHACL MRD (Minimum Required Data) shape<br>
           <strong>Stack:</strong> Azure Document Intelligence or Databricks document parsing; SHACL shape as the MRD definition; broker portal API or email-to-structured pipeline<br>
-          <strong>Hard part:</strong> Vocabulary variance — "Named Insured", "Policyholder", "Assured", "Cedant" all mean the same thing across different broker submission templates; the ontology synonym map (SKOS altLabels) must cover all of them or the gap check misfires
+          <strong>Hard part:</strong> Vocabulary variance — "Named Insured", "Policyholder", "Assured", "Cedant" all mean the same thing across different broker submission templates; the ontology synonym map (SKOS altLabels) must cover all of them or the gap check misfires<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://arxiv.org/abs/2602.13213" target="_blank" style="font-size:0.70rem;">arXiv 2602.13213 · Agentic AI for Commercial Insurance Underwriting ↗</a>
         </div>
         <div class="agent-why">✓ Sufficient because: this is gap detection, not rating. The agent does not need to compute a premium — only verify data completeness and appetite. Four entities cover it.</div>
       </div>
@@ -1078,8 +1082,9 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="rule-row">Assumption change in period → split CSM movement into experience vs assumption variance</div>
         <div class="agent-approach">
           <strong>Pattern:</strong> Versioned actuarial calculation — the ontology must carry both locked-in (inception) and current (reporting date) assumptions as separate triples; IFRS 17 requires the split<br>
-          <strong>Stack:</strong> Prophet/AXIS actuarial engine → results written as ontology KPIs; GitOps versioning of assumption sets so each reporting period's CSM can be audited and restated<br>
-          <strong>Hard part:</strong> Assumption change attribution — when interest rates move, the CSM movement must split into "experience variance" vs "assumption change"; if the ontology conflates the two, the P&amp;L note is wrong and the audit fails
+          <strong>Stack:</strong> FIS Prophet / Moody's AXIS actuarial engine → results written as ontology KPIs; GitOps versioning of assumption sets so each reporting period's CSM can be audited and restated<br>
+          <strong>Hard part:</strong> Assumption change attribution — when interest rates move, the CSM movement must split into "experience variance" vs "assumption change"; if the ontology conflates the two, the P&amp;L note is wrong and the audit fails<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://www.efrag.org/sites/default/files/sites/webpublishing/SiteAssets/IFRS%2017%20Background%20briefing%20paper%20CSM%20allocation.pdf" target="_blank" style="font-size:0.70rem;">EFRAG · IFRS 17 CSM allocation — coverage unit release briefing ↗</a>
         </div>
         <div class="agent-why">✓ Sufficient because: CSM release is a pure accounting calculation. No claims data or pricing needed — only the group's balance, coverage unit allocation, and measurement model choice.</div>
       </div>
@@ -1103,9 +1108,10 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="rule-row">ClaimCount ≥2 in 3 years AND prior-year premium increase → MEDIUM risk (adverse risk perception)</div>
         <div class="rule-row">Score = weighted sum; output: RETAIN (offer discount), MONITOR, or LET LAPSE</div>
         <div class="agent-approach">
-          <strong>Pattern:</strong> ML gradient-boosting score surfaced as an ontology KPI (Tredence Step 5 pattern) — the model runs offline; the agent reads the score, not the model<br>
+          <strong>Pattern:</strong> ML gradient-boosting score surfaced as an ontology KPI — the model runs offline; the agent reads the score, not the model<br>
           <strong>Stack:</strong> Databricks MLflow (model training) + Feature Store (premium change, claim count features) → churn score written to ontology as PremiumRetentionScore; LangGraph for action routing<br>
-          <strong>Hard part:</strong> PremiumChange% must compare against market rate, not just prior year — a 10% increase is fine if competitors raised 15%; without an external rate feed the signal fires false positives on every hard market renewal
+          <strong>Hard part:</strong> PremiumChange% must compare against market rate, not just prior year — a 10% increase is fine if competitors raised 15%; without an external rate feed the signal fires false positives on every hard market renewal<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://arxiv.org/abs/2101.08551" target="_blank" style="font-size:0.70rem;">arXiv 2101.08551 · Customer price sensitivities in auto insurance markets ↗</a>
         </div>
         <div class="agent-why">✓ Sufficient because: churn prediction at renewal needs price sensitivity and claim history — not full claim details. A 4-entity model outperforms complex models on explainability and speed for this use case.</div>
       </div>
@@ -1132,7 +1138,8 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="agent-approach">
           <strong>Pattern:</strong> Actuarial triangle time-series computation — development periods are a first-class dimension in the ontology, not just a column; each cell is a triple (AccidentYear, DevelopmentAge, CumulativePaid)<br>
           <strong>Stack:</strong> Python <span class="mono">chainladder</span> library or R <span class="mono">ChainLadder</span> package → results bound as ontology KPIs (UltimateEstimate, IBNR); actuarial sign-off gate before agent surfaces the number<br>
-          <strong>Hard part:</strong> Tail factor selection for long-tail lines (WC, GL, Med Mal) — no deterministic answer exists; agent must flag "tail factor applied = 1.15 from industry benchmark" for actuary review, never decide autonomously; wrong tail = material reserve inadequacy
+          <strong>Hard part:</strong> Tail factor selection for long-tail lines (WC, GL, Med Mal) — no deterministic answer exists; agent must flag "tail factor applied = 1.15 from industry benchmark" for actuary review, never decide autonomously; wrong tail = material reserve inadequacy<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://github.com/casact/chainladder-python" target="_blank" style="font-size:0.70rem;">casact/chainladder-python · CAS Chain Ladder &amp; BF reserving library ↗</a>
         </div>
         <div class="agent-why">✓ Sufficient because: reserve triangulation only needs paid/reported losses by development period and an ELR for immature years. No policy, party, or coverage entity is required for the calculation.</div>
       </div>
@@ -1158,7 +1165,8 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="agent-approach">
           <strong>Pattern:</strong> LLM treaty term extraction + arithmetic validation; treaty wordings are unstructured PDFs; carve-backs and corridor definitions buried in 40-page documents<br>
           <strong>Stack:</strong> Nomad Data / V7 Go for treaty extraction → treaty terms as SHACL constraints on cession arithmetic; TCS BaNCS or SAP FS-RI as premium transaction source via R2RML<br>
-          <strong>Hard part:</strong> Carve-backs — "losses arising from a single occurrence exceeding $50M" reduces the cession; one missed carve-back creates material leakage that only surfaces at settlement; every exclusion must be a named ontology rule, not just the headline cession rate
+          <strong>Hard part:</strong> Carve-backs — "losses arising from a single occurrence exceeding $50M" reduces the cession; one missed carve-back creates material leakage that only surfaces at settlement; every exclusion must be a named ontology rule, not just the headline cession rate<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://arxiv.org/abs/2512.09939" target="_blank" style="font-size:0.70rem;">arXiv 2512.09939 · R-CMASP — LLM treaty interpretation in reinsurance ↗</a>
         </div>
         <div class="agent-why">✓ Sufficient because: cession calculation on a quota share is purely arithmetic — treaty terms applied to premium. No claim, coverage, or actuarial data required at the cession statement stage.</div>
       </div>
@@ -1185,7 +1193,8 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="agent-approach">
           <strong>Pattern:</strong> Ontology-to-XBRL crosswalk — EIOPA publishes the target ontology as an XBRL taxonomy; the agent maps internal model fields to taxonomy data point labels via R2RML<br>
           <strong>Stack:</strong> EIOPA XBRL taxonomy (or BEIT for UK) as the target ontology; Altova MapForce or custom R2RML for field mapping; GitOps to track taxonomy version changes (EIOPA releases annually)<br>
-          <strong>Hard part:</strong> UK vs EU taxonomy divergence — same internal SCR field maps to different XBRL labels depending on whether the legal entity is FCA-regulated (BEIT) or EIOPA-regulated; a single-taxonomy agent used for a dual-jurisdiction group produces incorrect filings in one jurisdiction
+          <strong>Hard part:</strong> UK vs EU taxonomy divergence — same internal SCR field maps to different XBRL labels depending on whether the legal entity is FCA-regulated (BEIT) or EIOPA-regulated; a single-taxonomy agent used for a dual-jurisdiction group produces incorrect filings in one jurisdiction<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://www.eiopa.europa.eu/tools-and-data/supervisory-reporting-dpm-and-xbrl_en" target="_blank" style="font-size:0.70rem;">EIOPA · Solvency II DPM &amp; XBRL taxonomy — official QRT taxonomy ↗</a>
         </div>
         <div class="agent-why">✓ Sufficient because: QRT mapping is a translation task. The agent needs the internal value, its XBRL label, and the template cell. No pricing, claims, or actuarial model logic required.</div>
       </div>
@@ -1212,8 +1221,9 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <div class="rule-row">ACORD Virtual Party rule: if cat model is an AI agent, log it as a VirtualParty with a timestamped audit trail</div>
         <div class="agent-approach">
           <strong>Pattern:</strong> Geospatial aggregation + external catastrophe model API integration; the ontology anchors the exposure; the cat model is called externally and its output is written back as a KPI triple<br>
-          <strong>Stack:</strong> Databricks with H3/Apache Sedona for geospatial polygon intersection; RMS Miu or AIR Touchstone API for PML; Iceberg as the exposure data lake shared across all cat model runs<br>
-          <strong>Hard part:</strong> RiskObject geocoding — "123 High Street, Canary Wharf, London" must resolve to lat/lon before any peril zone lookup runs; bad geocode = wrong flood zone = wrong TIV = wrong PML; geocoding accuracy is the single largest driver of cat model error and must be validated as a SHACL constraint before the agent runs
+          <strong>Stack:</strong> Databricks with H3/Apache Sedona for geospatial polygon intersection; Moody's RMS Risk Modeler or AIR Touchstone API for PML; Iceberg as the exposure data lake shared across all cat model runs<br>
+          <strong>Hard part:</strong> RiskObject geocoding — "123 High Street, Canary Wharf, London" must resolve to lat/lon before any peril zone lookup runs; bad geocode = wrong flood zone = wrong TIV = wrong PML; geocoding accuracy is the single largest driver of cat model error and must be validated as a SHACL constraint before the agent runs<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://docs.risksolutions.verisk.com/APIs/Touchstone/8.0/topic1.html" target="_blank" style="font-size:0.70rem;">Verisk · AIR Touchstone API — catastrophe model integration docs ↗</a>
         </div>
         <div class="agent-why">✓ Sufficient because: cat exposure aggregation is purely a geospatial join on risk objects — no claims, no premium proration, no actuarial methods needed. The PML is consumed from the external model as a read-only KPI, not recomputed inside the ontology.</div>
       </div>
@@ -1232,7 +1242,6 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
     <div class="ont-h2">References &amp; Further Reading</div>
     <div class="ref-list">
       <a class="ref-link" href="https://pub.towardsai.net/the-minimum-viable-ontology-building-an-operating-layer-knowledge-graph-you-can-actually-trust-379cc51a5eec" target="_blank">Towards AI · Minimum Viable Ontology</a>
-      <a class="ref-link" href="https://shepbryan.com/minimum-viable-ontology-mvo" target="_blank">Bryan Shep · MVO Framework</a>
       <a class="ref-link" href="https://pnbr.io/blog/why-ai-agents-need-ontology" target="_blank">Why AI Agents Need Ontology</a>
       <a class="ref-link" href="https://github.com/narayan1483/ClaimGraph-AI" target="_blank">ClaimGraph-AI · Neo4j / LangGraph fraud agent</a>
       <a class="ref-link" href="https://dev.to/vaibhav7387/knowledge-graphs-beyond-fraud-the-substrate-insurance-ai-actually-needs-4c43" target="_blank">Knowledge Graphs Beyond Fraud</a>
@@ -1240,6 +1249,322 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
     </div>
 
   </div><!-- /tab-ins -->
+
+  <!-- ══════════════════════════════════════════════════════════
+       TAB — BANKING
+  ══════════════════════════════════════════════════════════ -->
+  <div class="ont-panel" id="tab-bnk">
+
+    <div class="ont-h2">Banking Ontology Agent Examples</div>
+    <p class="ont-p">Eight minimum-viable ontology (MVO) designs for banking AI agents. Each specifies the minimum entity set and decision rules an agent needs to answer one benchmark question correctly and safely. Sources are production deployments, platform guides, and 2026 research unless noted.</p>
+
+    <div class="agent-grid">
+
+      <!-- 1. AML Ring Detection Agent -->
+      <div class="agent-card">
+        <div class="agent-card-top">
+          <div class="agent-title">AML Ring Detection Agent</div>
+          <div class="mvo-badge">5 entities · 2 rules</div>
+        </div>
+        <div class="agent-q">"Are accounts A-1041, A-1098, A-2213 linked to a common beneficial owner?"</div>
+        <div class="agent-section-label">Minimum Entities</div>
+        <div class="entity-pill-row">
+          <span class="entity-pill">Account</span>
+          <span class="entity-pill">Party</span>
+          <span class="entity-pill">BeneficialOwner</span>
+          <span class="entity-pill">Transaction</span>
+          <span class="entity-pill">SharedIdentifier</span>
+        </div>
+        <div class="agent-section-label">Decision Rules</div>
+        <div class="rule-row">FIBO BeneficialOwner = 25%+ ownership threshold per FATF Recommendation 24 — not a free-text flag</div>
+        <div class="rule-row">3+ hop path to common BeneficialOwner in ≤120 days → ring flag; UBO chain may be 5–6 hops through shell companies</div>
+        <div class="rule-row">Same registered address or TaxID across ≥3 accounts in ≤90 days → secondary ring signal</div>
+        <div class="agent-approach">
+          <strong>Pattern:</strong> Multi-hop graph traversal — the ONLY agent in this library that genuinely requires a graph database; SQL cannot efficiently traverse 3+ hops across ownership structures<br>
+          <strong>Stack:</strong> Neo4j AuraDB (Cypher) or Amazon Neptune; GraphRAG over SAR narrative notes to surface soft signals (same narrative pattern across accounts)<br>
+          <strong>Hard part:</strong> Entity resolution before graph insertion — same CDD record with two registered addresses appears as two nodes; unresolved, the ownership chain breaks and the ring is invisible<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://neo4j.com/blog/fraud-detection/insurance-fraud-detection-graph-database/" target="_blank" style="font-size:0.70rem;">Neo4j GraphAware Financial Crime Intelligence · Sep 2026 (BNP Paribas, UBS in production) ↗</a>
+        </div>
+        <div class="agent-why">✓ Sufficient because: ring detection is a graph connectivity problem over shared identifiers. No premium, pricing, or actuarial data needed — only ownership traversal and transaction timing.</div>
+      </div>
+
+      <!-- 2. MUFG Operational Workflow Agent -->
+      <div class="agent-card">
+        <div class="agent-card-top">
+          <div class="agent-title">Operational Workflow Agent</div>
+          <div class="mvo-badge">4 entities · 1 OWL reasoner</div>
+        </div>
+        <div class="agent-q">"Which operations process applies to this transaction type at this branch?"</div>
+        <div class="agent-section-label">Minimum Entities</div>
+        <div class="entity-pill-row">
+          <span class="entity-pill">Transaction (typed)</span>
+          <span class="entity-pill">BranchContext</span>
+          <span class="entity-pill">ProcessFlow</span>
+          <span class="entity-pill">ComplianceRule</span>
+        </div>
+        <div class="agent-section-label">Decision Rules</div>
+        <div class="rule-row">HermiT OWL reasoner runs between graph and agent — answer only surfaces after formal reasoner confirms semantic validity</div>
+        <div class="rule-row">Shared ontology covers all branches; each branch holds a specialised graph instance for local rule overrides</div>
+        <div class="rule-row">Vocabulary conflict (same process term, different meaning across branches) → reasoner flags before agent responds</div>
+        <div class="agent-approach">
+          <strong>Pattern:</strong> OWL reasoner in the loop — unique to this library; a formal reasoner (HermiT) validates inferences before they surface, not just graph lookup<br>
+          <strong>Stack:</strong> Amazon Neptune + Amazon Bedrock + HermiT OWL reasoner; shared ontology + branch-level graph instances<br>
+          <strong>Hard part:</strong> Operational vocabulary divergence — the same process term means different things across global branches; a shared ontology with branch-level specialisation resolves this; without it the agent produces branch-specific answers that look globally correct<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/" target="_blank" style="font-size:0.70rem;">AWS · MUFG Bank — Ontology-Grounded AI on Neptune + Bedrock · 90% flowchart target ↗</a>
+        </div>
+        <div class="agent-why">✓ Sufficient because: operational routing is a vocabulary alignment problem. No financial calculations, pricing, or customer data needed — only process classification and rule matching.</div>
+      </div>
+
+      <!-- 3. Counterparty / KYC Entity Resolution Agent -->
+      <div class="agent-card">
+        <div class="agent-card-top">
+          <div class="agent-title">Counterparty Entity Resolution Agent</div>
+          <div class="mvo-badge">5 entities · 2 rules</div>
+        </div>
+        <div class="agent-q">"What is our total credit exposure to Barclays PLC and all its subsidiaries?"</div>
+        <div class="agent-section-label">Minimum Entities</div>
+        <div class="entity-pill-row">
+          <span class="entity-pill">LegalEntity (FIBO)</span>
+          <span class="entity-pill">LEI</span>
+          <span class="entity-pill">PartyRole</span>
+          <span class="entity-pill">Exposure</span>
+          <span class="entity-pill">SubsidiaryRelationship</span>
+        </div>
+        <div class="agent-section-label">Decision Rules</div>
+        <div class="rule-row">Aggregate by LEI hierarchy, not by name — "Barclays" matches 40+ legal entities across 20 countries without LEI grounding</div>
+        <div class="rule-row">Subsidiary (owns ≥50%) inherits parent risk bucket per BCBS 283; GLEIF LEI is the canonical cross-system join key</div>
+        <div class="rule-row">Internal CIF number is never the join key — the same counterparty holds multiple CIFs across product systems</div>
+        <div class="agent-approach">
+          <strong>Pattern:</strong> FIBO Business Entities module for legal entity hierarchy; GLEIF LEI API for real-time ownership resolution<br>
+          <strong>Stack:</strong> FIBO-aligned knowledge graph (Accenture Digital Brain / snowflake-labs/ontology-on-snowflake); GLEIF LEI API; entity resolution before graph insertion<br>
+          <strong>Hard part:</strong> Same legal entity with two names or two registered addresses appears as two nodes; risk aggregation under BCBS 239 Principle 3 breaks; resolve LEI before aggregating any exposure<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://www.gleif.org/en/newsroom/blog/gleif-discusses-agentic-ai-and-the-role-of-the-vlei-in-payments" target="_blank" style="font-size:0.70rem;">GLEIF · Agentic AI in Payments · Agent Mandate Credential · Aug 2026 ↗</a>
+        </div>
+        <div class="agent-why">✓ Sufficient because: exposure aggregation requires entity hierarchy — no trade details, pricing, or actuarial methods needed. The ontology is the join key, not the calculation engine.</div>
+      </div>
+
+      <!-- 4. Multi-Domain Bank Routing Agent -->
+      <div class="agent-card">
+        <div class="agent-card-top">
+          <div class="agent-title">Multi-Domain Bank Routing Agent</div>
+          <div class="mvo-badge">5 domains · 23 nodes · 29 relationships</div>
+        </div>
+        <div class="agent-q">"What was our Q3 2026 net interest margin for the retail credit card portfolio?"</div>
+        <div class="agent-section-label">Minimum Entities</div>
+        <div class="entity-pill-row">
+          <span class="entity-pill">BankingDomain (5)</span>
+          <span class="entity-pill">SemanticModel</span>
+          <span class="entity-pill">MetricDefinition</span>
+          <span class="entity-pill">RoutingRule</span>
+          <span class="entity-pill">CrossDomainMetric</span>
+        </div>
+        <div class="agent-section-label">Decision Rules</div>
+        <div class="rule-row">Domain disambiguation before any tool call — route to correct Cortex Analyst model (auto loans vs credit cards vs wealth) using ontology tool descriptions</div>
+        <div class="rule-row">Cross-domain metric (e.g., Active Customers) requires ontology-level join before routing — hidden if expression references another logical table</div>
+        <div class="rule-row">FIBO alignment on instruments and parties — prevents the same product being classified differently across domain tools</div>
+        <div class="agent-approach">
+          <strong>Pattern:</strong> Ontology as routing logic — unique to this library; the agent uses the ontology to pick which tool to call before reading any data, not to ground a single answer<br>
+          <strong>Stack:</strong> Snowflake Cortex Agent + 5 specialist Cortex Analyst tools; Business Ontology (23 nodes, 29 relationships); FIBO-aligned<br>
+          <strong>Hard part:</strong> Cross-domain metrics are hidden when expression references another logical table in Cortex Analyst — design views to avoid this known limitation before deploying<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://www.snowflake.com/en/developers/guides/build-a-business-ontology-for-a-bank/" target="_blank" style="font-size:0.70rem;">Snowflake · Build a Business Ontology for a Bank · 5 domains · snowflake-labs/ontology-on-snowflake ↗</a>
+        </div>
+        <div class="agent-why">✓ Sufficient because: routing accuracy is the problem — no metric calculation happens in the ontology. It routes to the right model; that model does the maths.</div>
+      </div>
+
+      <!-- 5. BCBS 239 Data Lineage Agent -->
+      <div class="agent-card">
+        <div class="agent-card-top">
+          <div class="agent-title">BCBS 239 Data Lineage Agent</div>
+          <div class="mvo-badge">5 entities · 2 rules</div>
+        </div>
+        <div class="agent-q">"Show me the full lineage for the NII figure in the Q3 board pack back to the source system."</div>
+        <div class="agent-section-label">Minimum Entities</div>
+        <div class="entity-pill-row">
+          <span class="entity-pill">ReportField</span>
+          <span class="entity-pill">Transformation (typed)</span>
+          <span class="entity-pill">SourceField</span>
+          <span class="entity-pill">SourceSystem</span>
+          <span class="entity-pill">Attestation</span>
+        </div>
+        <div class="agent-section-label">Decision Rules</div>
+        <div class="rule-row">Each Transformation node must carry a type (Aggregation | Filter | Lookup | Join) — the agent cannot skip a hop or treat aggregation as a filter</div>
+        <div class="rule-row">Each hop requires a human Attestation (agreed by + date) — ECB supervisory guidance demands field-level traceability per BCBS 239 Principle 3</div>
+        <div class="rule-row">Multiple lineage paths to the same field → agent surfaces the highest-confidence attested path, flags the alternative</div>
+        <div class="agent-approach">
+          <strong>Pattern:</strong> DAG traversal with provenance tracking — the lineage DAG IS the ontology; each transformation node is a typed instance, not a free-text description<br>
+          <strong>Stack:</strong> Amazon Neptune or Microsoft Purview lineage graph; multi-agent workflow (each agent handles one lineage hop); human steward confirms each step<br>
+          <strong>Hard part:</strong> Same calculation may have multiple lineage paths from different source fields — agent must distinguish the authoritative path (highest attestation confidence) from the legacy path; unresolved ambiguity = wrong number in the board report<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://www.finextra.com" target="_blank" style="font-size:0.70rem;">FinExtra · BCBS 239 in the age of AI agents · 2026 ↗</a>
+        </div>
+        <div class="agent-why">✓ Sufficient because: lineage is a graph traversal problem over typed transformation nodes. No financial calculations needed in the agent — it traverses and attests, not computes.</div>
+      </div>
+
+      <!-- 6. Wholesale Credit / Covenant Monitor Agent -->
+      <div class="agent-card">
+        <div class="agent-card-top">
+          <div class="agent-title">Wholesale Credit Covenant Agent</div>
+          <div class="mvo-badge">6 entities · 3 rules</div>
+        </div>
+        <div class="agent-q">"Does this $50M term loan pass credit policy, and are any covenants at risk of breach?"</div>
+        <div class="agent-section-label">Minimum Entities</div>
+        <div class="entity-pill-row">
+          <span class="entity-pill">Facility</span>
+          <span class="entity-pill">Borrower</span>
+          <span class="entity-pill">Covenant (typed)</span>
+          <span class="entity-pill">Collateral</span>
+          <span class="entity-pill">CreditRating</span>
+          <span class="entity-pill">UtilisationTrigger</span>
+        </div>
+        <div class="agent-section-label">Decision Rules</div>
+        <div class="rule-row">Covenant type determines breach consequence: Financial → waiver process; Maintenance → acceleration clause; Incurrence → tested on each drawdown</div>
+        <div class="rule-row">Collateral must be of type EligibleCollateral per credit policy — not every asset class qualifies</div>
+        <div class="rule-row">"Banks must invest in the ontology before deploying agents" — covenant type is not inferable from loan agreement prose alone (BCG 2026)</div>
+        <div class="agent-approach">
+          <strong>Pattern:</strong> Stateless agent for document scoring; stateful agent for ongoing covenant monitoring — ontology defines the boundary between roles<br>
+          <strong>Stack:</strong> FIBO Loans module; LLM term extraction from credit agreement PDF → UtilisationTrigger instances; multi-agent Leader–Follower architecture<br>
+          <strong>Hard part:</strong> Covenant terms are in legal prose — "if EBITDA falls below 3× net debt" must be parsed into a typed UtilisationTrigger instance with threshold and measurement date; one mis-parsed covenant = undetected breach = cross-default risk on other facilities<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://www.bcg.com" target="_blank" style="font-size:0.70rem;">BCG · Agentic AI in Wholesale Credit: Faster Decisions · 2026 ↗</a>
+        </div>
+        <div class="agent-why">✓ Sufficient because: covenant monitoring is typed-rule matching against structured obligor data. No pricing, actuarial, or market data needed — only the facility terms and the covenant type taxonomy.</div>
+      </div>
+
+      <!-- 7. IFRS 9 Capital Impact Agent -->
+      <div class="agent-card">
+        <div class="agent-card-top">
+          <div class="agent-title">IFRS 9 Capital Impact Agent</div>
+          <div class="mvo-badge">6 entities · 3 rules</div>
+        </div>
+        <div class="agent-q">"What is our CET1 ratio impact if facility F-2847 migrates to Stage 3?"</div>
+        <div class="agent-section-label">Minimum Entities</div>
+        <div class="entity-pill-row">
+          <span class="entity-pill">Instrument (FIBO)</span>
+          <span class="entity-pill">ECLStage (1|2|3)</span>
+          <span class="entity-pill">CapitalTier</span>
+          <span class="entity-pill">ProbabilityOfDefault</span>
+          <span class="entity-pill">LossGivenDefault</span>
+          <span class="entity-pill">SICRTrigger</span>
+        </div>
+        <div class="agent-section-label">Decision Rules</div>
+        <div class="rule-row">Stage 3 migration → lifetime ECL (not 12-month); Stage 3 PD = 100% by convention regardless of model output</div>
+        <div class="rule-row">CET1 impact = ECL increase × (1 − corporate tax rate); RWA changes only if rating downgrades cross RW bucket boundary</div>
+        <div class="rule-row">SICR trigger must come from the bank's own SICR policy (from ontology), not generic IFRS 9 prose — two banks can legitimately classify the same loan differently</div>
+        <div class="agent-approach">
+          <strong>Pattern:</strong> Ontological state machine — ECL Stage is a typed state with formal transition rules; wrong here cascades through every downstream capital calculation in every regulatory report<br>
+          <strong>Stack:</strong> FIBO Financial Business Concepts module; Databricks or Snowflake for ECL computation; SICR policy encoded as SHACL rules validated before the agent reads the stage<br>
+          <strong>Hard part:</strong> Stage 2 → Stage 3 trigger is a judgment call ("significant increase in credit risk") — the agent must apply the bank's own SICR policy, not read IFRS 9 definitions; feeding it the standard produces wrong stage assignments<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://spec.edmcouncil.org/fibo/" target="_blank" style="font-size:0.70rem;">FIBO FBC · Financial Business Concepts · EDM Council ↗</a>
+        </div>
+        <div class="agent-why">✓ Sufficient because: capital impact is a typed calculation driven by ECL stage. No trade details or market data needed — stage, balance, PD, LGD, and the tax rate cover it.</div>
+      </div>
+
+      <!-- 8. Sanctions / OFAC Screening Agent -->
+      <div class="agent-card">
+        <div class="agent-card-top">
+          <div class="agent-title">Sanctions Screening Agent</div>
+          <div class="mvo-badge">6 entities · 3 rules</div>
+        </div>
+        <div class="agent-q">"Should we process this $5M wire to 'Meridian Holdings Ltd, Dubai'?"</div>
+        <div class="agent-section-label">Minimum Entities</div>
+        <div class="entity-pill-row">
+          <span class="entity-pill">Party (FIBO)</span>
+          <span class="entity-pill">SDNEntry</span>
+          <span class="entity-pill">MatchType</span>
+          <span class="entity-pill">JurisdictionRule</span>
+          <span class="entity-pill">ExemptionType</span>
+          <span class="entity-pill">AuditRecord</span>
+        </div>
+        <div class="agent-section-label">Decision Rules</div>
+        <div class="rule-row">MatchType (LEIMatch | NameMatch | AddressMatch) determines escalation path — LEIMatch (exact) → auto-block; NameMatch ≥85% → hold + escalate; AddressMatch alone → human review</div>
+        <div class="rule-row">ExemptionType only applies if JurisdictionRule explicitly permits it — exemption cannot be inferred from business context</div>
+        <div class="rule-row">Every decision generates an AuditRecord — EU AI Act Annex III classifies AML/sanctions agents as High-Risk; auditable ontology grounding is a compliance requirement, not best practice</div>
+        <div class="agent-approach">
+          <strong>Pattern:</strong> FIBO Party + GLEIF LEI for entity grounding; MatchType is the ontological distinction that determines the escalation path before any human sees the alert<br>
+          <strong>Stack:</strong> FIBO Party entity types; GLEIF LEI API + vLEI Agent Mandate Credential; OFAC SDN API; audit trail per EU AI Act Annex III<br>
+          <strong>Hard part:</strong> "Meridian Holdings" is a common name pattern — without LEI grounding, 60–70% false positive rate produces alert fatigue; compliance ops begins ignoring alerts; this is the real risk. Ontology converts NL name to canonical LEI before matching<br>
+          <strong>Reference:</strong> <a class="ref-link" href="https://arxiv.org/abs/2606.04037" target="_blank" style="font-size:0.70rem;">arXiv 2606.04037 · AML Screening Agent · Shadow Pilot at Tier-2 Bank ↗</a>
+        </div>
+        <div class="agent-why">✓ Sufficient because: screening is a typed entity matching problem. No transaction processing logic needed — only entity resolution, match type classification, and an audit trail.</div>
+      </div>
+
+    </div><!-- /agent-grid -->
+
+    <div class="ont-h2">Core Entity Hierarchy (FIBO-aligned)</div>
+    <table class="ent-table">
+      <thead>
+        <tr>
+          <th>Entity</th>
+          <th>Key Attributes</th>
+          <th>Relationships</th>
+          <th>Standard</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LegalEntity</strong></td>
+          <td>LEI (ISO 17442), RegisteredName, JurisdictionOfIncorporation, EntityStatus</td>
+          <td>→ Account · → Instrument (Issuer) · → PartyRole · → Subsidiary</td>
+          <td><span class="ont-tag tag-cyan">FIBO BE</span><span class="ont-tag tag-green">GLEIF</span></td>
+        </tr>
+        <tr>
+          <td><strong>Account</strong></td>
+          <td>AccountID, AccountType (Current|Savings|Nostro|Custody), Balance, Currency</td>
+          <td>→ LegalEntity · → Transaction · → Facility (as collateral)</td>
+          <td><span class="ont-tag tag-cyan">FIBO FBC</span></td>
+        </tr>
+        <tr>
+          <td><strong>Instrument</strong></td>
+          <td>ISIN/CUSIP, ProductType (Bond|Equity|Derivative), MaturityDate, Notional</td>
+          <td>→ Issuer (LegalEntity) · → ECLStage · → Facility</td>
+          <td><span class="ont-tag tag-cyan">FIBO FBC</span></td>
+        </tr>
+        <tr>
+          <td><strong>Transaction</strong></td>
+          <td>TxnID, Amount, Currency, ValueDate, Status (Settled|Pending|Failed)</td>
+          <td>→ Account (debit/credit) · → Counterparty · → AuditRecord</td>
+          <td><span class="ont-tag tag-cyan">FIBO FND</span></td>
+        </tr>
+        <tr>
+          <td><strong>Facility</strong></td>
+          <td>FacilityID, FacilityType (Term|Revolver|Syndicated), CommittedAmount, MaturityDate</td>
+          <td>→ Borrower (LegalEntity) · → Covenant · → Instrument</td>
+          <td><span class="ont-tag tag-cyan">FIBO LOAN</span></td>
+        </tr>
+        <tr>
+          <td><strong>Covenant</strong></td>
+          <td>CovenantType (Financial|Maintenance|Incurrence), Threshold, TestFrequency</td>
+          <td>→ Facility · → BreachConsequence · → Attestation</td>
+          <td><span class="ont-tag tag-cyan">FIBO LOAN</span><span class="ont-tag tag-amber">Basel III</span></td>
+        </tr>
+        <tr>
+          <td><strong>PartyRole</strong></td>
+          <td>RoleType (Borrower|Counterparty|Issuer|Guarantor), EffectiveDate, ExpiryDate</td>
+          <td>→ LegalEntity · → Instrument · → Facility</td>
+          <td><span class="ont-tag tag-cyan">FIBO BE</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:24px;border-top:1px solid var(--border,#333);padding-top:14px;">
+      <div class="ont-h2" style="margin-top:0;">Banking MVO Design Principles</div>
+      <div class="rule-row">Legal entity hierarchy before aggregation — always resolve to LEI first; name-based aggregation breaks BCBS 239 Principle 3.</div>
+      <div class="rule-row">Typed transformations, not free-text — an Aggregation hop and a Filter hop are ontologically distinct; conflating them produces wrong lineage.</div>
+      <div class="rule-row">Ontology as routing logic, not just grounding — the agent picks which tool to call using the ontology before reading any data.</div>
+      <div class="rule-row">OWL reasoner in the loop for high-stakes decisions — formal validation between graph and agent prevents vocabulary drift across branches.</div>
+      <div class="rule-row">Every High-Risk agent (EU AI Act Annex III) needs an AuditRecord entity — this is a compliance requirement, not an architectural choice.</div>
+    </div>
+
+    <div class="ont-h2">References &amp; Further Reading</div>
+    <div class="ref-list">
+      <a class="ref-link" href="https://aws.amazon.com/blogs/database/how-mufg-bank-aims-to-cut-flowchart-work-by-up-to-90-with-ontology-grounded-ai-on-amazon-neptune-and-amazon-bedrock/" target="_blank">AWS · MUFG Bank · Ontology-Grounded AI on Neptune + Bedrock</a>
+      <a class="ref-link" href="https://www.snowflake.com/en/developers/guides/build-a-business-ontology-for-a-bank/" target="_blank">Snowflake · Build a Business Ontology for a Bank</a>
+      <a class="ref-link" href="https://github.com/snowflake-labs/ontology-on-snowflake" target="_blank">snowflake-labs/ontology-on-snowflake · FIBO-aligned · GitHub</a>
+      <a class="ref-link" href="https://spec.edmcouncil.org/fibo/" target="_blank">FIBO · Financial Industry Business Ontology · EDM Council</a>
+      <a class="ref-link" href="https://www.gleif.org/en/newsroom/blog/gleif-discusses-agentic-ai-and-the-role-of-the-vlei-in-payments" target="_blank">GLEIF · Agentic AI in Payments · vLEI Agent Mandate Credential · Aug 2026</a>
+      <a class="ref-link" href="https://arxiv.org/abs/2606.04037" target="_blank">arXiv 2606.04037 · Pre-Deployment Assurance via Ontology · Banking, Insurance, Fintech, Healthcare</a>
+      <a class="ref-link" href="https://neo4j.com/blog/fraud-detection/insurance-fraud-detection-graph-database/" target="_blank">Neo4j · Catching Financial Crime Using Graph Database Technology</a>
+    </div>
+
+  </div><!-- /tab-bnk -->
 
   <!-- ══════════════════════════════════════════════════════════
        TAB 3 — STANDARDS & EXAMPLES
@@ -1513,7 +1838,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
   <script>
     function showTab(id) {
       document.querySelectorAll('.ont-tab').forEach(function(t, i) {
-        var ids = ['std','tech','ins'];
+        var ids = ['std','tech','ins','bnk'];
         t.classList.toggle('active', ids[i] === id);
       });
       document.querySelectorAll('.ont-panel').forEach(function(p) {
