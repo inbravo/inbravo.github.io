@@ -111,13 +111,25 @@
 
     /* ── TABLE ── */
     .tbl-wrap { overflow-x: auto; margin-bottom: 56px; border-radius: var(--radius); }
-    .tg { min-width: 760px; }
+    .tg { min-width: 960px; border-collapse: collapse; table-layout: fixed; width: 100%; }
+    .tg th, .tg td { padding: 10px 14px; vertical-align: middle; }
+    /* Column widths — fixed layout needs explicit widths */
+    .tg th:nth-child(1), .tg td:nth-child(1) { width: 180px; }
+    .tg th:nth-child(2), .tg td:nth-child(2) { width: 100px; }
+    .tg th:nth-child(3), .tg td:nth-child(3) { width: 150px; }
+    .tg th:nth-child(4), .tg td:nth-child(4) { width: 120px; }
+    .tg th:nth-child(5), .tg td:nth-child(5) { width: 90px; }
+    .tg th:nth-child(6), .tg td:nth-child(6) { width: 90px; }
+    .tg th:nth-child(7), .tg td:nth-child(7) { width: 80px; }
+    .tg th:nth-child(8), .tg td:nth-child(8) { width: 90px; }
+    .tg th:nth-child(9), .tg td:nth-child(9) { width: 80px; }
+    .tg th:nth-child(10), .tg td:nth-child(10) { width: 80px; }
     .tg td.yes      { color: var(--accent-green); font-weight: 700; }
     .tg td.no       { color: var(--text-muted); }
     .tg td.partial  { color: #f59e0b; font-size: 0.72rem; }
     .tg td.lock     { color: #f59e0b; font-size: 0.78rem; }
     .tg td.agnostic { color: var(--accent-green); font-size: 0.78rem; }
-    .tg td.nc       { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.82rem; white-space: nowrap; }
+    .tg td.nc       { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.82rem; word-break: break-word; }
     .tg td.stars    { color: var(--accent-cyan); font-size: 0.8rem; }
 
     /* ── LEARNING PATH ── */
@@ -270,13 +282,13 @@
       id: 'openai', name: 'OpenAI Agents SDK', vendor: 'OpenAI',
       version: '&lt; 1.0', vstatus: 'vb-active', vLabel: 'Beta',
       langs: 'Python', curve: 2, docs: 4,
-      modelLock: true, multiAgent: true, hilp: true, mcp: false, bfsi: false,
+      modelLock: true, multiAgent: true, hilp: true, mcp: true, bfsi: false,
       tags: ['beginner'], recommended: false, deprecated: false,
       caps: [
         'Lightweight: agents, tools, handoffs, guardrails, sessions',
+        'MCP support added 2025 — OpenAI adopted MCP as a standard',
         'Built-in tracing with no setup required',
-        'Guardrails for input/output validation',
-        'Clean low-boilerplate API design'
+        'Guardrails for input/output validation'
       ],
       bestFor: 'GPT-centric builds, fast OpenAI-ecosystem prototyping'
     },

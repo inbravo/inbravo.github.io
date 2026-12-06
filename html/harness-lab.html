@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="harness-lab — a progressive learning path for agentic AI. Seven concepts, one domain, Ollama local backend.">
+  <link rel="icon" type="image/png" href="/images/inbravo.png">
+  <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'base',
+      themeVariables: {
+        primaryColor: '#4a7ab5', primaryTextColor: '#ffffff',
+        primaryBorderColor: '#6b8bb5', lineColor: '#94a3b8', fontSize: '12px',
+        signalTextColor: '#c9d1d9', signalColor: '#94a3b8',
+        noteBkgColor: '#fef3c7', noteTextColor: '#1e293b', noteBorderColor: '#d4a017',
+        actorBkg: '#4a7ab5', actorTextColor: '#ffffff', actorBorderColor: '#6b8bb5',
+        actorLineColor: '#94a3b8',
+      }
+    });
+  </script>
+  <title>harness-lab — Agentic Learning Path</title>
+  <style>
+    .he-wrap       { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
+    .he-hero       { text-align: center; padding: 32px 0 24px; }
+    .he-hero-title { font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin: 0 0 8px; }
+    .he-hero-title span { color: var(--accent-amber); }
+    .he-hero-sub   { font-size: 0.84rem; color: var(--text-secondary); max-width: 580px; margin: 0 auto; line-height: 1.65; }
+    .he-hero-links { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .he-hero-link  { display: inline-flex; align-items: center; gap: 5px; font-size: .75rem; font-weight: 700; padding: 5px 14px; border-radius: 20px; border: 1.5px solid var(--accent-amber); color: var(--accent-amber); text-decoration: none; transition: background .14s, color .14s; }
+    .he-hero-link:hover { background: var(--accent-amber); color: #fff; }
+
+    .he-tabs  { display: flex; border-bottom: 2px solid var(--border-color); gap: 2px; margin-bottom: 28px; flex-wrap: wrap; }
+    .he-tab   { padding: 7px 11px; font-size: 0.7rem; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; color: var(--text-secondary); transition: color .12s; white-space: nowrap; }
+    .he-tab.active { color: var(--accent-amber); border-bottom-color: var(--accent-amber); }
+    .he-panel { display: none; }
+    .he-panel.active { display: block; }
+
+    .he-section-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin: 28px 0 14px; }
+    .he-section-title:first-child { margin-top: 0; }
+
+    .he-acc  { background: rgba(109,40,217,.07); border-left: 3px solid var(--accent-amber); border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 20px; font-size: .8rem; color: var(--text-primary); line-height: 1.65; }
+    .he-acc strong { color: var(--accent-amber); }
+
+    .he-grid2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .he-grid3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .he-card  { border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); padding: 14px 16px; }
+    .he-card-title { font-size: .8rem; font-weight: 800; color: var(--text-primary); margin: 0 0 6px; }
+    .he-card-body  { font-size: .75rem; color: var(--text-secondary); line-height: 1.6; margin: 0; }
+    .he-card-mono  { font-size: .7rem; font-family: monospace; color: var(--accent-amber); margin-top: 6px; }
+
+    /* step badge */
+    .step-badge { display: inline-block; font-size: .65rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; background: rgba(74,122,181,.15); color: #4a7ab5; border: 1px solid rgba(74,122,181,.3); margin-right: 6px; font-family: monospace; vertical-align: middle; }
+
+    /* pills */
+    .pill     { display: inline-block; font-size: .6rem; font-weight: 700; padding: 1px 7px; border-radius: 3px; text-transform: uppercase; letter-spacing: .04em; }
+    .pill-ga  { background: rgba(5,150,105,.1);  color: #047857; border: 1px solid rgba(5,150,105,.2); }
+    .pill-new { background: rgba(109,40,217,.1); color: var(--accent-amber); border: 1px solid rgba(109,40,217,.2); }
+    .pill-fw  { background: rgba(74,122,181,.1); color: #4a7ab5; border: 1px solid rgba(74,122,181,.2); font-style: normal; }
+
+    /* concept table */
+    .lp-table { width: 100%; border-collapse: collapse; font-size: .78rem; margin-bottom: 24px; }
+    .lp-table th { text-align: left; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary); border-bottom: 2px solid var(--border-color); padding: 7px 10px; }
+    .lp-table td { padding: 10px; border-bottom: 1px solid var(--border-color); vertical-align: top; line-height: 1.6; }
+    .lp-table tr:last-child td { border-bottom: none; }
+    .lp-table td:first-child { font-weight: 800; font-family: monospace; color: var(--accent-amber); white-space: nowrap; }
+    .lp-table td:nth-child(2) { color: var(--text-primary); font-weight: 600; }
+    .lp-table td:nth-child(3) { color: var(--text-secondary); }
+    .lp-table .ex-link { color: var(--accent-amber); text-decoration: none; font-size: .73rem; }
+    .lp-table .ex-link:hover { text-decoration: underline; }
+    .lp-table .ex-sep { color: var(--border-color); margin: 0 3px; }
+
+    /* code block */
+    .he-code { background: #0d1117; border: 1px solid var(--border-color); border-radius: 6px; padding: 14px 16px; font-family: monospace; font-size: .73rem; line-height: 1.7; color: #c9d1d9; overflow-x: auto; margin-bottom: 20px; white-space: pre; }
+    .he-code .kw { color: #ff7b72; }
+    .he-code .fn { color: #d2a8ff; }
+    .he-code .st { color: #a5d6ff; }
+    .he-code .cm { color: #8b949e; }
+    .he-code .de { color: var(--accent-amber); }
+
+    /* side-by-side code */
+    .he-code2  { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+    @media(max-width:640px){ .he-code2 { grid-template-columns: 1fr; } }
+    .he-code2-label { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--text-secondary); margin-bottom: 6px; }
+
+    /* diagram */
+    .he-diagram { background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 16px; margin-bottom: 20px; overflow-x: auto; }
+    .he-diagram svg { max-width: 100%; height: auto; display: block; }
+    .he-diagram .mermaid { max-width: 100%; }
+
+    /* insight card */
+    .he-insight { display: flex; gap: 10px; align-items: flex-start; border: 1px solid rgba(74,122,181,.3); border-radius: 8px; background: rgba(74,122,181,.06); padding: 12px 14px; margin-bottom: 16px; }
+    .he-insight-icon { font-size: 1rem; flex-shrink: 0; }
+    .he-insight-body { font-size: .78rem; color: var(--text-primary); line-height: 1.6; }
+    .he-insight-body strong { color: var(--accent-amber); }
+
+    /* roadmap card */
+    .he-road { border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-secondary); padding: 14px 16px; margin-bottom: 14px; }
+    .he-road-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .he-road-title { font-size: .82rem; font-weight: 800; color: var(--text-primary); }
+    .he-road-desc { font-size: .75rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px; }
+    .he-road-examples { display: flex; flex-wrap: wrap; gap: 6px; }
+    .he-road-ex { font-size: .68rem; font-family: monospace; color: var(--text-secondary); background: rgba(255,255,255,.04); border: 1px solid var(--border-color); border-radius: 4px; padding: 2px 8px; }
+
+    /* link buttons */
+    .he-btn { display: inline-flex; align-items: center; gap: 5px; font-size: .73rem; font-weight: 700; padding: 4px 12px; border-radius: 5px; text-decoration: none; transition: opacity .12s; }
+    .he-btn:hover { opacity: .78; }
+    .he-btn-code { background: var(--accent-amber); color: #fff; }
+    .he-btn-docs { background: rgba(109,40,217,.10); color: var(--accent-amber); border: 1px solid rgba(109,40,217,.22); }
+    .he-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+    /* compare table */
+    .he-compare { width: 100%; border-collapse: collapse; font-size: .78rem; margin-bottom: 24px; }
+    .he-compare th { text-align: left; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary); border-bottom: 2px solid var(--border-color); padding: 6px 10px; }
+    .he-compare td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); color: var(--text-primary); vertical-align: top; line-height: 1.55; }
+    .he-compare tr:last-child td { border-bottom: none; }
+    .he-compare td:first-child { font-weight: 700; color: var(--accent-amber); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div data-include="/html/header.html"></div>
+
+  <div class="he-wrap">
+
+    <!-- ── HERO ─────────────────────────────────────────────────── -->
+    <div class="he-hero">
+      <div class="he-hero-title"><span>harness-lab</span> — Agentic Learning Path</div>
+      <div class="he-hero-sub">
+        Seven concepts. One domain. Ollama local backend.
+        Each step builds on the last — same incident-investigator tools,
+        progressively more capable agent architecture.
+      </div>
+      <div class="he-hero-links">
+        <a class="he-hero-link" href="https://github.com/inbravo/harness-lab" target="_blank">⚙ GitHub — harness-lab</a>
+        <a class="he-hero-link" href="mcp.html">↗ MCP deep-dive</a>
+        <a class="he-hero-link" href="agent-patterns.html">↗ Agent patterns</a>
+      </div>
+    </div>
+
+    <!-- ── TAB BAR ───────────────────────────────────────────────── -->
+    <div class="he-tabs">
+      <div class="he-tab active" onclick="showTab('lp',this)">Learning Path</div>
+      <div class="he-tab"       onclick="showTab('s1',this)">S1 · Workflow vs. Agent</div>
+      <div class="he-tab"       onclick="showTab('s2',this)">S2 · Reason-Act-Observe</div>
+      <div class="he-tab"       onclick="showTab('s3',this)">S3 · Tool Design + MCP</div>
+      <div class="he-tab"       onclick="showTab('s4',this)">S4 · Memory</div>
+      <div class="he-tab"       onclick="showTab('s5',this)">S5 · Multi-agent</div>
+      <div class="he-tab"       onclick="showTab('s6',this)">S6 · Evals</div>
+      <div class="he-tab"       onclick="showTab('s7',this)">S7 · Deployment Guardrails</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB: LEARNING PATH
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-lp" class="he-panel active">
+
+      <div class="he-acc">
+        Every step in harness-lab uses the <strong>same four tools</strong> — classify_incident, gather_evidence, lookup_runbook, check_deploy_history — and the same synthetic data store. Only the agent architecture changes. That makes the differences visible and the trade-offs measurable.
+      </div>
+
+      <div class="he-section-title">The seven concepts</div>
+      <table class="lp-table">
+        <thead>
+          <tr><th>Step</th><th>Concept</th><th>Examples</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>S1 <span class="pill pill-ga">built</span></td>
+            <td>Workflow vs. Agent</td>
+            <td>
+              <a class="ex-link" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs1%5D-%5Bfixed-pipeline%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">fixed-pipeline</a>
+              <span class="ex-sep">·</span>
+              <a class="ex-link" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs1%5D-%5Bdynamic-agent%5D-%5Blanggraph%5D-%5Bollama%5D" target="_blank">dynamic-agent</a>
+              <span class="ex-sep">·</span>
+              <span style="color:var(--text-secondary);font-size:.72rem">decomposition</span>
+            </td>
+          </tr>
+          <tr>
+            <td>S2 <span class="pill pill-ga">built</span></td>
+            <td>Reason-Act-Observe loop</td>
+            <td>
+              <a class="ex-link" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs2%5D-%5Breact-loop%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">react-loop</a>
+              <span class="ex-sep">·</span>
+              <span style="color:var(--text-secondary);font-size:.72rem">failure-modes · loop-tracing</span>
+            </td>
+          </tr>
+          <tr>
+            <td>S3 <span class="pill pill-ga">built</span></td>
+            <td>Tool Design + MCP</td>
+            <td>
+              <a class="ex-link" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs3%5D-%5Bmcp-server%5D-%5Bfastmcp%5D-%5Bollama%5D" target="_blank">mcp-server</a>
+              <span class="ex-sep">·</span>
+              <span style="color:var(--text-secondary);font-size:.72rem">tool-design · mcp-client</span>
+            </td>
+          </tr>
+          <tr>
+            <td>S4 <span class="pill pill-new">planned</span></td>
+            <td>Memory</td>
+            <td><span style="color:var(--text-secondary);font-size:.72rem">scratchpad · episodic-memory · semantic-memory</span></td>
+          </tr>
+          <tr>
+            <td>S5 <span class="pill pill-new">planned</span></td>
+            <td>Multi-agent</td>
+            <td><span style="color:var(--text-secondary);font-size:.72rem">orchestrator-worker · parallel-workers · worker-briefs</span></td>
+          </tr>
+          <tr>
+            <td>S6 <span class="pill pill-new">planned</span></td>
+            <td>Evals</td>
+            <td><span style="color:var(--text-secondary);font-size:.72rem">tool-grader · answer-grader · replay-suite</span></td>
+          </tr>
+          <tr>
+            <td>S7 <span class="pill pill-new">planned</span></td>
+            <td>Deployment Guardrails</td>
+            <td><span style="color:var(--text-secondary);font-size:.72rem">budget-enforcer · approval-gate · tracing · eval-gate</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="he-section-title">Progression</div>
+      <div class="he-diagram">
+        <div class="mermaid">
+flowchart LR
+    S1["S1\nWorkflow vs.\nAgent"] --> S2["S2\nReason-Act-\nObserve"] --> S3["S3\nTool Design\n+ MCP"] --> S4["S4\nMemory"] --> S5["S5\nMulti-\nagent"] --> S6["S6\nEvals"] --> S7["S7\nDeployment\nGuardrails"]
+    style S1 fill:#2e8b6e,stroke:#fff,color:#fff
+    style S2 fill:#2e8b6e,stroke:#fff,color:#fff
+    style S3 fill:#2e8b6e,stroke:#fff,color:#fff
+    style S4 fill:#4a7ab5,stroke:#fff,color:#fff
+    style S5 fill:#4a7ab5,stroke:#fff,color:#fff
+    style S6 fill:#4a7ab5,stroke:#fff,color:#fff
+    style S7 fill:#4a7ab5,stroke:#fff,color:#fff
+        </div>
+      </div>
+
+      <div class="he-section-title">Shared infrastructure</div>
+      <div class="he-grid3">
+        <div class="he-card">
+          <div class="he-card-title">incident_store.py</div>
+          <div class="he-card-body">The domain data: LOGS, METRICS, RUNBOOKS, DEPLOY_HISTORY for 8 synthetic services. Every example imports from one source of truth.</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">ollama_client.py</div>
+          <div class="he-card-body">Returns a configured OpenAI-compatible client or ChatOllama pointing at a local Ollama instance. Keeps model config in one place.</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">budget.py</div>
+          <div class="he-card-body">BudgetEnforcer context manager — tracks token usage, enforces step limits, raises BudgetExceeded. Prevents infinite loops in every example.</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">tracer.py</div>
+          <div class="he-card-body">Lightweight span tracer. Each step records tool name, arguments, result size, and elapsed time — no external APM required.</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">logging_config.py</div>
+          <div class="he-card-body">One call sets up structured logging for the harness.* logger hierarchy. All examples call logging_config.setup() at import time.</div>
+        </div>
+      </div>
+
+    </div><!-- /tab-lp -->
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB: S1 — WORKFLOW VS AGENT
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-s1" class="he-panel">
+
+      <div class="he-acc">
+        <strong>The core question:</strong> does the problem need an LLM to decide the route, or can a fixed sequence of function calls solve it? A workflow is cheaper, faster, and more predictable. An agent is more flexible but harder to bound. S1 shows both on the same incident-investigator task.
+      </div>
+
+      <div class="he-section-title">fixed-pipeline — workflow</div>
+      <div class="he-diagram">
+        <div class="mermaid">
+flowchart LR
+    A["Alert\nin"] --> C["classify\n_incident"] --> G["gather\n_evidence"] --> R["lookup\n_runbook"] --> AN["analyse\n(LLM call)"] --> F["FINAL\nANSWER"]
+    style A fill:#666,stroke:#fff,color:#fff
+    style F fill:#2e8b6e,stroke:#fff,color:#fff
+        </div>
+      </div>
+      <div class="he-code"><span class="cm"># fixed-pipeline: steps are always called in this order</span>
+classification   = classify_incident(alert)
+evidence         = gather_evidence(classification[<span class="st">"affected_service"</span>], classification[<span class="st">"category"</span>])
+runbook          = lookup_runbook(classification[<span class="st">"category"</span>], classification[<span class="st">"affected_service"</span>])
+answer           = llm.analyse(classification, evidence, runbook)   <span class="cm"># one LLM call</span></div>
+
+      <div class="he-section-title">dynamic-agent — LangGraph ReAct</div>
+      <div class="he-diagram">
+        <div class="mermaid">
+flowchart LR
+    A["Alert\nin"] --> LLM["LLM\n(decides)"]
+    LLM -->|"call tool"| T["classify /\ngather /\nrunbook /\ndeploy"]
+    T -->|"result"| LLM
+    LLM -->|"FINAL_ANSWER"| F["Done"]
+    style A fill:#666,stroke:#fff,color:#fff
+    style LLM fill:#4a7ab5,stroke:#fff,color:#fff
+    style F fill:#2e8b6e,stroke:#fff,color:#fff
+        </div>
+      </div>
+      <div class="he-code"><span class="cm"># dynamic-agent: LLM decides the order, can skip steps, loops</span>
+graph  = create_react_agent(get_chat_llm(), tools=TOOLS, state_modifier=_SYSTEM)
+result = graph.invoke({<span class="st">"messages"</span>: [HumanMessage(content=<span class="st">f"Investigate: </span>{alert}<span class="st">"</span>)]})</div>
+
+      <div class="he-section-title">When to pick which</div>
+      <table class="he-compare">
+        <thead><tr><th>Dimension</th><th>Fixed pipeline</th><th>Dynamic agent</th></tr></thead>
+        <tbody>
+          <tr><td>Routing</td><td>Hard-coded — always same order</td><td>LLM decides at each step</td></tr>
+          <tr><td>Cost</td><td>One LLM call (or none)</td><td>Multiple LLM calls per step</td></tr>
+          <tr><td>Predictability</td><td>High — same path every time</td><td>Lower — depends on LLM output</td></tr>
+          <tr><td>Flexibility</td><td>Low — can't skip unnecessary steps</td><td>High — skips, retries, reorders</td></tr>
+          <tr><td>Use when</td><td>Steps are always needed in sequence</td><td>Steps depend on evidence found</td></tr>
+        </tbody>
+      </table>
+
+      <div class="he-insight">
+        <div class="he-insight-icon">💡</div>
+        <div class="he-insight-body"><strong>Key insight:</strong> for the incident-investigator task, a fixed pipeline often wins — classify → gather → runbook is almost always the right order. The agent adds value only when deploy history is <em>conditionally</em> needed, or when the LLM should decide to stop early.</div>
+      </div>
+
+      <div class="he-btns">
+        <a class="he-btn he-btn-code" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs1%5D-%5Bfixed-pipeline%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">fixed-pipeline →</a>
+        <a class="he-btn he-btn-code" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs1%5D-%5Bdynamic-agent%5D-%5Blanggraph%5D-%5Bollama%5D" target="_blank">dynamic-agent →</a>
+      </div>
+
+    </div><!-- /tab-s1 -->
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB: S2 — REASON-ACT-OBSERVE
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-s2" class="he-panel">
+
+      <div class="he-acc">
+        S1 uses LangGraph's <code>create_react_agent</code> which hides the loop. S2 builds the same loop from scratch — explicit iteration, explicit tool dispatch, explicit message accumulation. The goal: understand what a framework is abstracting before you depend on it.
+      </div>
+
+      <div class="he-section-title">The ReAct loop</div>
+      <div class="he-diagram">
+        <div class="mermaid">
+flowchart LR
+    R["Reason\nLLM generates\nnext action"] --> A["Act\ntool_calls\ndispatched"]
+    A --> O["Observe\nresult added\nto messages"]
+    O --> R
+    O -->|"FINAL_ANSWER\nin content"| D["Done"]
+    style R fill:#4a7ab5,stroke:#fff,color:#fff
+    style A fill:#2e8b6e,stroke:#fff,color:#fff
+    style O fill:#666,stroke:#fff,color:#fff
+    style D fill:#2e8b6e,stroke:#fff,color:#fff
+        </div>
+      </div>
+
+      <div class="he-section-title">What the loop looks like in code</div>
+      <div class="he-code"><span class="kw">for</span> step <span class="kw">in</span> <span class="fn">range</span>(max_steps):
+    response = client.chat.completions.create(
+        model=DEFAULT_MODEL, messages=messages,
+        tools=TOOLS, tool_choice=<span class="st">"auto"</span>,
+    )
+    msg = response.choices[0].message
+
+    <span class="kw">if</span> msg.content <span class="kw">and</span> <span class="st">"FINAL_ANSWER:"</span> <span class="kw">in</span> msg.content:
+        <span class="kw">return</span> {<span class="st">"result"</span>: msg.content, <span class="st">"steps"</span>: step + 1}   <span class="cm"># ← REASON → done</span>
+
+    <span class="kw">if</span> msg.tool_calls:
+        messages.append(msg)
+        <span class="kw">for</span> tc <span class="kw">in</span> msg.tool_calls:
+            result = TOOL_DISPATCH[tc.function.name](json.loads(tc.function.arguments))
+            messages.append({<span class="st">"role"</span>: <span class="st">"tool"</span>, <span class="st">"tool_call_id"</span>: tc.id,
+                             <span class="st">"content"</span>: json.dumps(result)})   <span class="cm"># ← ACT + OBSERVE</span></div>
+
+      <div class="he-section-title">S1 LangGraph vs S2 hand-built</div>
+      <div class="he-code2">
+        <div>
+          <div class="he-code2-label">S1 — LangGraph hides the loop</div>
+          <div class="he-code">graph = create_react_agent(llm, tools)
+result = graph.invoke({"messages": [msg]})
+<span class="cm"># loop is inside the graph — invisible</span></div>
+        </div>
+        <div>
+          <div class="he-code2-label">S2 — loop is explicit</div>
+          <div class="he-code"><span class="kw">for</span> step <span class="kw">in</span> <span class="fn">range</span>(max_steps):
+    response = llm.chat(messages, tools)
+    <span class="cm"># you see every iteration</span></div>
+        </div>
+      </div>
+
+      <div class="he-insight">
+        <div class="he-insight-icon">💡</div>
+        <div class="he-insight-body"><strong>Key insight:</strong> LangGraph's ReAct loop is exactly this — an accumulating message list, a tool dispatch table, a stop condition. Reading S2 makes debugging S1 (and every other LangGraph agent) much easier: you know what the graph is doing at each node.</div>
+      </div>
+
+      <div class="he-btns">
+        <a class="he-btn he-btn-code" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs2%5D-%5Breact-loop%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">react-loop →</a>
+      </div>
+
+    </div><!-- /tab-s2 -->
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB: S3 — TOOL DESIGN + MCP
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-s3" class="he-panel">
+
+      <div class="he-acc">
+        S1 and S2 call tools in-process — the tool function and the agent share the same Python runtime. S3 moves the same 4 tools behind the Model Context Protocol. Now any MCP client — Claude Desktop, another agent, the inspector — can call them. The function bodies don't change. Only the decorator and the transport do.
+      </div>
+
+      <div class="he-section-title">What changes — one decorator, one transport</div>
+      <div class="he-code2">
+        <div>
+          <div class="he-code2-label">S1 / S2 — in-process @tool</div>
+          <div class="he-code"><span class="kw">from</span> langchain_core.tools <span class="kw">import</span> tool
+
+<span class="de">@tool</span>
+<span class="kw">def</span> <span class="fn">classify_incident</span>(alert: str) -> dict:
+    <span class="st">"""Classify an alert..."""</span>
+    ...
+
+<span class="cm"># Tightly coupled: LangChain only</span></div>
+        </div>
+        <div>
+          <div class="he-code2-label">S3 — MCP @mcp.tool()</div>
+          <div class="he-code"><span class="kw">from</span> mcp.server.fastmcp <span class="kw">import</span> FastMCP
+mcp = FastMCP(<span class="st">"incident-investigator"</span>)
+
+<span class="de">@mcp.tool()</span>
+<span class="kw">def</span> <span class="fn">classify_incident</span>(alert: str) -> dict:
+    <span class="st">"""Classify an alert..."""</span>
+    ...
+
+<span class="cm"># Any MCP client, any language</span></div>
+        </div>
+      </div>
+
+      <div class="he-section-title">S3 also adds Resources — data without a tool call</div>
+      <div class="he-code"><span class="de">@mcp.resource</span>(<span class="st">"incident://services"</span>)
+<span class="kw">def</span> <span class="fn">list_services</span>() -> str:
+    <span class="kw">return</span> json.dumps([{<span class="st">"service"</span>: s} <span class="kw">for</span> s <span class="kw">in</span> LOGS])
+
+<span class="cm"># client reads incident://services without a tool call → no prompt pollution</span></div>
+
+      <div class="he-insight">
+        <div class="he-insight-icon">💡</div>
+        <div class="he-insight-body"><strong>Key insight:</strong> the docstring IS the tool schema the LLM reads to decide when to call the tool. Write it for the LLM, not for humans — be explicit about preconditions, what it returns, and when <em>not</em> to call it.</div>
+      </div>
+
+      <div class="he-section-title">Test it — mcp dev inspector</div>
+      <div class="he-code">cd [s3]-[mcp-server]-[fastmcp]-[ollama]
+mcp dev server.py
+<span class="cm"># → browser at http://127.0.0.1:6274</span>
+<span class="cm"># Tools tab: call any tool and see the JSON result</span>
+<span class="cm"># Protocol tab: see every JSON-RPC message over stdio</span></div>
+
+      <div class="he-btns">
+        <a class="he-btn he-btn-code" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs3%5D-%5Bmcp-server%5D-%5Bfastmcp%5D-%5Bollama%5D" target="_blank">mcp-server →</a>
+        <a class="he-btn he-btn-docs" href="mcp.html">MCP deep-dive →</a>
+      </div>
+
+    </div><!-- /tab-s3 -->
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB: S4 — MEMORY
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-s4" class="he-panel">
+
+      <div class="he-acc"><strong>Status: planned.</strong> S1–S3 agents are stateless — each run starts from a blank message list. S4 adds memory: the agent can recall what it did in previous runs, what services it already investigated, and what runbooks it already consulted.</div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">scratchpad</span></div>
+        <div class="he-road-desc">In-context memory — the agent maintains a scratchpad dict inside the message list. Cheapest form of memory; lost when the run ends.</div>
+        <div class="he-road-examples"><span class="he-road-ex">scratchpad.py</span></div>
+      </div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">episodic-memory</span></div>
+        <div class="he-road-desc">The agent writes a summary of each incident run to a JSON file. On the next run it reads past incidents and uses them as context — "last time checkout-service had a deploy issue it was the payment-sdk."</div>
+        <div class="he-road-examples"><span class="he-road-ex">episodic_memory.py</span><span class="he-road-ex">memory_store.json</span></div>
+      </div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">semantic-memory</span></div>
+        <div class="he-road-desc">Past incidents embedded in ChromaDB. The agent retrieves the most similar past incident before starting its investigation — semantic search over incident history.</div>
+        <div class="he-road-examples"><span class="he-road-ex">semantic_memory.py</span><span class="he-road-ex">chroma_store/</span></div>
+      </div>
+
+      <div class="he-insight">
+        <div class="he-insight-icon">💡</div>
+        <div class="he-insight-body"><strong>Concept:</strong> memory turns a one-shot agent into an agent that improves with use. The tradeoff is retrieval cost and the risk of retrieving the wrong past context. Episodic memory is cheap; semantic memory is accurate but needs an embedding model.</div>
+      </div>
+
+    </div><!-- /tab-s4 -->
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB: S5 — MULTI-AGENT
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-s5" class="he-panel">
+
+      <div class="he-acc"><strong>Status: planned.</strong> A single agent investigates one alert at a time. S5 adds an orchestrator that can spin up worker agents in parallel — one per alert or one per investigation angle — and then synthesise their findings.</div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">orchestrator-worker</span></div>
+        <div class="he-road-desc">An orchestrator agent receives an alert and delegates to a worker agent. The worker investigates and reports back. Sequential handoff — the orchestrator waits for the worker's result before proceeding.</div>
+        <div class="he-road-examples"><span class="he-road-ex">orchestrator.py</span><span class="he-road-ex">worker.py</span></div>
+      </div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">parallel-workers</span></div>
+        <div class="he-road-desc">The orchestrator fans out to multiple worker agents concurrently — one investigates logs, another checks metrics, a third consults the runbook. Results are merged.</div>
+        <div class="he-road-examples"><span class="he-road-ex">parallel_orchestrator.py</span><span class="he-road-ex">workers/</span></div>
+      </div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">worker-briefs</span></div>
+        <div class="he-road-desc">The orchestrator writes a brief for each worker — context, scope, what NOT to investigate. Workers with briefs stay on task and don't duplicate each other's work.</div>
+        <div class="he-road-examples"><span class="he-road-ex">brief_orchestrator.py</span></div>
+      </div>
+
+      <div class="he-insight">
+        <div class="he-insight-icon">💡</div>
+        <div class="he-insight-body"><strong>Concept:</strong> parallelism is worth the complexity only when subproblems are truly independent. For incident investigation, log analysis and deploy history checks can usually run in parallel; root-cause synthesis must come after both.</div>
+      </div>
+
+    </div><!-- /tab-s5 -->
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB: S6 — EVALS
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-s6" class="he-panel">
+
+      <div class="he-acc"><strong>Status: planned.</strong> An agent that can't be evaluated can't be improved. S6 adds three graders — one that checks whether the agent called the right tools, one that checks whether the final answer is correct, and one that replays a recorded run to check for regressions.</div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">tool-grader</span></div>
+        <div class="he-road-desc">Given an alert and the agent's tool call sequence, the grader checks: did the agent call classify_incident first? Did it call gather_evidence before lookup_runbook? Did it call check_deploy_history only for deployment-category alerts?</div>
+        <div class="he-road-examples"><span class="he-road-ex">tool_grader.py</span><span class="he-road-ex">eval_cases.json</span></div>
+      </div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">answer-grader</span></div>
+        <div class="he-road-desc">An LLM-as-judge grader reads the FINAL_ANSWER and checks it against a golden reference answer. Reports: root cause correct? Fix actionable? Evidence cited?</div>
+        <div class="he-road-examples"><span class="he-road-ex">answer_grader.py</span><span class="he-road-ex">golden_answers.json</span></div>
+      </div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">replay-suite</span></div>
+        <div class="he-road-desc">Records a full agent run (messages, tool calls, results) to disk. Re-runs the same inputs after a code change and diffs the outputs — catches regressions without re-running the LLM for every test case.</div>
+        <div class="he-road-examples"><span class="he-road-ex">replay.py</span><span class="he-road-ex">recordings/</span></div>
+      </div>
+
+      <div class="he-insight">
+        <div class="he-insight-icon">💡</div>
+        <div class="he-insight-body"><strong>Concept:</strong> tool-grader checks process (did the agent do the right thing in the right order?). Answer-grader checks outcome (did it produce the right answer?). Both matter — a correct answer reached by the wrong process is a lucky guess.</div>
+      </div>
+
+    </div><!-- /tab-s6 -->
+
+
+    <!-- ══════════════════════════════════════════════════════════
+         TAB: S7 — DEPLOYMENT GUARDRAILS
+    ══════════════════════════════════════════════════════════ -->
+    <div id="tab-s7" class="he-panel">
+
+      <div class="he-acc"><strong>Status: planned.</strong> An agent in production can run indefinitely, make costly LLM calls, or take actions that need human approval. S7 wraps the same agent in four guardrails that make it safe to deploy.</div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">budget-enforcer</span></div>
+        <div class="he-road-desc">Already present in S1–S3 as a context manager. S7 makes it a first-class guardrail: token budget, step budget, wall-clock budget. Exceeding any limit raises BudgetExceeded and returns a partial result instead of an error.</div>
+        <div class="he-road-examples"><span class="he-road-ex">budget_enforcer.py</span></div>
+      </div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">approval-gate</span></div>
+        <div class="he-road-desc">Before the agent takes a write action — filing a ticket, paging on-call — it pauses and writes a proposed action to a queue. A human (or a higher-confidence model) approves or rejects before the action executes.</div>
+        <div class="he-road-examples"><span class="he-road-ex">approval_gate.py</span><span class="he-road-ex">queue.json</span></div>
+      </div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">tracing</span></div>
+        <div class="he-road-desc">Full OpenTelemetry trace export for every agent run — span per tool call, attributes for model, tokens, latency. Compatible with Jaeger, Grafana Tempo, or any OTLP collector.</div>
+        <div class="he-road-examples"><span class="he-road-ex">otel_tracer.py</span></div>
+      </div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">eval-gate</span></div>
+        <div class="he-road-desc">Before deploying a new agent version, the eval-gate runs the replay suite and blocks the deploy if regression rate exceeds a threshold. CI/CD integration via a simple exit code.</div>
+        <div class="he-road-examples"><span class="he-road-ex">eval_gate.py</span><span class="he-road-ex">.github/workflows/eval.yml</span></div>
+      </div>
+
+      <div class="he-insight">
+        <div class="he-insight-icon">💡</div>
+        <div class="he-insight-body"><strong>Concept:</strong> guardrails are not features — they're pre-conditions for production. Budget limits prevent runaway cost. Approval gates prevent irreversible actions. Tracing makes failures diagnosable. Eval gates prevent regression. All four are needed before an agent touches real infrastructure.</div>
+      </div>
+
+    </div><!-- /tab-s7 -->
+
+  </div><!-- /he-wrap -->
+
+  <div data-include="/html/footer.html"></div>
+
+  <script>
+    function showTab(id, el) {
+      document.querySelectorAll('.he-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.he-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>

@@ -67,7 +67,58 @@
       margin-bottom: 16px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
+    .sec-hint {
+      font-size: 9px;
+      font-style: italic;
+      color: var(--border-color);
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
+
+    /* THEME GROUPS (AI Engineering) */
+    .theme-group { margin-bottom: 28px; }
+    .theme-group:last-child { margin-bottom: 0; }
+    .theme-group-h {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .theme-group-h::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border-color);
+    }
+    .thread-row {
+      display: grid;
+      grid-template-columns: 68px 1fr;
+      margin-bottom: 10px;
+    }
+    .thread-label {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      padding-top: 4px;
+      padding-right: 10px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .thread-label.concept { color: var(--text-secondary); }
+    .thread-label.lab     { color: var(--accent-amber); }
+    .thread-label.field   { color: var(--text-secondary); }
+    .thread-links { display: flex; flex-direction: column; }
 
     /* FULL-WIDTH CARD */
     .hub-card {
@@ -230,36 +281,6 @@
       margin-left: 5px;
     }
 
-    /* TWO-CARD GRID */
-    .two-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .sub-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 22px 24px;
-    }
-    .sub-sup {
-      font-size: 10px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--accent-amber);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .sub-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-    }
-    .sub-desc {
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-
     /* OTHERS — row list */
     .others-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .ot-row {
@@ -352,16 +373,45 @@
       margin: 0;
     }
 
+    /* FIELD INTELLIGENCE TABS */
+    .fi-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 22px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .fi-tabs::-webkit-scrollbar { display: none; }
+    .fi-tab {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 9px 20px;
+      cursor: pointer;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: none;
+      white-space: nowrap;
+      letter-spacing: .02em;
+      transition: color .15s, border-color .15s;
+      flex-shrink: 0;
+    }
+    .fi-tab:hover { color: var(--text-secondary); }
+    .fi-tab.active { color: var(--accent-amber); border-bottom-color: var(--accent-amber); }
+    .fi-panel { display: none; }
+    .fi-panel.active { display: block; }
+    .fi-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+
     @media (max-width: 768px) {
       .mast { padding: 12px 20px; }
       .hero { padding: 36px 20px 40px; }
       .hero-h { font-size: 38px; }
       .page-section { padding: 24px 20px; }
       .hub-groups.g3, .hub-groups.g4 { grid-template-columns: 1fr; }
-      .two-cards { grid-template-columns: 1fr; }
-      .others-grid { grid-template-columns: 1fr; }
       .beyond { padding: 14px 20px; }
       .foot { flex-direction: column; gap: 8px; padding: 16px 20px; text-align: center; }
+      .thread-row { grid-template-columns: 56px 1fr; }
+      .fi-two { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -390,197 +440,264 @@
 
   <!-- AI ENGINEERING -->
   <div class="page-section">
-    <div class="sec-label">AI Engineering</div>
-    <div class="hub-card">
-      <div class="hub-card-top">
-        <div>
-          <div class="hub-sup">Primary Hub</div>
-          <div class="hub-title">What Production AI Demands</div>
-          <div class="hub-desc">Context Engineering · Harness Engineering · Agent Testing — the craft of production AI systems at scale.</div>
-        </div>
-        <a class="hub-arrow" href="html/ai-engineering.html">→</a>
-      </div>
-      <div class="hub-groups g3">
-        <div>
-          <div class="g-label">Core Disciplines</div>
+    <div class="sec-label">AI Engineering <span class="sec-hint">understand → build → apply</span></div>
+
+    <!-- AI Engineering tab strip -->
+    <div class="fi-tabs">
+      <button class="fi-tab active" data-group="ae" onclick="showTab('ae','ae-context',this)">Context Engineering</button>
+      <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-harness',this)">Harness Engineering</button>
+      <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-eval',this)">Evaluation Engineering</button>
+      <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-infra',this)">Infra &amp; Reference</button>
+    </div>
+
+    <!-- Context Engineering panel -->
+    <div class="fi-panel active" id="ae-context" data-group="ae">
+      <div class="thread-row">
+        <span class="thread-label concept">Concept</span>
+        <div class="thread-links">
           <a class="g-link" href="html/context-engineering.html">Context Engineering</a>
           <div class="g-sub">What the agent knows — governed data, ontologies, semantic layers</div>
-          <a class="g-link" href="html/harness-engineering.html">Harness Engineering</a>
-          <div class="g-sub">How the agent runs — MCP, memory, orchestration, tools</div>
-          <a class="g-link" href="html/agent-testing.html">Agent Testing</a>
-          <div class="g-sub">How you prove it works — evals, trajectory scoring, CI/CD</div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">Evaluation Design <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">Designing eval suites from first principles — what to score, how to avoid benchmark overfitting.</div>
-          </div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">Agentic Loops <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">The mechanics of ReAct, plan-and-execute, and reflexion loops — when each breaks and why.</div>
-          </div>
         </div>
-        <div>
-          <div class="g-label">Patterns & Design</div>
+      </div>
+      <div class="thread-row">
+        <span class="thread-label lab">Lab</span>
+        <div class="thread-links">
           <a class="g-link" href="html/agent-patterns.html">Agent Patterns</a>
           <div class="g-sub">35 reusable patterns for production agent systems</div>
+          <a class="g-link" href="html/harness-lab.html">Harness Lab</a>
+          <div class="g-sub">Progressive agentic examples — S1 workflow to S7 deployment guardrails</div>
+        </div>
+      </div>
+      <div class="thread-row">
+        <span class="thread-label field">Field</span>
+        <div class="thread-links">
+          <a class="g-link" href="hd/ce-three-plays.html">Three-Play Motion</a>
+          <div class="g-sub">Assessment → Ontology Accelerators → AgentOS</div>
+          <a class="g-link" href="hd/ce-assessment-playbook.html">Assessment Playbook</a>
+          <div class="g-sub">Fixed-price delivery — 4 weeks, $30–40K</div>
+          <a class="g-link" href="hd/ce-dialogue-demo.html">Dialogue Demo</a>
+          <div class="g-sub">Marketing data lake → governed intelligence on Databricks</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Harness Engineering panel -->
+    <div class="fi-panel" id="ae-harness" data-group="ae">
+      <div class="thread-row">
+        <span class="thread-label concept">Concept</span>
+        <div class="thread-links">
+          <a class="g-link" href="html/harness-engineering.html">Harness Engineering</a>
+          <div class="g-sub">How the agent runs — MCP, memory, orchestration, tools</div>
+        </div>
+      </div>
+      <div class="thread-row">
+        <span class="thread-label lab">Lab</span>
+        <div class="thread-links">
           <a class="g-link" href="html/harness-engineering.html#tab-patterns">Design Patterns</a>
           <div class="g-sub">High-level architectural patterns for harness engineering</div>
-          <a class="g-link" href="html/algo.html">Algorithms</a>
-          <div class="g-sub">CS fundamentals — search, graph, sorting, complexity</div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">Prompt Patterns <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">Reusable prompt structures — chain-of-thought, few-shot, role framing, and structured output patterns.</div>
-          </div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">Memory Patterns <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">In-context, episodic, semantic, and procedural memory — how to choose and combine them.</div>
-          </div>
+          <a class="g-link" href="html/harness-lab.html">Harness Lab — S1 to S7</a>
+          <div class="g-sub">Step-by-step examples from fixed workflow to MCP and guardrails</div>
         </div>
-        <div>
-          <div class="g-label">Reference & Infra</div>
-          <a class="g-link" href="html/ontology.html">Ontology</a>
-          <div class="g-sub">Knowledge graphs, OWL, SHACL — structure for AI agents</div>
-          <a class="g-link" href="html/mcp.html">MCP</a>
-          <div class="g-sub">Model Context Protocol — servers, tools, and agent integration</div>
-          <a class="g-link" href="html/llm.html">LLM</a>
-          <div class="g-sub">Model internals, capabilities, context, and selection</div>
+      </div>
+      <div class="thread-row">
+        <span class="thread-label field">Field</span>
+        <div class="thread-links">
+          <a class="g-link" href="hd/agent-sdk.html">Agent SDK</a>
+          <div class="g-sub">What Anthropic's agent SDK means for harness design</div>
+          <a class="g-link" href="hd/ossie-roadmap.html">OSSIE Roadmap</a>
+          <div class="g-sub">Open-source agentic tooling trajectory</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Evaluation Engineering panel -->
+    <div class="fi-panel" id="ae-eval" data-group="ae">
+      <div class="thread-row">
+        <span class="thread-label concept">Concept</span>
+        <div class="thread-links">
+          <a class="g-link" href="html/agent-testing.html">Agent Testing</a>
+          <div class="g-sub">How you prove it works — evals, trajectory scoring, CI/CD</div>
+        </div>
+      </div>
+      <div class="thread-row">
+        <span class="thread-label lab">Lab</span>
+        <div class="thread-links">
           <div class="g-tip">
-            <a class="g-link tbd" href="#">Vector Stores <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">Embedding databases, similarity search, and how retrieval quality shapes agent accuracy.</div>
+            <a class="g-link dim" href="#">Harness Lab S6 — Evals <span class="tbd-mark">planned</span></a>
+            <div class="tip-box">Evaluation harness against deterministic fixtures — scoring agent trajectories without brittle assertions.</div>
           </div>
           <div class="g-tip">
-            <a class="g-link tbd" href="#">Observability <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">Tracing, logging, and monitoring for agent systems — what matters and what creates noise.</div>
+            <a class="g-link dim" href="#">Harness Lab S7 — Guardrails <span class="tbd-mark">planned</span></a>
+            <div class="tip-box">Runtime guardrails and policy enforcement — blocking unsafe actions before they reach a tool call.</div>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- Infra & Reference panel -->
+    <div class="fi-panel" id="ae-infra" data-group="ae">
+      <div class="thread-row">
+        <span class="thread-label concept">Concept</span>
+        <div class="thread-links">
+          <a class="g-link" href="html/mcp.html">MCP</a>
+          <div class="g-sub">Model Context Protocol — servers, tools, and agent integration</div>
+          <a class="g-link" href="html/ontology.html">Ontology</a>
+          <div class="g-sub">Knowledge graphs, OWL, SHACL — structure for AI agents</div>
+          <a class="g-link" href="html/llm.html">LLM</a>
+          <div class="g-sub">Model internals, capabilities, context, and selection</div>
+          <a class="g-link" href="html/algo.html">Algorithms</a>
+          <div class="g-sub">CS fundamentals — search, graph, sorting, complexity</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border-color);text-align:right">
+      <a href="html/ai-engineering.html" style="font-size:11px;color:var(--accent-amber);text-decoration:none;font-weight:600;letter-spacing:.04em;">AI Engineering Hub →</a>
+    </div>
   </div>
 
-  <!-- FIELD NOTES -->
+  <!-- FIELD INTELLIGENCE -->
   <div class="page-section">
-    <div class="sec-label">Field Notes</div>
+    <div class="sec-label">Field Intelligence</div>
     <div class="hub-card">
       <div class="hub-card-top">
         <div>
-          <div class="hub-sup">Practitioner Journal · field/2026 <span class="ybadge">2026</span></div>
-          <div class="hub-title">Field Notes</div>
-          <div class="hub-desc">Engineering, as it happens in the field.</div>
+          <div class="hub-sup">Applied thinking · 2026 <span class="ybadge">2026</span></div>
+          <div class="hub-title">Field Intelligence</div>
+          <div class="hub-desc">Engineering, as it happens in practice — strategies, field briefs, platform intelligence, and practitioner notes.</div>
         </div>
         <a class="hub-arrow" href="hd/index.html">→</a>
       </div>
-      <div class="hub-groups g4">
-        <div>
-          <div class="g-label">Context Engineering</div>
-          <a class="g-link" href="hd/ce-three-plays.html">Three-Play Motion</a>
-          <div class="g-sub">Assessment → Ontology Accelerators → AgentOS</div>
-          <a class="g-link" href="hd/ce-ie-strategy-brief.html">IE Strategy Brief</a>
-          <div class="g-sub">Market positioning for CE/IE entry — research-backed</div>
-          <a class="g-link" href="hd/ce-2027-growth-plan.html">2027 Growth Plan</a>
-          <div class="g-sub">10-track plan to become a CE company: US, UK, Europe</div>
-          <a class="g-link" href="hd/ce-assessment-playbook.html">Assessment Playbook</a>
-          <div class="g-sub">Fixed-price delivery — 4 weeks, $30–40K</div>
-          <a class="g-link" href="hd/ce-engagement-story.html">Engagement Story</a>
-          <div class="g-sub">53 KPIs, 3 blocked rules, one sprint — CE fixes them</div>
-          <a class="g-link" href="hd/ce-field-brief.html">Field Brief</a>
-          <div class="g-sub">15 things to know across context, agents, accountability</div>
-          <a class="g-link" href="hd/ce-dialogue-demo.html">Dialogue Demo</a>
-          <div class="g-sub">Marketing data lake → governed intelligence on Databricks</div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">The Prompt That Didn't Work <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">A field note on prompt failures that taught more than the successes — what broke, why, and what it changed.</div>
-          </div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">Context Window as a Product <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">Treating the context window like a scarce resource — prioritisation, compression, and what gets cut.</div>
-          </div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">When RAG Lies <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">Retrieval hallucinations, misleading similarity scores, and how governed context prevents them.</div>
-          </div>
-        </div>
-        <div>
-          <div class="g-label">Harness Engineering</div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">The Harness I Wish I Had <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">Looking back at a production agent deployment — the scaffold that would have saved three weeks.</div>
-          </div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">Observability for Agents <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">What to instrument, what to trace, and why agent logs are nothing like service logs.</div>
-          </div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">Routing as Architecture <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">How the decision to route a task shapes the entire system — not a detail, a core design choice.</div>
-          </div>
-        </div>
-        <div>
-          <div class="g-label">Agent Testing</div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">You Can't Unit Test Judgement <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">Why deterministic tests fail on non-deterministic systems, and what trajectory scoring does instead.</div>
-          </div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">Red-Teaming My Own Agent <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">A structured adversarial session against a production agent — what it exposed and how we hardened it.</div>
-          </div>
-          <div class="g-tip">
-            <a class="g-link tbd" href="#">When the Agent Was Right <span class="tbd-mark">TBD</span></a>
-            <div class="tip-box">The harder story: an eval said the agent was wrong, but it wasn't — rethinking the ground truth.</div>
-          </div>
-        </div>
-        <div>
-          <div class="g-label">Assets</div>
-          <a class="g-link" href="hd/index.html">CE &amp; AI Assets ↗</a>
-          <a class="g-link" href="hd/agent-sdk.html">Agent SDK</a>
-          <a class="g-link" href="hd/ossie-roadmap.html">OSSIE Roadmap</a>
-        </div>
+      <!-- TAB STRIP -->
+      <div class="fi-tabs">
+        <button class="fi-tab active" data-group="fi" onclick="showTab('fi','fi-strategy',this)">AI Strategy</button>
+        <button class="fi-tab" data-group="fi" onclick="showTab('fi','fi-harness',this)">Harness &amp; Infra</button>
+        <button class="fi-tab" data-group="fi" onclick="showTab('fi','fi-platform',this)">Platform</button>
+        <button class="fi-tab" data-group="fi" onclick="showTab('fi','fi-thought',this)">Thought Leadership</button>
       </div>
-      <div class="hub-note">Field Notes follow the same disciplines as AI Engineering — what I know, applied in practice.</div>
-    </div>
-  </div>
 
-  <!-- APPLIED INTELLIGENCE -->
-  <div class="page-section">
-    <div class="sec-label">Applied Intelligence</div>
-    <div class="two-cards">
-      <div class="sub-card">
-        <div class="sub-sup">Platform</div>
-        <div class="sub-title">Platform Intelligence</div>
-        <div class="sub-desc">Databricks, Fabric and data platform direction.</div>
-        <a class="g-link" href="hd/databricks-intelligence-hub.html">Databricks Intelligence Hub</a>
-        <div class="g-sub">AI/BI, Genie, and the intelligence layer on Databricks</div>
-        <a class="g-link" href="hd/fabric-2027.html">Fabric 2027</a>
-        <div class="g-sub">Microsoft Fabric direction and the agentic data estate</div>
-        <a class="g-link" href="hd/data-product-genesis.html">Data Product Genesis</a>
-        <div class="g-sub">From raw data to governed data products — the journey</div>
-        <a class="g-link" href="hd/bi-disruption.html">BI Disruption</a>
-        <div class="g-sub">Why traditional BI is being replaced by agentic intelligence</div>
-      </div>
-      <div class="sub-card">
-        <div class="sub-sup">Thought Leadership</div>
-        <div class="sub-title">Research &amp; Positioning</div>
-        <div class="sub-desc">AI accountability, stack thinking and methodology.</div>
-        <a class="g-link" href="hd/accountable-ai-by-design.html">Accountable AI by Design</a>
-        <div class="g-sub">Governance, explainability, and accountability frameworks</div>
-        <a class="g-link" href="hd/ai-stack.html">AI Stack</a>
-        <div class="g-sub">The full stack from data to agent — layers and decisions</div>
-        <a class="g-link" href="hd/reactive-to-proactive.html">Reactive to Proactive</a>
-        <div class="g-sub">Moving from reactive analytics to proactive AI decisions</div>
-        <a class="g-link" href="hd/kam-description.html">KAM Description</a>
-        <div class="g-sub">Key account management reframed for the age of AI</div>
-        <div class="g-tip">
-          <a class="g-link tbd" href="#">Stigler's Law, Applied to AI Cost <span class="tbd-mark">TBD</span></a>
-          <div class="tip-box">Every cost reduction in AI gets claimed by someone who didn't build it — a note on attribution and incentives.</div>
-        </div>
-        <div class="g-tip">
-          <a class="g-link tbd" href="#">The Day We Swapped the Model <span class="tbd-mark">TBD</span></a>
-          <div class="tip-box">What actually happened when we replaced one LLM with another mid-project — the real cost was not the API.</div>
-        </div>
-        <div class="g-tip">
-          <a class="g-link tbd" href="#">Return on Intelligence <span class="tbd-mark">TBD</span></a>
-          <div class="tip-box">A framework for measuring what AI actually delivers — beyond cost savings and token counts.</div>
+      <!-- AI Strategy -->
+      <div class="fi-panel active" id="fi-strategy" data-group="fi">
+        <div class="fi-two">
+          <div>
+            <a class="g-link" href="hd/ce-three-plays.html">Three-Play Motion</a>
+            <div class="g-sub">Assessment → Ontology Accelerators → AgentOS</div>
+            <a class="g-link" href="hd/ce-ie-strategy-brief.html">IE Strategy Brief</a>
+            <div class="g-sub">Market positioning for CE/IE entry — research-backed</div>
+            <a class="g-link" href="hd/ce-2027-growth-plan.html">2027 Growth Plan</a>
+            <div class="g-sub">10-track plan to become a CE company: US, UK, Europe</div>
+            <a class="g-link" href="hd/ce-assessment-playbook.html">Assessment Playbook</a>
+            <div class="g-sub">Fixed-price delivery — 4 weeks, $30–40K</div>
+          </div>
+          <div>
+            <a class="g-link" href="hd/ce-engagement-story.html">Engagement Story</a>
+            <div class="g-sub">53 KPIs, 3 blocked rules, one sprint — CE fixes them</div>
+            <a class="g-link" href="hd/ce-field-brief.html">Field Brief</a>
+            <div class="g-sub">15 things to know across context, agents, accountability</div>
+            <a class="g-link" href="hd/ce-dialogue-demo.html">Dialogue Demo</a>
+            <div class="g-sub">Marketing data lake → governed intelligence on Databricks</div>
+            <div class="g-tip">
+              <a class="g-link tbd" href="#">The Prompt That Didn't Work <span class="tbd-mark">TBD</span></a>
+              <div class="tip-box">A field note on prompt failures that taught more than the successes — what broke, why, and what it changed.</div>
+            </div>
+            <div class="g-tip">
+              <a class="g-link tbd" href="#">Context Window as a Product <span class="tbd-mark">TBD</span></a>
+              <div class="tip-box">Treating the context window like a scarce resource — prioritisation, compression, and what gets cut.</div>
+            </div>
+            <div class="g-tip">
+              <a class="g-link tbd" href="#">When RAG Lies <span class="tbd-mark">TBD</span></a>
+              <div class="tip-box">Retrieval hallucinations, misleading similarity scores, and how governed context prevents them.</div>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- Harness & Infra -->
+      <div class="fi-panel" id="fi-harness" data-group="fi">
+        <div class="fi-two">
+          <div>
+            <a class="g-link" href="hd/agent-sdk.html">Agent SDK</a>
+            <div class="g-sub">What Anthropic's agent SDK means for harness design</div>
+            <a class="g-link" href="hd/ossie-roadmap.html">OSSIE Roadmap</a>
+            <div class="g-sub">Open-source agentic tooling trajectory</div>
+            <div class="g-tip">
+              <a class="g-link tbd" href="#">The Harness I Wish I Had <span class="tbd-mark">TBD</span></a>
+              <div class="tip-box">Looking back at a production agent deployment — the scaffold that would have saved three weeks.</div>
+            </div>
+            <div class="g-tip">
+              <a class="g-link tbd" href="#">Observability for Agents <span class="tbd-mark">TBD</span></a>
+              <div class="tip-box">What to instrument, what to trace, and why agent logs are nothing like service logs.</div>
+            </div>
+            <div class="g-tip">
+              <a class="g-link tbd" href="#">Routing as Architecture <span class="tbd-mark">TBD</span></a>
+              <div class="tip-box">How the decision to route a task shapes the entire system — not a detail, a core design choice.</div>
+            </div>
+          </div>
+          <div>
+            <div class="g-tip">
+              <a class="g-link tbd" href="#">You Can't Unit Test Judgement <span class="tbd-mark">TBD</span></a>
+              <div class="tip-box">Why deterministic tests fail on non-deterministic systems, and what trajectory scoring does instead.</div>
+            </div>
+            <div class="g-tip">
+              <a class="g-link tbd" href="#">Red-Teaming My Own Agent <span class="tbd-mark">TBD</span></a>
+              <div class="tip-box">A structured adversarial session against a production agent — what it exposed and how we hardened it.</div>
+            </div>
+            <div class="g-tip">
+              <a class="g-link tbd" href="#">When the Agent Was Right <span class="tbd-mark">TBD</span></a>
+              <div class="tip-box">The harder story: an eval said the agent was wrong, but it wasn't — rethinking the ground truth.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform -->
+      <div class="fi-panel" id="fi-platform" data-group="fi">
+        <div class="fi-two">
+          <div>
+            <a class="g-link" href="hd/databricks-intelligence-hub.html">Databricks Intelligence Hub</a>
+            <div class="g-sub">AI/BI, Genie, and the intelligence layer on Databricks</div>
+            <a class="g-link" href="hd/fabric-2027.html">Fabric 2027</a>
+            <div class="g-sub">Microsoft Fabric direction and the agentic data estate</div>
+          </div>
+          <div>
+            <a class="g-link" href="hd/data-product-genesis.html">Data Product Genesis</a>
+            <div class="g-sub">From raw data to governed data products — the journey</div>
+            <a class="g-link" href="hd/bi-disruption.html">BI Disruption</a>
+            <div class="g-sub">Why traditional BI is being replaced by agentic intelligence</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thought Leadership -->
+      <div class="fi-panel" id="fi-thought" data-group="fi">
+        <div class="fi-two">
+          <div>
+            <a class="g-link" href="hd/accountable-ai-by-design.html">Accountable AI by Design</a>
+            <div class="g-sub">Governance, explainability, and accountability frameworks</div>
+            <a class="g-link" href="hd/ai-stack.html">AI Stack</a>
+            <div class="g-sub">The full stack from data to agent — layers and decisions</div>
+            <div class="g-tip">
+              <a class="g-link tbd" href="#">Stigler's Law, Applied to AI Cost <span class="tbd-mark">TBD</span></a>
+              <div class="tip-box">Every cost reduction in AI gets claimed by someone who didn't build it — a note on attribution and incentives.</div>
+            </div>
+          </div>
+          <div>
+            <a class="g-link" href="hd/reactive-to-proactive.html">Reactive to Proactive</a>
+            <div class="g-sub">Moving from reactive analytics to proactive AI decisions</div>
+            <a class="g-link" href="hd/kam-description.html">KAM Description</a>
+            <div class="g-sub">Key account management reframed for the age of AI</div>
+            <div class="g-tip">
+              <a class="g-link tbd" href="#">The Day We Swapped the Model <span class="tbd-mark">TBD</span></a>
+              <div class="tip-box">What actually happened when we replaced one LLM with another mid-project — the real cost was not the API.</div>
+            </div>
+            <div class="g-tip">
+              <a class="g-link tbd" href="#">Return on Intelligence <span class="tbd-mark">TBD</span></a>
+              <div class="tip-box">A framework for measuring what AI actually delivers — beyond cost savings and token counts.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hub-note">Field Intelligence follows the same disciplines as AI Engineering — what I know, applied in practice.</div>
     </div>
   </div>
 
@@ -643,6 +760,15 @@
       <a href="https://www.goodreads.com/user/show/4629312" target="_blank">Goodreads</a>
     </div>
   </footer>
+
+  <script>
+    function showTab(group, panelId, btn) {
+      document.querySelectorAll(`.fi-panel[data-group="${group}"]`).forEach(p => p.classList.remove('active'));
+      document.querySelectorAll(`.fi-tab[data-group="${group}"]`).forEach(b => b.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
 
 </body>
 </html>
