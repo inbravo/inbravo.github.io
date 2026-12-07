@@ -449,6 +449,7 @@
       <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-eval',this)">Evaluation Engineering</button>
       <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-papers',this)">Research Papers</button>
       <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-infra',this)">Infra &amp; Reference</button>
+      <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-benchmarks',this)">Benchmarks</button>
     </div>
 
     <!-- Context Engineering panel -->
@@ -573,6 +574,34 @@
         </div>
       </div>
     </div>
+    <!-- Benchmarks panel -->
+    <div class="fi-panel" id="ae-benchmarks" data-group="ae">
+      <div style="font-size:10px;color:var(--text-muted);margin-bottom:14px;letter-spacing:.04em;">CE — Context Engineering &nbsp;·&nbsp; HE — Harness Engineering &nbsp;·&nbsp; AT — Agent Testing</div>
+      <div class="thread-row">
+        <span class="thread-label concept">CE</span>
+        <div class="thread-links">
+          <a class="g-link" href="https://bird-interact.github.io/?semanticLayer=true" target="_blank">BIRD-INTERACT ↗</a>
+          <div class="g-sub">Interactive Text-to-SQL — ≈24% conversational, ≈18% agentic (Lite). The 76–84% failure rate is a context problem, not a model problem.</div>
+        </div>
+      </div>
+      <div class="thread-row">
+        <span class="thread-label lab">HE</span>
+        <div class="thread-links">
+          <a class="g-link" href="https://www.swebench.com/" target="_blank">SWE-bench Verified ↗</a>
+          <div class="g-sub">Real GitHub issue resolution — ~70% SOTA. Requires a well-engineered harness: file navigation, test execution, iterative feedback loops.</div>
+        </div>
+      </div>
+      <div class="thread-row">
+        <span class="thread-label field">AT</span>
+        <div class="thread-links">
+          <a class="g-link" href="https://metr.org/" target="_blank">METR / ARC-AGI ↗</a>
+          <div class="g-sub">Autonomy evaluation — ARC-AGI-2 SOTA ≈4%. The emerging governance standard used by all major labs.</div>
+          <a class="g-link" href="https://huggingface.co/spaces/gaia-benchmark/leaderboard" target="_blank">GAIA ↗</a>
+          <div class="g-sub">General AI assistants — tool use, web, multi-step reasoning. Level 1 SOTA ~75%; Level 3 remains largely unsolved.</div>
+        </div>
+      </div>
+    </div>
+
     <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border-color);text-align:right">
       <a href="html/ai-engineering.html" style="font-size:11px;color:var(--accent-amber);text-decoration:none;font-weight:600;letter-spacing:.04em;">AI Engineering Hub →</a>
     </div>
