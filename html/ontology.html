@@ -435,6 +435,38 @@
     .watch-text { color: var(--text-secondary); line-height: 1.5; }
     .watch-text strong { color: var(--text-primary); }
     .cmp-aof { display: inline-block; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: rgba(255,180,0,0.12); color: var(--accent-amber, #ffb400); padding: 3px 9px; border-radius: 3px; margin-bottom: 20px; }
+
+    /* ── Landscape tab ───────────────────────────────────────── */
+    .lnd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto auto auto;
+      gap: 8px;
+    }
+    .lnd-zone { border-radius: 6px; padding: 10px 12px; border: 1px solid; }
+    .lnd-zone-title { font-size: 0.72rem; font-weight: 700; margin-bottom: 4px; }
+    .lnd-zone-plats { font-size: 0.69rem; color: var(--text-secondary); line-height: 1.6; }
+    .lnd-c1 { background: rgba(8,145,178,.07); border-color: rgba(8,145,178,.3); }
+    .lnd-c1 .lnd-zone-title { color: var(--accent-cyan, #00d4ff); }
+    .lnd-c2 { background: rgba(124,58,237,.08); border-color: rgba(124,58,237,.35); }
+    .lnd-c2 .lnd-zone-title { color: #a78bfa; }
+    .lnd-c3 { background: rgba(5,150,105,.07); border-color: rgba(5,150,105,.3); }
+    .lnd-c3 .lnd-zone-title { color: var(--accent-green, #059669); }
+    .lnd-c4 { background: rgba(180,130,0,.08); border-color: rgba(180,130,0,.3); }
+    .lnd-c4 .lnd-zone-title { color: #c47a0a; }
+    .lnd-c5 { background: rgba(200,50,50,.07); border-color: rgba(200,50,50,.3); }
+    .lnd-c5 .lnd-zone-title { color: #ef4444; }
+    .lnd-cat { border: 1px solid var(--border-color); border-radius: 8px; padding: 14px 16px; margin-bottom: 10px; }
+    .lnd-cat-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+    .lnd-cat-num { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; padding: 2px 8px; border-radius: 3px; }
+    .lnd-cat-name { font-size: 0.88rem; font-weight: 700; color: var(--text-primary); }
+    .lnd-cat-desc { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 10px; }
+    .lnd-chip {
+      display: inline-block; font-size: 0.68rem; padding: 2px 7px; border-radius: 3px;
+      margin: 2px 2px 2px 0; border: 1px solid var(--border-color);
+      background: var(--bg-secondary); color: var(--text-secondary); font-weight: 500;
+    }
+    .lnd-fn { font-size: 0.69rem; color: var(--text-secondary); margin-top: 10px; border-top: 1px solid var(--border-color); padding-top: 8px; line-height: 1.65; }
   </style>
 </head>
 <body>
@@ -453,6 +485,7 @@
     <div class="ont-tab" onclick="showTab('ins')">Insurance</div>
     <div class="ont-tab" onclick="showTab('bnk')">Banking</div>
     <div class="ont-tab" onclick="showTab('cmp')">Competitive</div>
+    <div class="ont-tab" onclick="showTab('lnd')">Landscape</div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════════
@@ -2085,10 +2118,255 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
 
   </div><!-- /tab-cmp -->
 
+  <!-- ══════════════════════════════════════════════════════════
+       TAB 6 — LANDSCAPE
+  ══════════════════════════════════════════════════════════ -->
+  <div class="ont-panel" id="tab-lnd">
+
+    <div class="ont-h2">Positioning Map — Two Axes</div>
+    <p class="ont-p" style="margin-bottom:16px;">Enterprise ontology products differ on two independent dimensions: how deep the semantic modeling goes (vertical) and how far data federation reaches (horizontal). These two axes produce five distinct architectural patterns — not a spectrum but five different answers to the question <em>"where does enterprise meaning live, and at what point is it enforced?"</em></p>
+
+    <!-- 2D grid -->
+    <div style="display:flex;gap:0;align-items:stretch;margin-bottom:28px;">
+      <div style="display:flex;align-items:center;justify-content:center;width:26px;flex-shrink:0;margin-right:8px;">
+        <span style="font-size:0.63rem;color:var(--text-secondary);transform:rotate(-90deg);white-space:nowrap;letter-spacing:0.06em;text-transform:uppercase;">Semantic depth</span>
+      </div>
+      <div style="flex:1;min-width:0;border-left:1px solid var(--border-color);border-bottom:1px solid var(--border-color);padding:8px 8px 24px 8px;position:relative;">
+        <div class="lnd-grid">
+          <div class="lnd-zone lnd-c2">
+            <div class="lnd-zone-title">Cat 2 — Executable ontology</div>
+            <div class="lnd-zone-plats">Palantir Foundry + AIP</div>
+            <div style="font-size:0.63rem;color:var(--text-secondary);margin-top:4px;font-style:italic;">Ontology as runtime — entities + workflows + permissions</div>
+          </div>
+          <div class="lnd-zone lnd-c4">
+            <div class="lnd-zone-title">Cat 4 — Governed formal ontology</div>
+            <div class="lnd-zone-plats">TopBraid · Fluree · Neptune · Neo4j† · Eccenca · Stardog*</div>
+            <div style="font-size:0.63rem;color:var(--text-secondary);margin-top:4px;font-style:italic;">OWL + SHACL, materialized, hand-crafted</div>
+          </div>
+          <div class="lnd-zone lnd-c5">
+            <div class="lnd-zone-title">Cat 5 — Federated VKG</div>
+            <div class="lnd-zone-plats">Ontop · Stardog* · GraphDB · Metaphacts†</div>
+            <div style="font-size:0.63rem;color:var(--text-secondary);margin-top:4px;font-style:italic;">SPARQL → SQL pushdown, no materialization</div>
+          </div>
+          <div></div>
+          <div class="lnd-zone lnd-c3" style="grid-column:span 2;">
+            <div class="lnd-zone-title">Cat 3 — Harvested context ontology</div>
+            <div class="lnd-zone-plats">NVIDIA Auto Ontology · Foundry IQ · Atlan · Collibra · GCP Knowledge Catalog</div>
+            <div style="font-size:0.63rem;color:var(--text-secondary);margin-top:4px;font-style:italic;">Auto-discovered metadata, MCP/API delivery — query execution stays at source</div>
+          </div>
+          <div class="lnd-zone lnd-c1" style="grid-column:span 3;">
+            <div class="lnd-zone-title">Cat 1 — Semantic metric layer</div>
+            <div class="lnd-zone-plats">Databricks · Snowflake · Fabric IQ<sup>+</sup> · AWS · AtScale · dbt · Looker · Alation · Informatica · Qlik · SAP BW/4HANA · Tableau · Salesforce†</div>
+            <div style="font-size:0.63rem;color:var(--text-secondary);margin-top:4px;font-style:italic;">Governed analytics vocabulary — NL-to-SQL, metric definitions, platform-coupled</div>
+          </div>
+        </div>
+        <div style="position:absolute;bottom:-18px;left:8px;right:8px;display:flex;justify-content:space-between;font-size:0.63rem;color:var(--text-secondary);letter-spacing:0.04em;">
+          <span>platform-coupled</span><span>cross-system context</span><span>federated execution</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ont-h2">Category Descriptions</div>
+
+    <!-- Cat 1 -->
+    <div class="lnd-cat" style="border-color:rgba(8,145,178,.4);">
+      <div class="lnd-cat-header">
+        <span class="lnd-cat-num" style="background:rgba(8,145,178,.12);color:var(--accent-cyan,#00d4ff);">Cat 1</span>
+        <span class="lnd-cat-name">Semantic metric layer</span>
+      </div>
+      <div class="lnd-cat-desc">Governed analytics vocabulary, NL-to-SQL, metric definitions, platform-coupled. Defining a term ≠ defining a formal relationship. No OWL class hierarchy, no SHACL validation, no SPARQL — these are semantic consistency layers at the analytical tier.</div>
+      <div>
+        <span class="lnd-chip">Databricks Unity Catalog + Genie</span>
+        <span class="lnd-chip">Snowflake Semantic Views + Cortex</span>
+        <span class="lnd-chip">AWS Glue + DataZone + Q</span>
+        <span class="lnd-chip">Fabric IQ <sup style="color:var(--accent-cyan,#00d4ff);">+</sup></span>
+        <span class="lnd-chip">GCP Looker / LookML</span>
+        <span class="lnd-chip">Power BI + Purview</span>
+        <span class="lnd-chip">AtScale</span>
+        <span class="lnd-chip">dbt</span>
+        <span class="lnd-chip">Alation</span>
+        <span class="lnd-chip">Informatica</span>
+        <span class="lnd-chip">Qlik</span>
+        <span class="lnd-chip">SAP BW/4HANA</span>
+        <span class="lnd-chip">Tableau</span>
+        <span class="lnd-chip">Salesforce Data Cloud <sup style="color:var(--accent-cyan,#00d4ff);">†</sup></span>
+      </div>
+      <div class="lnd-fn">
+        <strong style="color:var(--text-primary);">Fabric IQ<sup>+</sup></strong> — richer than pure metric layer (inheritance, hierarchies, DAX, relationships) but no operational workflows or permissions-as-runtime; Cat 1 extended toward Cat 2.<br>
+        <strong style="color:var(--text-primary);">Salesforce<sup>†</sup></strong> — structural + descriptive ontology layers; Agentforce executes against them but execution lives in the agent platform, not the ontology. Proto-Cat 2.<br>
+        <strong style="color:var(--text-primary);">Databricks "Genie Ontology"</strong> — marketing term for a learned NL-to-SQL context store; no OWL, no SHACL.
+      </div>
+    </div>
+
+    <!-- Cat 2 -->
+    <div class="lnd-cat" style="border-color:rgba(124,58,237,.4);">
+      <div class="lnd-cat-header">
+        <span class="lnd-cat-num" style="background:rgba(124,58,237,.12);color:#a78bfa;">Cat 2</span>
+        <span class="lnd-cat-name">Executable ontology</span>
+      </div>
+      <div class="lnd-cat-desc">Entities + actions + workflows + permissions as runtime — the ontology <em>is</em> the execution environment. A <code class="mono">Customer</code> object has connected approval flows and executable functions, not just attributes.</div>
+      <div>
+        <span class="lnd-chip">Palantir Foundry + AIP</span>
+      </div>
+      <div class="lnd-fn">
+        <strong style="color:var(--text-primary);">Sole confirmed entry.</strong> Entities have connected operational decisions, approval flows, and executable functions built into the ontology runtime — not layered on top of it by a separate agent platform.
+      </div>
+    </div>
+
+    <!-- Cat 3 -->
+    <div class="lnd-cat" style="border-color:rgba(5,150,105,.4);">
+      <div class="lnd-cat-header">
+        <span class="lnd-cat-num" style="background:rgba(5,150,105,.12);color:var(--accent-green,#059669);">Cat 3</span>
+        <span class="lnd-cat-name">Harvested context ontology</span>
+      </div>
+      <div class="lnd-cat-desc">Auto-discovered cross-system metadata, reconciled definitions, semantic context delivered to agents. Query execution stays at source engines — discovering ≠ federating.</div>
+      <div>
+        <span class="lnd-chip">NVIDIA Auto Ontology</span>
+        <span class="lnd-chip">Microsoft Foundry IQ</span>
+        <span class="lnd-chip">GCP Knowledge Catalog</span>
+        <span class="lnd-chip">Collibra</span>
+        <span class="lnd-chip">Atlan</span>
+      </div>
+      <div class="lnd-fn">
+        <strong style="color:var(--text-primary);">NVIDIA Auto Ontology</strong> — Apache 2.0, v1.4.0 (Nov 2026); MCP/API serving, certified join paths; leads BIRD-Interact text-to-SQL benchmarks. No federated execution.<br>
+        <strong style="color:var(--text-primary);">Foundry IQ</strong> — Azure AI Foundry retrieval layer; KG entities from unstructured docs, hybrid RAG + entity graph search; consumes Fabric IQ ontology as a knowledge source. 93.5% accuracy on structured queries vs. 26.1% for plain RAG.<br>
+        <strong style="color:var(--text-primary);">GCP Knowledge Catalog</strong> — Dataplex rebrand (2026); Gemini-extracted entity relationships from PDFs, contracts, wikis. No OWL/SPARQL.<br>
+        <strong style="color:var(--text-primary);">Collibra</strong> — built on Neo4j property graph, not an RDF store; no confirmed OWL import/export; cross-system discovery, lineage, agent-ready governance.<br>
+        <strong style="color:var(--text-primary);">Atlan</strong> — Gartner MQ Leader 2026; Iceberg Context Lakehouse, MCP delivery; explicitly positions as "context layer for AI."
+      </div>
+    </div>
+
+    <!-- Cat 4 -->
+    <div class="lnd-cat" style="border-color:rgba(180,130,0,.4);">
+      <div class="lnd-cat-header">
+        <span class="lnd-cat-num" style="background:rgba(180,130,0,.12);color:#c47a0a;">Cat 4</span>
+        <span class="lnd-cat-name">Governed formal ontology</span>
+      </div>
+      <div class="lnd-cat-desc">Hand-crafted or standards-derived OWL + SHACL, authoritative, formal reasoning, materialized graph. Describing ≠ enforcing — SHACL validates, OWL reasons; they serve different functions in the same stack.</div>
+      <div>
+        <span class="lnd-chip">TopBraid EDG</span>
+        <span class="lnd-chip">Graphwise PoolParty</span>
+        <span class="lnd-chip">Fluree</span>
+        <span class="lnd-chip">Amazon Neptune (RDF mode)</span>
+        <span class="lnd-chip">Neo4j <sup style="color:#c47a0a;">†</sup></span>
+        <span class="lnd-chip">Eccenca</span>
+        <span class="lnd-chip">Stardog <sup style="color:#c47a0a;">*</sup></span>
+      </div>
+      <div class="lnd-fn">
+        <strong style="color:var(--text-primary);">Fluree</strong> — immutable RDF ledger + SHACL; external connectors to Iceberg/Parquet/R2RML but NOT SPARQL→SQL pushdown.<br>
+        <strong style="color:var(--text-primary);">Neptune RDF mode</strong> — SPARQL 1.1 + SERVICE federation (SPARQL endpoints within VPC only); not SPARQL→SQL pushdown. Needs Ontop on ECS to reach Cat 5.<br>
+        <strong style="color:var(--text-primary);">Neo4j<sup>†</sup></strong> — property graph; neosemantics/n10s is a Labs plugin (experimental, not prod-grade, unavailable on Aura cloud), partial SHACL only. Approximates but does not formally implement OWL+SHACL.<br>
+        <strong style="color:var(--text-primary);">Eccenca</strong> — OWL + SHACL confirmed, agent-ready workflows v26.2; SPARQL→SQL pushdown federation unconfirmed in technical docs. Downgraded from Cat 5.<br>
+        <strong style="color:var(--text-primary);">Stardog<sup>*</sup></strong> — also spans Cat 5: OWL 2 + SWRL + SHACL + materialized store + Virtual Graphs to Databricks/Snowflake via JDBC.
+      </div>
+    </div>
+
+    <!-- Cat 5 -->
+    <div class="lnd-cat" style="border-color:rgba(200,50,50,.4);">
+      <div class="lnd-cat-header">
+        <span class="lnd-cat-num" style="background:rgba(200,50,50,.12);color:#ef4444;">Cat 5</span>
+        <span class="lnd-cat-name">Federated virtual knowledge graph</span>
+      </div>
+      <div class="lnd-cat-desc">Formal OWL + SHACL + SPARQL→SQL pushdown across distributed relational sources. No mandatory materialization — logical semantic model is separated from physical storage.</div>
+      <div>
+        <span class="lnd-chip">Ontop</span>
+        <span class="lnd-chip">Stardog <sup style="color:#ef4444;">*</sup></span>
+        <span class="lnd-chip">Graphwise GraphDB</span>
+        <span class="lnd-chip">Metaphacts <sup style="color:#ef4444;">†</sup></span>
+        <span class="lnd-chip">AWS + Ontop <sup style="color:#ef4444;">‡</sup></span>
+      </div>
+      <div class="lnd-fn">
+        <strong style="color:var(--text-primary);">Ontop</strong> — confirmed pure VKG/OBDA: SPARQL→SQL, no materialization, OWL 2 QL, R2RML mappings. The logical semantic model is separated from physical DB implementation — no data needs to be materialised as RDF.<br>
+        <strong style="color:var(--text-primary);">Stardog<sup>*</sup></strong> — also spans Cat 4; Virtual Graphs are on-demand fetch (not stored in Stardog). Built-in driver for Databricks; Snowflake via JDBC.<br>
+        <strong style="color:var(--text-primary);">Metaphacts<sup>†</sup></strong> — application/presentation layer with Ephedra SPARQL 1.1 federation engine. NOT a standalone triple store — requires a backend (Stardog, Neptune, GraphDB). Differentiator vs Stardog: metaphactory is the UI + federation orchestration layer.<br>
+        <strong style="color:var(--text-primary);">AWS + Ontop<sup>‡</sup></strong> — reference architecture only (AWS Prescriptive Guidance, 2026): Ontop on ECS + Neptune holding the ontology. Not an out-of-box product.
+      </div>
+    </div>
+
+    <div class="ont-h2">The Operationalization Gap</div>
+    <p class="ont-p">Formal ontology is architecturally expressive but operationally fragile at enterprise scale. The gap between what OWL+SHACL can model and what an organization can actually maintain is why platforms like Databricks and Snowflake converged on a different answer.</p>
+
+    <!-- Block 1: friction points -->
+    <div style="background:rgba(200,50,50,.06);border:1px solid rgba(200,50,50,.2);border-radius:6px;padding:14px 16px;margin-bottom:16px;">
+      <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#ef4444;margin-bottom:10px;">Why formal ontology doesn't scale in most enterprise environments</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;">
+          <span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">01</span>
+          <div><strong>Engineering scarcity</strong> — OWL/SHACL requires ontology engineers; most orgs have data engineers and SQL analysts. Hiring or retraining is a years-long commitment.</div>
+        </div>
+        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;">
+          <span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">02</span>
+          <div><strong>Maintenance cost</strong> — formal ontologies need expert curation every time the business changes a metric definition, adds a product line, or restructures a hierarchy. They go stale fast without a dedicated team.</div>
+        </div>
+        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;">
+          <span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">03</span>
+          <div><strong>SQL ecosystem lock-in</strong> — BI tools, pipelines, notebooks, and agents all speak SQL. Every Cat 4/5 deployment needs a SPARQL→SQL translation layer. Each extra hop is a failure surface.</div>
+        </div>
+        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;">
+          <span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">04</span>
+          <div><strong>Cold-start delay</strong> — an OWL ontology delivers no value until modelling is complete. Time-to-first-agent is months, not days. Business stakeholders lose patience before the ontology is queryable.</div>
+        </div>
+        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;">
+          <span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">05</span>
+          <div><strong>Governance bottleneck</strong> — every class change or shape update requires expert review. This directly conflicts with agile analytics teams that push metric changes weekly.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Block 2: Databricks vs Snowflake comparison -->
+    <p class="ont-p">Both Databricks and Snowflake accepted the same tradeoff: <strong>no formal OWL inference, no SHACL validation</strong> — in exchange for universal SQL reach, self-service adoption, and days-to-value. They invented pragmatic substitutes that cover most agent grounding needs at a fraction of the operational cost:</p>
+
+    <div style="overflow-x:auto;margin:0 0 16px;">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="width:22%;">Mechanism</th>
+            <th style="width:39%;">Databricks</th>
+            <th style="width:39%;">Snowflake</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Governed core</td>
+            <td><strong style="color:var(--accent-cyan,#00d4ff);">Metric Views</strong> — explicit metric expressions (paid_lr, incurred_lr, ultimate_lr) with certified sources and display names. No bare <span class="mono">loss_ratio</span> — forces agents to choose a named variant.</td>
+            <td><strong style="color:var(--accent-cyan,#00d4ff);">Semantic Views</strong> (GA) — schema-level objects defining metric expressions, dimensions, and relationships; versioned in a Snowflake Stage like code.</td>
+          </tr>
+          <tr>
+            <td>Auto-learning</td>
+            <td><strong style="color:var(--accent-cyan,#00d4ff);">Genie Ontology Snippets</strong> — auto-extracted from every successful Genie conversation; stored as question→SQL templates linked back to Metric Views and domains. The ontology grows from real query patterns.</td>
+            <td><strong style="color:var(--accent-cyan,#00d4ff);">Semantic View Autopilot</strong> (Feb 2026) — auto-generates Semantic Views from existing schemas. Schema-driven rather than query-driven, but achieves the same reduction in cold-start time.</td>
+          </tr>
+          <tr>
+            <td>Authority scoring</td>
+            <td><strong style="color:var(--accent-cyan,#00d4ff);">OntoRank</strong> — scores every Snippet by certification status, provenance, usage count, freshness, and source authority (like PageRank for business context). Permission-aware at retrieval time.</td>
+            <td style="color:var(--text-secondary);font-style:italic;">No published equivalent. Semantic View certification relies on stage-based versioning and manual promotion rather than automated scoring.</td>
+          </tr>
+          <tr>
+            <td>NL-to-SQL engine</td>
+            <td><strong style="color:var(--accent-cyan,#00d4ff);">Genie</strong> — queries against Metric Views + Snippets; Genie Pages set governed defaults per line of business (e.g. long-tail lines → <span class="mono">MEASURE(ultimate_lr)</span>).</td>
+            <td><strong style="color:var(--accent-cyan,#00d4ff);">Cortex Analyst</strong> — queries against Semantic Views as grounding context; YAML semantic model explicitly excludes ambiguous measure names to force variant selection.</td>
+          </tr>
+          <tr>
+            <td>Reasoning layer</td>
+            <td style="color:var(--text-secondary);font-style:italic;">Folded into Genie — context injection, OntoRank retrieval, and query generation run as one pipeline with no separately exposed reasoning step.</td>
+            <td><strong style="color:var(--accent-cyan,#00d4ff);">Cortex Sense</strong> — distinct ontology-constrained reasoning layer on top of Cortex Analyst. Accuracy jump: <strong style="color:var(--accent-green,#059669);">24.1% → 86.3%</strong> with ontology grounding enabled.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Block 3: boundary note -->
+    <div style="border-left:3px solid rgba(180,130,0,.5);padding:10px 14px;background:rgba(180,130,0,.06);border-radius:0 6px 6px 0;margin-bottom:24px;">
+      <div style="font-size:0.70rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#c47a0a;margin-bottom:6px;">Where Cat 1 hits its limit</div>
+      <p class="ont-p" style="margin:0;font-size:0.75rem;line-height:1.65;">The Cat 1 tradeoff holds as long as the data lives in one platform and the goal is consistent KPIs. It breaks when the requirement is <strong>cross-system reasoning</strong> (querying across Databricks + Snowflake + a mainframe without ETL), <strong>regulatory auditability</strong> (a provenance chain that traces every derived fact back to a certified source, defensible to an auditor), or <strong>formal business rule enforcement</strong> (SHACL constraints that reject a Policy with no inception date before an agent reads it). Those requirements are where Cat 4 and Cat 5 begin — not because the platforms are more sophisticated, but because the problem has changed.</p>
+    </div>
+
+  </div><!-- /tab-lnd -->
+
   <script>
     function showTab(id) {
       document.querySelectorAll('.ont-tab').forEach(function(t, i) {
-        var ids = ['std','tech','ins','bnk','cmp'];
+        var ids = ['std','tech','ins','bnk','cmp','lnd'];
         t.classList.toggle('active', ids[i] === id);
       });
       document.querySelectorAll('.ont-panel').forEach(function(p) {
