@@ -344,17 +344,17 @@
       padding: 12px 14px;
       font-size: 0.69rem;
       line-height: 1.72;
-      color: #c9d1d9;
+      color: var(--text-primary);
       font-family: 'Courier New', Courier, monospace;
     }
-    .oc-cmt  { color: #6e7681; font-style: italic; }
-    .oc-pfx  { color: #79c0ff; font-weight: 700; }
-    .oc-cls  { color: #ffa657; }
-    .oc-prop { color: #d2a8ff; }
-    .oc-lit  { color: #a5d6ff; }
-    .oc-lbl  { color: #7ee787; }
-    .oc-rule { color: #ff7b72; }
-    .oc-kw   { color: #ff7b72; font-weight: 700; }
+    .oc-cmt  { color: #71717a; font-style: italic; }
+    .oc-pfx  { color: #8B6B3D; font-weight: 700; }
+    .oc-cls  { color: #b45309; }
+    .oc-prop { color: #6d28d9; }
+    .oc-lit  { color: #0369a1; }
+    .oc-lbl  { color: #15803d; }
+    .oc-rule { color: #b91c1c; }
+    .oc-kw   { color: #b91c1c; font-weight: 700; }
 
     /* ── Standards intro callout ─────────────────────────────── */
     .std-callout {
@@ -480,18 +480,297 @@
 
   <!-- Tab bar -->
   <div class="ont-tabs">
-    <div class="ont-tab active" onclick="showTab('std')">Standards &amp; Examples</div>
-    <div class="ont-tab" onclick="showTab('tech')">Technology</div>
+    <div class="ont-tab active" onclick="showTab('fnd')">Foundations</div>
+    <div class="ont-tab" onclick="showTab('lnd')">Landscape</div>
+    <div class="ont-tab" onclick="showTab('plt')">Platforms</div>
+    <div class="ont-tab" onclick="showTab('eng')">Engineering</div>
     <div class="ont-tab" onclick="showTab('ins')">Insurance</div>
     <div class="ont-tab" onclick="showTab('bnk')">Banking</div>
-    <div class="ont-tab" onclick="showTab('cmp')">Competitive</div>
-    <div class="ont-tab" onclick="showTab('lnd')">Landscape</div>
   </div>
 
   <!-- ══════════════════════════════════════════════════════════
        TAB 1 — TECHNOLOGY
   ══════════════════════════════════════════════════════════ -->
-  <div class="ont-panel" id="tab-tech">
+  <div class="ont-panel" id="tab-plt">
+
+    <div style="margin-bottom:6px;">
+      <span class="cmp-aof">Research · December 2026 · Public sources only</span>
+    </div>
+
+    <!-- ── NVIDIA Auto Ontology ─────────────────────────────────── -->
+    <div class="ont-h2">NVIDIA Auto Ontology</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <span style="font-size:0.65rem;padding:2px 8px;border-radius:3px;background:rgba(5,150,105,.1);border:1px solid rgba(5,150,105,.3);color:var(--accent-green,#059669);font-weight:700;">Open Source · Apache 2.0 · v1.4.0 · Nov 2026</span>
+      <span style="font-size:0.65rem;padding:2px 8px;border-radius:3px;background:rgba(5,150,105,.08);border:1px solid rgba(5,150,105,.25);color:var(--accent-green,#059669);font-weight:700;">Cat 3 — Harvested Context Ontology</span>
+      <span style="font-size:0.65rem;padding:2px 8px;border-radius:3px;background:rgba(14,116,144,.08);border:1px solid rgba(14,116,144,.25);color:var(--accent-cyan,#00d4ff);font-weight:700;">Leads BIRD-Interact text-to-SQL</span>
+    </div>
+    <p class="ont-p">An open-source framework that builds semantic, graph-based reasoning layers over enterprise data before an agent touches a database. A schema tells an agent where data is stored. Auto Ontology tells it what the business actually means by it. It discovers concepts, relationships, and metrics from metadata and serves them through MCP, CLI, and API so any agent harness can consume the same grounded context.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+      <div style="border:1px solid rgba(5,150,105,.3);border-radius:6px;padding:12px 14px;background:rgba(5,150,105,.05);">
+        <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-green,#059669);margin-bottom:6px;">01 · Discover</div>
+        <div style="font-size:0.74rem;color:var(--text-primary);line-height:1.6;">Generate enterprise ontologies from database metadata; connect existing ontologies and semantic models; build AI-ready knowledge graphs from schema structure and query history.</div>
+      </div>
+      <div style="border:1px solid rgba(5,150,105,.3);border-radius:6px;padding:12px 14px;background:rgba(5,150,105,.05);">
+        <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-green,#059669);margin-bottom:6px;">02 · Ground</div>
+        <div style="font-size:0.74rem;color:var(--text-primary);line-height:1.6;">Give agents trusted business meaning for metrics, entities, and relationships. Reconcile inconsistent definitions across systems — same concept named differently in different schemas.</div>
+      </div>
+      <div style="border:1px solid rgba(5,150,105,.3);border-radius:6px;padding:12px 14px;background:rgba(5,150,105,.05);">
+        <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-green,#059669);margin-bottom:6px;">03 · Validate</div>
+        <div style="font-size:0.74rem;color:var(--text-primary);line-height:1.6;">Check generated queries against certified definitions and lineage. Return provenance with every answer — the agent knows not just what the answer is, but which certified definition produced it.</div>
+      </div>
+      <div style="border:1px solid rgba(5,150,105,.3);border-radius:6px;padding:12px 14px;background:rgba(5,150,105,.05);">
+        <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-green,#059669);margin-bottom:6px;">04 · Expose + Learn</div>
+        <div style="font-size:0.74rem;color:var(--text-primary);line-height:1.6;">Serve context through MCP, CLI, and API to any agent harness. Fold certified corrections and usage patterns back into the ontology — the shared context improves with every question.</div>
+      </div>
+    </div>
+
+    <p class="ont-p" style="margin-bottom:8px;"><strong>Two-stage architecture:</strong> Stage 1 (generation + certification) — Enterprise metadata → Concept discovery → Relationship discovery → Metric definitions → Expert review. Stage 2 (agent querying) — Business question → Semantic retrieval → Relationship discovery → SQL generation → Query execution → Answer.</p>
+
+    <div style="background:rgba(200,50,50,.05);border:1px solid rgba(200,50,50,.18);border-radius:6px;padding:14px 16px;margin-bottom:14px;">
+      <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#ef4444;margin-bottom:10px;">Seven things traditional ontology engineering can do that Auto Ontology cannot</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;gap:10px;font-size:0.74rem;line-height:1.55;"><span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:16px;">1</span><div><strong>Discover knowledge outside the database</strong> — business rules in policy documents, contracts, regulations, and expert experience never reach a schema. Auto Ontology starts from metadata; metadata alone cannot surface them.</div></div>
+        <div style="display:flex;gap:10px;font-size:0.74rem;line-height:1.55;"><span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:16px;">2</span><div><strong>Semantic vs structural relationships</strong> — a database join shows how to retrieve connected records; it does not establish whether the relationship is inverse, transitive, symmetric, or part of a property chain. OWL property types carry this meaning; a detected join does not.</div></div>
+        <div style="display:flex;gap:10px;font-size:0.74rem;line-height:1.55;"><span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:16px;">3</span><div><strong>Formal OWL reasoning</strong> — no OWL inference engine: cannot derive that A is B's grandparent because A is B's parent's parent, or that two classifications are mutually exclusive without explicit storage.</div></div>
+        <div style="display:flex;gap:10px;font-size:0.74rem;line-height:1.55;"><span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:16px;">4</span><div><strong>SQL metric ≠ reusable domain concept</strong> — a SQL expression can implement a business rule; it does not capture what an "active customer" means conceptually, with its exclusion conditions, context dependencies, and temporal validity.</div></div>
+        <div style="display:flex;gap:10px;font-size:0.74rem;line-height:1.55;"><span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:16px;">5</span><div><strong>No RDF/OWL/SKOS ecosystem</strong> — uses Apache Jena YAML; not natively RDF. Enterprises with existing RDF knowledge assets must solve integration separately. SKOS preferred/alternative label management is not built in.</div></div>
+        <div style="display:flex;gap:10px;font-size:0.74rem;line-height:1.55;"><span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:16px;">6</span><div><strong>Temporal knowledge</strong> — cannot model that Supplier A was approved in Jan 2025 and suspended in Mar 2026, and answer "what was the supplier's status at this historical date?" Semantic relationships from metadata carry no temporal validity window.</div></div>
+        <div style="display:flex;gap:10px;font-size:0.74rem;line-height:1.55;"><span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:16px;">7</span><div><strong>Enterprise governance</strong> — certification of a generated term is not the same as knowing who owns it, which department is authoritative, how conflicts between Finance and Sales definitions are resolved, and what downstream agents are notified when a definition changes.</div></div>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;margin:0 0 24px;">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Auto Ontology</th>
+            <th>Traditional (OWL + SHACL)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Automatic concept discovery</td><td style="color:var(--accent-green,#059669);">Strong focus</td><td style="color:var(--text-secondary);font-style:italic;">Possible, often supplemented by human modelling</td></tr>
+          <tr><td>Database-to-concept mapping</td><td style="color:var(--accent-green,#059669);">Core capability</td><td style="color:var(--text-secondary);font-style:italic;">Supported through mappings and integration</td></tr>
+          <tr><td>SQL metric definitions</td><td style="color:var(--accent-green,#059669);">Core capability</td><td style="color:var(--text-secondary);font-style:italic;">Usually handled through integrations or application rules</td></tr>
+          <tr><td>OWL logical reasoning</td><td style="color:#ef4444;font-style:italic;">Not its documented core capability</td><td style="color:var(--accent-green,#059669);">Supported</td></tr>
+          <tr><td>Inverse &amp; transitive properties</td><td style="color:#ef4444;font-style:italic;">Not its documented core capability</td><td style="color:var(--accent-green,#059669);">Supported</td></tr>
+          <tr><td>Property-chain inference</td><td style="color:#ef4444;font-style:italic;">Not its documented core capability</td><td style="color:var(--accent-green,#059669);">Supported</td></tr>
+          <tr><td>Taxonomy &amp; vocabulary management</td><td style="color:#ef4444;font-style:italic;">Not its primary focus</td><td style="color:var(--accent-green,#059669);">SKOS</td></tr>
+          <tr><td>Graph validation</td><td style="color:#ef4444;font-style:italic;">Not equivalent to SHACL</td><td style="color:var(--accent-green,#059669);">Supported through SHACL</td></tr>
+          <tr><td>Temporal knowledge modelling</td><td style="color:#ef4444;font-style:italic;">Not its primary focus</td><td style="color:var(--accent-green,#059669);">Can be modelled explicitly</td></tr>
+          <tr><td>Enterprise knowledge governance</td><td style="color:var(--accent-amber,#ffc53d);">Certification + expert review</td><td style="color:var(--accent-green,#059669);">Broader ontology lifecycle and governance practices</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── Platform Implementations ────────────────────────────── -->
+    <div class="ont-h2">Platform Implementations · Dec 2026</div>
+    <div class="plat-grid">
+      <div class="plat-card">
+        <div class="plat-name">Databricks Genie Ontology</div>
+        <div class="plat-status status-prev">Public Preview · Sep 2026</div>
+        <div class="plat-line">Metadata layer inside <strong>Unity Catalog</strong> — metric views, domains, Pages, certification tags, agent instructions, and benchmark suites</div>
+        <div class="plat-line">Two complementary halves: <strong>Modeled Ontology</strong> (governed core — Metric Views, Pages, Domains) and <strong>Learned Ontology</strong> (auto-extracted from queries, dashboards, notebooks, stored as <em>Ontology Snippets</em> in a context graph)</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">OntoRank</span> — authority-ranking engine (like PageRank for business context). Scores every candidate snippet by certification, provenance, usage, freshness, and source authority. Permission-aware at retrieval time.</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">The 9-Rung Ladder</span> (Viral M Desai · Insurance Implementation)</div>
+        <div class="plat-line" style="font-size:0.70rem;line-height:1.8;color:var(--text-secondary,#aaa);">
+          Rung 0 · Raw table, wrong metric → <strong style="color:#f66;">10.6%</strong><br>
+          Rung 2 · Metric views (paid / incurred / ultimate) → 28.5%<br>
+          Rung 5 · <strong>Pages</strong> (governed default: long-tail → ultimate) → <strong style="color:#15803d;">52.1%</strong><br>
+          Rung 8 · Benchmark suite (30 trap questions) → 52.1% provable
+        </div>
+        <div class="plat-line" style="margin-top:6px;color:#92400e;font-size:0.70rem;">⚑ Generic agents: 25–52% accuracy. With enterprise context layer: &gt;84%. Structured rollout accounts: 3× users · 3× agents in production · 4× captured context. (Databricks, 2026)</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Strength:</span> Iceberg-native · no OWL tooling · <a class="ref-link" href="https://viralmdesai.github.io/genie-ontology-insurance/" target="_blank" style="font-size:0.70rem;">live insurance walkthrough ↗</a></div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-name">Snowflake Cortex Analyst · Semantic Model</div>
+        <div class="plat-status status-ga">GA · Jul 2026</div>
+        <div class="plat-line">YAML semantic model declaring tables, dimensions, measures, and verified SQL snippets</div>
+        <div class="plat-line">Cortex Sense adds ontology grounding: baseline accuracy <strong>24.1% → 86.3%</strong> with ontology-constrained reasoning</div>
+        <div class="plat-line">Semantic model lives in a Snowflake Stage, versioned like code</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Strength:</span> Mature NL-to-SQL; integrates with Streamlit for self-service</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-name">Microsoft Fabric IQ Ontology</div>
+        <div class="plat-status status-prev">Preview · GA pending</div>
+        <div class="plat-line">Ontology item in Fabric workspace — define entities on top of OneLake Medallion tables</div>
+        <div class="plat-line">Known blocker: <strong>Decimal column type bug</strong> (rounds financial figures) blocks insurance/finance data</div>
+        <div class="plat-line">CDM (Common Data Model) alignment built in; Power BI measures inherit ontology</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Strength:</span> M365 / Copilot integration; single workspace governance</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-name">Timbr.io (Cross-platform)</div>
+        <div class="plat-status status-ga">GA</div>
+        <div class="plat-line">Only commercial tool spanning Databricks <em>and</em> Snowflake <em>and</em> Fabric with a <strong>single shared ontology</strong></div>
+        <div class="plat-line">OWL + SPARQL on top of existing data warehouse — no ETL, no data copy</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Use case:</span> Multi-cloud insurer or bank with data split across platforms</div>
+      </div>
+      <div class="plat-card">
+        <div class="plat-name">AWS Context</div>
+        <div class="plat-status status-ga">GA · Dec 2026</div>
+        <div class="plat-line">Governed context graph service connecting agents to structured databases, documents, and apps in one Neptune-backed graph — data stays in source systems</div>
+        <div class="plat-line">Three system ontologies built-in (Enterprise, Business Process, Data). <strong>BYOO:</strong> import any OWL/RDF ontology built in the Context Ontology Accelerator (COA)</div>
+        <div class="plat-line"><strong>CDLC</strong> (Context Development Life Cycle): five-phase loop — author &rarr; build &rarr; review &rarr; publish &rarr; maintain. Every change is a changeset gated by a curation policy before any agent sees it</div>
+        <div class="plat-line">MCP Tools expose three retrieval modes: Search &amp; Traverse (Neptune multi-hop), Agentic Retrieval (NL&rarr;cited answer), Data Query (DuckDB cross-source SQL). Identity propagated at query time per IAM/SAML/OIDC.</div>
+        <div class="plat-line" style="margin-top:6px;color:#92400e;font-size:0.70rem;">&#9873; BBVA: loan risk-of-default accuracy 54% &rarr; 97% after expert corrections via curation policies (GA launch, Dec 2026). 3M: accuracy on top questions doubled in preview.</div>
+        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Strength:</span> Free graph creation + storage for AWS-native sources · Databricks Unity Catalog + Snowflake Horizon as source connections (Preview) · Claude Code is a named integration</div>
+      </div>
+    </div>
+
+    <div class="ont-h2">Apache Iceberg as the Bridge</div>
+    <p class="ont-p">Iceberg is the open table format that makes ontology-grounded agents possible across platforms. A claim fact written as an Iceberg table on S3 can be queried from Databricks, Snowflake (via Iceberg REST Catalog), and Fabric (via OneLake shortcuts) — the same physical data, different ontology adapters. This is the foundation for a <em>write-once, reason-anywhere</em> architecture.</p>
+
+    <div class="ont-h2">Open-Source Ontologies (GitHub)</div>
+    <div class="ref-list">
+      <a class="ref-link" href="https://github.com/NVIDIA/auto-ontology" target="_blank">NVIDIA/auto-ontology · Apache 2.0 · v1.4.0 Nov 2026 · Cat 3 reference implementation</a>
+      <a class="ref-link" href="https://viralmdesai.github.io/genie-ontology-insurance/" target="_blank">Viral M Desai · Genie Ontology for Insurers · Databricks insurance walkthrough</a>
+      <a class="ref-link" href="https://github.com/fabio-rovai/insurance-register-ontology" target="_blank">fabio-rovai/insurance-register-ontology · OWL/SKOS/SHACL · 276K triples · Aug 2026</a>
+      <a class="ref-link" href="https://github.com/snowflake-labs/ontology-on-snowflake" target="_blank">snowflake-labs/ontology-on-snowflake · FIBO-aligned · GitHub</a>
+      <a class="ref-link" href="https://arxiv.org/abs/2606.04037" target="_blank">arXiv 2606.04037 · Pre-Deployment Assurance for Agents via Ontology</a>
+    </div>
+
+    <!-- ── Services Landscape ───────────────────────────────────── -->
+    <div class="ont-h2">Services Landscape — BFSI Ontology</div>
+    <div class="firm-grid">
+
+      <div class="firm-card threat-high">
+        <div class="firm-header">
+          <div>
+            <div class="firm-name">Fractal Analytics</div>
+            <div class="firm-product">Cogentiq — launched July 2025</div>
+          </div>
+          <span class="threat-badge badge-high">Highest Signal</span>
+        </div>
+        <div class="firm-body">
+          <p>Cogentiq takes ontology as a <em>first-class input</em>: the architecture explicitly accepts ontologies (entity/relationship definitions), glossaries, data bindings, and skills as the six business inputs to the agent layer. Hiring OWL/RDF ontology engineers for insurance domain work. Hired a Chief Practice Officer for Financial Services &amp; Insurance in June 2026.</p>
+        </div>
+        <div class="firm-tags">
+          <span class="ftag ftag-red">OWL/RDF Hiring</span>
+          <span class="ftag ftag-amber">FS&amp;I CPO Jun 2026</span>
+          <span class="ftag ftag-cyan">Cogentiq Shipped</span>
+        </div>
+        <div class="firm-gap"><strong>Gap:</strong> No FIBO or ACORD alignment claimed. No formal OWL reasoner in the loop. Their "ontologies" are likely property-graph-style entity definitions — not OWL-class hierarchies with SHACL validation.</div>
+      </div>
+
+      <div class="firm-card threat-med">
+        <div class="firm-header">
+          <div>
+            <div class="firm-name">Persistent Systems</div>
+            <div class="firm-product">Enterprise Brain — context/ontology narrative</div>
+          </div>
+          <span class="threat-badge badge-med">Sleeper</span>
+        </div>
+        <div class="firm-body">
+          <p>Their "enterprise brain" is built on "an ontology of entities and relationships — a graph that captures connections." A September 2026 BFSI podcast argues that agents without shared context produce inconsistent results — directly the ontology-as-grounding thesis. Neo4j-backed loan underwriting case study (days → hours) is their published BFSI example.</p>
+        </div>
+        <div class="firm-tags">
+          <span class="ftag ftag-amber">Strong BFSI Revenue</span>
+          <span class="ftag ftag-cyan">Context Grounding Narrative</span>
+          <span class="ftag ftag-grey">Neo4j Loan Case</span>
+        </div>
+        <div class="firm-gap"><strong>Gap:</strong> No FIBO alignment, no regulatory ontology anchor visible, no SHACL or OWL reasoner story.</div>
+      </div>
+
+      <div class="firm-card threat-low">
+        <div class="firm-header">
+          <div>
+            <div class="firm-name">Tredence</div>
+            <div class="firm-product">Context Graph on Snowflake / Databricks</div>
+          </div>
+          <span class="threat-badge badge-low">Building — Not BFSI Yet</span>
+        </div>
+        <div class="firm-body">
+          <p>Knows the vocabulary — RDF, OWL, SHACL, domain vocabularies all named on their blog. Published a Knowledge Graph on Snowflake blog and a Databricks talk on a "Context Graph" built on Unity Catalog's business glossary. But published work is in CPG/retail — no named BFSI ontology case study.</p>
+        </div>
+        <div class="firm-tags">
+          <span class="ftag ftag-cyan">RDF/OWL/SHACL Vocabulary</span>
+          <span class="ftag ftag-grey">CPG Focus</span>
+          <span class="ftag ftag-grey">No FIBO / No BFSI Case</span>
+        </div>
+        <div class="firm-gap"><strong>Gap:</strong> Framework-level narrative without regulatory anchors. No BFSI ontology product or case.</div>
+      </div>
+
+      <div class="firm-card threat-low">
+        <div class="firm-header">
+          <div>
+            <div class="firm-name">Tiger Analytics</div>
+            <div class="firm-product">Hiring phase — single-client delivery build</div>
+          </div>
+          <span class="threat-badge badge-low">Hiring Phase</span>
+        </div>
+        <div class="firm-body">
+          <p>A Knowledge Graph Analyst job in Toronto explicitly to "lead enterprise knowledge graph" for a major client — modeling ontology, taxonomy, lineage, CDEs, quality metrics — with "banking or financial services experience highly preferred." Building, not selling. No published product or case study.</p>
+        </div>
+        <div class="firm-tags">
+          <span class="ftag ftag-grey">KG Analyst Hire — Toronto</span>
+          <span class="ftag ftag-grey">Neo4j / FS-preferred</span>
+          <span class="ftag ftag-grey">No Product Yet</span>
+        </div>
+      </div>
+
+      <div class="firm-card threat-none">
+        <div class="firm-header">
+          <div>
+            <div class="firm-name">Hexaware · Mu Sigma · Latent View</div>
+            <div class="firm-product">No BFSI ontology signal</div>
+          </div>
+          <span class="threat-badge badge-none">Not in Space</span>
+        </div>
+        <div class="firm-body">
+          <p><strong>Hexaware Amaze®:</strong> metadata-driven data migration/modernization — not an ontology-grounded agent platform. <strong>Mu Sigma / Latent View:</strong> No ontology, knowledge graph, or BFSI-specific AI product announcements found.</p>
+        </div>
+      </div>
+
+    </div><!-- /firm-grid -->
+
+    <div class="ont-h2">Gaps Not Yet Claimed (Dec 2026)</div>
+    <div class="diff-box">
+      <div class="diff-row">
+        <div class="diff-check">◈</div>
+        <div class="diff-text"><strong>FIBO alignment</strong> — No mid-tier firm publicly claims their ontology aligns to FIBO BE, FBC, LOAN, or FND. Fractal uses property-graph-style entity definitions; they do not claim OWL-class hierarchies anchored to OMG standards.</div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-check">◈</div>
+        <div class="diff-text"><strong>GLEIF LEI integration</strong> — No firm names GLEIF (ISO 17442) as the canonical entity identity layer. The BCBS 239 P3/P4 argument (name-matching is non-compliant; LEI is the standard) is unoccupied.</div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-check">◈</div>
+        <div class="diff-text"><strong>SHACL-guarded agent reads/writes</strong> — No firm publishes a SHACL validation layer as a runtime agent guardrail. Fractal's ontology likely has no formal validation; Tredence knows the SHACL vocabulary but has no BFSI case.</div>
+      </div>
+      <div class="diff-row">
+        <div class="diff-check">◈</div>
+        <div class="diff-text"><strong>OWL reasoner in the loop</strong> — No mid-tier firm claims an OWL reasoner (HermiT / Pellet) operating over agent knowledge during simulation or production. This is the technical depth that enables trust certification (arXiv 2606.04037).</div>
+      </div>
+    </div>
+
+    <div class="ont-h2">Watch List</div>
+    <div>
+      <div class="watch-row">
+        <div class="watch-dot watch-high"></div>
+        <div class="watch-text"><strong>Fractal / Cogentiq BFSI case study (H1 2027)</strong> — If they publish a named banking or insurance case with ontology metrics, the gap narrows fast. Watch for GLEIF or FIBO naming in their press.</div>
+      </div>
+      <div class="watch-row">
+        <div class="watch-dot watch-high"></div>
+        <div class="watch-text"><strong>Persistent BFSI ontology product announcement</strong> — Their narrative is directionally right; they have revenue and growth. A formal FIBO-aligned product would make them an immediate threat.</div>
+      </div>
+      <div class="watch-row">
+        <div class="watch-dot watch-med"></div>
+        <div class="watch-text"><strong>Tiger Analytics Toronto KG case study (H2 2027)</strong> — Hiring for a named financial services client. First case study will reveal depth.</div>
+      </div>
+      <div class="watch-row">
+        <div class="watch-dot watch-med"></div>
+        <div class="watch-text"><strong>Tredence BFSI ontology case</strong> — They have the vocabulary. If a Snowflake or Databricks co-sell pulls them into a bank, they could ship a BFSI case quickly.</div>
+      </div>
+    </div>
+
+  </div><!-- /tab-plt -->
+
+  <!-- ══════════════════════════════════════════════════════════
+       TAB — INSURANCE (unchanged header)
+  ══════════════════════════════════════════════════════════ -->
+
+  <div class="ont-panel" id="tab-tech-removed">
 
     <div class="ont-h2">What is an Ontology?</div>
     <p class="ont-p">An ontology is a shared, machine-readable description of a domain: the things that exist, how they relate, and the rules that govern them. For AI agents, it closes the gap between an LLM that guesses ("paid loss seems like a loss ratio") and one that applies a verified rule ("long-tail lines use the ultimate basis, not the paid basis").</p>
@@ -688,12 +967,12 @@
           Rung 2 · Metric views (paid / incurred / ultimate) → 28.5%<br>
           Rung 3 · Synonyms &amp; display names → 28.5%<br>
           Rung 4 · Domains &amp; subdomains → 28.5%<br>
-          Rung 5 · <strong>Pages</strong> (governed default: long-tail → ultimate) → <strong style="color:#50fa7b;">52.1%</strong><br>
+          Rung 5 · <strong>Pages</strong> (governed default: long-tail → ultimate) → <strong style="color:#15803d;">52.1%</strong><br>
           Rung 6 · Certification + deprecate legacy table → 52.1% repeatable<br>
           Rung 7 · Agent instructions (NEVER use paid_lr for profitability) → follow-ups correct<br>
           Rung 8 · Benchmark suite (30 trap questions) → 52.1% provable
         </div>
-        <div class="plat-line" style="margin-top:6px;color:#ffc53d;font-size:0.70rem;">⚑ Generic agents: 25–52% accuracy. With enterprise context layer: &gt;84%. Structured rollout accounts: 3× users · 3× agents in production · 4× captured context. (Databricks, 2026)</div>
+        <div class="plat-line" style="margin-top:6px;color:#92400e;font-size:0.70rem;">⚑ Generic agents: 25–52% accuracy. With enterprise context layer: &gt;84%. Structured rollout accounts: 3× users · 3× agents in production · 4× captured context. (Databricks, 2026)</div>
         <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Strength:</span> Iceberg-native · no OWL tooling · <a class="ref-link" href="https://viralmdesai.github.io/genie-ontology-insurance/" target="_blank" style="font-size:0.70rem;">live insurance walkthrough ↗</a></div>
       </div>
       <div class="plat-card">
@@ -727,7 +1006,7 @@
         <div class="plat-line">Three system ontologies built-in (Enterprise, Business Process, Data). <strong>BYOO:</strong> import any OWL/RDF ontology built in the Context Ontology Accelerator (COA) — COA scans data to generate a first-cut ontology with visual curation</div>
         <div class="plat-line"><strong>CDLC</strong> (Context Development Life Cycle): five-phase loop — author &rarr; build &rarr; review &rarr; publish &rarr; maintain. Every change is a changeset gated by a curation policy before any agent sees it</div>
         <div class="plat-line">MCP Tools expose three retrieval modes: Search &amp; Traverse (Neptune multi-hop), Agentic Retrieval (NL&rarr;cited answer), Data Query (DuckDB cross-source SQL). Identity propagated at query time per IAM/SAML/OIDC.</div>
-        <div class="plat-line" style="margin-top:6px;color:#ffc53d;font-size:0.70rem;">&#9873; BBVA: loan risk-of-default accuracy 54% &rarr; 97% after expert corrections via curation policies (GA launch, Dec 2026). 3M: accuracy on top questions doubled in preview; every answer traces to a certified source.</div>
+        <div class="plat-line" style="margin-top:6px;color:#92400e;font-size:0.70rem;">&#9873; BBVA: loan risk-of-default accuracy 54% &rarr; 97% after expert corrections via curation policies (GA launch, Dec 2026). 3M: accuracy on top questions doubled in preview; every answer traces to a certified source.</div>
         <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Strength:</span> Free graph creation + storage for AWS-native sources (Aurora, RDS, DynamoDB, Redshift, Athena, S3) &middot; Databricks Unity Catalog + Snowflake Horizon as source connections (Preview) &middot; Claude Code is a named integration</div>
         <div class="plat-line" style="margin-top:4px;"><span class="plat-highlight">Distinct from Genie:</span> OWL/RDF ontology-first vs SQL semantic layer; Neptune graph traversal vs NL&rarr;SQL; unstructured + structured + apps in one graph vs Unity Catalog structured sources</div>
       </div>
@@ -738,20 +1017,20 @@
 
     <div class="ont-h2">Databricks Genie · Insurance Metric View Pattern</div>
     <p class="ont-p" style="margin-bottom:6px;">From <a href="https://viralmdesai.github.io/genie-ontology-insurance/" target="_blank" style="color:var(--accent-cyan,#00d4ff);">Viral M Desai's live insurance walkthrough</a> — the minimal YAML that forces Genie to ask which variant before answering "What is our loss ratio?"</p>
-    <pre style="font-size:0.68rem;background:var(--bg-secondary,#1a1a1a);border:1px solid var(--border,#333);border-radius:5px;padding:12px 14px;overflow-x:auto;color:#c9d1d9;line-height:1.6;"><code><span style="color:#79c0ff;">version:</span> <span style="color:#a5d6ff;">1.1</span>
-<span style="color:#79c0ff;">source:</span> <span style="color:#a5d6ff;">catalog.schema.gld_fact_underwriting_result_monthly</span>
-<span style="color:#79c0ff;">measures:</span>
-  - <span style="color:#79c0ff;">name:</span> <span style="color:#a5d6ff;">paid_lr</span>
-    <span style="color:#79c0ff;">expr:</span> <span style="color:#a5d6ff;">SUM(source.ay_paid_loss) / NULLIF(SUM(source.earned_premium), 0)</span>
-    <span style="color:#79c0ff;">display_name:</span> <span style="color:#a5d6ff;">'Paid Loss Ratio'</span>
-  - <span style="color:#79c0ff;">name:</span> <span style="color:#a5d6ff;">incurred_lr</span>
-    <span style="color:#79c0ff;">expr:</span> <span style="color:#a5d6ff;">SUM(source.ay_case_incurred) / NULLIF(SUM(source.earned_premium), 0)</span>
-    <span style="color:#79c0ff;">display_name:</span> <span style="color:#a5d6ff;">'Case-Incurred Loss Ratio'</span>
-  - <span style="color:#79c0ff;">name:</span> <span style="color:#a5d6ff;">ultimate_lr</span>
-    <span style="color:#79c0ff;">expr:</span> <span style="color:#a5d6ff;">SUM(source.ay_ultimate_loss) / NULLIF(SUM(source.earned_premium), 0)</span>
-    <span style="color:#79c0ff;">display_name:</span> <span style="color:#a5d6ff;">'Ultimate Loss Ratio'</span>
-<span style="color:#6e7681;"># ↑ Deliberately NO bare 'loss_ratio' measure — forces variant selection</span>
-<span style="color:#6e7681;"># Genie Page (Rung 5) sets rule: long-tail lines → MEASURE(ultimate_lr)</span></code></pre>
+    <pre style="font-size:0.68rem;background:var(--bg-secondary,#1a1a1a);border:1px solid var(--border,#333);border-radius:5px;padding:12px 14px;overflow-x:auto;color:var(--text-primary);line-height:1.6;"><code><span style="color:#8B6B3D;">version:</span> <span style="color:#1a3a5c;">1.1</span>
+<span style="color:#8B6B3D;">source:</span> <span style="color:#1a3a5c;">catalog.schema.gld_fact_underwriting_result_monthly</span>
+<span style="color:#8B6B3D;">measures:</span>
+  - <span style="color:#8B6B3D;">name:</span> <span style="color:#1a3a5c;">paid_lr</span>
+    <span style="color:#8B6B3D;">expr:</span> <span style="color:#1a3a5c;">SUM(source.ay_paid_loss) / NULLIF(SUM(source.earned_premium), 0)</span>
+    <span style="color:#8B6B3D;">display_name:</span> <span style="color:#1a3a5c;">'Paid Loss Ratio'</span>
+  - <span style="color:#8B6B3D;">name:</span> <span style="color:#1a3a5c;">incurred_lr</span>
+    <span style="color:#8B6B3D;">expr:</span> <span style="color:#1a3a5c;">SUM(source.ay_case_incurred) / NULLIF(SUM(source.earned_premium), 0)</span>
+    <span style="color:#8B6B3D;">display_name:</span> <span style="color:#1a3a5c;">'Case-Incurred Loss Ratio'</span>
+  - <span style="color:#8B6B3D;">name:</span> <span style="color:#1a3a5c;">ultimate_lr</span>
+    <span style="color:#8B6B3D;">expr:</span> <span style="color:#1a3a5c;">SUM(source.ay_ultimate_loss) / NULLIF(SUM(source.earned_premium), 0)</span>
+    <span style="color:#8B6B3D;">display_name:</span> <span style="color:#1a3a5c;">'Ultimate Loss Ratio'</span>
+<span style="color:#71717a;"># ↑ Deliberately NO bare 'loss_ratio' measure — forces variant selection</span>
+<span style="color:#71717a;"># Genie Page (Rung 5) sets rule: long-tail lines → MEASURE(ultimate_lr)</span></code></pre>
 
     <!-- ── Ontology Snippet record ──────────────────────────────── -->
     <div class="ont-h2">Ontology Snippet — What Gets Stored</div>
@@ -1338,6 +1617,63 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
       <a class="ref-link" href="https://arxiv.org/abs/2606.04037" target="_blank">arXiv · Pre-Deployment Assurance via Ontology</a>
     </div>
 
+    <!-- ── Category mapping ───────────────────────────────────── -->
+    <div class="ont-h2">Which Category of Ontology for Each Use Case?</div>
+    <p class="ont-p">Not all insurance use cases require the same depth of knowledge representation. The right category depends on three questions: Does the agent need to reason across definitions from different sources? Does it need a provenance-auditable trail? Does the business rule need to be enforceable before the data is consumed?</p>
+
+    <div style="overflow-x:auto;margin:0 0 20px;">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="width:30%;">Use Case</th>
+            <th style="width:14%;text-align:center;">Category</th>
+            <th style="width:56%;">Why this category</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Loss ratio reporting</strong> — consistent KPI across LoB and time</td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(14,116,144,.12);color:var(--accent-cyan,#00d4ff);border:1px solid rgba(14,116,144,.3);font-weight:700;">Cat 1</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">Metric Views (Databricks) or Semantic Views (Snowflake) with named variants (paid, incurred, ultimate) are sufficient. No cross-system query. No temporal validity requirement.</td>
+          </tr>
+          <tr>
+            <td><strong>Underwriting workbench agent</strong> — real-time risk factor grounding</td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(14,116,144,.12);color:var(--accent-cyan,#00d4ff);border:1px solid rgba(14,116,144,.3);font-weight:700;">Cat 2</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">Business rules (exclusion clauses, peril definitions, underwriting guidelines) need to live in the execution environment and be injected as context at runtime. Palantir Ontology Actions, Foundry Transforms.</td>
+          </tr>
+          <tr>
+            <td><strong>Claims fraud detection</strong> — network entity linkage</td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(14,116,144,.12);color:var(--accent-cyan,#00d4ff);border:1px solid rgba(14,116,144,.3);font-weight:700;">Cat 3</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">NVIDIA Auto Ontology or Databricks Genie Snippets discover relationships between claimants, providers, adjusters, and repair shops across claim histories. The agent needs context, not formal inference.</td>
+          </tr>
+          <tr>
+            <td><strong>Policy lifecycle reasoning</strong> — inception, endorsement, lapse, reinstatement</td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(5,150,105,.12);color:#059669;border:1px solid rgba(5,150,105,.3);font-weight:700;">Cat 4</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">Temporal validity matters: a policy is active between specific dates, not simply "active." OWL temporal properties + SHACL date constraints enforce this. An agent reading a lapsed policy as active is a compliance failure.</td>
+          </tr>
+          <tr>
+            <td><strong>Reinsurance treaty compliance</strong> — multi-cedant, multi-treaty</td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(5,150,105,.12);color:#059669;border:1px solid rgba(5,150,105,.3);font-weight:700;">Cat 4</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">Treaty terms (retention layers, cession limits, exclusion clauses) need to be modelled as formal axioms. A SHACL shape can reject a cession that violates a retention limit before it reaches the settlement agent.</td>
+          </tr>
+          <tr>
+            <td><strong>Regulatory reporting — IFRS 17, Solvency II</strong></td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(124,58,237,.1);color:#6d28d9;border:1px solid rgba(124,58,237,.3);font-weight:700;">Cat 5</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">XBRL taxonomy alignment, cross-system lineage (actuarial system → general ledger → regulatory return), and SPARQL-queryable provenance for auditor review. The requirement is a defensible, federated audit trail — not fast metrics.</td>
+          </tr>
+          <tr>
+            <td><strong>AI model assurance</strong> — pre-deployment ontology validation</td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(124,58,237,.1);color:#6d28d9;border:1px solid rgba(124,58,237,.3);font-weight:700;">Cat 5</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">Formal OWL reasoning to verify that a model's internal representations are consistent with the domain ontology before deployment. Closes the gap between statistical accuracy and semantic correctness (arXiv 2606.04037).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="border-left:3px solid rgba(14,116,144,.5);padding:10px 14px;background:rgba(14,116,144,.06);border-radius:0 6px 6px 0;font-size:0.74rem;color:var(--text-primary);line-height:1.75;">
+      <strong>Reading the table:</strong> Cat 1–3 deliver value faster with less engineering investment. Cat 4–5 are warranted when the business consequence of a wrong answer has regulatory, legal, or financial permanence. Most insurance programmes will run Cat 1–2 for analytics and Cat 4 for the compliance layer — not one or the other across the board.
+    </div>
+
   </div><!-- /tab-ins -->
 
   <!-- ══════════════════════════════════════════════════════════
@@ -1654,12 +1990,151 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
       <a class="ref-link" href="https://neo4j.com/blog/fraud-detection/insurance-fraud-detection-graph-database/" target="_blank">Neo4j · Catching Financial Crime Using Graph Database Technology</a>
     </div>
 
+    <!-- ── Regulatory drivers → category mapping ──────────────── -->
+    <div class="ont-h2">Regulatory Requirements Driving Cat 4 and Cat 5</div>
+    <p class="ont-p">Banking ontology requirements are frequently compliance-led. The regulations below each create a specific structural demand that Cat 1–3 cannot satisfy on its own — they require formal knowledge representation that is auditable, federated, or formally enforceable.</p>
+
+    <div style="overflow-x:auto;margin:0 0 20px;">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="width:22%;">Regulation</th>
+            <th style="width:14%;text-align:center;">Category</th>
+            <th style="width:64%;">What drives the ontology requirement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BCBS 239</strong> P3 / P4 — data lineage and accuracy</td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(5,150,105,.12);color:#059669;border:1px solid rgba(5,150,105,.3);font-weight:700;">Cat 4</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">P3 (accuracy) and P4 (completeness) require a provenance chain from every risk aggregate back to a certified source. That chain is not a column in a data warehouse — it is a formal property in a knowledge graph. The auditor expects to query it.</td>
+          </tr>
+          <tr>
+            <td><strong>EU AI Act</strong> — high-risk AI transparency</td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(5,150,105,.12);color:#059669;border:1px solid rgba(5,150,105,.3);font-weight:700;">Cat 4</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">Credit scoring, insurance pricing, and loan approval models classified as high-risk require explainability at the concept level, not the feature level. An ontology maps model variables to business concepts that a regulator can audit.</td>
+          </tr>
+          <tr>
+            <td><strong>GLEIF / LEI</strong> — legal entity identity</td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(124,58,237,.1);color:#6d28d9;border:1px solid rgba(124,58,237,.3);font-weight:700;">Cat 5</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">GLEIF's vLEI (verifiable LEI) and Level 2 data (parent-child ownership) provide a globally federated legal entity graph. The GLEIF ontology aligns to FIBO. An agent that must identify counterparty exposure across jurisdictions needs SPARQL pushdown over the GLEIF graph, not a local ETL copy.</td>
+          </tr>
+          <tr>
+            <td><strong>FIBO alignment</strong> — cross-institution semantics</td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(124,58,237,.1);color:#6d28d9;border:1px solid rgba(124,58,237,.3);font-weight:700;">Cat 5</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">FIBO (Financial Industry Business Ontology) is an OWL-based standard for financial concepts maintained by the EDM Council. Aligning internal ontologies to FIBO enables interoperability with counterparties, regulators, and industry utilities without custom translation layers.</td>
+          </tr>
+          <tr>
+            <td><strong>Basel IV / SA-CCR</strong> — counterparty credit exposure</td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(5,150,105,.12);color:#059669;border:1px solid rgba(5,150,105,.3);font-weight:700;">Cat 4</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">SA-CCR's netting set logic depends on jurisdiction-specific rules and instrument-level classifications. Those rules can be encoded as SHACL constraints and evaluated before an agent computes a capital charge — avoiding manual review of edge cases at scale.</td>
+          </tr>
+          <tr>
+            <td><strong>AML / transaction monitoring</strong></td>
+            <td style="text-align:center;"><span style="font-size:0.68rem;padding:2px 8px;border-radius:20px;background:rgba(14,116,144,.12);color:var(--accent-cyan,#00d4ff);border:1px solid rgba(14,116,144,.3);font-weight:700;">Cat 3</span></td>
+            <td style="font-size:0.74rem;line-height:1.6;">Transaction pattern detection and entity network analysis (beneficial ownership chains, shell company detection) are well served by harvested context ontologies and graph databases (Neo4j, Neptune) without formal OWL inference. The agent needs fast graph traversal, not Open World Assumption reasoning.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="border-left:3px solid rgba(124,58,237,.4);padding:10px 14px;background:rgba(124,58,237,.05);border-radius:0 6px 6px 0;font-size:0.74rem;color:var(--text-primary);line-height:1.75;">
+      <strong style="color:#6d28d9;">The GLEIF / FIBO gap:</strong> No major data platform ships a production-grade GLEIF or FIBO integration out of the box. Snowflake's <code style="font-size:0.70rem;">ontology-on-snowflake</code> repository demonstrates FIBO alignment patterns, but it is a reference architecture, not a managed product. This is an open space — the technical building blocks (Ontop, Stardog, Oxigraph) exist, but the productized connection between a bank's internal Databricks or Snowflake environment and the GLEIF public KG has not yet been standardized.
+    </div>
+
   </div><!-- /tab-bnk -->
 
   <!-- ══════════════════════════════════════════════════════════
        TAB 3 — STANDARDS & EXAMPLES
   ══════════════════════════════════════════════════════════ -->
-  <div class="ont-panel active" id="tab-std">
+  <div class="ont-panel active" id="tab-fnd">
+
+    <!-- ── Standards at a Glance ───────────────────────────────── -->
+    <div class="ont-h2">Standards at a Glance</div>
+    <div style="overflow-x:auto;margin:0 0 20px;">
+      <table class="comp-table">
+        <thead>
+          <tr><th style="width:10%;">Standard</th><th style="width:38%;">Primary purpose</th><th>Key capability</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>RDF</strong></td><td>Represent knowledge as subject-predicate-object triples</td><td>Base graph model — everything else sits on top. Serialised as Turtle (.ttl), JSON-LD, N-Triples. <em>"Policy P7821 was incepted on 2025-01-01"</em> is one RDF triple.</td></tr>
+          <tr><td><strong>RDFS</strong></td><td>Define classes, properties and hierarchies</td><td>Adds <code>subClassOf</code>, <code>subPropertyOf</code>, domain and range — the layer between raw RDF and full OWL logic. Lightweight; no reasoning over cardinality or disjointness.</td></tr>
+          <tr><td><strong>OWL 2</strong></td><td>Express formal semantics and logical axioms</td><td>Class hierarchy, inverse/transitive/symmetric properties, property chains, cardinality, disjoint classes — enables automatic inference by an OWL reasoner (HermiT, Pellet). Open World Assumption.</td></tr>
+          <tr><td><strong>SKOS</strong></td><td>Manage controlled vocabularies, taxonomies and classifications</td><td>prefLabel, altLabel, broader, narrower, related — synonym management across systems. Bridges the gap between what a user types and what the OWL class is named.</td></tr>
+          <tr><td><strong>SHACL</strong></td><td>Validate RDF graphs against defined shapes</td><td>Closed-world validation: rejects a Policy with no InceptionDate before an agent reads it. Complements OWL — OWL models meaning, SHACL enforces structure. Closed World Assumption.</td></tr>
+          <tr><td><strong>SPARQL</strong></td><td>Query and transform RDF knowledge graphs</td><td>SELECT / CONSTRUCT / ASK / UPDATE — the SQL of the semantic web. Enables SPARQL→SQL pushdown in Cat 5 federated knowledge graph platforms (Ontop, Stardog).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── What is an Ontology ─────────────────────────────────── -->
+    <div class="ont-h2">What is an Ontology?</div>
+    <p class="ont-p">An ontology is a shared, machine-readable description of a domain: the things that exist, how they relate, and the rules that govern them. For AI agents, it closes the gap between an LLM that guesses ("paid loss seems like a loss ratio") and one that applies a verified rule ("long-tail lines use the ultimate basis, not the paid basis"). Every ontology has two halves:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px;">
+      <div style="border:1px solid rgba(14,116,144,.4);border-radius:6px;padding:14px 16px;background:rgba(14,116,144,.06);">
+        <div style="font-size:0.70rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent-cyan,#00d4ff);margin-bottom:6px;">TBox · Type Box · The Rules</div>
+        <p class="ont-p" style="margin:0 0 8px;">Like a <strong>dictionary</strong>. Defines what kinds of things exist. No actual data — only definitions.</p>
+        <div style="font-size:0.72rem;color:var(--text-primary);line-height:1.75;">▸ "A Policy is a type of thing"<br>▸ "GeneralLiabilityPolicy IS A LongTailPolicy IS A Policy"<br>▸ "Every Policy must have exactly one InceptionDate"</div>
+        <div style="margin-top:10px;padding:5px 8px;background:rgba(14,116,144,.10);border-radius:4px;font-size:0.68rem;color:var(--text-secondary);">Written in: <strong>OWL 2</strong> · <strong>SHACL</strong></div>
+      </div>
+      <div style="border:1px solid rgba(100,116,139,.35);border-radius:6px;padding:14px 16px;background:rgba(100,116,139,.05);">
+        <div style="font-size:0.70rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px;">ABox · Assertion Box · The Facts</div>
+        <p class="ont-p" style="margin:0 0 8px;">Like an <strong>encyclopedia entry</strong>. Specific facts about individuals, conforming to TBox rules.</p>
+        <div style="font-size:0.72rem;color:var(--text-primary);line-height:1.75;">▸ "Policy P7821 was incepted on 2025-01-01"<br>▸ "Claim C-1041 happened on 2025-07-15"<br>▸ "Claim C-1041 is covered by Policy P7821"</div>
+        <div style="margin-top:10px;padding:5px 8px;background:rgba(100,116,139,.10);border-radius:4px;font-size:0.68rem;color:var(--text-secondary);">Written in: <strong>RDF / Turtle</strong></div>
+      </div>
+    </div>
+    <div style="font-size:0.73rem;background:rgba(5,150,105,.07);border-left:3px solid var(--accent-green,#059669);padding:9px 12px;margin:0 0 24px;color:var(--text-primary);line-height:1.65;">
+      <strong style="color:var(--accent-green,#059669);">How inference works:</strong> A reasoner reads the TBox rule <code>"GeneralLiabilityPolicy subClassOf LongTailPolicy subClassOf Policy"</code> and the ABox fact <code>"P7821 is a GeneralLiabilityPolicy"</code> — and infers that <em>P7821 is also a LongTailPolicy and a Policy</em>, without you writing it. Write the hierarchy once; every ABox fact inherits it automatically.
+    </div>
+
+    <!-- ── OWL Capabilities ─────────────────────────────────────── -->
+    <div class="ont-h2">OWL 2 — What Reasoning Enables</div>
+    <div style="overflow-x:auto;margin:0 0 20px;">
+      <table class="comp-table">
+        <thead><tr><th style="width:28%;">OWL capability</th><th>What it enables</th></tr></thead>
+        <tbody>
+          <tr><td>Inverse properties</td><td>Derive relationships in the opposite direction — if A <em>hasParent</em> B is stated, the reasoner infers B <em>hasChild</em> A without storing it.</td></tr>
+          <tr><td>Transitive properties</td><td>Infer indirect relationships — if A hasAncestor B and B hasAncestor C, infer A hasAncestor C.</td></tr>
+          <tr><td>Property chains</td><td>Derive complex relationships from simpler ones — hasGrandparent = hasParent ∘ hasParent. Write once; the reasoner populates every instance.</td></tr>
+          <tr><td>Class hierarchy</td><td>Infer membership in broader classes — a GeneralLiabilityPolicy is automatically a LongTailPolicy and a Policy.</td></tr>
+          <tr><td>Disjoint classes</td><td>Detect logically incompatible classifications — an entity cannot simultaneously be a NaturalPerson and an Organization.</td></tr>
+          <tr><td>Cardinality restrictions</td><td>Express constraints on relationships — every Policy must have exactly one InceptionDate; every Claim must reference at least one CoveredPeril.</td></tr>
+          <tr><td>Domain and range</td><td>Infer class membership from property usage — anything that <em>isInsuredBy</em> must be of type Insurable; the value must be of type Policy.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── Semantic vs Context ──────────────────────────────────── -->
+    <div class="ont-h2">Semantic Layer vs Context Layer</div>
+    <p class="ont-p">Both derive from the ontology as shared conceptual model but serve different consumers. The context layer is the <strong>superset</strong>.</p>
+    <div style="overflow-x:auto;margin:0 0 20px;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.74rem;min-width:460px;">
+        <thead><tr>
+          <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);width:20%;">Dimension</th>
+          <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);">Semantic Layer</th>
+          <th style="text-align:left;padding:7px 10px;background:var(--bg-secondary);color:var(--text-secondary);font-weight:700;text-transform:uppercase;font-size:0.68rem;letter-spacing:0.05em;border:1px solid var(--border-color);">Context Layer</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="padding:7px 10px;border:1px solid var(--border-color);font-weight:700;color:var(--accent-cyan,#00d4ff);">Primary consumer</td><td style="padding:7px 10px;border:1px solid var(--border-color);">Human analysts via SQL &amp; BI tools</td><td style="padding:7px 10px;border:1px solid var(--border-color);">AI agents via MCP, APIs, context graphs</td></tr>
+          <tr style="background:rgba(0,0,0,.013);"><td style="padding:7px 10px;border:1px solid var(--border-color);font-weight:700;color:var(--accent-cyan,#00d4ff);">Core question</td><td style="padding:7px 10px;border:1px solid var(--border-color);">"What does this metric mean?"</td><td style="padding:7px 10px;border:1px solid var(--border-color);">"How, when, under what rules can an agent use it?"</td></tr>
+          <tr><td style="padding:7px 10px;border:1px solid var(--border-color);font-weight:700;color:var(--accent-cyan,#00d4ff);">Contains</td><td style="padding:7px 10px;border:1px solid var(--border-color);">Metric defs, dimensions, business glossary, relationships</td><td style="padding:7px 10px;border:1px solid var(--border-color);">Governance rules, decision precedents, lineage, temporal validity</td></tr>
+          <tr style="background:rgba(0,0,0,.013);"><td style="padding:7px 10px;border:1px solid var(--border-color);font-weight:700;color:var(--accent-cyan,#00d4ff);">Platform examples</td><td style="padding:7px 10px;border:1px solid var(--border-color);">dbt Semantic Layer · Snowflake Semantic Views · Power BI semantic model</td><td style="padding:7px 10px;border:1px solid var(--border-color);">Databricks Genie Ontology · Snowflake Cortex Context · AWS Context · NVIDIA Auto Ontology</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── Five-Layer Stack ─────────────────────────────────────── -->
+    <div class="ont-h2">The Five-Layer Stack</div>
+    <p class="ont-p" style="margin-bottom:12px;"><strong>Layers 1–3 define the TBox</strong> (vocabulary, rules, schema). <strong>Layers 4–5 hold the ABox</strong> (facts and agent-specific slices of those facts).</p>
+    <div class="stack-row" style="font-size:0.68rem;color:var(--text-secondary);border-bottom:1px solid var(--border-color);padding-bottom:6px;"><div>Layer</div><div>Standard / Format</div><div>Purpose</div></div>
+    <div class="stack-row"><div class="stack-label">5 · Context Graph</div><div class="stack-std">Derived KG slice · dynamic</div><div class="stack-note">Decision-specific slice derived at query time — temporal edges, superseded facts invalidated. Not the full KG.</div></div>
+    <div class="stack-row"><div class="stack-label">4 · Knowledge Graph</div><div class="stack-std">RDF triples · Property Graph (ABox)</div><div class="stack-note">Persisted facts and relationships (ABox) — conforming to the ontology schema.</div></div>
+    <div class="stack-row"><div class="stack-label">3 · Ontology</div><div class="stack-std">OWL 2 · SHACL (TBox)</div><div class="stack-note">Formal schema layer (TBox) — class hierarchy, cardinality, inference rules, constraint validation.</div></div>
+    <div class="stack-row"><div class="stack-label">2 · Semantic Layer</div><div class="stack-std">YAML · LookML · dbt MetricFlow</div><div class="stack-note">Analytical definitions — metric expressions, dimensions, certified sources. Feeds the ontology vocabulary.</div></div>
+    <div class="stack-row"><div class="stack-label">1 · Taxonomy</div><div class="stack-std">SKOS · Thesaurus</div><div class="stack-note">Vocabulary — preferred labels, synonyms, broader/narrower terms. Informs ontology class names.</div></div>
+
+    <div style="margin-top:24px;"></div>
 
     <div class="std-callout">
       <strong>Four standards, one file, same entity throughout.</strong><br>
@@ -1923,10 +2398,162 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
       <a class="ref-link" href="https://github.com/inbravo/ontology-foundry" target="_blank">ontology-foundry · Insurance OWL + SHACL ↗</a>
     </div>
 
-  </div><!-- /tab-std -->
+  </div><!-- /tab-fnd -->
 
   <!-- ── COMPETITIVE TAB ────────────────────────────────────── -->
-  <div class="ont-panel" id="tab-cmp">
+  <div class="ont-panel" id="tab-eng">
+
+    <!-- ── 7-Layer Knowledge Architecture ─────────────────────── -->
+    <div class="ont-h2">7-Layer Knowledge Architecture</div>
+    <p class="ont-p">The right answer is not choosing between automated semantic discovery (NVIDIA Auto Ontology, Databricks Genie) and formal ontology engineering (OWL + SHACL). They solve different problems and compose into a layered architecture that starts with raw data and ends with governed agent intelligence:</p>
+
+    <div style="display:flex;flex-direction:column;gap:6px;margin:0 0 24px;">
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:10px 14px;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.25);border-radius:6px;">
+        <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#6d28d9;">Layer 7</div>
+        <div><strong style="color:#6d28d9;">Agentic Intelligence</strong> <span style="font-size:0.73rem;color:var(--text-secondary);">— Expose governed knowledge through APIs, MCP and agent frameworks. Agents retrieve, validate, reason and act through the layers below.</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:10px 14px;background:rgba(14,116,144,.07);border:1px solid rgba(14,116,144,.25);border-radius:6px;">
+        <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent-cyan,#00d4ff);">Layer 6</div>
+        <div><strong style="color:var(--accent-cyan,#00d4ff);">Semantic Integration &amp; Lineage</strong> <span style="font-size:0.73rem;color:var(--text-secondary);">— Connect enterprise systems while maintaining provenance, identity, mappings and temporal context. Answers: when was this true, who changed it, what depends on it.</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:10px 14px;background:rgba(14,116,144,.05);border:1px solid rgba(14,116,144,.2);border-radius:6px;">
+        <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent-cyan,#00d4ff);">Layer 5</div>
+        <div><strong style="color:var(--accent-cyan,#00d4ff);">Reasoning &amp; Rule Execution</strong> <span style="font-size:0.73rem;color:var(--text-secondary);">— OWL reasoners (HermiT, Pellet) for logical inference. SPARQL for graph queries and derivations. Dedicated rule engines (SWRL, Drools) for business-specific conditions that go beyond OWL.</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:10px 14px;background:rgba(200,50,50,.05);border:1px solid rgba(200,50,50,.2);border-radius:6px;">
+        <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#ef4444;">Layer 4</div>
+        <div><strong style="color:#ef4444;">Constraints &amp; Validation</strong> <span style="font-size:0.73rem;color:var(--text-secondary);">— SHACL to validate graph structures and data quality. This is the guardrail layer: rejects malformed or incomplete facts before an agent reads them.</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:10px 14px;background:rgba(180,130,0,.06);border:1px solid rgba(180,130,0,.25);border-radius:6px;">
+        <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#c47a0a;">Layer 3</div>
+        <div><strong style="color:#c47a0a;">Ontology Engineering</strong> <span style="font-size:0.73rem;color:var(--text-secondary);">— RDF, RDFS, OWL and SKOS to establish formal domain semantics, classifications and relationships. This is where human experts model what the business means.</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:10px 14px;background:rgba(5,150,105,.06);border:1px solid rgba(5,150,105,.2);border-radius:6px;">
+        <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--accent-green,#059669);">Layer 2</div>
+        <div><strong style="color:var(--accent-green,#059669);">Automated Semantic Discovery</strong> <span style="font-size:0.73rem;color:var(--text-secondary);">— AI-assisted extraction of business concepts, candidate relationships, attributes and mappings. NVIDIA Auto Ontology, Databricks Genie Snippets, Snowflake Autopilot live here. Accelerates Layer 3 without replacing it.</span></div>
+      </div>
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start;padding:10px 14px;background:rgba(100,116,139,.06);border:1px solid rgba(100,116,139,.2);border-radius:6px;">
+        <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-secondary);">Layer 1</div>
+        <div><strong>Enterprise Data Discovery</strong> <span style="font-size:0.73rem;color:var(--text-secondary);">— Databases, APIs, ERP, PLM, CRM, documents and metadata. The raw substrate. Layer 2 reads from here; Layer 3 models what it means.</span></div>
+      </div>
+    </div>
+
+    <div style="border-left:3px solid rgba(14,116,144,.5);padding:10px 14px;margin:0 0 24px;background:rgba(14,116,144,.06);border-radius:0 6px 6px 0;font-size:0.74rem;color:var(--text-primary);line-height:1.75;">
+      <strong style="color:var(--accent-cyan,#00d4ff);">Where Cat 1–3 platforms play:</strong> Layers 1 and 2. <strong>Where Cat 4–5 platforms play:</strong> Layers 3 through 6. The architectural ambition is not to replace one with the other — it is to run them together, with automated discovery reducing the cold-start cost of formal ontology engineering.
+    </div>
+
+    <!-- ── Genie metric pattern ─────────────────────────────────── -->
+    <div class="ont-h2">Applied Pattern — Databricks Genie Metric View</div>
+    <p class="ont-p" style="margin-bottom:6px;">The minimal YAML that forces Genie to ask which variant before answering "What is our loss ratio?" — from <a href="https://viralmdesai.github.io/genie-ontology-insurance/" target="_blank" style="color:var(--accent-cyan,#00d4ff);">Viral M Desai's live insurance walkthrough</a>:</p>
+    <pre style="font-size:0.68rem;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:5px;padding:12px 14px;overflow-x:auto;color:var(--text-primary);line-height:1.6;"><code><span style="color:#8B6B3D;">version:</span> <span style="color:#1a3a5c;">1.1</span>
+<span style="color:#8B6B3D;">source:</span> <span style="color:#1a3a5c;">catalog.schema.gld_fact_underwriting_result_monthly</span>
+<span style="color:#8B6B3D;">measures:</span>
+  - <span style="color:#8B6B3D;">name:</span> <span style="color:#1a3a5c;">paid_lr</span>
+    <span style="color:#8B6B3D;">expr:</span> <span style="color:#1a3a5c;">SUM(source.ay_paid_loss) / NULLIF(SUM(source.earned_premium), 0)</span>
+    <span style="color:#8B6B3D;">display_name:</span> <span style="color:#1a3a5c;">'Paid Loss Ratio'</span>
+  - <span style="color:#8B6B3D;">name:</span> <span style="color:#1a3a5c;">incurred_lr</span>
+    <span style="color:#8B6B3D;">expr:</span> <span style="color:#1a3a5c;">SUM(source.ay_case_incurred) / NULLIF(SUM(source.earned_premium), 0)</span>
+    <span style="color:#8B6B3D;">display_name:</span> <span style="color:#1a3a5c;">'Case-Incurred Loss Ratio'</span>
+  - <span style="color:#8B6B3D;">name:</span> <span style="color:#1a3a5c;">ultimate_lr</span>
+    <span style="color:#8B6B3D;">expr:</span> <span style="color:#1a3a5c;">SUM(source.ay_ultimate_loss) / NULLIF(SUM(source.earned_premium), 0)</span>
+    <span style="color:#8B6B3D;">display_name:</span> <span style="color:#1a3a5c;">'Ultimate Loss Ratio'</span>
+<span style="color:#71717a;"># ↑ Deliberately NO bare 'loss_ratio' — forces variant selection</span>
+<span style="color:#71717a;"># Genie Page (Rung 5) sets rule: long-tail lines → MEASURE(ultimate_lr)</span></code></pre>
+
+    <!-- ── Ontology Snippet record ──────────────────────────────── -->
+    <div class="ont-h2">Applied Pattern — Ontology Snippet Record</div>
+    <p class="ont-p">Ontology Snippets are the Learned side of Databricks Genie: auto-extracted every time Genie produces a correct answer. Each snippet links a natural-language question pattern to its resolved SQL template, scored by OntoRank.</p>
+    <div style="border:1px solid rgba(14,116,144,.35);border-radius:8px;overflow:hidden;margin:0 0 20px;">
+      <div style="background:rgba(14,116,144,.12);padding:9px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <span style="font-size:0.68rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-cyan,#0e7490);">catalog.genie_ontology.snippets · row 1 of N</span>
+        <div style="display:flex;gap:6px;">
+          <span style="font-size:0.65rem;padding:2px 7px;border-radius:20px;background:rgba(5,150,105,.12);color:#059669;border:1px solid rgba(5,150,105,.3);">&#10003; certified</span>
+          <span style="font-size:0.65rem;padding:2px 7px;border-radius:20px;background:rgba(14,116,144,.10);color:var(--accent-cyan,#0e7490);border:1px solid rgba(14,116,144,.25);">auto-extracted</span>
+        </div>
+      </div>
+      <div style="padding:8px 16px;border-bottom:1px solid var(--border-color);background:rgba(14,116,144,.04);">
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;">
+          <span style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);">question</span>
+          <span style="font-size:0.78rem;color:var(--text-primary);font-style:italic;">"What is the combined ratio for Commercial Auto in Q3 2026?"</span>
+        </div>
+      </div>
+      <div style="padding:8px 16px;border-bottom:1px solid var(--border-color);">
+        <div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:start;">
+          <span style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);padding-top:3px;">sql_template</span>
+          <pre style="margin:0;font-size:0.70rem;line-height:1.6;white-space:pre-wrap;color:var(--accent-cyan,#0e7490);background:transparent;border:none;padding:0;">SELECT SUM(ay_case_incurred + expenses) / NULLIF(SUM(earned_premium), 0) AS combined_ratio
+FROM catalog.schema.<span style="color:#059669;">gld_fact_underwriting</span>
+WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = <span style="color:#d97706;">'{period}'</span></pre>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;">
+        <div style="padding:9px 16px;border-right:1px solid var(--border-color);">
+          <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);margin-bottom:5px;">provenance</div>
+          <div style="font-size:0.70rem;color:var(--text-primary);line-height:1.85;">source: genie_conversation<br>author: analyst@co.com<br>created: 2026-09-15</div>
+        </div>
+        <div style="padding:9px 16px;border-right:1px solid var(--border-color);">
+          <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);margin-bottom:5px;">ontorank signals</div>
+          <div style="font-size:0.70rem;color:var(--text-primary);line-height:1.85;">usage_count: <strong>47</strong><br>freshness: <strong style="color:#059669;">0.92</strong> · authority: <strong style="color:#059669;">0.78</strong><br>rank: <strong>top 5%</strong></div>
+        </div>
+        <div style="padding:9px 16px;">
+          <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);margin-bottom:5px;">curation</div>
+          <div style="font-size:0.70rem;color:var(--text-primary);line-height:1.85;">certified_by: data_team<br>last_reviewed: 2026-11-01<br>version: v3</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Operationalization Gap ───────────────────────────────── -->
+    <div class="ont-h2">The Operationalization Gap</div>
+    <p class="ont-p">Formal ontology is architecturally expressive but operationally fragile at enterprise scale. The gap between what OWL+SHACL can model and what an organization can actually maintain is why platforms like Databricks and Snowflake converged on a different answer.</p>
+
+    <div style="background:rgba(200,50,50,.06);border:1px solid rgba(200,50,50,.2);border-radius:6px;padding:14px 16px;margin-bottom:16px;">
+      <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#ef4444;margin-bottom:10px;">Why formal ontology doesn't scale in most enterprise environments</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;"><span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">01</span><div><strong>Engineering scarcity</strong> — OWL/SHACL requires ontology engineers; most orgs have data engineers and SQL analysts. Hiring or retraining is a years-long commitment.</div></div>
+        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;"><span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">02</span><div><strong>Maintenance cost</strong> — formal ontologies need expert curation every time the business changes a metric definition, adds a product line, or restructures a hierarchy. They go stale fast without a dedicated team.</div></div>
+        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;"><span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">03</span><div><strong>SQL ecosystem lock-in</strong> — BI tools, pipelines, notebooks, and agents all speak SQL. Every Cat 4/5 deployment needs a SPARQL→SQL translation layer. Each extra hop is a failure surface.</div></div>
+        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;"><span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">04</span><div><strong>Cold-start delay</strong> — an OWL ontology delivers no value until modelling is complete. Time-to-first-agent is months, not days. Business stakeholders lose patience before the ontology is queryable.</div></div>
+        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;"><span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">05</span><div><strong>Governance bottleneck</strong> — every class change or shape update requires expert review. This directly conflicts with agile analytics teams that push metric changes weekly.</div></div>
+      </div>
+    </div>
+
+    <p class="ont-p">Both Databricks and Snowflake accepted the same tradeoff: <strong>no formal OWL inference, no SHACL validation</strong> — in exchange for universal SQL reach, self-service adoption, and days-to-value:</p>
+
+    <div style="overflow-x:auto;margin:0 0 16px;">
+      <table class="comp-table">
+        <thead><tr><th style="width:22%;">Mechanism</th><th style="width:39%;">Databricks</th><th style="width:39%;">Snowflake</th></tr></thead>
+        <tbody>
+          <tr><td>Governed core</td><td><strong style="color:var(--accent-cyan,#00d4ff);">Metric Views</strong> — explicit metric expressions with certified sources and display names. No bare <span class="mono">loss_ratio</span> — forces agents to choose a named variant.</td><td><strong style="color:var(--accent-cyan,#00d4ff);">Semantic Views</strong> (GA) — schema-level objects defining metric expressions, dimensions, and relationships; versioned in a Snowflake Stage like code.</td></tr>
+          <tr><td>Auto-learning</td><td><strong style="color:var(--accent-cyan,#00d4ff);">Genie Ontology Snippets</strong> — auto-extracted from every successful Genie conversation; stored as question→SQL templates. The ontology grows from real query patterns.</td><td><strong style="color:var(--accent-cyan,#00d4ff);">Semantic View Autopilot</strong> (Feb 2026) — auto-generates Semantic Views from existing schemas. Schema-driven rather than query-driven.</td></tr>
+          <tr><td>Authority scoring</td><td><strong style="color:var(--accent-cyan,#00d4ff);">OntoRank</strong> — scores every Snippet by certification status, provenance, usage count, freshness, and source authority. Permission-aware at retrieval time.</td><td style="color:var(--text-secondary);font-style:italic;">No published equivalent. Semantic View certification relies on stage-based versioning and manual promotion.</td></tr>
+          <tr><td>NL-to-SQL</td><td><strong style="color:var(--accent-cyan,#00d4ff);">Genie</strong> — queries against Metric Views + Snippets; Genie Pages set governed defaults per line of business.</td><td><strong style="color:var(--accent-cyan,#00d4ff);">Cortex Analyst</strong> — queries against Semantic Views; YAML model explicitly excludes ambiguous measure names to force variant selection.</td></tr>
+          <tr><td>Reasoning layer</td><td style="color:var(--text-secondary);font-style:italic;">Folded into Genie — context injection, OntoRank retrieval, and query generation run as one pipeline.</td><td><strong style="color:var(--accent-cyan,#00d4ff);">Cortex Sense</strong> — distinct ontology-constrained reasoning layer. Accuracy jump: <strong style="color:var(--accent-green,#059669);">24.1% → 86.3%</strong> with ontology grounding enabled.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="border-left:3px solid rgba(180,130,0,.5);padding:10px 14px;background:rgba(180,130,0,.06);border-radius:0 6px 6px 0;margin-bottom:24px;">
+      <div style="font-size:0.70rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#c47a0a;margin-bottom:6px;">Where Cat 1 hits its limit</div>
+      <p class="ont-p" style="margin:0;font-size:0.75rem;line-height:1.65;">The Cat 1 tradeoff holds as long as the data lives in one platform and the goal is consistent KPIs. It breaks when the requirement is <strong>cross-system reasoning</strong> (querying across Databricks + Snowflake + a mainframe without ETL), <strong>regulatory auditability</strong> (a provenance chain that traces every derived fact back to a certified source, defensible to an auditor), or <strong>formal business rule enforcement</strong> (SHACL constraints that reject a Policy with no inception date before an agent reads it). Those requirements are where Cat 4 and Cat 5 begin.</p>
+    </div>
+
+    <!-- ── Governance Considerations ────────────────────────────── -->
+    <div class="ont-h2">Enterprise Governance — What Automation Cannot Do</div>
+    <p class="ont-p">Certification of an auto-generated term is not enterprise ontology governance. A production ontology needs answers to these questions that no automated discovery tool currently provides:</p>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+      <div style="display:flex;gap:10px;font-size:0.74rem;line-height:1.6;"><span style="color:var(--accent-cyan,#00d4ff);font-weight:700;flex-shrink:0;min-width:16px;">▸</span><div><strong>Concept ownership</strong> — Who owns this definition? Which department is authoritative when Finance and Sales define revenue differently? Both definitions can be valid in context — the ontology must model the distinction explicitly.</div></div>
+      <div style="display:flex;gap:10px;font-size:0.74rem;line-height:1.6;"><span style="color:var(--accent-cyan,#00d4ff);font-weight:700;flex-shrink:0;min-width:16px;">▸</span><div><strong>Versioning and deprecation</strong> — How are ontology changes versioned? How are deprecated concepts handled without breaking downstream agents that still reference them?</div></div>
+      <div style="display:flex;gap:10px;font-size:0.74rem;line-height:1.6;"><span style="color:var(--accent-cyan,#00d4ff);font-weight:700;flex-shrink:0;min-width:16px;">▸</span><div><strong>Temporal validity</strong> — Supplier A was approved in Jan 2025 and suspended in Mar 2026. A structural relationship says "Supplier A is approved." An ontology with temporal semantics answers: "Supplier A was approved between these dates — not now." Named graphs, provenance vocabularies, and temporal properties in RDF model this. Metadata alone does not.</div></div>
+      <div style="display:flex;gap:10px;font-size:0.74rem;line-height:1.6;"><span style="color:var(--accent-cyan,#00d4ff);font-weight:700;flex-shrink:0;min-width:16px;">▸</span><div><strong>Change propagation</strong> — When a source system renames a column or restructures a table, which ontology mappings break? Which downstream agents were grounded on a definition that is now invalid?</div></div>
+      <div style="display:flex;gap:10px;font-size:0.74rem;line-height:1.6;"><span style="color:var(--accent-cyan,#00d4ff);font-weight:700;flex-shrink:0;min-width:16px;">▸</span><div><strong>Conflict resolution</strong> — When two domains define the same concept differently, the solution is not to force one definition across the enterprise. It is to model the distinction explicitly and govern the context in which each applies.</div></div>
+    </div>
+
+  </div><!-- /tab-eng -->
+
+  <!-- ══════════════════════════════════════════════════════════
+       placeholder for old firm-by-firm content — now removed
+  ══════════════════════════════════════════════════════════ -->
+
+  <div class="ont-panel" id="tab-cmp-removed">
 
     <div style="margin-bottom:6px;">
       <span class="cmp-aof">Research · December 2026 · Public sources only</span>
@@ -2201,7 +2828,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
     <!-- Cat 2 -->
     <div class="lnd-cat" style="border-color:rgba(124,58,237,.4);">
       <div class="lnd-cat-header">
-        <span class="lnd-cat-num" style="background:rgba(124,58,237,.12);color:#a78bfa;">Cat 2</span>
+        <span class="lnd-cat-num" style="background:rgba(124,58,237,.12);color:#6d28d9;">Cat 2</span>
         <span class="lnd-cat-name">Executable ontology</span>
       </div>
       <div class="lnd-cat-desc">Entities + actions + workflows + permissions as runtime — the ontology <em>is</em> the execution environment. A <code class="mono">Customer</code> object has connected approval flows and executable functions, not just attributes.</div>
@@ -2283,90 +2910,12 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
       </div>
     </div>
 
-    <div class="ont-h2">The Operationalization Gap</div>
-    <p class="ont-p">Formal ontology is architecturally expressive but operationally fragile at enterprise scale. The gap between what OWL+SHACL can model and what an organization can actually maintain is why platforms like Databricks and Snowflake converged on a different answer.</p>
-
-    <!-- Block 1: friction points -->
-    <div style="background:rgba(200,50,50,.06);border:1px solid rgba(200,50,50,.2);border-radius:6px;padding:14px 16px;margin-bottom:16px;">
-      <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#ef4444;margin-bottom:10px;">Why formal ontology doesn't scale in most enterprise environments</div>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;">
-          <span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">01</span>
-          <div><strong>Engineering scarcity</strong> — OWL/SHACL requires ontology engineers; most orgs have data engineers and SQL analysts. Hiring or retraining is a years-long commitment.</div>
-        </div>
-        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;">
-          <span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">02</span>
-          <div><strong>Maintenance cost</strong> — formal ontologies need expert curation every time the business changes a metric definition, adds a product line, or restructures a hierarchy. They go stale fast without a dedicated team.</div>
-        </div>
-        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;">
-          <span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">03</span>
-          <div><strong>SQL ecosystem lock-in</strong> — BI tools, pipelines, notebooks, and agents all speak SQL. Every Cat 4/5 deployment needs a SPARQL→SQL translation layer. Each extra hop is a failure surface.</div>
-        </div>
-        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;">
-          <span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">04</span>
-          <div><strong>Cold-start delay</strong> — an OWL ontology delivers no value until modelling is complete. Time-to-first-agent is months, not days. Business stakeholders lose patience before the ontology is queryable.</div>
-        </div>
-        <div style="display:flex;gap:10px;font-size:0.76rem;color:var(--text-primary);line-height:1.55;">
-          <span style="color:#ef4444;font-weight:700;flex-shrink:0;min-width:18px;">05</span>
-          <div><strong>Governance bottleneck</strong> — every class change or shape update requires expert review. This directly conflicts with agile analytics teams that push metric changes weekly.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Block 2: Databricks vs Snowflake comparison -->
-    <p class="ont-p">Both Databricks and Snowflake accepted the same tradeoff: <strong>no formal OWL inference, no SHACL validation</strong> — in exchange for universal SQL reach, self-service adoption, and days-to-value. They invented pragmatic substitutes that cover most agent grounding needs at a fraction of the operational cost:</p>
-
-    <div style="overflow-x:auto;margin:0 0 16px;">
-      <table class="comp-table">
-        <thead>
-          <tr>
-            <th style="width:22%;">Mechanism</th>
-            <th style="width:39%;">Databricks</th>
-            <th style="width:39%;">Snowflake</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Governed core</td>
-            <td><strong style="color:var(--accent-cyan,#00d4ff);">Metric Views</strong> — explicit metric expressions (paid_lr, incurred_lr, ultimate_lr) with certified sources and display names. No bare <span class="mono">loss_ratio</span> — forces agents to choose a named variant.</td>
-            <td><strong style="color:var(--accent-cyan,#00d4ff);">Semantic Views</strong> (GA) — schema-level objects defining metric expressions, dimensions, and relationships; versioned in a Snowflake Stage like code.</td>
-          </tr>
-          <tr>
-            <td>Auto-learning</td>
-            <td><strong style="color:var(--accent-cyan,#00d4ff);">Genie Ontology Snippets</strong> — auto-extracted from every successful Genie conversation; stored as question→SQL templates linked back to Metric Views and domains. The ontology grows from real query patterns.</td>
-            <td><strong style="color:var(--accent-cyan,#00d4ff);">Semantic View Autopilot</strong> (Feb 2026) — auto-generates Semantic Views from existing schemas. Schema-driven rather than query-driven, but achieves the same reduction in cold-start time.</td>
-          </tr>
-          <tr>
-            <td>Authority scoring</td>
-            <td><strong style="color:var(--accent-cyan,#00d4ff);">OntoRank</strong> — scores every Snippet by certification status, provenance, usage count, freshness, and source authority (like PageRank for business context). Permission-aware at retrieval time.</td>
-            <td style="color:var(--text-secondary);font-style:italic;">No published equivalent. Semantic View certification relies on stage-based versioning and manual promotion rather than automated scoring.</td>
-          </tr>
-          <tr>
-            <td>NL-to-SQL engine</td>
-            <td><strong style="color:var(--accent-cyan,#00d4ff);">Genie</strong> — queries against Metric Views + Snippets; Genie Pages set governed defaults per line of business (e.g. long-tail lines → <span class="mono">MEASURE(ultimate_lr)</span>).</td>
-            <td><strong style="color:var(--accent-cyan,#00d4ff);">Cortex Analyst</strong> — queries against Semantic Views as grounding context; YAML semantic model explicitly excludes ambiguous measure names to force variant selection.</td>
-          </tr>
-          <tr>
-            <td>Reasoning layer</td>
-            <td style="color:var(--text-secondary);font-style:italic;">Folded into Genie — context injection, OntoRank retrieval, and query generation run as one pipeline with no separately exposed reasoning step.</td>
-            <td><strong style="color:var(--accent-cyan,#00d4ff);">Cortex Sense</strong> — distinct ontology-constrained reasoning layer on top of Cortex Analyst. Accuracy jump: <strong style="color:var(--accent-green,#059669);">24.1% → 86.3%</strong> with ontology grounding enabled.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Block 3: boundary note -->
-    <div style="border-left:3px solid rgba(180,130,0,.5);padding:10px 14px;background:rgba(180,130,0,.06);border-radius:0 6px 6px 0;margin-bottom:24px;">
-      <div style="font-size:0.70rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#c47a0a;margin-bottom:6px;">Where Cat 1 hits its limit</div>
-      <p class="ont-p" style="margin:0;font-size:0.75rem;line-height:1.65;">The Cat 1 tradeoff holds as long as the data lives in one platform and the goal is consistent KPIs. It breaks when the requirement is <strong>cross-system reasoning</strong> (querying across Databricks + Snowflake + a mainframe without ETL), <strong>regulatory auditability</strong> (a provenance chain that traces every derived fact back to a certified source, defensible to an auditor), or <strong>formal business rule enforcement</strong> (SHACL constraints that reject a Policy with no inception date before an agent reads it). Those requirements are where Cat 4 and Cat 5 begin — not because the platforms are more sophisticated, but because the problem has changed.</p>
-    </div>
-
   </div><!-- /tab-lnd -->
 
   <script>
     function showTab(id) {
       document.querySelectorAll('.ont-tab').forEach(function(t, i) {
-        var ids = ['std','tech','ins','bnk','cmp','lnd'];
+        var ids = ['fnd','lnd','plt','eng','ins','bnk'];
         t.classList.toggle('active', ids[i] === id);
       });
       document.querySelectorAll('.ont-panel').forEach(function(p) {
