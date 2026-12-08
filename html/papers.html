@@ -474,6 +474,82 @@
         </div>
       </div>
 
+      <div class="paper-card">
+        <span class="paper-year-badge">2026</span>
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2612.10226" target="_blank">
+            OntologyBench: Benchmarking How Agents Construct, Utilize, and Refine Ontologies for Enterprise Data
+          </a>
+        </div>
+        <div class="paper-meta">
+          Gao, Zhang, Tsang, Zhou, Wu, Wan, Kong, Joh, Wu, Zhou, Huang, Xie, Li, Xiao, Bai, Song
+          <span class="meta-sep">·</span>
+          arXiv 2612.10226
+          <span class="meta-sep">·</span>
+          Dec 2026
+        </div>
+        <div class="paper-abstract">
+          Introduces OntologyBench — the first benchmark that evaluates agents against human-verified gold ontologies and measures downstream impact. 109 enterprise data units from Power BI projects, SQLite, relational databases, and multi-domain data lakes, each paired with a verified Apache Ossie-format ontology. Three tasks: T1 construct an ontology from raw data, T2 utilize it to answer 311 audited analytical questions, T3 refine it from downstream execution failures. Across 1,308 construction runs and 9,641 downstream attempts spanning 4 LLMs and 4 harnesses, gold ontologies improve every solver by 8.2–13.2 points; automatically built ontologies reach at most 0.59 objective score; general-purpose coding agents outperform dedicated builders.
+        </div>
+        <div class="paper-claims">
+          <div class="paper-claims-label">Key Findings</div>
+          <ul>
+            <li>Human-verified gold ontologies improve every solver by 8.2–13.2 points over raw data at negligible compute overhead.</li>
+            <li>Auto-built ontologies reach objective score ≤ 0.59 (0.64 subjective) — quality and join precision gaps account for over one-third of the delta to gold.</li>
+            <li>General-purpose coding agents outperform dedicated ontology builders across all configurations by flexibly writing code to parse raw files, verify data invariants, and self-check outputs.</li>
+            <li>T3 repair: even with unlimited repair time and leakage-free feedback, structural improvements remain localized — agents recover failed training questions but fail to generalize to held-out questions.</li>
+          </ul>
+        </div>
+        <div class="paper-footer">
+          <div class="paper-tags">
+            <span class="ont-tag tag-cyan">OntologyBench</span>
+            <span class="ont-tag tag-cyan">Enterprise Ontology</span>
+            <span class="ont-tag tag-amber">Agent Eval</span>
+            <span class="ont-tag tag-green">Context Engineering</span>
+          </div>
+          <a class="paper-link" href="https://arxiv.org/abs/2612.10226" target="_blank">arXiv 2612.10226 ↗</a>
+          <a class="paper-link" href="https://github.com/HKUST-KnowComp/OntologyBench" target="_blank">GitHub — Code &amp; Data ↗</a>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-year-badge">2026</span>
+        <div class="paper-title">
+          <a href="https://arxiv.org/abs/2609.20886" target="_blank">
+            BI-Agent and BI-Bench: Towards Automating End-to-End Business Intelligence
+          </a>
+        </div>
+        <div class="paper-meta">
+          Hu, He, Zhou, Tok, Kang, Chaudhuri
+          <span class="meta-sep">·</span>
+          arXiv 2609.20886
+          <span class="meta-sep">·</span>
+          Sep 2026
+        </div>
+        <div class="paper-abstract">
+          Introduces BI-Bench — the first benchmark for end-to-end Business Intelligence — built from real-world BI projects with (question, ground-truth answer) pairs extracted from actual user dashboards. Frontier LLMs score below 50% accuracy on BI-Bench. BI-Agent, a tool-augmented agent that decomposes BI workflows into subtasks (search, join, transform) over structured data, gains up to 40 percentage points over vanilla LLMs. A post-training framework using SFT and RL over synthesized trajectories from real BI projects adds up to 30 further points.
+        </div>
+        <div class="paper-claims">
+          <div class="paper-claims-label">Key Findings</div>
+          <ul>
+            <li>Frontier LLMs fail end-to-end BI: less than 50% accuracy on real dashboard questions requiring multi-table joins and transforms.</li>
+            <li>Tool-augmented decomposition (search → join → transform) gains up to 40 pp over vanilla LLMs — structured subtask routing matters.</li>
+            <li>Domain-specific post-training (SFT + RL on synthesized BI trajectories) adds up to 30 further points — task-specific fine-tuning compounds tool-use gains.</li>
+            <li>Directly relevant to Harness Engineering: demonstrates that the agent scaffold (subtask decomposition, tool definitions) is as important as the underlying model.</li>
+          </ul>
+        </div>
+        <div class="paper-footer">
+          <div class="paper-tags">
+            <span class="ont-tag tag-cyan">BI-Bench</span>
+            <span class="ont-tag tag-cyan">BI-Agent</span>
+            <span class="ont-tag tag-amber">Harness Engineering</span>
+            <span class="ont-tag tag-green">Structured Data</span>
+          </div>
+          <a class="paper-link" href="https://arxiv.org/abs/2609.20886" target="_blank">arXiv 2609.20886 ↗</a>
+          <a class="paper-link" href="https://github.com/Hu-Chuxuan/bi-agent" target="_blank">GitHub — Code &amp; Data ↗</a>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -710,7 +786,23 @@
       document.querySelectorAll('.ont-tab').forEach(b => b.classList.remove('active'));
       document.getElementById(panelId).classList.add('active');
       btn.classList.add('active');
+      history.replaceState(null, '', '#' + panelId);
     }
+
+    // Activate tab from URL hash on page load
+    (function() {
+      var hash = window.location.hash.replace('#', '');
+      if (hash) {
+        var panel = document.getElementById(hash);
+        var btn = document.querySelector('.ont-tab[onclick*="' + hash + '"]');
+        if (panel && btn) {
+          document.querySelectorAll('.ont-panel').forEach(p => p.classList.remove('active'));
+          document.querySelectorAll('.ont-tab').forEach(b => b.classList.remove('active'));
+          panel.classList.add('active');
+          btn.classList.add('active');
+        }
+      }
+    })();
   </script>
 
   <!-- Footer -->

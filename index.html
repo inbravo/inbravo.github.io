@@ -576,30 +576,70 @@
     </div>
     <!-- Benchmarks panel -->
     <div class="fi-panel" id="ae-benchmarks" data-group="ae">
-      <div style="font-size:10px;color:var(--text-muted);margin-bottom:14px;letter-spacing:.04em;">CE — Context Engineering &nbsp;·&nbsp; HE — Harness Engineering &nbsp;·&nbsp; AT — Agent Testing</div>
+      <div style="font-size:10px;color:var(--text-muted);margin-bottom:14px;letter-spacing:.04em;">
+        Failure signals — <span style="color:#C0392B;font-weight:600;">context fail</span> &nbsp;·&nbsp; <span style="color:#8B6B3D;font-weight:600;">execution fail</span> &nbsp;·&nbsp; <span style="color:#5A7A9A;font-weight:600;">reasoning fail</span>
+      </div>
+
+      <!-- NL → SQL / Data -->
       <div class="thread-row">
-        <span class="thread-label concept">CE</span>
+        <span class="thread-label concept">NL→SQL</span>
         <div class="thread-links">
+          <a class="g-link" href="https://bird-bench.github.io" target="_blank">BIRD-SQL ↗</a>
+          <div class="g-sub">Text-to-SQL, 95 DBs, 12.7k questions — SOTA ~83% EX; human 93%. &nbsp;<span style="color:#C0392B;font-weight:600;font-size:10px;">context fail</span> — schema not grounded, not the model.</div>
           <a class="g-link" href="https://bird-interact.github.io/?semanticLayer=true" target="_blank">BIRD-INTERACT ↗</a>
-          <div class="g-sub">Interactive Text-to-SQL — ≈24% conversational, ≈18% agentic (Lite). The 76–84% failure rate is a context problem, not a model problem.</div>
+          <div class="g-sub">Interactive multi-turn Text-to-SQL — ≈24% conversational, ≈18% agentic. &nbsp;<span style="color:#C0392B;font-weight:600;font-size:10px;">context fail</span> — clarification needed but context was absent.</div>
+          <a class="g-link" href="https://bird-critic.github.io" target="_blank">BIRD-Critic ↗</a>
+          <div class="g-sub">SQL debugging — agents fix broken user queries. Emerging standard for repair eval. &nbsp;<span style="color:#C0392B;font-weight:600;font-size:10px;">context fail</span> — repair needs richer schema context to converge.</div>
+          <a class="g-link" href="https://livesqlbench.ai" target="_blank">LiveSQLBench ↗</a>
+          <div class="g-sub">Contamination-free SQL with knowledge bases — ~36% SOTA (Gemini 2.5 Pro). &nbsp;<span style="color:#C0392B;font-weight:600;font-size:10px;">context fail</span> — knowledge base gaps drive most misses.</div>
+          <a class="g-link" href="https://livesqlbench.ai/data-intelligence-index/" target="_blank">BIRD DII ↗</a>
+          <div class="g-sub">500 sandboxed data tasks — Claude Opus 5.5: 71.2; GPT-6 Astra: 70.4 (Nov 2026). &nbsp;<span style="color:#8B6B3D;font-weight:600;font-size:10px;">execution fail</span> — multi-step tool orchestration is the bottleneck.</div>
+          <a class="g-link" href="https://www.basedash.com/bi-bench" target="_blank">BI-Bench ↗</a>
+          <div class="g-sub">End-to-end BI over real dashboards — frontier LLMs &lt;50%; BI-Agent +40pp. &nbsp;<span style="color:#8B6B3D;font-weight:600;font-size:10px;">execution fail</span> — join &amp; transform decomposition collapses without a harness.</div>
         </div>
       </div>
+
+      <!-- Agentic Tasks -->
       <div class="thread-row">
-        <span class="thread-label lab">HE</span>
+        <span class="thread-label lab">Agents</span>
         <div class="thread-links">
           <a class="g-link" href="https://www.swebench.com/" target="_blank">SWE-bench Verified ↗</a>
-          <div class="g-sub">Real GitHub issue resolution — ~70% SOTA. Requires a well-engineered harness: file navigation, test execution, iterative feedback loops.</div>
-        </div>
-      </div>
-      <div class="thread-row">
-        <span class="thread-label field">AT</span>
-        <div class="thread-links">
-          <a class="g-link" href="https://metr.org/" target="_blank">METR / ARC-AGI ↗</a>
-          <div class="g-sub">Autonomy evaluation — ARC-AGI-2 SOTA ≈4%. The emerging governance standard used by all major labs.</div>
+          <div class="g-sub">Real GitHub issue resolution — ~70% SOTA. &nbsp;<span style="color:#8B6B3D;font-weight:600;font-size:10px;">execution fail</span> — file nav, patch application &amp; test feedback loop is where agents collapse.</div>
+          <a class="g-link" href="https://webarena.dev" target="_blank">WebArena ↗</a>
+          <div class="g-sub">Real browser tasks (e-commerce, forums, CMS) — SOTA ~40–50%. &nbsp;<span style="color:#8B6B3D;font-weight:600;font-size:10px;">execution fail</span> — navigation state &amp; memory across steps breaks the harness.</div>
+          <a class="g-link" href="https://github.com/sierra-research/tau-bench" target="_blank">TAU-bench ↗</a>
+          <div class="g-sub">Tool-augmented retail &amp; airline service tasks under real user instructions. &nbsp;<span style="color:#8B6B3D;font-weight:600;font-size:10px;">execution fail</span> — tool call sequencing under ambiguous user intent.</div>
           <a class="g-link" href="https://huggingface.co/spaces/gaia-benchmark/leaderboard" target="_blank">GAIA ↗</a>
-          <div class="g-sub">General AI assistants — tool use, web, multi-step reasoning. Level 1 SOTA ~75%; Level 3 remains largely unsolved.</div>
+          <div class="g-sub">Tool use, web search, multi-step reasoning — Level 1 ~75%; Level 3 unsolved. &nbsp;<span style="color:#5A7A9A;font-weight:600;font-size:10px;">reasoning fail</span> — Level 3 fails because the model can't chain abstract steps.</div>
+          <a class="g-link" href="https://github.com/lapisrocks/TerminalBench" target="_blank">Terminal-Bench ↗</a>
+          <div class="g-sub">CLI/shell agentic tasks without GUI scaffolding. Emerging standard. &nbsp;<span style="color:#8B6B3D;font-weight:600;font-size:10px;">execution fail</span> — raw terminal env exposes harness gaps that GUI wrappers hide.</div>
         </div>
       </div>
+
+      <!-- Ontology / Knowledge -->
+      <div class="thread-row">
+        <span class="thread-label field">Ontology</span>
+        <div class="thread-links">
+          <a class="g-link" href="https://github.com/HKUST-KnowComp/OntologyBench" target="_blank">OntologyBench ↗</a>
+          <div class="g-sub">Agent ontology construct / utilize / repair — 109 enterprise units, 4 LLMs. Gold ontologies +8–13pp; auto-build ≤0.59. &nbsp;<span style="color:#C0392B;font-weight:600;font-size:10px;">context fail</span> — without a verified ontology, downstream answers degrade regardless of model quality.</div>
+        </div>
+      </div>
+
+      <!-- LLM Capability -->
+      <div class="thread-row">
+        <span class="thread-label concept">LLM</span>
+        <div class="thread-links">
+          <a class="g-link" href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard" target="_blank">MMLU-Pro / Open LLM ↗</a>
+          <div class="g-sub">Professional reasoning across 57 domains — standard capability baseline; 14k+ models tracked. &nbsp;<span style="color:#5A7A9A;font-weight:600;font-size:10px;">reasoning fail</span> — pure knowledge &amp; reasoning; no tool or context fix helps.</div>
+          <a class="g-link" href="https://lastexam.ai" target="_blank">Humanity's Last Exam ↗</a>
+          <div class="g-sub">Near-frontier expert questions from 100+ domains — SOTA ~10%; designed to outlast current models. &nbsp;<span style="color:#5A7A9A;font-weight:600;font-size:10px;">reasoning fail</span> — the ceiling test: if it fails here, the model is the bottleneck.</div>
+          <a class="g-link" href="https://metr.org/" target="_blank">METR / ARC-AGI ↗</a>
+          <div class="g-sub">Autonomy &amp; novel pattern reasoning — ARC-AGI-2 SOTA ≈4%. Governance standard for all major labs. &nbsp;<span style="color:#5A7A9A;font-weight:600;font-size:10px;">reasoning fail</span> — generalization beyond training distribution; scaffolding doesn't close the gap.</div>
+          <a class="g-link" href="https://arena.ai/leaderboard" target="_blank">LM Arena ↗</a>
+          <div class="g-sub">Human preference Elo — most widely cited real-world ranking; crowdsourced blind A/B. &nbsp;<span style="color:#5A7A9A;font-weight:600;font-size:10px;">reasoning fail</span> — preference loss reflects model judgment &amp; tone, not context or harness.</div>
+        </div>
+      </div>
+
     </div>
 
     <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border-color);text-align:right">
