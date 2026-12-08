@@ -1,59 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="author" content="Amit Dixit">
-  <link rel="icon" type="image/png" href="/images/inbravo.png">
-  <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vedic Astrology — Career &amp; Financial Transformation 2027–2031</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
-:root{
-  /* astro-specific vars mapped to Cool Linen palette */
-  --bg:var(--bg-primary);
-  --text-dim:#9E9E9E;
-  --text-accent:var(--accent-amber);
-  --surface:var(--bg-white);
-  --surface-alt:var(--bg-secondary);
-  --surface-row:var(--bg-secondary);
-  --border:var(--border-color);
-  --border-strong:var(--border-color);
-  --header-g1:var(--bg-secondary);
-  --header-g2:var(--bg-primary);
-  --dasha-bg:#EDE9F5;
-  --dasha-text:#5B3D8A;
-  --dasha-border:#C0A8E0;
-  --chart-grid:rgba(200,188,160,0.5);
-  --chart-ticks:#9CA3AF;
-  --month-tick:#B0A898;
-  --row-label:#A09880;
-  --section-line:var(--border-color);
-  --ev-bg:var(--bg-white);
-  --ev-border:var(--border-color);
-  --ev-title:var(--text-primary);
-  --ev-desc:var(--text-secondary);
-  --bg-green:#D1FAE5;--txt-green:#065F46;
-  --bg-purple:#EDE9FE;--txt-purple:#4C1D95;
-  --bg-amber:#FEF3C7;--txt-amber:#92400E;
-  --bg-red:#FEE2E2;--txt-red:#7F1D1D;
-  --footer-text:var(--text-muted);
-  --legend-text:var(--text-secondary);
-  --chart-title-c:var(--text-secondary);
-  --ph-title:var(--text-primary);
-  --ph-desc:var(--text-secondary);
-  --ph-period:var(--text-muted);
-  --yah-g1:var(--bg-secondary);
-  --yah-g2:#EDE9F5;
-  --rcnow-g2:#EDE9F5;
-  --tt-bg:var(--bg-white);
-  --tt-text:var(--text-primary);
-  --tt-brd:var(--border-color);
-  --at1-g2:#F0F4FF;--at2-g1:#F0FFF8;--at2-g2:#E8F4EE;--at3-g2:#F0F4FF;--at4-g1:#EDE9F8;--at4-g2:#F5F0FF;
-}
+:root{--bg:#0a0c14;--text-primary:#e2e8f0;--text-secondary:#a0aec0;--text-muted:#718096;--text-dim:#4a5568;--text-accent:#c4a25a;--surface:#111827;--surface-alt:#0d1520;--surface-row:#141b2d;--border:#1e2840;--border-strong:#2a3050;--header-g1:#1a1f35;--header-g2:#0f1525;--dasha-bg:#2d1f5e;--dasha-text:#b39ddb;--dasha-border:#4a3880;--chart-grid:rgba(30,40,64,0.8);--chart-ticks:#4a5568;--month-tick:#3a4a6a;--row-label:#4a5568;--section-line:#1e2840;--ev-bg:#111827;--ev-border:#1e2840;--ev-title:#e2e8f0;--ev-desc:#718096;--bg-green:#052e1a;--txt-green:#34d399;--bg-purple:#1e0a4c;--txt-purple:#a78bfa;--bg-amber:#2d1a05;--txt-amber:#f59e0b;--bg-red:#2d0505;--txt-red:#f87171;--footer-text:#2d3748;--legend-text:#7c8db5;--chart-title-c:#7c8db5;--ph-title:#f0e6c8;--ph-desc:#718096;--ph-period:#7c8db5;--yah-g1:#0d1520;--yah-g2:#12082a;--rcnow-g2:#12082a;--tt-bg:#1e2840;--tt-text:#e2e8f0;--tt-brd:#2a3a5e;--btn-bg:#1e2840;--btn-text:#a0aec0;--at1-g2:#0d1520;--at2-g1:#0a1a14;--at2-g2:#0a0c14;--at3-g2:#0e1225;--at4-g1:#12082a;--at4-g2:#0a0c14;}
+body.light{--bg:#f3ede0;--text-primary:#1a1a2e;--text-secondary:#374151;--text-muted:#4b5563;--text-dim:#6b7280;--text-accent:#9b6f2a;--surface:#ffffff;--surface-alt:#faf7f0;--surface-row:#f0ece2;--border:#e0d5bc;--border-strong:#d4c8a0;--header-g1:#fdf8ee;--header-g2:#f5ead4;--dasha-bg:#ede8f5;--dasha-text:#5b3d8a;--dasha-border:#c0a8e0;--chart-grid:rgba(200,188,160,0.5);--chart-ticks:#9ca3af;--month-tick:#b0a898;--row-label:#a09880;--section-line:#e0d5bc;--ev-bg:#ffffff;--ev-border:#e0d5bc;--ev-title:#1a1a2e;--ev-desc:#4b5563;--bg-green:#d1fae5;--txt-green:#065f46;--bg-purple:#ede9fe;--txt-purple:#4c1d95;--bg-amber:#fef3c7;--txt-amber:#92400e;--bg-red:#fee2e2;--txt-red:#7f1d1d;--footer-text:#b0a898;--legend-text:#6b7280;--chart-title-c:#6b7280;--ph-title:#1a1a2e;--ph-desc:#4b5563;--ph-period:#6b7280;--yah-g1:#fdf8ee;--yah-g2:#ede9f8;--rcnow-g2:#ede9f8;--tt-bg:#ffffff;--tt-text:#1a1a2e;--tt-brd:#e0d5bc;--btn-bg:#ffffff;--btn-text:#374151;--at1-g2:#f0f4ff;--at2-g1:#f0fff8;--at2-g2:#e8f4ee;--at3-g2:#f0f4ff;--at4-g1:#ede9f8;--at4-g2:#f5f0ff;}
 *{margin:0;padding:0;box-sizing:border-box;}
-body{min-height:100vh;padding:2rem;padding-top:calc(52px + 2rem);}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text-primary);min-height:100vh;padding:2rem;transition:background .3s,color .3s;}
 .page{max-width:1100px;margin:0 auto;}
+.theme-toggle{position:fixed;top:1.2rem;right:1.2rem;z-index:100;background:var(--btn-bg);color:var(--btn-text);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit;transition:background .2s,color .2s;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
 .header{text-align:center;margin-bottom:2rem;padding:2rem;background:linear-gradient(135deg,var(--header-g1) 0%,var(--header-g2) 100%);border-radius:20px;border:1px solid var(--border-strong);}
 .header .subtitle{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-accent);margin-bottom:.75rem;}
 .header h1{font-size:1.9rem;font-weight:300;color:var(--ph-title);letter-spacing:.02em;margin-bottom:.5rem;}
@@ -67,7 +25,9 @@ body{min-height:100vh;padding:2rem;padding-top:calc(52px + 2rem);}
 .leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
 .section-title{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);margin-bottom:1rem;display:flex;align-items:center;gap:10px;}
 .section-title::after{content:'';flex:1;height:1px;background:var(--section-line);}
-.yah-card{background:linear-gradient(135deg,var(--yah-g1) 0%,var(--yah-g2) 100%);border:1px solid #4c1d95;border-radius:16px;padding:1.4rem 1.5rem;margin-bottom:1.5rem;}.yah-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1rem;}
+.yah-card{background:linear-gradient(135deg,var(--yah-g1) 0%,var(--yah-g2) 100%);border:1px solid #4c1d95;border-radius:16px;padding:1.4rem 1.5rem;margin-bottom:1.5rem;}
+body.light .yah-card{border-color:var(--dasha-border);}
+.yah-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1rem;}
 .yah-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:4px;}
 .yah-value{font-size:13px;font-weight:500;color:var(--text-primary);}
 .yah-sub{font-size:11px;color:var(--text-muted);margin-top:3px;}
@@ -115,12 +75,9 @@ body{min-height:100vh;padding:2rem;padding-top:calc(52px + 2rem);}
 @media(max-width:700px){.action-timeline{grid-template-columns:1fr 1fr;}}
 @media(max-width:460px){.action-timeline{grid-template-columns:1fr;}.at-phase{border-right:none !important;border-top:1px solid var(--border);}}
 </style>
-  <script src="../js/jquery-1.11.3.min.js"></script>
-  <script src="../js/csi.min.js"></script>
-  <script src="../js/inbravo.js"></script>
 </head>
 <body>
-  <div align="center"><div data-include="../html/header.html"></div></div>
+<button class="theme-toggle" onclick="toggleTheme()"><span id="themeIcon">☀️</span> <span id="themeLabel">Light mode</span></button>
 <div class="page">
 <div class="header">
   <div class="subtitle">Jyotish (Vedic Astrology) — Personal Analysis</div>
@@ -140,6 +97,18 @@ body{min-height:100vh;padding:2rem;padding-top:calc(52px + 2rem);}
     <div><div class="yah-label">Financial Peak</div><div class="yah-value" style="color:#c4a25a">2029&ndash;2031</div><div class="yah-sub">Venus&ndash;Jupiter AD &middot; begins Oct 2028</div></div>
   </div>
   <div class="yah-action">&#9654;&nbsp; <strong>Right now:</strong> Ketu exits the 10th house tomorrow (Dec 6) &mdash; the first clean window of this cycle opens. Saturn pratyantara still runs until ~Jan 27; use Dec&ndash;Jan to build your pipeline quietly, let role-clarity arrive on its own, and avoid forcing major commitments. Wait for Mercury prat (Feb 19) &mdash; that is when conversations become deals.</div>
+</div>
+
+<div class="section-title">Focus &mdash; Career &amp; Leadership Score: 2027&ndash;2028</div>
+<div class="chart-card">
+  <div class="chart-title">Career &amp; Leadership Score &mdash; Monthly (Jan 2027 &rarr; Dec 2028 &middot; 24 months)</div>
+  <div class="chart-wrap" style="height:360px;"><canvas id="focusChart"></canvas></div>
+  <div class="legend">
+    <div class="leg-item"><span class="leg-dot" style="background:#c4a25a"></span>Career &amp; Leadership</div>
+    <div class="leg-item"><span style="display:inline-block;width:22px;height:1px;border-top:1px dashed rgba(16,185,129,0.6);margin-right:4px;vertical-align:middle"></span>Good (7)</div>
+    <div class="leg-item"><span style="display:inline-block;width:22px;height:1px;border-top:1px dashed rgba(109,40,217,0.6);margin-right:4px;vertical-align:middle"></span>Peak (9)</div>
+    <div class="leg-item"><span style="color:#ef4444">&#9632;</span>&nbsp;Dip / soft patch</div>
+  </div>
 </div>
 
 <div class="section-title">Part I &mdash; Lifetime Career Arc: 1980&ndash;2038</div>
@@ -464,14 +433,56 @@ const detailPlugin={
   }
 };
 
+const focusPlugin={
+  id:'focusOverlay',
+  beforeDraw(chart){
+    const {ctx,chartArea}=chart; if(!chartArea)return;
+    const pts=chart.getDatasetMeta(0).data; if(!pts||pts.length<2)return;
+    const cw=pts[1].x-pts[0].x, y=chart.scales.y;
+    ctx.save();
+    const y7=y.getPixelForValue(7);
+    ctx.fillStyle='rgba(239,68,68,0.05)'; ctx.fillRect(chartArea.left,y7,chartArea.width,y.getPixelForValue(1)-y7);
+    [[7,'rgba(16,185,129,0.5)','Good (7)'],[9,'rgba(109,40,217,0.5)','Peak (9)']].forEach(([v,c,l])=>{
+      const yp=y.getPixelForValue(v);
+      ctx.strokeStyle=c; ctx.lineWidth=1; ctx.setLineDash([6,4]);
+      ctx.beginPath(); ctx.moveTo(chartArea.left,yp); ctx.lineTo(chartArea.right,yp); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle=c; ctx.font='9px sans-serif'; ctx.textAlign='left'; ctx.fillText(l,chartArea.left+4,yp-3);
+    });
+    const phases=[{i0:0,i1:4,l:'Prepare',c:'rgba(100,116,139,0.10)',t:'#94a3b8'},{i0:5,i1:10,l:'Peak',c:'rgba(251,146,60,0.13)',t:'#fb923c'},{i0:11,i1:20,l:'Harvest',c:'rgba(52,211,153,0.08)',t:'#34d399'},{i0:21,i1:23,l:'Elevate',c:'rgba(109,40,217,0.09)',t:'#a78bfa'}];
+    phases.forEach(({i0,i1,l,c,t})=>{
+      const x0=pts[i0].x-cw/2,x1=pts[i1].x+cw/2;
+      ctx.fillStyle=c; ctx.fillRect(x0,chartArea.top,x1-x0,chartArea.height);
+      ctx.fillStyle=t; ctx.font='bold 10px sans-serif'; ctx.textAlign='center'; ctx.fillText(l,(x0+x1)/2,chartArea.top-12);
+      ctx.strokeStyle=t+'70'; ctx.beginPath(); ctx.moveTo(x0+2,chartArea.top-6); ctx.lineTo(x1-2,chartArea.top-6); ctx.stroke();
+    });
+    const xd=pts[12].x-cw/2;
+    ctx.strokeStyle='rgba(160,160,180,0.45)'; ctx.setLineDash([2,3]);
+    ctx.beginPath(); ctx.moveTo(xd,chartArea.top); ctx.lineTo(xd,chartArea.bottom+22); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='rgba(160,160,180,0.9)'; ctx.font='bold 11px sans-serif';
+    ctx.fillText('2027',(pts[0].x+pts[11].x)/2,chartArea.bottom+36);
+    ctx.fillText('2028',(pts[12].x+pts[23].x)/2,chartArea.bottom+36);
+    ctx.restore();
+  },
+  afterDatasetsDraw(chart){
+    const {ctx}=chart; const pts=chart.getDatasetMeta(0).data; if(!pts)return;
+    ctx.save(); ctx.font='bold 9.5px sans-serif'; ctx.textAlign='center';
+    [{i:1,t:'Feb dip 3',dy:18,c:'#ef4444'},{i:6,t:'Jul PEAK 9',dy:-14,c:'#a78bfa'},{i:19,t:'Aug-Sep 5',dy:18,c:'#ef4444'},{i:21,t:'AD shift Oct 24',dy:22,c:'#fb923c'}].forEach(({i,t,dy,c})=>{
+      if(!pts[i])return; ctx.fillStyle=c; ctx.fillText(t,pts[i].x,pts[i].y+dy);
+    });
+    ctx.restore();
+  }
+};
+const focusMonths=months.slice(0,24), focusScores=careerScores.slice(0,24);
+let focusChart=new Chart(document.getElementById('focusChart').getContext('2d'),{type:'line',data:{labels:focusMonths,datasets:[{label:'Career & Leadership',data:focusScores,borderColor:'#c4a25a',backgroundColor:'rgba(196,162,90,0.10)',borderWidth:3,pointRadius:4,pointBackgroundColor:'#c4a25a',pointHoverRadius:6,tension:0.3,fill:true}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#1e2840',titleColor:'#c4a25a',bodyColor:'#a0aec0',borderColor:'#2a3a5e',borderWidth:1,padding:10,callbacks:{afterBody:(items)=>{const i=items[0].dataIndex;return[`Prat: ${pratyantaras[i]}`,`Transit: ${transits[i]}`];}}}},layout:{padding:{top:26,bottom:34}},scales:{x:{ticks:{color:'#4a5568',font:{size:10},maxRotation:0,autoSkip:false,callback:function(v){return this.getLabelForValue(v).split(' ')[0];}},grid:{color:'#1e2840'}},y:{min:1,max:10,ticks:{color:'#4a5568',font:{size:10},stepSize:1},grid:{color:'#1a2236'}}}},plugins:[focusPlugin]});
+
 const ctxLife=document.getElementById('lifetimeChart').getContext('2d');
 const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-let lifetimeChart=new Chart(ctxLife,{type:'line',data:{labels:lifeYears,datasets:[{label:'Career',data:lifeCareer,borderColor:'#c4a25a',backgroundColor:'rgba(196,162,90,0.06)',borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#c4a25a',pointHoverRadius:5,tension:0.4,fill:false},{label:'Financial',data:lifeFin,borderColor:'#818cf8',backgroundColor:'rgba(129,140,248,0.06)',borderWidth:2,pointRadius:2,pointBackgroundColor:'#818cf8',pointHoverRadius:4,tension:0.4,fill:false}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#ffffff',titleColor:'#8B6B3D',bodyColor:'#555555',borderColor:'#E0DDD8',borderWidth:1,padding:10,callbacks:{title:(items)=>{const chart=items[0].chart,scale=chart.scales.x;let d;if(lifeMouseX!==null){const fi=scale.getValueForPixel(lifeMouseX),fc=Math.max(0,Math.min(lifeYears.length-1,fi)),by=parseInt(lifeYears[0])+fc,fy=Math.floor(by),mi=Math.min(11,Math.floor((by-fy)*12));d=`${MN[mi]} ${fy}`;}else{d=lifeYears[items[0].dataIndex];}const yr=lifeMouseX!==null?Math.floor(parseInt(lifeYears[0])+Math.max(0,Math.min(lifeYears.length-1,scale.getValueForPixel(lifeMouseX)))):parseInt(lifeYears[items[0].dataIndex]);const md=yr<1994?'Saturn MD':yr<2011?'Mercury MD':yr<2018?'Ketu MD':'Venus MD';const jn=(yr>=2003&&yr<=2004)||(yr>=2015&&yr<=2016)||(yr>=2026&&yr<=2028)?'  Jupiter 10th':'';return`${d}  ${md}${jn}`;},afterBody:(items)=>{const yr=parseInt(lifeYears[items[0].dataIndex]);const n=[];if(yr===2027)n.push('ALL-TIME CAREER PEAK: Jupiter 10th + Mercury Prat');if(yr>=2029&&yr<=2031)n.push('FINANCIAL PEAK: Venus-Jupiter AD');return n;}}}},layout:{padding:{bottom:54}},scales:{x:{ticks:{color:'#9E9E9E',font:{size:10},maxRotation:0,autoSkip:true,maxTicksLimit:16},grid:{color:'rgba(200,188,160,0.5)'}},y:{min:1,max:10,ticks:{color:'#9E9E9E',font:{size:10},stepSize:1},grid:{color:'rgba(200,188,160,0.5)'}}}},plugins:[lifetimeMdPlugin]});
+let lifetimeChart=new Chart(ctxLife,{type:'line',data:{labels:lifeYears,datasets:[{label:'Career',data:lifeCareer,borderColor:'#c4a25a',backgroundColor:'rgba(196,162,90,0.06)',borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#c4a25a',pointHoverRadius:5,tension:0.4,fill:false},{label:'Financial',data:lifeFin,borderColor:'#818cf8',backgroundColor:'rgba(129,140,248,0.06)',borderWidth:2,pointRadius:2,pointBackgroundColor:'#818cf8',pointHoverRadius:4,tension:0.4,fill:false}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#1e2840',titleColor:'#c4a25a',bodyColor:'#a0aec0',borderColor:'#2a3a5e',borderWidth:1,padding:10,callbacks:{title:(items)=>{const chart=items[0].chart,scale=chart.scales.x;let d;if(lifeMouseX!==null){const fi=scale.getValueForPixel(lifeMouseX),fc=Math.max(0,Math.min(lifeYears.length-1,fi)),by=parseInt(lifeYears[0])+fc,fy=Math.floor(by),mi=Math.min(11,Math.floor((by-fy)*12));d=`${MN[mi]} ${fy}`;}else{d=lifeYears[items[0].dataIndex];}const yr=lifeMouseX!==null?Math.floor(parseInt(lifeYears[0])+Math.max(0,Math.min(lifeYears.length-1,scale.getValueForPixel(lifeMouseX)))):parseInt(lifeYears[items[0].dataIndex]);const md=yr<1994?'Saturn MD':yr<2011?'Mercury MD':yr<2018?'Ketu MD':'Venus MD';const jn=(yr>=2003&&yr<=2004)||(yr>=2015&&yr<=2016)||(yr>=2026&&yr<=2028)?'  Jupiter 10th':'';return`${d}  ${md}${jn}`;},afterBody:(items)=>{const yr=parseInt(lifeYears[items[0].dataIndex]);const n=[];if(yr===2027)n.push('ALL-TIME CAREER PEAK: Jupiter 10th + Mercury Prat');if(yr>=2029&&yr<=2031)n.push('FINANCIAL PEAK: Venus-Jupiter AD');return n;}}}},layout:{padding:{bottom:54}},scales:{x:{ticks:{color:'#4a5568',font:{size:10},maxRotation:0,autoSkip:true,maxTicksLimit:16},grid:{color:'#1e2840'}},y:{min:1,max:10,ticks:{color:'#4a5568',font:{size:10},stepSize:1},grid:{color:'#1a2236'}}}},plugins:[lifetimeMdPlugin]});
 
 (function(){const c=document.getElementById('lifetimeChart');function u(x){const r=c.getBoundingClientRect();lifeMouseX=x-r.left;}c.addEventListener('mousemove',e=>u(e.clientX));c.addEventListener('touchmove',e=>{if(e.touches.length>0)u(e.touches[0].clientX);},{passive:true});c.addEventListener('mouseleave',()=>{lifeMouseX=null;});c.addEventListener('touchend',()=>{lifeMouseX=null;});})();
 
 const ctxMain=document.getElementById('mainChart').getContext('2d');
-let mainChart=new Chart(ctxMain,{type:'line',data:{labels:months,datasets:[{label:'Career Score',data:careerScores,borderColor:'#c4a25a',backgroundColor:'rgba(196,162,90,0.07)',borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#c4a25a',pointHoverRadius:5,tension:0.35,fill:false},{label:'Financial Score',data:finScores,borderColor:'#818cf8',backgroundColor:'rgba(129,140,248,0.07)',borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#818cf8',pointHoverRadius:5,tension:0.35,fill:false}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#ffffff',titleColor:'#8B6B3D',bodyColor:'#555555',borderColor:'#E0DDD8',borderWidth:1,padding:10,callbacks:{title:(items)=>{const chart=items[0].chart,scale=chart.scales.x;if(detailMouseX!==null){const fi=scale.getValueForPixel(detailMouseX),fc=Math.max(0,Math.min(months.length-1,fi)),yr=2027+Math.floor(fc/12),mo=Math.floor(fc%12);return`${MN[mo]} ${yr}`;}return months[items[0].dataIndex];},afterBody:(items)=>{const i=items[0].dataIndex;return[`Prat: ${pratyantaras[i]}`,`Transit: ${transits[i]}`];}}}},layout:{padding:{top:44,bottom:38}},scales:{x:{ticks:{color:'#9E9E9E',font:{size:9},maxRotation:45,autoSkip:true,maxTicksLimit:24},grid:{color:'rgba(200,188,160,0.5)'}},y:{min:1,max:10,ticks:{color:'#9E9E9E',font:{size:10},stepSize:1},grid:{color:'rgba(200,188,160,0.5)'}}}},plugins:[detailPlugin]});
+let mainChart=new Chart(ctxMain,{type:'line',data:{labels:months,datasets:[{label:'Career Score',data:careerScores,borderColor:'#c4a25a',backgroundColor:'rgba(196,162,90,0.07)',borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#c4a25a',pointHoverRadius:5,tension:0.35,fill:false},{label:'Financial Score',data:finScores,borderColor:'#818cf8',backgroundColor:'rgba(129,140,248,0.07)',borderWidth:2.5,pointRadius:3,pointBackgroundColor:'#818cf8',pointHoverRadius:5,tension:0.35,fill:false}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:'#1e2840',titleColor:'#c4a25a',bodyColor:'#a0aec0',borderColor:'#2a3a5e',borderWidth:1,padding:10,callbacks:{title:(items)=>{const chart=items[0].chart,scale=chart.scales.x;if(detailMouseX!==null){const fi=scale.getValueForPixel(detailMouseX),fc=Math.max(0,Math.min(months.length-1,fi)),yr=2027+Math.floor(fc/12),mo=Math.floor(fc%12);return`${MN[mo]} ${yr}`;}return months[items[0].dataIndex];},afterBody:(items)=>{const i=items[0].dataIndex;return[`Prat: ${pratyantaras[i]}`,`Transit: ${transits[i]}`];}}}},layout:{padding:{top:44,bottom:38}},scales:{x:{ticks:{color:'#4a5568',font:{size:9},maxRotation:45,autoSkip:true,maxTicksLimit:24},grid:{color:'#1e2840'}},y:{min:1,max:10,ticks:{color:'#4a5568',font:{size:10},stepSize:1},grid:{color:'#1a2236'}}}},plugins:[detailPlugin]});
 
 (function(){const c=document.getElementById('mainChart');function u(x){const r=c.getBoundingClientRect();detailMouseX=x-r.left;}c.addEventListener('mousemove',e=>u(e.clientX));c.addEventListener('touchmove',e=>{if(e.touches.length>0)u(e.touches[0].clientX);},{passive:true});c.addEventListener('mouseleave',()=>{detailMouseX=null;});c.addEventListener('touchend',()=>{detailMouseX=null;});})();
 
@@ -520,6 +531,25 @@ function buildHeatmap(){
 }
 buildHeatmap();
 
+let isLight=false;
+function toggleTheme(){
+  isLight=!isLight;
+  document.body.classList.toggle('light',isLight);
+  document.getElementById('themeIcon').textContent=isLight?'🌙':'☀️';
+  document.getElementById('themeLabel').textContent=isLight?'Dark mode':'Light mode';
+  const gc=isLight?'rgba(200,188,160,0.4)':'rgba(30,40,64,0.8)';
+  const tc=isLight?'#9ca3af':'#4a5568';
+  [mainChart,lifetimeChart,focusChart].forEach(ch=>{
+    if(!ch)return;
+    ch.options.scales.x.grid.color=gc;ch.options.scales.y.grid.color=gc;
+    ch.options.scales.x.ticks.color=tc;ch.options.scales.y.ticks.color=tc;
+    ch.options.plugins.tooltip.backgroundColor=isLight?'#ffffff':'#1e2840';
+    ch.options.plugins.tooltip.titleColor=isLight?'#9b6f2a':'#c4a25a';
+    ch.options.plugins.tooltip.bodyColor=isLight?'#374151':'#a0aec0';
+    ch.options.plugins.tooltip.borderColor=isLight?'#e0d5bc':'#2a3a5e';
+    ch.update();
+  });
+}
 </script>
 </body>
 </html>
