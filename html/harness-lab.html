@@ -60,6 +60,7 @@
     .pill-ga  { background: rgba(5,150,105,.1);  color: #047857; border: 1px solid rgba(5,150,105,.2); }
     .pill-new { background: rgba(109,40,217,.1); color: var(--accent-amber); border: 1px solid rgba(109,40,217,.2); }
     .pill-fw  { background: rgba(74,122,181,.1); color: #4a7ab5; border: 1px solid rgba(74,122,181,.2); font-style: normal; }
+    .pill-wip { background: rgba(217,119,6,.1);  color: #d97706; border: 1px solid rgba(217,119,6,.2); }
 
     /* concept table */
     .lp-table { width: 100%; border-collapse: collapse; font-size: .78rem; margin-bottom: 24px; }
@@ -208,9 +209,9 @@
             <td><span style="color:var(--text-secondary);font-size:.72rem">orchestrator-worker · parallel-workers · worker-briefs</span></td>
           </tr>
           <tr>
-            <td>S6 <span class="pill pill-new">planned</span></td>
+            <td>S6 <span class="pill pill-wip">in progress</span></td>
             <td>Evals</td>
-            <td><span style="color:var(--text-secondary);font-size:.72rem">tool-grader · answer-grader · replay-suite</span></td>
+            <td><span style="color:var(--text-secondary);font-size:.72rem">golden fixtures · scoring rubric · benchmark runner · replay-suite</span></td>
           </tr>
           <tr>
             <td>S7 <span class="pill pill-new">planned</span></td>
@@ -230,7 +231,7 @@ flowchart LR
     style S3 fill:#2e8b6e,stroke:#fff,color:#fff
     style S4 fill:#4a7ab5,stroke:#fff,color:#fff
     style S5 fill:#4a7ab5,stroke:#fff,color:#fff
-    style S6 fill:#4a7ab5,stroke:#fff,color:#fff
+    style S6 fill:#d97706,stroke:#fff,color:#fff
     style S7 fill:#4a7ab5,stroke:#fff,color:#fff
         </div>
       </div>
@@ -256,6 +257,20 @@ flowchart LR
         <div class="he-card">
           <div class="he-card-title">logging_config.py</div>
           <div class="he-card-body">One call sets up structured logging for the harness.* logger hierarchy. All examples call logging_config.setup() at import time.</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">fixtures/</div>
+          <div class="he-card-body">16-scenario golden fixture set in three layers (canonical, distractor, edge case) plus JSON Schema validator. Ground truth for all benchmark runs.</div>
+          <div class="he-card-mono">golden_fixtures.json · fixture_schema.json</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">scoring_rubric.py</div>
+          <div class="he-card-body">D1 answer quality, D2 tool selection, D3 parameter accuracy, and cost graders. Deterministic — no LLM-as-judge. Score thresholds: D1 ≥ 0.70, D2 ≥ 0.80, D3 ≥ 0.90.</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">benchmark.py</div>
+          <div class="he-card-body">Subprocess runner — feeds each fixture alert to benchmark_probe.py, parses JSONL traces, scores with the rubric, and prints a colour-coded pass/fail report by layer.</div>
+          <div class="he-card-mono">python3 _shared/benchmark.py --dry-run</div>
         </div>
       </div>
 
@@ -532,29 +547,35 @@ mcp dev server.py
     ══════════════════════════════════════════════════════════ -->
     <div id="tab-s6" class="he-panel">
 
-      <div class="he-acc"><strong>Status: planned.</strong> An agent that can't be evaluated can't be improved. S6 adds three graders — one that checks whether the agent called the right tools, one that checks whether the final answer is correct, and one that replays a recorded run to check for regressions.</div>
+      <div class="he-acc"><strong>Status: in progress.</strong> Benchmark infrastructure shipped to <code>_shared/</code> — 16-fixture golden set, D1–D3 graders, and a subprocess runner that feeds any agent trace through the rubric. The S6 step folder (memory, episodic replay) is still planned.</div>
 
       <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">tool-grader</span></div>
-        <div class="he-road-desc">Given an alert and the agent's tool call sequence, the grader checks: did the agent call classify_incident first? Did it call gather_evidence before lookup_runbook? Did it call check_deploy_history only for deployment-category alerts?</div>
-        <div class="he-road-examples"><span class="he-road-ex">tool_grader.py</span><span class="he-road-ex">eval_cases.json</span></div>
+        <div class="he-road-head"><span class="pill pill-ga">built</span><span class="he-road-title">golden fixtures</span></div>
+        <div class="he-road-desc">16 fixture scenarios in three layers: 8 canonical (normal incidents), 5 distractor (alert text misdirects), 3 edge cases (multi-service, ambiguous category, P3 alert returned as P2). Each fixture carries exact expected tool parameters derived from server.py's keyword matcher — not semantic expectations.</div>
+        <div class="he-road-examples"><span class="he-road-ex">_shared/fixtures/golden_fixtures.json</span><span class="he-road-ex">_shared/fixtures/fixture_schema.json</span></div>
       </div>
 
       <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">answer-grader</span></div>
-        <div class="he-road-desc">An LLM-as-judge grader reads the FINAL_ANSWER and checks it against a golden reference answer. Reports: root cause correct? Fix actionable? Evidence cited?</div>
-        <div class="he-road-examples"><span class="he-road-ex">answer_grader.py</span><span class="he-road-ex">golden_answers.json</span></div>
+        <div class="he-road-head"><span class="pill pill-ga">built</span><span class="he-road-title">scoring rubric</span></div>
+        <div class="he-road-desc">Four deterministic graders: D1 keyword coverage weighted across root-cause, evidence, fix fields; D2 tool selection with order checking and forbidden-tool penalty; D3 AST-level exact parameter match per (tool, param) pair; cost grader checks step and token budgets. Score thresholds: D1 ≥ 0.70, D2 ≥ 0.80, D3 ≥ 0.90.</div>
+        <div class="he-road-examples"><span class="he-road-ex">_shared/fixtures/scoring_rubric.py</span></div>
+      </div>
+
+      <div class="he-road">
+        <div class="he-road-head"><span class="pill pill-ga">built</span><span class="he-road-title">benchmark runner</span></div>
+        <div class="he-road-desc">Subprocess harness that feeds each fixture's alert to a trace-emitting probe agent. The probe emits JSONL to stdout (tool calls, final answer, token counts); the runner parses, scores, and prints a colour-coded report grouped by fixture layer. Exit 0 = all pass.</div>
+        <div class="he-road-examples"><span class="he-road-ex">_shared/benchmark.py</span><span class="he-road-ex">_shared/benchmark_probe.py</span></div>
       </div>
 
       <div class="he-road">
         <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">replay-suite</span></div>
-        <div class="he-road-desc">Records a full agent run (messages, tool calls, results) to disk. Re-runs the same inputs after a code change and diffs the outputs — catches regressions without re-running the LLM for every test case.</div>
+        <div class="he-road-desc">Records a full agent run to disk. Re-runs the same inputs after a code change and diffs outputs — catches regressions without re-spending LLM tokens on every test case. Planned for the S6 step folder.</div>
         <div class="he-road-examples"><span class="he-road-ex">replay.py</span><span class="he-road-ex">recordings/</span></div>
       </div>
 
       <div class="he-insight">
         <div class="he-insight-icon">💡</div>
-        <div class="he-insight-body"><strong>Concept:</strong> tool-grader checks process (did the agent do the right thing in the right order?). Answer-grader checks outcome (did it produce the right answer?). Both matter — a correct answer reached by the wrong process is a lucky guess.</div>
+        <div class="he-insight-body"><strong>Key insight:</strong> D2 checks process (right tools, right order?), D1 checks outcome (right answer?), D3 checks precision (right parameters?). All three are needed — a correct answer reached via the wrong tool sequence is a lucky guess, and a correct tool sequence with wrong parameters is broken infrastructure.</div>
       </div>
 
     </div><!-- /tab-s6 -->
