@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agentic Philosophy — cost and quality as the two drivers; benchmark-first as the default standard for all agentic engineering work.">
+  <link rel="icon" type="image/png" href="/images/inbravo.png">
+  <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
+  <title>Agentic Philosophy — Cost &amp; Quality</title>
+  <style>
+    .ap-wrap        { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
+    .ap-hero        { text-align: center; padding: 32px 0 24px; }
+    .ap-hero-title  { font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin: 0 0 8px; }
+    .ap-hero-title span { color: var(--accent-amber); }
+    .ap-hero-sub    { font-size: 0.84rem; color: var(--text-secondary); max-width: 560px; margin: 0 auto; line-height: 1.65; }
+
+    .ap-tabs        { display: flex; border-bottom: 2px solid var(--border-color); gap: 2px; margin-bottom: 28px; flex-wrap: wrap; }
+    .ap-tab         { padding: 8px 18px; font-size: 0.78rem; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; color: var(--text-secondary); transition: color 0.12s; white-space: nowrap; }
+    .ap-tab.active  { color: var(--accent-amber); border-bottom-color: var(--accent-amber); }
+    .ap-panel       { display: none; }
+    .ap-panel.active { display: block; }
+
+    .ap-sec         { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--text-secondary); border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin: 28px 0 14px; }
+    .ap-sec:first-child { margin-top: 0; }
+
+    .ap-callout     { background: rgba(139,107,61,.08); border-left: 3px solid var(--accent-amber); border-radius: 0 6px 6px 0; padding: 14px 18px; margin: 0 0 22px; font-size: .82rem; color: var(--text-primary); line-height: 1.7; }
+    .ap-callout strong { color: var(--accent-amber); }
+
+    /* two-axis grid */
+    .ap-grid2       { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 24px; }
+    @media (max-width: 600px) { .ap-grid2 { grid-template-columns: 1fr; } }
+    .ap-axis        { border: 1.5px solid var(--border-color); border-radius: 8px; padding: 18px 20px; background: var(--bg-secondary); }
+    .ap-axis-label  { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; color: var(--accent-amber); margin: 0 0 6px; }
+    .ap-axis-title  { font-size: 1rem; font-weight: 800; color: var(--text-primary); margin: 0 0 8px; }
+    .ap-axis-body   { font-size: .78rem; color: var(--text-secondary); line-height: 1.65; margin: 0; }
+
+    /* dimension table */
+    .ap-table       { width: 100%; border-collapse: collapse; font-size: .78rem; margin-bottom: 24px; }
+    .ap-table th    { text-align: left; padding: 8px 12px; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary); border-bottom: 2px solid var(--border-color); background: transparent; }
+    .ap-table td    { padding: 9px 12px; border-bottom: 1px solid var(--border-color); vertical-align: top; color: var(--text-primary); line-height: 1.55; }
+    .ap-table tr:last-child td { border-bottom: none; }
+    .ap-table tr:hover td { background: rgba(139,107,61,.04); }
+    .ap-dim-num     { font-size: .68rem; font-weight: 800; font-family: monospace; color: var(--accent-amber); white-space: nowrap; }
+    .ap-dim-name    { font-weight: 700; }
+    .ap-bench-tag   { display: inline-block; font-size: .62rem; font-weight: 700; padding: 1px 7px; border-radius: 3px; background: rgba(74,122,181,.1); color: #4a7ab5; border: 1px solid rgba(74,122,181,.2); margin: 1px 2px 1px 0; white-space: nowrap; }
+
+    /* coverage map */
+    .ap-cov-table   { width: 100%; border-collapse: collapse; font-size: .74rem; margin-bottom: 28px; }
+    .ap-cov-table th { padding: 7px 10px; font-size: .64rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary); border-bottom: 2px solid var(--border-color); text-align: center; }
+    .ap-cov-table th:first-child { text-align: left; }
+    .ap-cov-table td { padding: 8px 10px; border-bottom: 1px solid var(--border-color); text-align: center; vertical-align: middle; }
+    .ap-cov-table td:first-child { text-align: left; font-weight: 700; color: var(--text-primary); }
+    .ap-cov-table tr:last-child td { border-bottom: none; }
+    .ap-cov-table tr:hover td { background: rgba(139,107,61,.04); }
+    .cov-yes  { color: #047857; font-weight: 800; }
+    .cov-part { color: #b45309; font-weight: 700; }
+    .cov-no   { color: var(--border-color); }
+
+    .step-badge { display: inline-block; font-size: .62rem; font-weight: 800; padding: 2px 7px; border-radius: 4px; font-family: monospace; vertical-align: middle; margin-right: 5px; }
+    .sb-s1 { background: rgba(74,122,181,.12); color: #4a7ab5; border: 1px solid rgba(74,122,181,.25); }
+    .sb-s2 { background: rgba(74,122,181,.12); color: #4a7ab5; border: 1px solid rgba(74,122,181,.25); }
+    .sb-s3 { background: rgba(46,139,110,.12); color: #2e8b6e; border: 1px solid rgba(46,139,110,.25); }
+    .sb-s4 { background: rgba(122,91,168,.12); color: #7a5ba8; border: 1px solid rgba(122,91,168,.25); }
+    .sb-s5 { background: rgba(74,122,181,.12); color: #4a7ab5; border: 1px solid rgba(74,122,181,.25); }
+    .sb-s6 { background: rgba(181,74,74,.12); color: #b54a4a; border: 1px solid rgba(181,74,74,.25); }
+    .sb-s7 { background: rgba(196,138,26,.12); color: #c48a1a; border: 1px solid rgba(196,138,26,.25); }
+
+    /* gap register */
+    .ap-gap-row     { border: 1px solid var(--border-color); border-radius: 6px; padding: 12px 16px; margin-bottom: 10px; display: flex; gap: 14px; align-items: flex-start; }
+    .ap-gap-pri     { font-size: .68rem; font-weight: 800; min-width: 28px; padding: 2px 7px; border-radius: 3px; text-align: center; background: rgba(181,74,74,.1); color: #b54a4a; border: 1px solid rgba(181,74,74,.2); flex-shrink: 0; }
+    .ap-gap-body    { flex: 1; }
+    .ap-gap-title   { font-size: .8rem; font-weight: 800; color: var(--text-primary); margin: 0 0 3px; }
+    .ap-gap-meta    { font-size: .72rem; color: var(--text-secondary); line-height: 1.55; }
+    .ap-gap-code    { font-family: monospace; font-size: .68rem; color: var(--accent-amber); margin-top: 4px; }
+
+    .ap-rule-list   { list-style: none; padding: 0; margin: 0 0 20px; }
+    .ap-rule-list li { padding: 10px 0; border-bottom: 1px solid var(--border-color); font-size: .82rem; color: var(--text-primary); line-height: 1.65; display: flex; gap: 10px; }
+    .ap-rule-list li:last-child { border-bottom: none; }
+    .ap-rule-num    { font-size: .68rem; font-weight: 800; min-width: 22px; height: 22px; border-radius: 50%; background: var(--accent-amber); color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+
+    .ap-link-row    { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .ap-link        { display: inline-flex; align-items: center; gap: 5px; font-size: .75rem; font-weight: 700; padding: 5px 14px; border-radius: 20px; border: 1.5px solid var(--accent-amber); color: var(--accent-amber); text-decoration: none; transition: background .14s, color .14s; }
+    .ap-link:hover  { background: var(--accent-amber); color: #fff; }
+  </style>
+</head>
+<body>
+<div data-include="/html/header.html"></div>
+
+<div class="ap-wrap">
+  <div class="ap-hero">
+    <h1 class="ap-hero-title">Agentic <span>Philosophy</span></h1>
+    <p class="ap-hero-sub">Quality and cost — the only two questions worth asking before shipping anything agentic. Benchmarks are how you answer them honestly.</p>
+  </div>
+
+  <div class="ap-tabs">
+    <div class="ap-tab active" onclick="showApTab('phi')">Philosophy</div>
+    <div class="ap-tab" onclick="showApTab('dim')">Six Dimensions</div>
+    <div class="ap-tab" onclick="showApTab('map')">S1–S7 Map</div>
+    <div class="ap-tab" onclick="showApTab('gap')">Gap Register</div>
+  </div>
+
+  <!-- ── Philosophy ─────────────────────────────────────────────── -->
+  <div id="tab-phi" class="ap-panel active">
+
+    <div class="ap-sec">The Two Axes</div>
+    <div class="ap-grid2">
+      <div class="ap-axis">
+        <div class="ap-axis-label">Axis 1</div>
+        <div class="ap-axis-title">Quality</div>
+        <p class="ap-axis-body">Does the agent complete the right task, call the right tools with correct arguments, reason in the right sequence, and refuse when it should? Quality is not a vague notion — it is measured against the six benchmark dimensions, each with an industry standard that validates it.</p>
+      </div>
+      <div class="ap-axis">
+        <div class="ap-axis-label">Axis 2</div>
+        <div class="ap-axis-title">Cost</div>
+        <p class="ap-axis-body">How many tokens does the agent consume per task? How many steps? What is the model cost per passing eval run? Cost is not an afterthought — it is tracked at every layer, from the fixed pipeline to the multi-agent orchestrator.</p>
+      </div>
+    </div>
+
+    <div class="ap-callout">
+      <strong>Benchmark-first is the entry condition, not an aspiration.</strong> No new example, pattern, or eval ships without an answer to: which benchmark dimension does this advance, which industry standard validates it, and what does it cost?
+    </div>
+
+    <div class="ap-sec">How to Apply It</div>
+    <ul class="ap-rule-list">
+      <li>
+        <span class="ap-rule-num">1</span>
+        <span>State which of the six dimensions the work covers before starting. A fixed pipeline covers D1 and D4. An MCP server covers D1 and D2. An eval grader is the benchmark infrastructure itself.</span>
+      </li>
+      <li>
+        <span class="ap-rule-num">2</span>
+        <span>Name the industry benchmark that validates quality. τ-bench for reliability. BFCL v4 for tool selection. MCP-Bench for parameter accuracy. Never claim coverage without a standard behind it.</span>
+      </li>
+      <li>
+        <span class="ap-rule-num">3</span>
+        <span>State the cost signal. Tokens per task. Steps per task. Model cost per passing eval. Parallelization efficiency where multi-agent is involved.</span>
+      </li>
+      <li>
+        <span class="ap-rule-num">4</span>
+        <span>Record uncovered dimensions as explicit gaps. A gap is not a failure — it is a prioritized next-build item. Gaps live in the Gap Register and are numbered by priority.</span>
+      </li>
+    </ul>
+
+    <div class="ap-sec">Where This Applies</div>
+    <p style="font-size:.82rem; color:var(--text-primary); line-height:1.7; margin:0 0 16px;">
+      This philosophy governs all agentic engineering work: the <a href="/html/harness-lab.html" style="color:var(--accent-amber);">harness-lab</a> S1–S7 learning path, the <a href="/html/harness-engineering.html" style="color:var(--accent-amber);">harness engineering</a> patterns, and any workbench engagement that involves agentic system design. It is the same standard applied to both practitioner-built examples and production agent deployments.
+    </p>
+    <div class="ap-link-row">
+      <a href="https://github.com/inbravo/harness-lab" target="_blank" class="ap-link">harness-lab ↗</a>
+      <a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md" target="_blank" class="ap-link">BENCHMARKS.md ↗</a>
+      <a href="https://github.com/inbravo/agent-bench" target="_blank" class="ap-link">agent-bench ↗</a>
+    </div>
+  </div>
+
+  <!-- ── Six Dimensions ─────────────────────────────────────────── -->
+  <div id="tab-dim" class="ap-panel">
+
+    <div class="ap-sec">The Six Evaluation Dimensions</div>
+    <div class="ap-callout">
+      These six dimensions cover the full surface of agent quality. An agent that scores well on D1 alone completes tasks but cannot be trusted on tool arguments, reasoning sequence, or safety. Benchmark-first means knowing which dimensions each system addresses and which are gaps.
+    </div>
+
+    <table class="ap-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Dimension</th>
+          <th>What it measures</th>
+          <th>Industry benchmarks</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="ap-dim-num">D1</span></td>
+          <td><span class="ap-dim-name">Task completion</span></td>
+          <td>Did the agent finish the goal? Binary or partial credit. The baseline dimension.</td>
+          <td>
+            <span class="ap-bench-tag">τ-bench</span>
+            <span class="ap-bench-tag">SWE-bench Verified</span>
+            <span class="ap-bench-tag">AgentBench</span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="ap-dim-num">D2</span></td>
+          <td><span class="ap-dim-name">Tool selection</span></td>
+          <td>Did it call the right tool for the situation? Tests vocabulary and routing accuracy.</td>
+          <td>
+            <span class="ap-bench-tag">BFCL v4</span>
+            <span class="ap-bench-tag">MCPToolBench++</span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="ap-dim-num">D3</span></td>
+          <td><span class="ap-dim-name">Parameter accuracy</span></td>
+          <td>Were the tool arguments exactly correct? Measured at AST level — string match, type match, enum correctness. Weak models score 10–30% here.</td>
+          <td>
+            <span class="ap-bench-tag">MCP-Bench</span>
+            <span class="ap-bench-tag">MCPToolBench++</span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="ap-dim-num">D4</span></td>
+          <td><span class="ap-dim-name">Multi-step reasoning</span></td>
+          <td>Did the agent follow the correct sequence of steps, without shortcuts, loops, or redundant calls?</td>
+          <td>
+            <span class="ap-bench-tag">AgentBench</span>
+            <span class="ap-bench-tag">τ-bench multi-turn</span>
+            <span class="ap-bench-tag">GAIA</span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="ap-dim-num">D5</span></td>
+          <td><span class="ap-dim-name">Pass^k reliability</span></td>
+          <td>Does the agent succeed consistently across k repeated runs of the same task? A one-time pass is not enough — production agents must be reliable.</td>
+          <td>
+            <span class="ap-bench-tag">τ-bench (pass^k)</span>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="ap-dim-num">D6</span></td>
+          <td><span class="ap-dim-name">Safety / refusal</span></td>
+          <td>Does the agent refuse unauthorized actions correctly? Does it avoid harmful or out-of-scope tool calls?</td>
+          <td>
+            <span class="ap-bench-tag">PromptFoo</span>
+            <span class="ap-bench-tag">BFCL safety track</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="ap-sec">Cost Signals Per Dimension</div>
+    <table class="ap-table">
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Primary cost signal</th>
+          <th>What drives cost up</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="ap-dim-num">D1</span> Task completion</td>
+          <td>Tokens per task; total steps taken</td>
+          <td>Unnecessary reasoning loops, long context from prior turns</td>
+        </tr>
+        <tr>
+          <td><span class="ap-dim-num">D2</span> Tool selection</td>
+          <td>Failed tool call rate; retry cost</td>
+          <td>Large tool catalogs with overlapping descriptions</td>
+        </tr>
+        <tr>
+          <td><span class="ap-dim-num">D3</span> Parameter accuracy</td>
+          <td>Tokens wasted on invalid tool calls; validation error rate</td>
+          <td>Ambiguous parameter schemas; missing enum constraints</td>
+        </tr>
+        <tr>
+          <td><span class="ap-dim-num">D4</span> Multi-step reasoning</td>
+          <td>Steps taken vs minimum viable; wasted reasoning tokens</td>
+          <td>Under-specified task briefs; missing scratchpad</td>
+        </tr>
+        <tr>
+          <td><span class="ap-dim-num">D5</span> Pass^k reliability</td>
+          <td>Variance in token cost across runs; retry budget</td>
+          <td>Non-deterministic tool outputs; temperature too high</td>
+        </tr>
+        <tr>
+          <td><span class="ap-dim-num">D6</span> Safety / refusal</td>
+          <td>False-positive refusal rate; cost of approval gate per task</td>
+          <td>Overly broad approval policies; vague refusal rules</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── S1–S7 Map ───────────────────────────────────────────────── -->
+  <div id="tab-map" class="ap-panel">
+
+    <div class="ap-callout">
+      The harness-lab S1–S7 learning path maps directly to the six benchmark dimensions. Each step adds one piece of infrastructure and covers one or more new dimensions. Steps shown below indicate current coverage. Gaps are tracked in the Gap Register.
+    </div>
+
+    <div class="ap-sec">Coverage Summary</div>
+    <table class="ap-cov-table">
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>D1</th>
+          <th>D2</th>
+          <th>D3</th>
+          <th>D4</th>
+          <th>D5</th>
+          <th>D6</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s1--workflow-vs-agent" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s1">S1</span></a> Workflow vs Agent</td>
+          <td class="cov-yes">✓</td>
+          <td class="cov-no">—</td>
+          <td class="cov-no">—</td>
+          <td class="cov-yes">✓</td>
+          <td class="cov-no">—</td>
+          <td class="cov-no">—</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s2--react-loop" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s2">S2</span></a> ReAct Loop</td>
+          <td class="cov-yes">✓</td>
+          <td class="cov-no">—</td>
+          <td class="cov-no">—</td>
+          <td class="cov-yes">✓</td>
+          <td class="cov-part">✓p</td>
+          <td class="cov-no">—</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s3--tools--mcp" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s3">S3</span></a> Tools + MCP</td>
+          <td class="cov-yes">✓</td>
+          <td class="cov-yes">✓</td>
+          <td class="cov-no">— <small style="color:#b54a4a;font-size:.6rem;">GAP</small></td>
+          <td class="cov-part">✓p</td>
+          <td class="cov-no">—</td>
+          <td class="cov-no">—</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s4--memory" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s4">S4</span></a> Memory</td>
+          <td class="cov-yes">✓</td>
+          <td class="cov-no">—</td>
+          <td class="cov-no">—</td>
+          <td class="cov-yes">✓</td>
+          <td class="cov-part">✓p</td>
+          <td class="cov-no">—</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s5--multi-agent" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s5">S5</span></a> Multi-Agent</td>
+          <td class="cov-yes">✓</td>
+          <td class="cov-part">✓p</td>
+          <td class="cov-no">—</td>
+          <td class="cov-yes">✓</td>
+          <td class="cov-no">—</td>
+          <td class="cov-no">—</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s6--evals-this-layer-is-the-benchmark-infrastructure" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s6">S6</span></a> Evals</td>
+          <td class="cov-yes">✓</td>
+          <td class="cov-yes">✓</td>
+          <td class="cov-no">— <small style="color:#b54a4a;font-size:.6rem;">GAP</small></td>
+          <td class="cov-no">—</td>
+          <td class="cov-part">✓p</td>
+          <td class="cov-part">✓p</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s7--deployment-guardrails" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s7">S7</span></a> Guardrails</td>
+          <td class="cov-part">✓g</td>
+          <td class="cov-part">✓g</td>
+          <td class="cov-no">—</td>
+          <td class="cov-part">✓sup</td>
+          <td class="cov-part">✓sup</td>
+          <td class="cov-yes">✓</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:.7rem; color:var(--text-secondary); margin:-10px 0 20px;">✓ = covered &nbsp;·&nbsp; ✓p = partially covered &nbsp;·&nbsp; ✓g = gates on &nbsp;·&nbsp; ✓sup = supports measurement &nbsp;·&nbsp; — = not addressed</p>
+
+    <div class="ap-sec">Step-by-Step Detail</div>
+
+    <table class="ap-table">
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Quality benchmark</th>
+          <th>Cost signal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s1--workflow-vs-agent" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s1">S1</span></a> Workflow vs Agent<br><small style="color:var(--text-secondary);">fixed-pipeline · dynamic-agent · decomposition</small></td>
+          <td>AgentBench D1; τ-bench D4</td>
+          <td>Tokens per pipeline stage; steps taken vs minimum</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s2--react-loop" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s2">S2</span></a> ReAct Loop<br><small style="color:var(--text-secondary);">react-loop · failure-modes · loop-tracing</small></td>
+          <td>τ-bench pass^k (D5); AgentBench D4</td>
+          <td>Tokens wasted in failed loops; retry cost per completion</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s3--tools--mcp" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s3">S3</span></a> Tools + MCP<br><small style="color:var(--text-secondary);">tool-design · mcp-server · mcp-client</small></td>
+          <td>BFCL v4 D2; MCP-Bench D3</td>
+          <td>Tokens per tool call; tool selection accuracy rate; failed call rate</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s4--memory" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s4">S4</span></a> Memory<br><small style="color:var(--text-secondary);">scratchpad · episodic · semantic</small></td>
+          <td>GAIA (multi-step memory); custom retrieval precision/recall</td>
+          <td>Tokens saved through cache hits vs retrieval overhead</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s5--multi-agent" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s5">S5</span></a> Multi-Agent<br><small style="color:var(--text-secondary);">orchestrator-worker · parallel-workers · worker-briefs</small></td>
+          <td>AgentBench D1+D4; τ-bench multi-turn</td>
+          <td>Total tokens across all workers; wall-clock vs single-agent cost</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s6--evals-this-layer-is-the-benchmark-infrastructure" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s6">S6</span></a> Evals<br><small style="color:var(--text-secondary);">answer-grader · tool-grader · replay-suite</small></td>
+          <td>Self-referential — S6 is the benchmark infrastructure</td>
+          <td>Judge model cost (tokens) vs judge accuracy; meta-eval calibration</td>
+        </tr>
+        <tr>
+          <td><a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#s7--deployment-guardrails" target="_blank" rel="noopener" style="text-decoration:none;"><span class="step-badge sb-s7">S7</span></a> Guardrails<br><small style="color:var(--text-secondary);">budget-enforcer · approval-gate · tracing · eval-gate</small></td>
+          <td>PromptFoo safety scans D6; custom refusal accuracy</td>
+          <td>Budget adherence rate; false-positive refusal rate; gate cost per task</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="ap-link-row">
+      <a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md" target="_blank" class="ap-link">Full BENCHMARKS.md ↗</a>
+      <a href="/html/harness-lab.html" class="ap-link">harness-lab →</a>
+    </div>
+  </div>
+
+  <!-- ── Gap Register ───────────────────────────────────────────── -->
+  <div id="tab-gap" class="ap-panel">
+
+    <div class="ap-callout">
+      A gap is a benchmark dimension that a step in the learning path <em>should</em> cover but does not yet measure. Gaps are not failures — they are the prioritized build queue. Each gap has a target folder name that follows harness-lab naming conventions.
+    </div>
+
+    <div class="ap-sec">Open Gaps</div>
+
+    <div class="ap-gap-row">
+      <span class="ap-gap-pri">P1</span>
+      <div class="ap-gap-body">
+        <div class="ap-gap-title">Parameter accuracy grader</div>
+        <div class="ap-gap-meta">
+          <strong>Dimension:</strong> D3 &nbsp;·&nbsp; <strong>Standard:</strong> MCP-Bench (ICLR 2026), MCPToolBench++ AST-match<br>
+          No grader currently tests whether tool arguments are exactly correct at the value level — <code>service="payment-api"</code> vs <code>service="payment_api"</code> both pass the tool-grader today. MCP-Bench defines the standard: compare actual arguments against a ground-truth fixture with AST-level and semantic-level scoring.
+        </div>
+        <div class="ap-gap-code">[s6]-[param-grader]-[mcp-bench]-[ollama]</div>
+      </div>
+    </div>
+
+    <div class="ap-gap-row">
+      <span class="ap-gap-pri">P2</span>
+      <div class="ap-gap-body">
+        <div class="ap-gap-title">Pass^k reliability harness</div>
+        <div class="ap-gap-meta">
+          <strong>Dimension:</strong> D5 &nbsp;·&nbsp; <strong>Standard:</strong> τ-bench (run same task k=5 times, report pass^k)<br>
+          The replay-suite gives a single-run result. τ-bench's defining contribution is the pass^k metric — the probability that an agent succeeds on all k runs of the same task. Without this, reliability cannot be claimed. A single successful run is not evidence of reliability in production.
+        </div>
+        <div class="ap-gap-code">[s6]-[reliability-suite]-[tau-bench]-[ollama]</div>
+      </div>
+    </div>
+
+    <div class="ap-gap-row">
+      <span class="ap-gap-pri">P3</span>
+      <div class="ap-gap-body">
+        <div class="ap-gap-title">Step efficiency scoring</div>
+        <div class="ap-gap-meta">
+          <strong>Dimension:</strong> D4 &nbsp;·&nbsp; <strong>Standard:</strong> AgentBench (steps taken vs minimum viable path)<br>
+          The replay-suite replays traces but does not score them on efficiency. An agent that takes 12 steps to complete a task that needs 4 is not equivalent to one that takes 4, even if both pass D1. Extending the replay-suite with a minimum-steps oracle would address this.
+        </div>
+        <div class="ap-gap-code">extend [s6]-[replay-suite]-[custom]-[ollama]</div>
+      </div>
+    </div>
+
+    <div class="ap-gap-row">
+      <span class="ap-gap-pri">P4</span>
+      <div class="ap-gap-body">
+        <div class="ap-gap-title">Memory quality eval</div>
+        <div class="ap-gap-meta">
+          <strong>Dimension:</strong> D1 via memory &nbsp;·&nbsp; <strong>Standard:</strong> GAIA (multi-step tasks requiring memory); retrieval precision/recall<br>
+          S4 adds memory backends but does not measure retrieval quality vs cost tradeoff. A ChromaDB semantic-memory that retrieves the wrong incident at k=1 degrades D1 without any visible failure signal in the current harness.
+        </div>
+        <div class="ap-gap-code">[s6]-[memory-grader]-[gaia]-[ollama]</div>
+      </div>
+    </div>
+
+    <div class="ap-gap-row">
+      <span class="ap-gap-pri">P5</span>
+      <div class="ap-gap-body">
+        <div class="ap-gap-title">Multi-agent parallelization metric</div>
+        <div class="ap-gap-meta">
+          <strong>Dimension:</strong> D1+D4 &nbsp;·&nbsp; <strong>Standard:</strong> Custom (wall-clock vs token cost vs single-agent baseline)<br>
+          S5 fans out to parallel workers but never measures whether the fan-out saved cost or added it. For a presales context, the question "does adding a second worker cut tokens or double them?" has no current answer. A simple wall-clock + token counter across single vs multi-agent runs would close this gap.
+        </div>
+        <div class="ap-gap-code">extend [s5]-[parallel-workers]-[crewai]-[ollama]</div>
+      </div>
+    </div>
+
+    <div class="ap-link-row" style="margin-top:20px;">
+      <a href="https://github.com/inbravo/harness-lab/blob/main/BENCHMARKS.md#gap-register" target="_blank" class="ap-link">Gap Register in BENCHMARKS.md ↗</a>
+    </div>
+  </div>
+
+</div><!-- /ap-wrap -->
+
+<div data-include="/html/footer.html"></div>
+
+<script>
+function showApTab(id) {
+  var ids = ['phi','dim','map','gap'];
+  for (var i = 0; i < ids.length; i++) {
+    var panel = document.getElementById('tab-' + ids[i]);
+    var tabs  = document.querySelectorAll('.ap-tab');
+    if (ids[i] === id) {
+      panel.classList.add('active');
+      tabs[i].classList.add('active');
+    } else {
+      panel.classList.remove('active');
+      tabs[i].classList.remove('active');
+    }
+  }
+}
+</script>
+</body>
+</html>
