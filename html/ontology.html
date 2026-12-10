@@ -2263,15 +2263,24 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
   </div><!-- /tab-lnd -->
 
   <script>
-    function showTab(id) {
+    var VALID_TABS = ['fnd','lnd','plt','eng','itc','ins','bnk'];
+
+    function showTab(id, updateHash) {
+      if (!VALID_TABS.includes(id)) id = 'fnd';
       document.querySelectorAll('.ont-tab').forEach(function(t, i) {
-        var ids = ['fnd','lnd','plt','eng','itc','ins','bnk'];
-        t.classList.toggle('active', ids[i] === id);
+        t.classList.toggle('active', VALID_TABS[i] === id);
       });
       document.querySelectorAll('.ont-panel').forEach(function(p) {
         p.classList.toggle('active', p.id === 'tab-' + id);
       });
+      if (updateHash !== false) history.replaceState(null, '', '#' + id);
     }
+
+    // Open the tab named in the URL hash on load; fall back to 'fnd'.
+    (function() {
+      var hash = location.hash.replace('#', '');
+      showTab(VALID_TABS.includes(hash) ? hash : 'fnd', false);
+    })();
   </script>
 
 </body>
