@@ -2117,7 +2117,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
           </div>
           <div class="lnd-zone lnd-c4">
             <div class="lnd-zone-title">Cat 4 — Governed formal ontology</div>
-            <div class="lnd-zone-plats">TopBraid · Fluree · Neptune · Neo4j† · Eccenca · Stardog*</div>
+            <div class="lnd-zone-plats">TopBraid · Fluree · Neptune† · Eccenca · Stardog*</div>
             <div style="font-size:0.63rem;color:var(--text-secondary);margin-top:4px;font-style:italic;">OWL + SHACL, materialized, hand-crafted</div>
           </div>
           <div class="lnd-zone lnd-c5">
@@ -2128,7 +2128,7 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
           <div></div>
           <div class="lnd-zone lnd-c3" style="grid-column:span 2;">
             <div class="lnd-zone-title">Cat 3 — Harvested context ontology</div>
-            <div class="lnd-zone-plats">NVIDIA Auto Ontology · Foundry IQ · Atlan · Collibra · GCP Knowledge Catalog</div>
+            <div class="lnd-zone-plats">NVIDIA Auto Ontology · Foundry IQ · Atlan · Collibra · GCP Knowledge Catalog · Neo4j†</div>
             <div style="font-size:0.63rem;color:var(--text-secondary);margin-top:4px;font-style:italic;">Auto-discovered metadata, MCP/API delivery — query execution stays at source</div>
           </div>
           <div class="lnd-zone lnd-c1" style="grid-column:span 3;">
@@ -2203,13 +2203,15 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <span class="lnd-chip">GCP Knowledge Catalog</span>
         <span class="lnd-chip">Collibra</span>
         <span class="lnd-chip">Atlan</span>
+        <span class="lnd-chip">Neo4j <sup style="color:var(--accent-green,#059669);">†</sup></span>
       </div>
       <div class="lnd-fn">
         <strong style="color:var(--text-primary);">NVIDIA Auto Ontology</strong> — Apache 2.0, v1.4.0 (Nov 2026); MCP/API serving, certified join paths; leads BIRD-Interact text-to-SQL benchmarks. No federated execution.<br>
         <strong style="color:var(--text-primary);">Foundry IQ</strong> — Azure AI Foundry retrieval layer; KG entities from unstructured docs, hybrid RAG + entity graph search; consumes Fabric IQ ontology as a knowledge source. 93.5% accuracy on structured queries vs. 26.1% for plain RAG.<br>
         <strong style="color:var(--text-primary);">GCP Knowledge Catalog</strong> — Dataplex rebrand (2026); Gemini-extracted entity relationships from PDFs, contracts, wikis. No OWL/SPARQL.<br>
         <strong style="color:var(--text-primary);">Collibra</strong> — built on Neo4j property graph, not an RDF store; no confirmed OWL import/export; cross-system discovery, lineage, agent-ready governance.<br>
-        <strong style="color:var(--text-primary);">Atlan</strong> — Gartner MQ Leader 2026; Iceberg Context Lakehouse, MCP delivery; explicitly positions as "context layer for AI."
+        <strong style="color:var(--text-primary);">Atlan</strong> — Gartner MQ Leader 2026; Iceberg Context Lakehouse, MCP delivery; explicitly positions as "context layer for AI."<br>
+        <strong style="color:var(--text-primary);">Neo4j<sup>†</sup></strong> — property graph (Cypher, not SPARQL); neosemantics/n10s plugin is experimental and unavailable on Aura cloud. Used widely for context discovery and graph traversal — not formal OWL/SHACL. Correctly Cat 3, not Cat 4.
       </div>
     </div>
 
@@ -2224,15 +2226,13 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <span class="lnd-chip">TopBraid EDG</span>
         <span class="lnd-chip">Graphwise PoolParty</span>
         <span class="lnd-chip">Fluree</span>
-        <span class="lnd-chip">Amazon Neptune (RDF mode)</span>
-        <span class="lnd-chip">Neo4j <sup style="color:#c47a0a;">†</sup></span>
+        <span class="lnd-chip">Amazon Neptune <sup style="color:#c47a0a;">†</sup></span>
         <span class="lnd-chip">Eccenca</span>
         <span class="lnd-chip">Stardog <sup style="color:#c47a0a;">*</sup></span>
       </div>
       <div class="lnd-fn">
         <strong style="color:var(--text-primary);">Fluree</strong> — immutable RDF ledger + SHACL; external connectors to Iceberg/Parquet/R2RML but NOT SPARQL→SQL pushdown.<br>
-        <strong style="color:var(--text-primary);">Neptune RDF mode</strong> — SPARQL 1.1 + SERVICE federation (SPARQL endpoints within VPC only); not SPARQL→SQL pushdown. Needs Ontop on ECS to reach Cat 5.<br>
-        <strong style="color:var(--text-primary);">Neo4j<sup>†</sup></strong> — property graph; neosemantics/n10s is a Labs plugin (experimental, not prod-grade, unavailable on Aura cloud), partial SHACL only. Approximates but does not formally implement OWL+SHACL.<br>
+        <strong style="color:var(--text-primary);">Neptune<sup>†</sup></strong> — RDF mode supports SPARQL 1.1 + SERVICE federation (VPC-scoped endpoints only); not SPARQL→SQL pushdown. Straddles Cat 4/Cat 5 — needs Ontop on ECS to reach full Cat 5.<br>
         <strong style="color:var(--text-primary);">Eccenca</strong> — OWL + SHACL confirmed, agent-ready workflows v26.2; SPARQL→SQL pushdown federation unconfirmed in technical docs. Downgraded from Cat 5.<br>
         <strong style="color:var(--text-primary);">Stardog<sup>*</sup></strong> — also spans Cat 5: OWL 2 + SWRL + SHACL + materialized store + Virtual Graphs to Databricks/Snowflake via JDBC.
       </div>
@@ -2259,6 +2259,111 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
         <strong style="color:var(--text-primary);">AWS + Ontop<sup>‡</sup></strong> — reference architecture only (AWS Prescriptive Guidance, 2026): Ontop on ECS + Neptune holding the ontology. Not an out-of-box product.
       </div>
     </div>
+
+    <!-- ── The Semantic Bottleneck ──────────────────────────────── -->
+    <div style="margin-top:36px;border-top:1px solid var(--border-color);padding-top:28px;">
+
+      <div class="ont-h2" style="margin-bottom:4px;">The Semantic Bottleneck</div>
+      <p class="ont-p" style="margin-bottom:20px;">Full-scale ontology adoption is not an infrastructure problem. Platforms like Palantir Foundry, Stardog, and Ontop handle data at DoD scale. The real blocker is a 30-year-old structural constraint: the people who can build a correct enterprise ontology are rare, and they remain the rate-limiting step regardless of platform budget.</p>
+
+      <!-- Pull quote -->
+      <div style="border-left:3px solid #a78bfa;padding:12px 18px;margin-bottom:24px;background:rgba(167,139,250,0.06);border-radius:0 6px 6px 0;">
+        <div style="font-size:0.88rem;color:var(--text-primary);font-style:italic;line-height:1.7;">"The handful of humans qualified to build one are the biggest barrier to knowledge graph adoption."</div>
+        <div style="font-size:0.68rem;color:var(--text-secondary);margin-top:6px;letter-spacing:0.03em;">— Graph Praxis · Cutter Consortium analysis</div>
+      </div>
+
+      <!-- 3 cost stat tiles -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;">
+
+        <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-top:3px solid #ef4444;border-radius:6px;padding:14px 16px;">
+          <div style="font-size:1.6rem;font-weight:800;color:#ef4444;letter-spacing:-0.02em;line-height:1.1;">$10–20M</div>
+          <div style="font-size:0.72rem;font-weight:700;color:var(--text-primary);margin:6px 0 4px;">Long-term enterprise KG cost</div>
+          <div style="font-size:0.68rem;color:var(--text-secondary);line-height:1.5;">Mostly people, not platform. Build + governance + talent over a 5-year horizon.</div>
+          <div style="font-size:0.60rem;color:var(--text-secondary);margin-top:10px;opacity:0.65;border-top:1px solid var(--border-color);padding-top:6px;">Cutter Consortium</div>
+        </div>
+
+        <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-top:3px solid #f59e0b;border-radius:6px;padding:14px 16px;">
+          <div style="font-size:1.6rem;font-weight:800;color:#f59e0b;letter-spacing:-0.02em;line-height:1.1;">1 : 50–100</div>
+          <div style="font-size:0.72rem;font-weight:700;color:var(--text-primary);margin:6px 0 4px;">Stewards per entity type — recurring</div>
+          <div style="font-size:0.68rem;color:var(--text-secondary);line-height:1.5;">Not a one-time hire. As the ontology grows, so does the headcount. Annually.</div>
+          <div style="font-size:0.60rem;color:var(--text-secondary);margin-top:10px;opacity:0.65;border-top:1px solid var(--border-color);padding-top:6px;">Promethium Buyer's Guide 2026</div>
+        </div>
+
+        <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-top:3px solid #f59e0b;border-radius:6px;padding:14px 16px;">
+          <div style="font-size:1.6rem;font-weight:800;color:#f59e0b;letter-spacing:-0.02em;line-height:1.1;">$300K–$800K</div>
+          <div style="font-size:0.72rem;font-weight:700;color:var(--text-primary);margin:6px 0 4px;">Year-one implementation cost</div>
+          <div style="font-size:0.68rem;color:var(--text-secondary);line-height:1.5;">Plus 2–3 ongoing FTEs and quarterly governance reviews with business stakeholders.</div>
+          <div style="font-size:0.60rem;color:var(--text-secondary);margin-top:10px;opacity:0.65;border-top:1px solid var(--border-color);padding-top:6px;">Improvado 2026</div>
+        </div>
+
+      </div>
+
+      <!-- Build cost vs Governance cost -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
+
+        <div style="border:1px solid rgba(74,122,181,0.35);border-radius:6px;padding:14px 16px;background:rgba(74,122,181,0.05);">
+          <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#4a7ab5;margin-bottom:10px;">Build cost — quoted in proposals</div>
+          <div class="diff-row" style="margin-bottom:6px;"><div class="diff-check">◈</div><div class="diff-text">Ontology modelling — domain + semantic expertise combined</div></div>
+          <div class="diff-row" style="margin-bottom:6px;"><div class="diff-check">◈</div><div class="diff-text">Source-system mapping, R2RML / SHACL authoring</div></div>
+          <div class="diff-row"><div class="diff-check">◈</div><div class="diff-text">Platform licensing and integration engineering</div></div>
+        </div>
+
+        <div style="border:1px solid rgba(239,68,68,0.3);border-radius:6px;padding:14px 16px;background:rgba(239,68,68,0.04);">
+          <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ef4444;margin-bottom:10px;">Governance cost — missing from proposals</div>
+          <div class="diff-row" style="margin-bottom:6px;"><div class="diff-check" style="color:#ef4444;">◈</div><div class="diff-text">Ontology drift as source schemas change — compounds annually</div></div>
+          <div class="diff-row" style="margin-bottom:6px;"><div class="diff-check" style="color:#ef4444;">◈</div><div class="diff-text">Regulatory re-alignment — each FIBO / BCBS revision triggers review</div></div>
+          <div class="diff-row"><div class="diff-check" style="color:#ef4444;">◈</div><div class="diff-text">Accountability gap — who owns correctness after schema changes is unresolved in most deployments <span style="opacity:0.7;">(Olympia AI Summit 2026)</span></div></div>
+        </div>
+
+      </div>
+
+      <!-- 30-year bottleneck callout -->
+      <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:6px;padding:16px 18px;margin-bottom:24px;display:flex;gap:18px;align-items:flex-start;">
+        <div style="flex-shrink:0;text-align:center;">
+          <div style="font-size:2.2rem;font-weight:900;color:#a78bfa;line-height:1;">30</div>
+          <div style="font-size:0.58rem;text-transform:uppercase;letter-spacing:0.07em;color:var(--text-secondary);">years</div>
+        </div>
+        <div>
+          <div style="font-size:0.74rem;font-weight:700;color:var(--text-primary);margin-bottom:5px;">The bottleneck predates the platforms — and outlasts them</div>
+          <div style="font-size:0.69rem;color:var(--text-secondary);line-height:1.65;">Feigenbaum's <em>knowledge acquisition bottleneck</em> named the problem in expert-systems AI of the 1980s. It is still cited verbatim in 2026 academic work. <strong style="color:var(--text-primary);">arXiv 2612.10226</strong> (OntologyBench, 2026) reframes it as <em>"a critical bottleneck in knowledge-intensive AI systems"</em> with three named sub-bottlenecks: verifiable physical grounding, business semantics, and cross-unit generalisation. <strong style="color:var(--text-primary);">The platform changes. The bottleneck does not.</strong></div>
+        </div>
+      </div>
+
+      <!-- Emerging escape -->
+      <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);margin-bottom:8px;">The Emerging Escape — LLM + Agent Authoring</div>
+      <p class="ont-p" style="margin-bottom:14px;"><strong style="color:var(--text-primary);">arXiv 2607.24551</strong> (French legal KG, 2026) found that &gt;80% of triples reuse existing ontology properties; &lt;20% require new ones. If the skeleton exists, LLMs can handle the routine work. The bottleneck narrows to authoring the skeleton and reviewing edge cases — still a human job, but a significantly smaller one.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;">
+
+        <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-top:2px solid #2e8b6e;border-radius:6px;padding:12px 14px;">
+          <div style="font-size:0.74rem;font-weight:700;color:var(--text-primary);margin-bottom:5px;">Stardog Designer</div>
+          <div style="font-size:0.67rem;color:var(--text-secondary);line-height:1.55;margin-bottom:9px;">LLM generates ontology drafts from plain language prompts. Human reviews and approves before any change reaches production. Human-in-the-loop is explicit by design, not a limitation.</div>
+          <span class="ftag ftag-cyan">LLM-draft</span><span class="ftag ftag-grey">Human gate</span>
+        </div>
+
+        <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-top:2px solid #7a5ba8;border-radius:6px;padding:12px 14px;">
+          <div style="font-size:0.74rem;font-weight:700;color:var(--text-primary);margin-bottom:5px;">NVIDIA Auto Ontology</div>
+          <div style="font-size:0.67rem;color:var(--text-secondary);line-height:1.55;margin-bottom:9px;">Auto-generates structured knowledge graphs from unstructured text. Open-sourced April 2026. Semantic context delivered via MCP / API — query execution stays with underlying engines.</div>
+          <span class="ftag ftag-cyan">Open-source</span><span class="ftag ftag-grey">MCP delivery</span>
+        </div>
+
+        <div style="background:var(--bg-secondary);border:1px solid var(--border-color);border-top:2px solid #c47a0a;border-radius:6px;padding:12px 14px;">
+          <div style="font-size:0.74rem;font-weight:700;color:var(--text-primary);margin-bottom:5px;">Atlan Active Ontology</div>
+          <div style="font-size:0.67rem;color:var(--text-secondary);line-height:1.55;margin-bottom:9px;">Graph-native, bound to live metadata, drift-detected, agent-queryable at inference time. Drift dashboards and governance graphs fed by operational signals. Names the target state explicitly.</div>
+          <span class="ftag ftag-amber">Drift detection</span><span class="ftag ftag-cyan">Agent-queryable</span>
+        </div>
+
+      </div>
+
+      <!-- Honest gap -->
+      <div style="border:1px solid rgba(239,68,68,0.2);border-radius:6px;padding:14px 16px;background:rgba(239,68,68,0.03);">
+        <div style="font-size:0.67rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#ef4444;margin-bottom:9px;">What is not yet solved</div>
+        <div class="diff-row" style="margin-bottom:6px;"><div class="diff-check" style="color:#ef4444;">◈</div><div class="diff-text">No independent TCO comparison exists (ontology platform vs. dbt semantic layer + manual reconciliation). Cost advantage at scale is vendor assertion only.</div></div>
+        <div class="diff-row" style="margin-bottom:6px;"><div class="diff-check" style="color:#ef4444;">◈</div><div class="diff-text">Human-in-the-loop approval is still required for all three tools above. LLMs hallucinate ontology structure — LLMS4KGOE 2026 workshop (ESWC) names hallucination mitigation as an open research problem.</div></div>
+        <div class="diff-row"><div class="diff-check" style="color:#ef4444;">◈</div><div class="diff-text">Agentic ontology refinement (AutoOntologyBench, arXiv 2611.27734, Nov 2026) is benchmarked but not production-proven at enterprise scale.</div></div>
+      </div>
+
+    </div><!-- /semantic bottleneck -->
 
   </div><!-- /tab-lnd -->
 
