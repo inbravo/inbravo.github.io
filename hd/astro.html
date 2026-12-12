@@ -71,6 +71,19 @@ body.light .yah-card{border-color:var(--dasha-border);}
 .rc-primary{font-size:12px;color:var(--text-secondary);padding:8px 10px;background:var(--surface-alt);border-radius:7px;margin-bottom:7px;border-left:3px solid;}
 .rc-actions{font-size:11px;color:var(--text-muted);line-height:1.6;}
 .rc-purpose{font-size:11px;color:var(--text-dim);margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-style:italic;}
+.caution-card{background:var(--surface);border:1px solid var(--border);border-left:4px solid #ef4444;border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:1.5rem;}
+.caution-title{font-size:14px;font-weight:600;color:var(--txt-red);margin-bottom:.9rem;}
+.cw-dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:1rem;}
+.cw-date{background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:8px 10px;}
+.cw-date b{display:block;font-size:12px;color:var(--text-accent);margin-bottom:2px;}
+.cw-date span{font-size:11px;color:var(--text-muted);line-height:1.4;}
+.cw-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:.9rem;}
+.cw-h{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;}
+.cw-list{list-style:none;font-size:12px;color:var(--text-secondary);line-height:1.6;}
+.cw-list li{padding-left:16px;position:relative;}
+.cw-avoid li::before{content:'\2715';position:absolute;left:0;color:#ef4444;font-size:10px;}
+.cw-do li::before{content:'\2713';position:absolute;left:0;color:#10b981;font-size:11px;}
+.cw-foot{font-size:11px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:.7rem;line-height:1.6;}
 .footer{text-align:center;padding:1.5rem;font-size:11px;color:var(--footer-text);border-top:1px solid var(--border);margin-top:1.5rem;}
 @media(max-width:700px){.action-timeline{grid-template-columns:1fr 1fr;}}
 @media(max-width:460px){.action-timeline{grid-template-columns:1fr;}.at-phase{border-right:none !important;border-top:1px solid var(--border);}}
@@ -89,14 +102,14 @@ body.light .yah-card{border-color:var(--dasha-border);}
 <div class="section-title">You Are Here &mdash; December 2026</div>
 <div class="yah-card">
   <div class="yah-grid">
-    <div><div class="yah-label">Career Score Now</div><div class="yah-score">6<span style="font-size:16px;color:#718096">/10</span></div><div class="yah-sub">Improving. Ketu exits 10th Dec 6.</div></div>
+    <div><div class="yah-label">Career Score Now</div><div class="yah-score">6<span style="font-size:16px;color:#718096">/10</span></div><div class="yah-sub">Improving. Ketu left 10th Dec 6.</div></div>
     <div><div class="yah-label">Financial Score Now</div><div class="yah-score" style="color:#818cf8">5<span style="font-size:16px;color:#718096">/10</span></div><div class="yah-sub">Stable. Venus MD base holding.</div></div>
-    <div><div class="yah-label">Active Pratyantara</div><div class="yah-value">Saturn prat</div><div class="yah-sub">Ends ~Jan 27, 2027 &middot; ~53 days</div></div>
+    <div><div class="yah-label">Active Pratyantara</div><div class="yah-value">Saturn prat</div><div class="yah-sub">Ends ~Jan 27, 2027 &middot; ~47 days</div></div>
     <div><div class="yah-label">Next Phase</div><div class="yah-value" style="color:#34d399">Mercury prat</div><div class="yah-sub">Feb 19, 2027 &middot; deals &amp; negotiations</div></div>
     <div><div class="yah-label">Career Peak</div><div class="yah-value" style="color:#a78bfa">Jul 2027</div><div class="yah-sub">Jupiter 10th + Mercury prat &middot; ~7 months</div></div>
     <div><div class="yah-label">Financial Peak</div><div class="yah-value" style="color:#c4a25a">2029&ndash;2031</div><div class="yah-sub">Venus&ndash;Jupiter AD &middot; begins Oct 2028</div></div>
   </div>
-  <div class="yah-action">&#9654;&nbsp; <strong>Right now:</strong> Ketu exits the 10th house tomorrow (Dec 6) &mdash; the first clean window of this cycle opens. Saturn pratyantara still runs until ~Jan 27; use Dec&ndash;Jan to build your pipeline quietly, let role-clarity arrive on its own, and avoid forcing major commitments. Wait for Mercury prat (Feb 19) &mdash; that is when conversations become deals.</div>
+  <div class="yah-action">&#9654;&nbsp; <strong>Right now:</strong> Ketu has exited the 10th house (Dec 6) &mdash; the 10th is cleaner. Saturn pratyantara still runs until ~Jan 27; use Dec&ndash;Jan to prepare quietly and avoid forcing major commitments. Joining a new company: Thursday, Feb 25, 2027 (Mercury prat) &mdash; Abhijit muhurat, scope settled in writing.</div>
 </div>
 
 <div class="section-title">Focus &mdash; Career &amp; Leadership Score: 2027&ndash;2028</div>
@@ -109,6 +122,31 @@ body.light .yah-card{border-color:var(--dasha-border);}
     <div class="leg-item"><span style="display:inline-block;width:22px;height:1px;border-top:1px dashed rgba(109,40,217,0.6);margin-right:4px;vertical-align:middle"></span>Peak (9)</div>
     <div class="leg-item"><span style="color:#ef4444">&#9632;</span>&nbsp;Dip / soft patch</div>
   </div>
+</div>
+
+<div class="caution-card">
+  <div class="caution-title">&#9888; Caution Window: Jan 25 &ndash; Feb 19, 2027</div>
+  <div class="cw-dates">
+    <div class="cw-date"><b>Jan 25</b><span>Jupiter turns back into the 9th. Dip begins.</span></div>
+    <div class="cw-date"><b>Jan 27</b><span>Saturn prat ends.</span></div>
+    <div class="cw-date"><b>Feb 19</b><span>Mercury prat begins. Dip over.</span></div>
+    <div class="cw-date"><b>Feb 25</b><span>Joining day. Safe and auspicious.</span></div>
+  </div>
+  <div class="cw-cols">
+    <div><div class="cw-h" style="color:var(--txt-red)">Avoid</div><ul class="cw-list cw-avoid">
+      <li>Signing contracts, offers or agreements</li>
+      <li>Resignation or handover disputes; burning bridges</li>
+      <li>Big spends, investments, loans or purchases</li>
+      <li>Starting new ventures or forcing big decisions</li>
+      <li>Heated conversations; rushed or risky travel</li>
+    </ul></div>
+    <div><div class="cw-h" style="color:var(--txt-green)">Do instead</div><ul class="cw-list cw-do">
+      <li>Prepare a 30-60-90 day plan for the new role</li>
+      <li>Study the accounts and people you will work with</li>
+      <li>Rest, keep a routine, fix small things promptly</li>
+    </ul></div>
+  </div>
+  <div class="cw-foot"><strong>Upaya:</strong> Saturdays, a sesame-oil lamp and the Hanuman Chalisa. Thursdays, yellow flowers or chana dal and the Guru Beej mantra.<br>The score recovers to 6&ndash;7 by March. This window is for pausing, not pushing.</div>
 </div>
 
 <div class="section-title">Part I &mdash; Lifetime Career Arc: 1980&ndash;2038</div>
@@ -155,7 +193,7 @@ body.light .yah-card{border-color:var(--dasha-border);}
     <div class="at-num" style="color:#94a3b8">&#9312;</div>
     <div class="at-period">Jan &ndash; May 2027</div>
     <div class="at-title">Prepare</div>
-    <div class="at-action">Mercury prat from Feb: build pipeline, have conversations, advance introductions. First clean window Dec 6, 2026 (Ketu exits 10th). Avoid signing before Jupiter returns Jun 26.</div>
+    <div class="at-action">Join the new company Feb 25 under Mercury prat. Build trust, deliver early wins, avoid big commitments or restructuring asks until Jupiter returns to the 10th on Jun 26.</div>
     <div class="at-stars">&#11088;&#11088;</div>
   </div>
   <div class="at-phase" style="background:linear-gradient(135deg,var(--at2-g1) 0%,var(--at2-g2) 100%);border-top:2px solid #fb923c;">
@@ -224,11 +262,11 @@ body.light .yah-card{border-color:var(--dasha-border);}
     <div class="rc-period" style="color:#fb923c;">Jun &ndash; Jul 2027 &middot; PEAK WINDOW</div>
     <div class="rc-title" style="color:#fb923c;">Peak Muhurat: Choose the exact day wisely</div>
     <div class="rc-primary" style="border-left-color:#fb923c;color:var(--txt-amber);">Join or sign on a Thursday (Guruvaar) during Abhijit Muhurat (12:00&ndash;12:48 PM local time).</div>
-    <div class="rc-actions">&middot; Avoid Rahu Kaal for any signing (~7:30&ndash;9:00 AM, vary by city &mdash; check local calendar)<br>&middot; Offer coconut to Ganesh before signing any new agreement<br>&middot; Write your 3-year goals on paper and place at your puja altar on the joining day<br>&middot; &#9733; Dec 10 (Thu), Dec 11 (Fri), Dec 14 (Mon) 2026 also remain valid muhurats for earlier conversations</div>
+    <div class="rc-actions">&middot; Avoid Rahu Kaal for any signing (~7:30&ndash;9:00 AM, vary by city &mdash; check local calendar)<br>&middot; Offer coconut to Ganesh before signing any new agreement<br>&middot; Write your 3-year goals on paper and place at your puja altar on the joining day<br>&middot; &#9733; Joining a new company: Thursday, Feb 25, 2027, Abhijit muhurat 12:00&ndash;12:48 PM</div>
     <div class="rc-purpose">Sankalp (intention-setting) during an auspicious muhurat magnifies results. The day you join is a seed moment.</div>
   </div>
   <div class="rc" style="border-top-color:#c4a25a;">
-    <div class="rc-period">Sep &ndash; Nov 2027 &middot; Venus Pratyantara</div>
+    <div class="rc-period">Oct &ndash; Dec 2027 &middot; Venus Pratyantara</div>
     <div class="rc-title">Venus: Contracts, partnerships, revenue</div>
     <div class="rc-primary" style="border-left-color:#c4a25a;">Friday: Offer white flowers to Lakshmi or Durga. Recite Shri Suktam weekly.</div>
     <div class="rc-actions">&middot; Donate white sweets or rice on Fridays<br>&middot; Wear white or cream on Fridays &mdash; Venus responds to elegance<br>&middot; Ideal for revenue deals, client contracts, and financial agreements</div>
@@ -466,7 +504,7 @@ const focusPlugin={
   afterDatasetsDraw(chart){
     const {ctx}=chart; const pts=chart.getDatasetMeta(0).data; if(!pts)return;
     ctx.save(); ctx.font='bold 9.5px sans-serif'; ctx.textAlign='center';
-    [{i:1,t:'Feb dip 3',dy:18,c:'#ef4444'},{i:6,t:'Jul PEAK 9',dy:-14,c:'#a78bfa'},{i:19,t:'Aug-Sep 5',dy:18,c:'#ef4444'},{i:21,t:'AD shift Oct 24',dy:22,c:'#fb923c'}].forEach(({i,t,dy,c})=>{
+    [{i:1,t:'Feb dip 3',dy:18,c:'#ef4444'},{i:1,t:'Feb 25: join new company',dy:-26,c:'#34d399'},{i:6,t:'Jul PEAK 9',dy:-14,c:'#a78bfa'},{i:19,t:'Aug-Sep 5',dy:18,c:'#ef4444'},{i:21,t:'AD shift Oct 24',dy:22,c:'#fb923c'}].forEach(({i,t,dy,c})=>{
       if(!pts[i])return; ctx.fillStyle=c; ctx.fillText(t,pts[i].x,pts[i].y+dy);
     });
     ctx.restore();
