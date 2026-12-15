@@ -1087,49 +1087,59 @@ response = requests.post(
     <div class="plt-panel" id="plt-fab">
       <div class="plt-scenario">
         <strong>Microsoft Fabric IQ</strong> · Fabric data agent MCP server + DAX / SQL / KQL ·
-        <span class="plat-status status-ga" style="margin-left:4px;">Data agent GA · IQ preview</span>
+        <span class="plat-status status-ga" style="margin-left:4px;">Data agent GA · IQ + Semantic Views preview</span>
       </div>
 
       <div class="layer-block layer-1">
         <div class="layer-label">Layer 1 · Business Cataloguing</div>
         <div class="layer-body">
-          <p>Two inputs. <strong>Power BI Desktop</strong> holds table/column descriptions and DAX measures (the calculation layer). The <strong>Fabric data agent</strong> configuration holds natural-language instructions per data source (Fabric UI). <strong>Fabric IQ</strong> (preview) adds an ontology/entity vocabulary layer for richer agent context — not required for the base data agent.</p>
-<code class="plt-code">// Power BI Desktop — table and column descriptions (Properties pane)
-Table: orders
-  Description: "Completed sales orders; source of truth for all revenue reporting"
-  Columns:
-    amount:     "Order value USD before discounts"
-    status:     "closed=booked revenue | cancelled=lost | open=in-flight"
-    region:     "Sales territory: North, South, East, APAC"
-
-// Fabric data agent instructions
-// (Fabric UI → data agent → Add data sources → Instructions for this source)
-"For revenue questions, always use the Net Revenue DAX measure.
+          <p>Semantic definitions live in the <strong>lakehouse</strong>, not in Power BI Desktop. A <strong>Semantic View</strong> (Fabric IQ preview) is a folder of YAML files at <code>Context/Semantic Views/&lt;view-name&gt;/</code> — Apache Ossie v0.2.0.dev0 format, with datasets (table bindings), relationships, and DAX metrics. Publishing generates a read-only Direct Lake on OneLake semantic model. Data agent instructions remain a parallel input to the data agent.</p>
+<code class="plt-code"># Context/Semantic Views/acme-sales/acme_sales.yaml
+version: 0.2.0.dev0
+name: acme_sales
+description: Acme B2B SaaS — net revenue definitions for BI and agents.
+datasets:
+  - name: orders
+    source: dbo.orders
+    description: "Completed sales orders; source of truth for revenue"
+  - name: customers
+    source: dbo.customers
+    description: "One row per customer"
+relationships:
+  - name: orders_to_customers
+    from: orders               # many side
+    to: customers              # one side
+    from_columns: [customer_id]
+    to_columns:   [customer_id]
+metrics:
+  - name: Net Revenue
+    description: "Sum of order amounts where status = closed"
+    expression:
+      dialects:
+        - dialect: DAX
+          expression: "CALCULATE(SUM('orders'[amount]), 'orders'[status] = \"closed\")"</code>
+<code class="plt-code">// Fabric data agent instructions (Fabric UI → data agent → Add data sources → Instructions)
+"For revenue questions, always use Net Revenue.
  Q4 2026 = Oct 1 to Dec 31 2026.
  Never sum raw amounts — the measure handles the status filter."</code>
         </div>
       </div>
 
       <div class="layer-block layer-2">
-        <div class="layer-label">Layer 2 · Semantic Model — Power BI semantic model (DAX measures)</div>
+        <div class="layer-label">Layer 2 · Semantic Model — published Direct Lake model (from Semantic View YAML)</div>
         <div class="layer-body">
-          <p>The Power BI semantic model is the semantic layer — no separate artefact. DAX measures encode the business logic. Fabric IQ adds an ontology entity vocabulary on top (managed in the Fabric UI, not via REST) but the data agent works without it. Three query engines co-exist in one data agent.</p>
-<code class="plt-code">// Power BI Desktop — DAX measures (the semantic layer for agents)
+          <p>Publishing the Semantic View YAML generates a <strong>read-only Direct Lake on OneLake semantic model</strong> (same name as the view folder). DAX metrics from the YAML become measures in a <code>Metrics</code> table in this model — no Power BI Desktop authoring needed. The data agent picks up the published model as a data source. Three query engines co-exist in one data agent.</p>
+<code class="plt-code">// Published semantic model: measures auto-generated from the YAML's DAX dialects
+// (read-only Direct Lake on OneLake — do not edit in Power BI Desktop)
 Net Revenue =
     CALCULATE(SUM(orders[amount]), orders[status] = "closed")
 
-Net Revenue QoQ% =
-    DIVIDE(
-        [Net Revenue] - CALCULATE([Net Revenue], PREVIOUSQUARTER(orders[order_date])),
-        CALCULATE([Net Revenue], PREVIOUSQUARTER(orders[order_date]))
-    )</code>
-<code class="plt-code">// Fabric data agent — three data source types, three query engines:
-//   Power BI semantic model  → agent generates DAX → executes via executeQueries
-//   Lakehouse (Delta tables) → agent generates SQL → SQL analytics endpoint
-//   Eventhouse (KQL db)      → agent generates KQL → KQL endpoint
-//
-// Fabric IQ ontology layer (preview): entity vocabulary enriches the agent's
-// understanding of business terms before it generates DAX/SQL/KQL</code>
+// In data agent: "Add data source" → select the published "acme-sales" semantic model
+// Fabric IQ ontology layer (preview) adds entity vocabulary — enriches DAX/SQL/KQL routing</code>
+<code class="plt-code">// Fabric data agent — three query engines routing NL → query language:
+//   Power BI semantic model  → Fabric generates DAX → executeQueries
+//   Lakehouse (Delta tables) → Fabric generates SQL → SQL analytics endpoint
+//   Eventhouse (KQL db)      → Fabric generates KQL → KQL endpoint</code>
         </div>
       </div>
 
@@ -1191,7 +1201,7 @@ async with streamablehttp_client(
       <div class="layer-block layer-ki">
         <div class="layer-label">Key Architectural Insight</div>
         <div class="layer-body">
-          <p class="plt-insight"><strong>MCP-native entry point — the agent never writes a query.</strong> The Fabric data agent is exposed as a streamable HTTP MCP server. Claude connects, gets one NL tool, sends natural language, and Fabric routes internally: <strong>DAX</strong> for Power BI semantic model measures, <strong>SQL</strong> for lakehouse tables, <strong>KQL</strong> for Eventhouse. No GQL. <strong>Fabric IQ</strong> (preview) adds the ontology/entity vocabulary layer, enriching context before the agent generates queries. Five distinct Fabric MCP servers exist — data agent (GA), Fabric IQ (preview, F2+), Core/catalog (preview), RTI/Eventhouse (GA), and a local VS Code extension (GA).</p>
+          <p class="plt-insight"><strong>MCP-native entry point — the agent never writes a query.</strong> The Fabric data agent is exposed as a streamable HTTP MCP server. Claude connects, gets one NL tool, sends natural language, and Fabric routes internally: <strong>DAX</strong> for semantic model measures, <strong>SQL</strong> for lakehouse tables, <strong>KQL</strong> for Eventhouse. No GQL. <strong>Semantic Views</strong> (Fabric IQ preview, Nov 2026) are the YAML-first definition layer: write metrics in Apache Ossie v0.2.0 format, publish to a read-only Direct Lake on OneLake model, then add that model to the data agent. Semantic definitions stay in the lakehouse — not in Power BI Desktop. Five distinct Fabric MCP servers exist — data agent (GA), Fabric IQ (preview, F2+), Core/catalog (preview), RTI/Eventhouse (GA), and a local VS Code extension (GA).</p>
         </div>
       </div>
     </div><!-- /plt-fab -->
