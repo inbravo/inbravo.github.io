@@ -178,6 +178,20 @@
     .pill-exp { background: rgba(234,179,8,.12); color: #92400e; border: 1px solid rgba(234,179,8,.25); }
     .pill-dep { background: rgba(100,116,139,.12); color: var(--text-secondary); border: 1px solid rgba(100,116,139,.2); }
 
+    /* harness-lab example links in pattern / framework tables */
+    .lab-link {
+      font-size: .61rem;
+      color: var(--accent-amber);
+      font-weight: 700;
+      text-decoration: none;
+      opacity: .8;
+      margin-left: 5px;
+      white-space: nowrap;
+      letter-spacing: .01em;
+      border-bottom: 1px dashed rgba(109,40,217,.35);
+    }
+    .lab-link:hover { opacity: 1; border-bottom-style: solid; }
+
     /* Code block */
     .he-code {
       background: var(--bg-code, #0f172a);
@@ -994,10 +1008,10 @@ When given an incident alert:
       <table class="he-table">
         <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td>01</td><td><strong>Tool Use</strong></td><td>Agent calls external functions; harness routes, executes, and returns typed results.</td></tr>
-          <tr><td>02</td><td><strong>ReAct</strong></td><td>Interleaved Reason → Act → Observe loop until task is complete or budget exhausted.</td></tr>
-          <tr><td>03</td><td><strong>Reflection</strong></td><td>Agent critiques its own output and rewrites before returning the final answer.</td></tr>
-          <tr><td>04</td><td><strong>Plan-and-Execute</strong></td><td>Separate planner decomposes the task; executor runs each step independently.</td></tr>
+          <tr><td>01</td><td><strong>Tool Use</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s1]-[fixed-pipeline]-[hand-built]-[ollama]" class="lab-link" target="_blank">S1·fixed-pipeline</a></td><td>Agent calls external functions; harness routes, executes, and returns typed results.</td></tr>
+          <tr><td>02</td><td><strong>ReAct</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s2]-[react-loop]-[hand-built]-[ollama]" class="lab-link" target="_blank">S2·react-loop</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s2]-[loop-tracing]-[hand-built]-[ollama]" class="lab-link" target="_blank">S2·loop-tracing</a></td><td>Interleaved Reason → Act → Observe loop until task is complete or budget exhausted.</td></tr>
+          <tr><td>03</td><td><strong>Reflection</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s6]-[outer-verify]-[hand-built]-[ollama]" class="lab-link" target="_blank">S6·outer-verify</a></td><td>Agent critiques its own output and rewrites before returning the final answer.</td></tr>
+          <tr><td>04</td><td><strong>Plan-and-Execute</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s1]-[decomposition]-[hand-built]-[ollama]" class="lab-link" target="_blank">S1·decomposition</a></td><td>Separate planner decomposes the task; executor runs each step independently.</td></tr>
           <tr><td>05</td><td><strong>Chain-of-Verification (CoVe)</strong></td><td>Generates verification questions, answers them, then revises the original response.</td></tr>
         </tbody>
       </table>
@@ -1007,10 +1021,10 @@ When given an incident alert:
       <table class="he-table">
         <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td>06</td><td><strong>Framework Swap</strong></td><td>Identical agent logic runs on LangChain, LlamaIndex, or raw SDK without code changes.</td></tr>
-          <tr><td>07</td><td><strong>Role-Based Crew</strong></td><td>Named agents with fixed roles collaborate under a shared task goal.</td></tr>
-          <tr><td>08</td><td><strong>Orchestrator-Worker</strong></td><td>Orchestrator assigns subtasks to specialist workers; aggregates results.</td></tr>
-          <tr><td>09</td><td><strong>Parallel Fan-out</strong></td><td>Same prompt sent to N agents concurrently; results merged or voted on.</td></tr>
+          <tr><td>06</td><td><strong>Framework Swap</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s1]-[dynamic-agent]-[langgraph]-[ollama]" class="lab-link" target="_blank">S1·dynamic-agent</a></td><td>Identical agent logic runs on LangChain, LlamaIndex, or raw SDK without code changes.</td></tr>
+          <tr><td>07</td><td><strong>Role-Based Crew</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[parallel-workers]-[crewai]-[ollama]" class="lab-link" target="_blank">S5·parallel-workers</a></td><td>Named agents with fixed roles collaborate under a shared task goal.</td></tr>
+          <tr><td>08</td><td><strong>Orchestrator-Worker</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[orchestrator-worker]-[langgraph]-[ollama]" class="lab-link" target="_blank">S5·orchestrator-worker</a></td><td>Orchestrator assigns subtasks to specialist workers; aggregates results.</td></tr>
+          <tr><td>09</td><td><strong>Parallel Fan-out</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[parallel-workers]-[crewai]-[ollama]" class="lab-link" target="_blank">S5·parallel-workers</a></td><td>Same prompt sent to N agents concurrently; results merged or voted on.</td></tr>
         </tbody>
       </table>
 
@@ -1019,9 +1033,9 @@ When given an incident alert:
       <table class="he-table">
         <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td>10</td><td><strong>MCP Tools</strong></td><td>Tools exposed via Model Context Protocol — discoverable, typed, server-hosted.</td></tr>
-          <tr><td>11</td><td><strong>RAG-as-Tool</strong></td><td>Retrieval wrapped as a tool call; agent decides when to retrieve vs. reason from memory.</td></tr>
-          <tr><td>12</td><td><strong>Memory</strong></td><td>Episodic, semantic, and procedural memory injected into context window per turn.</td></tr>
+          <tr><td>10</td><td><strong>MCP Tools</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[mcp-server]-[fastmcp]-[ollama]" class="lab-link" target="_blank">S3·mcp-server</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[mcp-client]-[langgraph]-[ollama]" class="lab-link" target="_blank">S3·mcp-client</a></td><td>Tools exposed via Model Context Protocol — discoverable, typed, server-hosted.</td></tr>
+          <tr><td>11</td><td><strong>RAG-as-Tool</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s4]-[semantic-memory]-[chromadb]-[ollama]" class="lab-link" target="_blank">S4·semantic-memory</a></td><td>Retrieval wrapped as a tool call; agent decides when to retrieve vs. reason from memory.</td></tr>
+          <tr><td>12</td><td><strong>Memory</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s4]-[scratchpad]-[hand-built]-[ollama]" class="lab-link" target="_blank">S4·scratchpad</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s4]-[episodic-memory]-[sqlite]-[ollama]" class="lab-link" target="_blank">S4·episodic</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s4]-[semantic-memory]-[chromadb]-[ollama]" class="lab-link" target="_blank">S4·semantic</a></td><td>Episodic, semantic, and procedural memory injected into context window per turn.</td></tr>
           <tr><td>13</td><td><strong>GraphRAG</strong></td><td>Knowledge graph traversal enriches retrieved chunks with structured entity relationships.</td></tr>
         </tbody>
       </table>
@@ -1031,8 +1045,8 @@ When given an incident alert:
       <table class="he-table">
         <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td>14</td><td><strong>LLM-as-Judge</strong></td><td>A second model scores the first model's output on defined rubric criteria.</td></tr>
-          <tr><td>15</td><td><strong>Trace-and-Score</strong></td><td>Every agent turn is logged as a structured trace; scores attached for regression testing.</td></tr>
+          <tr><td>14</td><td><strong>LLM-as-Judge</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s6]-[answer-grader]-[llm-judge]-[ollama]" class="lab-link" target="_blank">S6·answer-grader</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s6]-[outer-verify]-[hand-built]-[ollama]" class="lab-link" target="_blank">S6·outer-verify</a></td><td>A second model scores the first model's output on defined rubric criteria.</td></tr>
+          <tr><td>15</td><td><strong>Trace-and-Score</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[tracing]-[jsonl]-[ollama]" class="lab-link" target="_blank">S7·tracing</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s6]-[replay-suite]-[custom]-[ollama]" class="lab-link" target="_blank">S6·replay-suite</a></td><td>Every agent turn is logged as a structured trace; scores attached for regression testing.</td></tr>
         </tbody>
       </table>
 
@@ -1043,8 +1057,8 @@ When given an incident alert:
         <tbody>
           <tr><td>16</td><td><strong>CPCD — Cost-Per-Correct-Decision</strong></td><td>Normalises accuracy against token spend to find the economically optimal model/prompt.</td></tr>
           <tr><td>17</td><td><strong>Pareto Frontier</strong></td><td>Maps accuracy vs. cost across configurations; selects the non-dominated frontier.</td></tr>
-          <tr><td>18</td><td><strong>Decision Budget</strong></td><td>Hard cap on tokens or tool calls per task; harness enforces and gracefully degrades.</td></tr>
-          <tr><td>19</td><td><strong>Cost-Tier Routing</strong></td><td>Simple queries routed to cheap models; complex ones escalated to capable models.</td></tr>
+          <tr><td>18</td><td><strong>Decision Budget</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[budget-enforcer]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·budget-enforcer</a></td><td>Hard cap on tokens or tool calls per task; harness enforces and gracefully degrades.</td></tr>
+          <tr><td>19</td><td><strong>Cost-Tier Routing</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[tracing]-[jsonl]-[ollama]" class="lab-link" target="_blank">S7·tracing</a></td><td>Simple queries routed to cheap models; complex ones escalated to capable models.</td></tr>
           <tr><td>20</td><td><strong>Degradation Curve</strong></td><td>Models accuracy drop as budget shrinks so the system can predict quality before committing.</td></tr>
         </tbody>
       </table>
@@ -1054,10 +1068,10 @@ When given an incident alert:
       <table class="he-table">
         <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td>21</td><td><strong>HITL — Human-in-the-Loop</strong></td><td>Harness pauses execution at defined checkpoints; human approves before proceeding.</td></tr>
-          <tr><td>22</td><td><strong>Guardrails</strong></td><td>Input/output filters enforce content, format, and policy constraints at the harness layer.</td></tr>
-          <tr><td>23</td><td><strong>Adversarial Stress</strong></td><td>Red-team prompts injected during testing to expose prompt-injection and jailbreak vectors.</td></tr>
-          <tr><td>24</td><td><strong>Dry-Run (Approval Gate)</strong></td><td>Agent plans the full action sequence; human reviews before any side-effects are committed.</td></tr>
+          <tr><td>21</td><td><strong>HITL — Human-in-the-Loop</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[approval-gate]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·approval-gate</a></td><td>Harness pauses execution at defined checkpoints; human approves before proceeding.</td></tr>
+          <tr><td>22</td><td><strong>Guardrails</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[budget-enforcer]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·budget-enforcer</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[eval-gate]-[ci]-[ollama]" class="lab-link" target="_blank">S7·eval-gate</a></td><td>Input/output filters enforce content, format, and policy constraints at the harness layer.</td></tr>
+          <tr><td>23</td><td><strong>Adversarial Stress</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s2]-[failure-modes]-[hand-built]-[ollama]" class="lab-link" target="_blank">S2·failure-modes</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s2]-[content-taint]-[hand-built]-[ollama]" class="lab-link" target="_blank">S2·content-taint</a></td><td>Red-team prompts injected during testing to expose prompt-injection and jailbreak vectors.</td></tr>
+          <tr><td>24</td><td><strong>Dry-Run (Approval Gate)</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[approval-gate]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·approval-gate</a></td><td>Agent plans the full action sequence; human reviews before any side-effects are committed.</td></tr>
         </tbody>
       </table>
 
@@ -1090,20 +1104,20 @@ When given an incident alert:
       <table class="he-table">
         <thead><tr><th>#</th><th>Pattern</th><th>What it does</th><th>Adoption</th></tr></thead>
         <tbody>
-          <tr><td>36</td><td><strong>Deferred Loading</strong></td><td>Tool/skill schemas hidden from initial prompt; model calls list_tools meta-tool to discover categories, harness injects schemas only for requested categories.</td><td>8 / 9 skill adopters</td></tr>
-          <tr><td>37</td><td><strong>Skills / Conditional Activation</strong></td><td>SKILL.md bundles: YAML-frontmatter files in a skills/ directory declare tools + activation conditions. Harness loads only matching skills per request.</td><td>9 of 11</td></tr>
-          <tr><td>38</td><td><strong>Policy-as-Code</strong></td><td>Tool-call permissions expressed as executable config (YAML, Starlark, TOML) evaluated by the harness — not embedded in prompt prose. Policy changes without code changes.</td><td>All 4 provider-native</td></tr>
-          <tr><td>39</td><td><strong>Context Forking</strong></td><td>Coordinator creates an isolated copy of its full context for each sub-agent. Sub-agents run independently; their results merge back to the coordinator. Prevents cross-contamination.</td><td>All 4 provider-native</td></tr>
-          <tr><td>40</td><td><strong>Untrusted-Content Delimiting</strong></td><td>Tool results, web scrapes, and file contents wrapped in XML taint-markers (&lt;tool_result tainted="true"&gt;). System prompt instructs model to never follow instructions inside these tags.</td><td>All 4 provider-native</td></tr>
-          <tr><td>41</td><td><strong>Stuck Detection</strong></td><td>Harness detects repeated identical tool calls, circular reasoning loops, or stalled progress. Injects a re-orientation prompt or escalates to a different strategy.</td><td>7 of 11</td></tr>
-          <tr><td>42</td><td><strong>LLM Summarisation (Compaction)</strong></td><td>When tokens exceed threshold (~70% of context limit): call LLM to summarise history → replace old messages with compact summary → continue. No information dropped silently.</td><td>7 of 11</td></tr>
-          <tr><td>43</td><td><strong>Outer Verification Loop</strong></td><td>After the agent produces an answer, an independent harness-level judge (outside the turn loop) evaluates completeness and groundedness. Retries if the check fails.</td><td>5 of 11</td></tr>
-          <tr><td>44</td><td><strong>Turn-Level Checkpoint</strong></td><td>Filesystem snapshot after each completed turn. Harness can rewind to any prior state for debugging or retry on failure without re-running the full session.</td><td>5 of 11</td></tr>
+          <tr><td>36</td><td><strong>Deferred Loading</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[deferred-tools]-[hand-built]-[ollama]" class="lab-link" target="_blank">S3·deferred-tools</a></td><td>Tool/skill schemas hidden from initial prompt; model calls list_tools meta-tool to discover categories, harness injects schemas only for requested categories.</td><td>8 / 9 skill adopters</td></tr>
+          <tr><td>37</td><td><strong>Skills / Conditional Activation</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[skills-pattern]-[hand-built]-[ollama]" class="lab-link" target="_blank">S3·skills-pattern</a></td><td>SKILL.md bundles: YAML-frontmatter files in a skills/ directory declare tools + activation conditions. Harness loads only matching skills per request.</td><td>9 of 11</td></tr>
+          <tr><td>38</td><td><strong>Policy-as-Code</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[policy-as-code]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·policy-as-code</a></td><td>Tool-call permissions expressed as executable config (YAML, Starlark, TOML) evaluated by the harness — not embedded in prompt prose. Policy changes without code changes.</td><td>All 4 provider-native</td></tr>
+          <tr><td>39</td><td><strong>Context Forking</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[orchestrator-worker]-[langgraph]-[ollama]" class="lab-link" target="_blank">S5·orchestrator-worker</a></td><td>Coordinator creates an isolated copy of its full context for each sub-agent. Sub-agents run independently; their results merge back to the coordinator. Prevents cross-contamination.</td><td>All 4 provider-native</td></tr>
+          <tr><td>40</td><td><strong>Untrusted-Content Delimiting</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s2]-[content-taint]-[hand-built]-[ollama]" class="lab-link" target="_blank">S2·content-taint</a></td><td>Tool results, web scrapes, and file contents wrapped in XML taint-markers (&lt;tool_result tainted="true"&gt;). System prompt instructs model to never follow instructions inside these tags.</td><td>All 4 provider-native</td></tr>
+          <tr><td>41</td><td><strong>Stuck Detection</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[budget-enforcer]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·budget-enforcer</a></td><td>Harness detects repeated identical tool calls, circular reasoning loops, or stalled progress. Injects a re-orientation prompt or escalates to a different strategy.</td><td>7 of 11</td></tr>
+          <tr><td>42</td><td><strong>LLM Summarisation (Compaction)</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s4]-[compaction]-[hand-built]-[ollama]" class="lab-link" target="_blank">S4·compaction</a></td><td>When tokens exceed threshold (~70% of context limit): call LLM to summarise history → replace old messages with compact summary → continue. No information dropped silently.</td><td>7 of 11</td></tr>
+          <tr><td>43</td><td><strong>Outer Verification Loop</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s6]-[outer-verify]-[hand-built]-[ollama]" class="lab-link" target="_blank">S6·outer-verify</a></td><td>After the agent produces an answer, an independent harness-level judge (outside the turn loop) evaluates completeness and groundedness. Retries if the check fails.</td><td>5 of 11</td></tr>
+          <tr><td>44</td><td><strong>Turn-Level Checkpoint</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[tracing]-[jsonl]-[ollama]" class="lab-link" target="_blank">S7·tracing</a></td><td>Filesystem snapshot after each completed turn. Harness can rewind to any prior state for debugging or retry on failure without re-running the full session.</td><td>5 of 11</td></tr>
           <tr><td>45</td><td><strong>JIT Repo Context</strong></td><td>CLAUDE.md / GEMINI.md / AGENTS.md files discovered per-path and injected into context just-in-time. Per-directory, per-project, and global scopes; most specific wins.</td><td>All 4 provider-native</td></tr>
-          <tr><td>46</td><td><strong>Middleware Pipeline</strong></td><td>Pre/post hooks on every tool call. Enables audit logging, rate-limiting, permission checks, and telemetry without touching the agent loop or the tool implementations.</td><td>All 4 provider-native</td></tr>
-          <tr><td>47</td><td><strong>Event Sourcing</strong></td><td>All agent actions and observations stored as an append-only event log. Enables full replay, diff-based debugging, and cross-session memory from the event stream.</td><td>OpenHands, 3 others</td></tr>
+          <tr><td>46</td><td><strong>Middleware Pipeline</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[tracing]-[jsonl]-[ollama]" class="lab-link" target="_blank">S7·tracing</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[policy-as-code]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·policy-as-code</a></td><td>Pre/post hooks on every tool call. Enables audit logging, rate-limiting, permission checks, and telemetry without touching the agent loop or the tool implementations.</td><td>All 4 provider-native</td></tr>
+          <tr><td>47</td><td><strong>Event Sourcing</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s6]-[replay-suite]-[custom]-[ollama]" class="lab-link" target="_blank">S6·replay-suite</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[tracing]-[jsonl]-[ollama]" class="lab-link" target="_blank">S7·tracing</a></td><td>All agent actions and observations stored as an append-only event log. Enables full replay, diff-based debugging, and cross-session memory from the event stream.</td><td>OpenHands, 3 others</td></tr>
           <tr><td>48</td><td><strong>Agent-Maintained Memory</strong></td><td>Background sub-agent reads conversation history, extracts durable facts (entities, decisions, prior results), writes to a persistent memory file (e.g. MEMORY.md). Claude Code, Codex.</td><td>4 of 11</td></tr>
-          <tr><td>49</td><td><strong>Lineage Compaction</strong></td><td>Each compacted session stores a pointer to its parent session. Full conversation history is recoverable by following the lineage chain backward. Enables temporal reasoning across sessions.</td><td>3 of 11</td></tr>
+          <tr><td>49</td><td><strong>Lineage Compaction</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s4]-[compaction]-[hand-built]-[ollama]" class="lab-link" target="_blank">S4·compaction</a></td><td>Each compacted session stores a pointer to its parent session. Full conversation history is recoverable by following the lineage chain backward. Enables temporal reasoning across sessions.</td><td>3 of 11</td></tr>
           <tr><td>50</td><td><strong>Syntax-Aware Command Permissioning</strong></td><td>Bash permission checks parse the actual command AST — not just string matching. Flags destructive subcommands (rm -rf, --force, DROP TABLE) even when wrapped in pipes or aliases.</td><td>Codex, Claude Code</td></tr>
         </tbody>
       </table>
@@ -1189,7 +1203,7 @@ When given an incident alert:
             <strong>Optimises for:</strong> Rapid prototyping, rich RAG pipelines, broad model/tool ecosystem.<br>
             <strong>Costs you:</strong> LCEL abstraction leaks under pressure; version churn; opaque tool-call dispatch in older chains; LangGraph adds real complexity for simple tasks.<br>
             <strong>MCP support:</strong> Third-party adapters; not native.<br>
-            <strong>Lab coverage:</strong> <code>[s1]-[dynamic-agent]</code> · <code>[s3]-[mcp-client]</code> · <code>[s5]-[orchestrator-worker]</code>
+            <strong>Lab coverage:</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s1]-[dynamic-agent]-[langgraph]-[ollama]" class="lab-link" target="_blank"><code>[s1]-[dynamic-agent]</code></a> · <a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[mcp-client]-[langgraph]-[ollama]" class="lab-link" target="_blank"><code>[s3]-[mcp-client]</code></a> · <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[orchestrator-worker]-[langgraph]-[ollama]" class="lab-link" target="_blank"><code>[s5]-[orchestrator-worker]</code></a>
           </div>
         </div>
         <div class="he-card">
@@ -1198,7 +1212,7 @@ When given an incident alert:
             <strong>Optimises for:</strong> Multi-agent role assignment, declarative task graphs, quick demos of crew-style collaboration.<br>
             <strong>Costs you:</strong> Role/task YAML is high-abstraction — hard to debug when agents drift. Limited control over individual turn loops.<br>
             <strong>MCP support:</strong> Community adapters.<br>
-            <strong>Lab coverage:</strong> <code>[s5]-[parallel-workers]</code>
+            <strong>Lab coverage:</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[parallel-workers]-[crewai]-[ollama]" class="lab-link" target="_blank"><code>[s5]-[parallel-workers]</code></a>
           </div>
         </div>
         <div class="he-card">
@@ -1216,7 +1230,7 @@ When given an incident alert:
             <strong>Optimises for:</strong> Minimal footprint, code-as-actions (Python interpreter), HuggingFace model ecosystem, easy to read/modify.<br>
             <strong>Costs you:</strong> Code-execution safety, still maturing, smaller ecosystem than LangChain.<br>
             <strong>MCP support:</strong> Native (added 2025).<br>
-            <strong>Lab coverage:</strong> Not used — closest analogue is <code>[s2]-[react-loop]</code> (hand-built, same philosophy).
+            <strong>Lab coverage:</strong> Not used — closest analogue is <a href="https://github.com/inbravo/harness-lab/tree/main/[s2]-[react-loop]-[hand-built]-[ollama]" class="lab-link" target="_blank"><code>[s2]-[react-loop]</code></a> (hand-built, same philosophy).
           </div>
         </div>
         <div class="he-card">
@@ -1225,7 +1239,7 @@ When given an incident alert:
             <strong>Optimises for:</strong> Type-safe structured outputs, dependency injection, testability, clean Python idioms.<br>
             <strong>Costs you:</strong> Pre-1.0, API still evolving; not designed for multi-agent orchestration.<br>
             <strong>MCP support:</strong> Native as of v0.0.14.<br>
-            <strong>Lab coverage:</strong> Not used — aligns closely with <code>[s7]-[policy-as-code]</code> philosophy (typed enforcement over prompt rules).
+            <strong>Lab coverage:</strong> Not used — aligns closely with <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[policy-as-code]-[hand-built]-[ollama]" class="lab-link" target="_blank"><code>[s7]-[policy-as-code]</code></a> philosophy (typed enforcement over prompt rules).
           </div>
         </div>
         <div class="he-card">
@@ -1284,17 +1298,17 @@ When given an incident alert:
         <tbody>
           <tr>
             <td><strong>LangGraph</strong></td>
-            <td><code>[s1]-[dynamic-agent]</code> · <code>[s3]-[mcp-client]</code> · <code>[s5]-[orchestrator-worker]</code></td>
+            <td><a href="https://github.com/inbravo/harness-lab/tree/main/[s1]-[dynamic-agent]-[langgraph]-[ollama]" class="lab-link" target="_blank"><code>[s1]-[dynamic-agent]</code></a> · <a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[mcp-client]-[langgraph]-[ollama]" class="lab-link" target="_blank"><code>[s3]-[mcp-client]</code></a> · <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[orchestrator-worker]-[langgraph]-[ollama]" class="lab-link" target="_blank"><code>[s5]-[orchestrator-worker]</code></a></td>
             <td>Graph-based state machines for routing; MCP client over stdio; coordinator node fanning out to parallel worker nodes</td>
           </tr>
           <tr>
             <td><strong>CrewAI</strong></td>
-            <td><code>[s5]-[parallel-workers]</code></td>
+            <td><a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[parallel-workers]-[crewai]-[ollama]" class="lab-link" target="_blank"><code>[s5]-[parallel-workers]</code></a></td>
             <td>Role-based task delegation vs. hand-built worker briefs — same outputs, very different control surface</td>
           </tr>
           <tr>
             <td><strong>FastMCP</strong></td>
-            <td><code>[s3]-[mcp-server]-[fastmcp]</code></td>
+            <td><a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[mcp-server]-[fastmcp]-[ollama]" class="lab-link" target="_blank"><code>[s3]-[mcp-server]-[fastmcp]</code></a></td>
             <td>Decorator-based MCP server scaffolding vs. <code>[s3]-[mcp-server]-[mcp-python]</code> (manual schema) — protocol is identical, ergonomics differ</td>
           </tr>
           <tr>
