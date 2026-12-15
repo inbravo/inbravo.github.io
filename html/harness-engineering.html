@@ -342,6 +342,7 @@
       <div class="he-tab" onclick="showTab('memory')">Memory Systems</div>
       <div class="he-tab" onclick="showTab('orchestration')">Orchestration</div>
       <div class="he-tab" onclick="showTab('patterns')">Design Patterns</div>
+      <div class="he-tab" onclick="showTab('frameworks')">Frameworks</div>
     </div>
 
     <!-- ══════════════════════════════════════════════════════
@@ -1112,6 +1113,203 @@ When given an incident alert:
       </div>
 
     </div><!-- /tab-patterns -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+         FRAMEWORKS TAB
+    ════════════════════════════════════════════════════════════════ -->
+    <div id="tab-frameworks" class="he-panel">
+
+      <!-- ── Production evidence ───────────────────────────────── -->
+      <div class="he-section-title">What Production Harnesses Actually Use</div>
+      <div class="he-warn">
+        <strong>Twin Absences (Barbaste et al., arXiv 2609.00006, 2026):</strong>
+        A source-code study of 11 production coding harnesses (~4 million lines) found two universal absences:
+        <strong>(1)</strong> No production harness uses a general-purpose framework (LangChain, LangGraph, CrewAI, AutoGen, Semantic Kernel) at runtime.
+        <strong>(2)</strong> No production harness uses vector-embedding RAG as its primary memory strategy.
+        Both are intentional — not oversights.
+      </div>
+      <table class="he-table" style="margin-bottom:28px;">
+        <thead><tr><th>Absence</th><th>Why it exists</th><th>What they use instead</th></tr></thead>
+        <tbody>
+          <tr><td><strong>No runtime framework</strong></td><td>Frameworks add switching cost, opaque tool-call dispatch, version fragility, and hidden prompt injections the harness cannot control</td><td>Hand-built loops (7/11); provider SDKs directly (4/11 provider-native)</td></tr>
+          <tr><td><strong>No vector RAG as primary memory</strong></td><td>Embedding drift, retrieval latency, and poor recall for sequential conversation history outweigh the gains over threshold-triggered LLM summarisation</td><td>LLM summarisation (7/11), agent-maintained memory (5/11), lineage compaction (3/11)</td></tr>
+        </tbody>
+      </table>
+      <div class="he-acc">
+        Frameworks are valuable — for prototyping, demos, learning, and constrained sub-tasks where their abstractions actually save time. The finding is that <strong>runtime dependency on a framework is a liability in production harnesses</strong>, not that frameworks have no place in the development workflow.
+      </div>
+
+      <!-- ── Landscape 2×2 ─────────────────────────────────────── -->
+      <div class="he-section-title">Framework Landscape</div>
+      <div style="display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:3px;margin-bottom:24px;border:1px solid var(--border-color);border-radius:8px;overflow:hidden;font-size:.75rem;">
+        <!-- corner -->
+        <div style="background:var(--bg-secondary);padding:10px 12px;"></div>
+        <!-- col headers -->
+        <div style="background:var(--bg-secondary);padding:10px 12px;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text-secondary);text-align:center;border-left:2px solid var(--border-color);">Single-agent focus</div>
+        <div style="background:var(--bg-secondary);padding:10px 12px;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text-secondary);text-align:center;border-left:2px solid var(--border-color);">Multi-agent focus</div>
+        <!-- row: high abstraction -->
+        <div style="background:var(--bg-secondary);padding:10px 12px;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text-secondary);writing-mode:vertical-rl;text-align:center;border-top:2px solid var(--border-color);">High abstraction</div>
+        <div style="padding:14px 16px;border-left:2px solid var(--border-color);border-top:2px solid var(--border-color);background:var(--bg-secondary);line-height:1.8;">
+          <strong style="font-size:.78rem;color:var(--text-primary);">LangChain</strong> <span class="pill pill-ga">GA</span><br>
+          <span style="font-size:.7rem;color:var(--text-secondary);">Chain / LCEL pipelines, retrieval, chat history. Rich ecosystem.</span><br><br>
+          <strong style="font-size:.78rem;color:var(--text-primary);">Semantic Kernel</strong> <span class="pill pill-ga">GA</span><br>
+          <span style="font-size:.7rem;color:var(--text-secondary);">Microsoft SDK. Enterprise-grade, C#/Python, OpenAI + Azure.</span><br><br>
+          <strong style="font-size:.78rem;color:var(--text-primary);">Haystack</strong> <span class="pill pill-ga">GA</span><br>
+          <span style="font-size:.7rem;color:var(--text-secondary);">Pipeline-centric. Strong RAG and document-processing story.</span>
+        </div>
+        <div style="padding:14px 16px;border-left:2px solid var(--border-color);border-top:2px solid var(--border-color);background:var(--bg-secondary);line-height:1.8;">
+          <strong style="font-size:.78rem;color:var(--text-primary);">CrewAI</strong> <span class="pill pill-ga">GA</span><br>
+          <span style="font-size:.7rem;color:var(--text-secondary);">Role-based crews. Declarative task assignment and agent delegation.</span><br><br>
+          <strong style="font-size:.78rem;color:var(--text-primary);">AutoGen</strong> <span class="pill pill-ga">GA</span><br>
+          <span style="font-size:.7rem;color:var(--text-secondary);">Microsoft. Conversational multi-agent. GroupChat + human-in-loop.</span>
+        </div>
+        <!-- row: low abstraction -->
+        <div style="background:var(--bg-secondary);padding:10px 12px;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text-secondary);writing-mode:vertical-rl;text-align:center;border-top:2px solid var(--border-color);">Low abstraction</div>
+        <div style="padding:14px 16px;border-left:2px solid var(--border-color);border-top:2px solid var(--border-color);background:var(--bg-secondary);line-height:1.8;">
+          <strong style="font-size:.78rem;color:var(--text-primary);">Smolagents</strong> <span class="pill pill-new">New</span><br>
+          <span style="font-size:.7rem;color:var(--text-secondary);">HuggingFace. Code-first, minimal surface area. Tool calls = Python.</span><br><br>
+          <strong style="font-size:.78rem;color:var(--text-primary);">PydanticAI</strong> <span class="pill pill-new">New</span><br>
+          <span style="font-size:.7rem;color:var(--text-secondary);">Type-safe agents. Structured outputs, dependency injection, testable.</span>
+        </div>
+        <div style="padding:14px 16px;border-left:2px solid var(--border-color);border-top:2px solid var(--border-color);background:var(--bg-secondary);line-height:1.8;">
+          <strong style="font-size:.78rem;color:var(--text-primary);">LangGraph</strong> <span class="pill pill-ga">GA</span><br>
+          <span style="font-size:.7rem;color:var(--text-secondary);">Explicit state-graph. Cycles, branching, human-in-loop, streaming. Lower abstraction than LangChain.</span>
+        </div>
+      </div>
+      <div class="he-info" style="margin-bottom:28px;">
+        <strong>DSPy</strong> (Stanford) is a different kind of tool: not an orchestration framework but a <em>prompt programming system</em>. It treats prompts as learnable parameters and optimises them against a metric. No agent loop, no tool dispatch. Useful for structured extraction, retrieval pipelines, and few-shot optimisation — not for running agents.
+      </div>
+
+      <!-- ── Framework cards ───────────────────────────────────── -->
+      <div class="he-section-title">Framework Profiles</div>
+      <div class="he-grid2">
+        <div class="he-card">
+          <div class="he-card-title">LangChain / LangGraph <span class="pill pill-ga">GA</span></div>
+          <div class="he-card-body">
+            <strong>Optimises for:</strong> Rapid prototyping, rich RAG pipelines, broad model/tool ecosystem.<br>
+            <strong>Costs you:</strong> LCEL abstraction leaks under pressure; version churn; opaque tool-call dispatch in older chains; LangGraph adds real complexity for simple tasks.<br>
+            <strong>MCP support:</strong> Third-party adapters; not native.<br>
+            <strong>Lab coverage:</strong> <code>[s1]-[dynamic-agent]</code> · <code>[s3]-[mcp-client]</code> · <code>[s5]-[orchestrator-worker]</code>
+          </div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">CrewAI <span class="pill pill-ga">GA</span></div>
+          <div class="he-card-body">
+            <strong>Optimises for:</strong> Multi-agent role assignment, declarative task graphs, quick demos of crew-style collaboration.<br>
+            <strong>Costs you:</strong> Role/task YAML is high-abstraction — hard to debug when agents drift. Limited control over individual turn loops.<br>
+            <strong>MCP support:</strong> Community adapters.<br>
+            <strong>Lab coverage:</strong> <code>[s5]-[parallel-workers]</code>
+          </div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">AutoGen <span class="pill pill-ga">GA</span></div>
+          <div class="he-card-body">
+            <strong>Optimises for:</strong> Conversational multi-agent loops, GroupChat, human-in-loop interrupts, code-execution sandboxes.<br>
+            <strong>Costs you:</strong> GroupChat dynamics are hard to predict and test; v0.4 architecture is a large surface area; heavy Microsoft/Azure orientation.<br>
+            <strong>MCP support:</strong> v0.4 adds MCP bridge.<br>
+            <strong>Lab coverage:</strong> Not used (hand-built covers the same S5 patterns with less surface area).
+          </div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">Smolagents <span class="pill pill-new">New</span></div>
+          <div class="he-card-body">
+            <strong>Optimises for:</strong> Minimal footprint, code-as-actions (Python interpreter), HuggingFace model ecosystem, easy to read/modify.<br>
+            <strong>Costs you:</strong> Code-execution safety, still maturing, smaller ecosystem than LangChain.<br>
+            <strong>MCP support:</strong> Native (added 2025).<br>
+            <strong>Lab coverage:</strong> Not used — closest analogue is <code>[s2]-[react-loop]</code> (hand-built, same philosophy).
+          </div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">PydanticAI <span class="pill pill-new">New</span></div>
+          <div class="he-card-body">
+            <strong>Optimises for:</strong> Type-safe structured outputs, dependency injection, testability, clean Python idioms.<br>
+            <strong>Costs you:</strong> Pre-1.0, API still evolving; not designed for multi-agent orchestration.<br>
+            <strong>MCP support:</strong> Native as of v0.0.14.<br>
+            <strong>Lab coverage:</strong> Not used — aligns closely with <code>[s7]-[policy-as-code]</code> philosophy (typed enforcement over prompt rules).
+          </div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">Semantic Kernel <span class="pill pill-ga">GA</span></div>
+          <div class="he-card-body">
+            <strong>Optimises for:</strong> Enterprise .NET/Python apps, Azure OpenAI integration, plugin-based tool registration, Planner for auto-task sequencing.<br>
+            <strong>Costs you:</strong> Heavy SDK; Planner is non-deterministic; strong Azure/Microsoft orientation limits portability.<br>
+            <strong>MCP support:</strong> Yes (added 2025).<br>
+            <strong>Lab coverage:</strong> Not used — not Ollama-native; harness-lab targets local-first inference.
+          </div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">DSPy <span class="pill pill-exp">Specialised</span></div>
+          <div class="he-card-body">
+            <strong>Optimises for:</strong> Programmatic prompt optimisation, structured extraction pipelines, few-shot example selection, metric-driven tuning.<br>
+            <strong>Costs you:</strong> Not an orchestration framework — no agent loop, no tool dispatch; steep learning curve for the compilation model.<br>
+            <strong>MCP support:</strong> N/A.<br>
+            <strong>Lab coverage:</strong> Not used — orthogonal to harness-lab's focus on runtime architecture.
+          </div>
+        </div>
+      </div>
+
+      <!-- ── When to use ────────────────────────────────────────── -->
+      <div class="he-section-title">When Frameworks Are the Right Tool</div>
+      <table class="he-table" style="margin-bottom:28px;">
+        <thead><tr><th>Use a framework when…</th><th>Avoid at runtime when…</th></tr></thead>
+        <tbody>
+          <tr><td>Prototyping — time-to-first-demo matters more than control</td><td>You need to control every tool call before it dispatches (policy enforcement, taint-marking)</td></tr>
+          <tr><td>Learning — the abstraction makes the concept visible</td><td>Tool-call accuracy is a hard requirement (framework prompts compete with yours)</td></tr>
+          <tr><td>Sub-tasks with predictable, bounded structure (RAG retrieval, structured extraction)</td><td>Long-running sessions where framework version drift or hidden prompts create latent bugs</td></tr>
+          <tr><td>Demos and stakeholder previews where full control is not required</td><td>You need MCP as the primary tool protocol (most frameworks add an adapter layer, not native support)</td></tr>
+          <tr><td>Benchmarking across LLM providers (ecosystem coverage matters)</td><td>Switching cost must stay low — tightly coupled harnesses are hard to migrate off their framework</td></tr>
+        </tbody>
+      </table>
+
+      <!-- ── Selection guide ───────────────────────────────────── -->
+      <div class="he-section-title">Selection Guide — 5 Dimensions</div>
+      <table class="he-table" style="margin-bottom:28px;">
+        <thead><tr><th>Dimension</th><th>What to evaluate</th><th>Why it matters for harnesses</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tool-call accuracy</strong></td><td>Does the framework's prompt wrapping degrade the model's tool selection vs. your own system prompt?</td><td>Hidden system instructions compete with yours — benchmark before committing</td></tr>
+          <tr><td><strong>MCP support</strong></td><td>Native MCP client, or adapter-based?</td><td>Adapter layers add latency and schema translation bugs; native means first-class stdin/stdout support</td></tr>
+          <tr><td><strong>Observability</strong></td><td>Can you get structured span events (tool name, args, latency, tokens) without patching internals?</td><td>D1–D3 benchmark dimensions and cost tracking require clean event streams</td></tr>
+          <tr><td><strong>Switching cost</strong></td><td>How much of your harness logic lives inside framework abstractions vs. in plain Python?</td><td>Framework lock-in is the main reason production harnesses stay hand-built</td></tr>
+          <tr><td><strong>Safety control surface</strong></td><td>Can you intercept every tool call before dispatch (pre-hook)?</td><td>Policy-as-code and untrusted-content delimiting require harness-level interception — not all frameworks expose this</td></tr>
+        </tbody>
+      </table>
+
+      <!-- ── Frameworks in harness-lab ────────────────────────── -->
+      <div class="he-section-title">Frameworks in harness-lab</div>
+      <div class="he-info" style="margin-bottom:16px;">
+        harness-lab uses frameworks only where they add observable value for the learning objective — and always alongside a hand-built equivalent so the difference is measurable.
+      </div>
+      <table class="he-table">
+        <thead><tr><th>Framework</th><th>Used in</th><th>What it demonstrates vs. hand-built</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>LangGraph</strong></td>
+            <td><code>[s1]-[dynamic-agent]</code> · <code>[s3]-[mcp-client]</code> · <code>[s5]-[orchestrator-worker]</code></td>
+            <td>Graph-based state machines for routing; MCP client over stdio; coordinator node fanning out to parallel worker nodes</td>
+          </tr>
+          <tr>
+            <td><strong>CrewAI</strong></td>
+            <td><code>[s5]-[parallel-workers]</code></td>
+            <td>Role-based task delegation vs. hand-built worker briefs — same outputs, very different control surface</td>
+          </tr>
+          <tr>
+            <td><strong>FastMCP</strong></td>
+            <td><code>[s3]-[mcp-server]-[fastmcp]</code></td>
+            <td>Decorator-based MCP server scaffolding vs. <code>[s3]-[mcp-server]-[mcp-python]</code> (manual schema) — protocol is identical, ergonomics differ</td>
+          </tr>
+          <tr>
+            <td><strong>Hand-built</strong></td>
+            <td>S1 · S2 · S3 tool-design · S4 all · S5 worker-briefs · S6 all · S7 all</td>
+            <td>Baseline for every architectural pattern — no hidden prompts, full control over every tool dispatch, policy enforcement, and context management</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:12px;padding:12px 16px;background:var(--bg-secondary);border-radius:6px;font-size:.75rem;color:var(--text-secondary);">
+        Source: Barbaste et al., "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents", arXiv 2609.00006, 2026 · <a href="https://arxiv.org/abs/2609.00006" style="color:var(--accent-amber);" target="_blank">arXiv →</a>
+      </div>
+
+    </div><!-- /tab-frameworks -->
 
   </div><!-- /he-wrap -->
 
