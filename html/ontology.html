@@ -1355,7 +1355,7 @@ async with ClientSession(stdio_client("aws-context-mcp")) as session:
       <div class="layer-block layer-2">
         <div class="layer-label">Layer 2 · Semantic Model — Ossie YAML + portability bridge</div>
         <div class="layer-body">
-          <p>The Ossie YAML <em>is</em> the semantic model — and it is the <strong>only platform-portable artefact</strong> in this set. The same file compiles to Databricks Metric View SQL, Snowflake Semantic View, and dbt MetricFlow via converters in the <code>apache/ossie-converters</code> repo. Each converter is a standalone tool, not a unified CLI.</p>
+          <p>The Ossie YAML <em>is</em> the semantic model — and it is the <strong>only platform-portable artefact</strong> in this set. The same file compiles to Databricks Metric View SQL, Snowflake Semantic View, and dbt MetricFlow via converters in the <code>apache/ossie-converters</code> repo. <strong>Microsoft Fabric reads Ossie YAML natively</strong> as a Semantic View (Fabric IQ preview, Nov 2026) — no converter needed. Each other converter is a standalone tool, not a unified CLI.</p>
 <code class="plt-code"># sales_analytics.ossie.yaml
 version: 0.3.0.dev0
 name: sales_analytics
@@ -1389,12 +1389,17 @@ relationships:
 #
 #   sales_analytics.ossie.yaml
 #            │
-#   apache/ossie-converters (standalone tools per target)
-#       ┌────┼──────────────┐
-#       ▼    ▼              ▼
-#  Databricks  Snowflake   dbt
-#  Metric View Semantic    MetricFlow
-#  SQL DDL     View        YAML
+#            ├─ apache/ossie-converters (standalone tools per target)
+#            │      ┌────┼──────────────┐
+#            │      ▼    ▼              ▼
+#            │  Databricks  Snowflake   dbt
+#            │  Metric View Semantic    MetricFlow
+#            │  SQL DDL     View        YAML
+#            │
+#            └─ Microsoft Fabric Semantic Views — NATIVE (no converter)
+#                   drop .yaml → Context/Semantic Views/<name>/ in lakehouse
+#                   → publish → read-only Direct Lake on OneLake semantic model
+#                   (Fabric IQ preview, Nov 2026; format: Ossie v0.2.0.dev0)
 #
 # Note: dbt reads Ossie directly (osi/ directory, formats 0.1.0 / 0.1.1)
 # Snowflake Semantic View loader handles format 0.1.1 natively</code>
@@ -1442,7 +1447,8 @@ result = agent.answer(
     "ai_context_applied": true
   }],
   "portability": {
-    "also_compiles_to": ["databricks_metric_view", "snowflake_semantic_view", "dbt_metricflow"],
+    "also_compiles_to": ["databricks_metric_view", "snowflake_semantic_view", "dbt_metricflow", "fabric_semantic_view"],
+    "fabric_note": "native — no converter; Fabric reads Ossie v0.2.0 directly",
     "converter_repo": "apache/ossie-converters",
     "same_yaml": true
   }
@@ -1453,7 +1459,7 @@ result = agent.answer(
       <div class="layer-block layer-ki">
         <div class="layer-label">Key Architectural Insight</div>
         <div class="layer-body">
-          <p class="plt-insight"><strong>The only platform-portable artefact.</strong> The same Ossie YAML compiles to Databricks Metric View SQL, Snowflake Semantic View, and dbt MetricFlow via the <code>apache/ossie-converters</code> repo. The <code>ai_context</code> field stores per-metric natural language guidance alongside the SQL expression — the data team controls agent behaviour at the metric level, not in the application prompt. NVIDIA Auto Ontology ingests the YAML into Postgres with <strong>pgvector embeddings</strong>, so the agent retrieves only the relevant metric definitions into context (not the full file) — the only approach that scales to large semantic models without flooding the LLM context window.</p>
+          <p class="plt-insight"><strong>The only platform-portable artefact — now four targets.</strong> The same Ossie YAML compiles to Databricks Metric View SQL, Snowflake Semantic View, and dbt MetricFlow via the <code>apache/ossie-converters</code> repo. <strong>Microsoft Fabric reads Ossie natively</strong> as a Semantic View (Fabric IQ, Nov 2026 preview) — drop the YAML in <code>Context/Semantic Views/</code> in a lakehouse, publish, and a read-only Direct Lake on OneLake semantic model is generated automatically — no converter. The <code>ai_context</code> field stores per-metric natural language guidance alongside the SQL expression — the data team controls agent behaviour at the metric level, not in the application prompt. NVIDIA Auto Ontology ingests the YAML into Postgres with <strong>pgvector embeddings</strong>, so the agent retrieves only the relevant metric definitions into context (not the full file) — the only approach that scales to large semantic models without flooding the LLM context window.</p>
         </div>
       </div>
     </div><!-- /plt-oss -->
