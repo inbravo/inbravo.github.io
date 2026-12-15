@@ -830,7 +830,7 @@ CREATE TABLE customers (
     <div class="plt-tabs">
       <div class="plt-tab active" data-plt="dbr" onclick="showPltTab('dbr')">Databricks</div>
       <div class="plt-tab" data-plt="snf" onclick="showPltTab('snf')">Snowflake</div>
-      <div class="plt-tab" data-plt="fab" onclick="showPltTab('fab')">Microsoft Fabric</div>
+      <div class="plt-tab" data-plt="fab" onclick="showPltTab('fab')">Fabric IQ</div>
       <div class="plt-tab" data-plt="aws" onclick="showPltTab('aws')">AWS Context</div>
       <div class="plt-tab" data-plt="oss" onclick="showPltTab('oss')">Apache Ossie</div>
     </div>
@@ -1083,17 +1083,17 @@ response = requests.post(
       </div>
     </div><!-- /plt-snf -->
 
-    <!-- ── MICROSOFT FABRIC ──────────────────────────────────── -->
+    <!-- ── FABRIC IQ ───────────────────────────────────────────── -->
     <div class="plt-panel" id="plt-fab">
       <div class="plt-scenario">
-        <strong>Microsoft Fabric · Fabric data agent</strong> · Power BI semantic model + SQL / DAX / KQL ·
-        <span class="plat-status status-ga" style="margin-left:4px;">GA · 2026</span>
+        <strong>Microsoft Fabric IQ</strong> · Fabric data agent MCP server + DAX / SQL / KQL ·
+        <span class="plat-status status-ga" style="margin-left:4px;">Data agent GA · IQ preview</span>
       </div>
 
       <div class="layer-block layer-1">
         <div class="layer-label">Layer 1 · Business Cataloguing</div>
         <div class="layer-body">
-          <p>Two inputs — no separate ontology file. <strong>Power BI Desktop</strong> holds table and column descriptions alongside DAX measures (the calculation layer). The <strong>Fabric data agent</strong> configuration holds natural-language instructions per data source, set in the Fabric UI.</p>
+          <p>Two inputs. <strong>Power BI Desktop</strong> holds table/column descriptions and DAX measures (the calculation layer). The <strong>Fabric data agent</strong> configuration holds natural-language instructions per data source (Fabric UI). <strong>Fabric IQ</strong> (preview) adds an ontology/entity vocabulary layer for richer agent context — not required for the base data agent.</p>
 <code class="plt-code">// Power BI Desktop — table and column descriptions (Properties pane)
 Table: orders
   Description: "Completed sales orders; source of truth for all revenue reporting"
@@ -1106,14 +1106,14 @@ Table: orders
 // (Fabric UI → data agent → Add data sources → Instructions for this source)
 "For revenue questions, always use the Net Revenue DAX measure.
  Q4 2026 = Oct 1 to Dec 31 2026.
- Never sum raw amounts — the measure handles status filtering."</code>
+ Never sum raw amounts — the measure handles the status filter."</code>
         </div>
       </div>
 
       <div class="layer-block layer-2">
         <div class="layer-label">Layer 2 · Semantic Model — Power BI semantic model (DAX measures)</div>
         <div class="layer-body">
-          <p>The Power BI semantic model <strong>is</strong> the semantic layer — no separate artefact needed. DAX measures encode the business logic. For lakehouse tables the SQL analytics endpoint exposes them directly (no DAX). Three query engines co-exist in one data agent.</p>
+          <p>The Power BI semantic model is the semantic layer — no separate artefact. DAX measures encode the business logic. Fabric IQ adds an ontology entity vocabulary on top (managed in the Fabric UI, not via REST) but the data agent works without it. Three query engines co-exist in one data agent.</p>
 <code class="plt-code">// Power BI Desktop — DAX measures (the semantic layer for agents)
 Net Revenue =
     CALCULATE(SUM(orders[amount]), orders[status] = "closed")
@@ -1124,43 +1124,54 @@ Net Revenue QoQ% =
         CALCULATE([Net Revenue], PREVIOUSQUARTER(orders[order_date]))
     )</code>
 <code class="plt-code">// Fabric data agent — three data source types, three query engines:
-//   Power BI semantic model  → generates DAX → executeQueries REST API
-//   Lakehouse (Delta tables) → generates SQL → SQL analytics endpoint
-//   Eventhouse (KQL db)      → generates KQL → KQL endpoint</code>
+//   Power BI semantic model  → agent generates DAX → executes via executeQueries
+//   Lakehouse (Delta tables) → agent generates SQL → SQL analytics endpoint
+//   Eventhouse (KQL db)      → agent generates KQL → KQL endpoint
+//
+// Fabric IQ ontology layer (preview): entity vocabulary enriches the agent's
+// understanding of business terms before it generates DAX/SQL/KQL</code>
         </div>
       </div>
 
       <div class="layer-block layer-3">
-        <div class="layer-label">Layer 3 · Agent Entry Point — Power BI executeQueries REST API (DAX)</div>
+        <div class="layer-label">Layer 3 · Agent Entry Point — Fabric data agent MCP server</div>
         <div class="layer-body">
-          <p>External agents call the <strong>Power BI REST API</strong> to execute DAX queries against a published semantic model. The Fabric data agent calls this internally. Copilot Studio wraps it for no-code orchestration. No separate "Fabric Copilot" REST API exists for external callers.</p>
-<code class="plt-code">import requests
+          <p>Each published Fabric data agent exposes a <strong>streamable HTTP MCP server</strong>. Claude or any MCP client connects, discovers <strong>one tool</strong> (the data agent), and sends natural language. Fabric routes internally — the external agent never writes DAX, SQL, or KQL.</p>
+<code class="plt-code">from mcp import ClientSession
+from mcp.client.streamable_http import streamablehttp_client
 
-# Power BI executeQueries REST API — executes DAX against a semantic model dataset
-response = requests.post(
-  "https://api.powerbi.com/v1.0/myorg/datasets/{datasetId}/executeQueries",
-  headers={
-    "Authorization": f"Bearer {AAD_TOKEN}",  # Entra ID, Dataset.Read.All scope
-    "Content-Type": "application/json"
-  },
-  json={
-    "queries": [{"query":
-      "EVALUATE SUMMARIZECOLUMNS("
-      "  orders[region],"
-      "  FILTER(DATESINPERIOD(orders[order_date], DATE(2026,12,31), -3, MONTH), TRUE),"
-      "  \"Net Revenue\", [Net Revenue],"
-      "  \"QoQ%\", [Net Revenue QoQ%]"
-      ")"
-    }],
-    "serializerSettings": {"includeNulls": true}
-  }
-)</code>
-<code class="plt-code"># Also available: semantic-link (SemPy) Python library for Fabric notebook agents
-# import sempy.fabric as fabric
-# df = fabric.evaluate_dax("Acme Sales", "EVALUATE SUMMARIZECOLUMNS(...)")
+# MCP endpoint — from the agent's Model Context Protocol tab in Fabric settings
+mcp_url = (
+  "https://api.fabric.microsoft.com/v1/mcp/"
+  "workspaces/{workspace_id}/dataagents/{data_agent_id}/agent"
+)
+# Auth: Entra ID bearer token, scope = https://api.fabric.microsoft.com/.default
+
+async with streamablehttp_client(
+  mcp_url, headers={"Authorization": f"Bearer {ENTRA_TOKEN}"}
+) as (read, write, _):
+  async with ClientSession(read, write) as session:
+    await session.initialize()
+
+    # Discover tools — returns ONE tool (the data agent)
+    tools = await session.list_tools()
+    # → [{"name": "acme-sales-agent", "description": "Acme B2B SaaS data agent"}]
+
+    # Send natural language — Fabric routes to DAX/SQL/KQL internally
+    result = await session.call_tool(
+      "acme-sales-agent",
+      {"query": "Net revenue by region Q4 2026 — is APAC trending down?"}
+    )
+    # Fabric: resolves "net revenue" → Net Revenue DAX measure
+    #         resolves "region"      → orders[region]
+    #         generates + executes EVALUATE SUMMARIZECOLUMNS(...)
+    #         returns natural-language answer via MCP</code>
+<code class="plt-code"># Alternative path: direct DAX via Power BI REST API (no MCP, manual query)
+# POST https://api.powerbi.com/v1.0/myorg/datasets/{datasetId}/executeQueries
+# → requires the caller to write the DAX (agent writes the query itself)
 #
-# External agents: Azure AI Foundry Fabric connector (preview) or Copilot Studio action
-# Fabric data agent management API: Create / Get / Delete only — no NL query endpoint</code>
+# Fabric IQ MCP (preview, F2+ capacity): separate ontology-layer MCP server
+# → provides richer entity context; same agent MCP URL structure</code>
         </div>
       </div>
 
@@ -1168,15 +1179,11 @@ response = requests.post(
         <div class="layer-label">Layer 4 · Response</div>
         <div class="layer-body">
 <code class="plt-code">{
-  "results": [{
-    "tables": [{
-      "rows": [
-        {"orders[region]": "North America", "[Net Revenue]": 4200000, "[QoQ%]":  0.12},
-        {"orders[region]": "EMEA",          "[Net Revenue]": 2900000, "[QoQ%]":  0.03},
-        {"orders[region]": "APAC",          "[Net Revenue]": 1800000, "[QoQ%]": -0.08}
-      ]
-    }]
-  }]
+  "content": [{
+    "type": "text",
+    "text": "Net revenue Q4 2026 by region:\n• NA:   $4.2M (+12% QoQ)\n• EMEA: $2.9M (+3%  QoQ)\n• APAC: $1.8M (-8%  QoQ) ⚠ trending down\n\nAPAC decline driven by reduced enterprise closures in Oct–Nov 2026."
+  }],
+  "isError": false
 }</code>
         </div>
       </div>
@@ -1184,7 +1191,7 @@ response = requests.post(
       <div class="layer-block layer-ki">
         <div class="layer-label">Key Architectural Insight</div>
         <div class="layer-body">
-          <p class="plt-insight"><strong>Three native query languages, one data agent.</strong> The Fabric data agent picks the engine automatically: <strong>DAX</strong> for Power BI semantic model measures, <strong>SQL</strong> for lakehouse Delta tables, <strong>KQL</strong> for Eventhouse real-time data. The Power BI semantic model IS the semantic layer — no separate YAML or ontology file. External agents call DAX directly via the <code>executeQueries</code> REST API or via the <code>semantic-link</code> (SemPy) library inside Fabric notebooks. <strong>GQL (Graph Query Language) is not part of Microsoft Fabric.</strong> Copilot Studio provides the no-code orchestration path; Azure AI Foundry integration is in preview.</p>
+          <p class="plt-insight"><strong>MCP-native entry point — the agent never writes a query.</strong> The Fabric data agent is exposed as a streamable HTTP MCP server. Claude connects, gets one NL tool, sends natural language, and Fabric routes internally: <strong>DAX</strong> for Power BI semantic model measures, <strong>SQL</strong> for lakehouse tables, <strong>KQL</strong> for Eventhouse. No GQL. <strong>Fabric IQ</strong> (preview) adds the ontology/entity vocabulary layer, enriching context before the agent generates queries. Five distinct Fabric MCP servers exist — data agent (GA), Fabric IQ (preview, F2+), Core/catalog (preview), RTI/Eventhouse (GA), and a local VS Code extension (GA).</p>
         </div>
       </div>
     </div><!-- /plt-fab -->
