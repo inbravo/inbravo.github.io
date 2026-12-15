@@ -794,53 +794,6 @@ Reasoner derives:
     </div>
 
     <!-- ── Decision Guide ────────────────────────────────────────── -->
-    <div class="ont-h2">Which One — Four Situations</div>
-    <div class="dec-guide">
-      <div class="dec-row dec-row-owl">
-        <div class="dec-trigger">
-          <strong>Use when</strong>
-          You need new data classified automatically as it arrives — no manual tagging. Or: federated SPARQL query across organisations that do not share a database. Or: a formal vocabulary (FIBO) that every vendor, regulator, and platform can reference as a stable baseline.
-        </div>
-        <div class="dec-answer">
-          <div class="dec-tool">OWL · RDF · SHACL</div>
-          <div class="dec-why">DL entailment is sound. SPARQL federates. FIBO provides a platform-independent conceptual baseline for BFSI.</div>
-        </div>
-      </div>
-
-      <div class="dec-row dec-row-plt">
-        <div class="dec-trigger">
-          <strong>Use when</strong>
-          Business users and AI agents need plain-English queries against your data warehouse. You need governance, lineage, and PII tagging within one primary platform — in weeks, not months.
-        </div>
-        <div class="dec-answer">
-          <div class="dec-tool">Databricks · Snowflake · Fabric IQ</div>
-          <div class="dec-why">LLM + metadata annotation is fast to deploy and accurate within the platform. No DL specialist needed.</div>
-        </div>
-      </div>
-
-      <div class="dec-row dec-row-oss">
-        <div class="dec-trigger">
-          <strong>Use when</strong>
-          The same metric (revenue, capital ratio, claims incurred) must compute identically across Databricks <em>and</em> Snowflake <em>and</em> dbt <em>and</em> Power BI. You are building multi-platform or migrating between platforms.
-        </div>
-        <div class="dec-answer">
-          <div class="dec-tool">Apache Ossie</div>
-          <div class="dec-why">Portable YAML. L3 connects to analytics platforms. L4 bridges to OWL. See the Interchange tab for the full four-layer model.</div>
-        </div>
-      </div>
-
-      <div class="dec-row dec-row-all">
-        <div class="dec-trigger">
-          <strong>Use when</strong>
-          Regulated reporting, long-lived conceptual model, multiple platforms, AI agents querying all of it.
-        </div>
-        <div class="dec-answer">
-          <div class="dec-tool">All three together</div>
-          <div class="dec-why">OWL/FIBO defines the concept. Platform layer makes it queryable. Ossie keeps the calculation portable. Each does one job none of the others can.</div>
-        </div>
-      </div>
-    </div>
-
     <!-- ── Platform Deep Dive — 5 sub-tabs ────────────────────── -->
     <div class="ont-h2">Platform Deep Dive · Same Business Example · Five Stacks</div>
     <p class="ont-p">One agent question. The same two warehouse tables. Five completely different journeys from raw data to answer. Each card shows the full stack: how the platform learns what your columns mean, the semantic artefact it builds, how an agent queries it, and what comes back.</p>
