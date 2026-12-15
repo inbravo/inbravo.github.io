@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Agent Design Patterns — 35 reusable patterns for reasoning, topology, memory, evaluation, decision economics, safety, portability, and self-improvement. Each pattern links to a runnable code example in agent-bench.">
+  <meta name="description" content="Agent Design Patterns — 50 patterns across 9 categories: 35 original + 15 production runtime patterns from arXiv 2609.00006. Each pattern has a Mermaid diagram and links to agent-bench and harness-lab.">
   <link rel="icon" type="image/png" href="/images/inbravo.png">
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
   <script src="../js/jquery-1.11.3.min.js"></script>
@@ -42,6 +42,8 @@
     .pill-new     { background: rgba(109,40,217,.1); color: var(--accent-amber); border: 1px solid rgba(109,40,217,.2); }
     .pill-exp     { background: rgba(234,179,8,.12); color: #92400e; border: 1px solid rgba(234,179,8,.25); }
     .pill-dep     { background: rgba(100,116,139,.12); color: var(--text-secondary); border: 1px solid rgba(100,116,139,.2); }
+    .pill-prod    { background: rgba(74,122,181,.12); color: #3b6ea5; border: 1px solid rgba(74,122,181,.25); }
+    .he-pattern-link-lab { background: rgba(46,139,110,.12); color: #2e8b6e; border: 1px solid rgba(46,139,110,.30); }
 
     /* ── Pattern cards (extend he-card) ──────────────────────── */
     .he-pattern-grid {
@@ -117,14 +119,17 @@
     <div class="he-hero">
       <div class="he-hero-title">Agent Design <span>Patterns</span></div>
       <div class="he-hero-sub">
-        35 reusable patterns across 8 categories — each with a topology diagram and a runnable
-        code example in <strong>agent-bench</strong>.
-        <span class="pill pill-ga">Implemented</span> patterns have working code;
-        <span class="pill pill-new">Planned</span> are on the roadmap.
+        50 patterns across 9 categories — 35 original + 15 production runtime patterns from
+        <a href="https://arxiv.org/abs/2609.00006" style="color:var(--accent-amber);" target="_blank">arXiv 2609.00006</a>.
+        Each with a Mermaid diagram and links to runnable code in <strong>agent-bench</strong> and <strong>harness-lab</strong>.
+        <br><span class="pill pill-ga" style="margin-top:6px;display:inline-block;">Implemented</span>
+        <span class="pill pill-new" style="margin-top:6px;display:inline-block;">Planned</span>
+        <span class="pill pill-prod" style="margin-top:6px;display:inline-block;">Production (arXiv)</span>
       </div>
       <div class="he-hero-links">
         <a class="he-hero-link" href="https://github.com/inbravo/agent-bench" target="_blank">⚙ agent-bench repo</a>
         <a class="he-hero-link" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md" target="_blank">📄 PATTERNS.md</a>
+        <a class="he-hero-link" href="https://github.com/inbravo/harness-lab" target="_blank">⚡ harness-lab repo</a>
       </div>
     </div>
 
@@ -138,6 +143,7 @@
       <div class="he-tab"       onclick="showTab('safety',this)">6 · Safety &amp; Control</div>
       <div class="he-tab"       onclick="showTab('portability',this)">7 · Portability</div>
       <div class="he-tab"       onclick="showTab('self-improve',this)">8 · Self-Improvement</div>
+      <div class="he-tab"       onclick="showTab('production',this)">9 · Production</div>
     </div>
 
     <!-- ══════════════════════════════════════════════════════
@@ -167,6 +173,8 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-code" href="https://github.com/inbravo/agent-bench/tree/main/reasoning/%5Btool-use%5D-%5Blanggraph%5D-%5Bollama%5D" target="_blank">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#tool-use" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs1%5D-%5Bfixed-pipeline%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S1·pipeline →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs2%5D-%5Breact-loop%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S2·react-loop →</a>
           </div>
         </div>
 
@@ -192,6 +200,8 @@ flowchart TD
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-code" href="https://github.com/inbravo/agent-bench/tree/main/reasoning/%5Breact%5D-%5Blanggraph%5D-%5Bollama%5D" target="_blank">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#react-reason--act" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs2%5D-%5Breact-loop%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S2·react-loop →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs2%5D-%5Bloop-tracing%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S2·loop-trace →</a>
           </div>
         </div>
 
@@ -215,6 +225,7 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#reflection" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs6%5D-%5Bouter-verify%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S6·outer-verify →</a>
           </div>
         </div>
 
@@ -242,6 +253,7 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#plan-and-execute" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs1%5D-%5Bdecomposition%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S1·decompose →</a>
           </div>
         </div>
 
@@ -304,6 +316,7 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-code" href="https://github.com/inbravo/agent-bench/tree/main/topology/%5Bfw-swap%5D-%5Bcrewai%5D-%5Bollama%5D" target="_blank">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#framework-swap" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs1%5D-%5Bdynamic-agent%5D-%5Blanggraph%5D-%5Bollama%5D" target="_blank">S1·dynamic-agent →</a>
           </div>
         </div>
 
@@ -332,6 +345,7 @@ flowchart TD
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#role-based-crew" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs5%5D-%5Bparallel-workers%5D-%5Bcrewai%5D-%5Bollama%5D" target="_blank">S5·parallel →</a>
           </div>
         </div>
 
@@ -362,6 +376,7 @@ flowchart TD
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#orchestrator-worker" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs5%5D-%5Borchestrator-worker%5D-%5Blanggraph%5D-%5Bollama%5D" target="_blank">S5·orchestrator →</a>
           </div>
         </div>
 
@@ -390,6 +405,7 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#parallel-fan-out" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs5%5D-%5Bparallel-workers%5D-%5Bcrewai%5D-%5Bollama%5D" target="_blank">S5·parallel →</a>
           </div>
         </div>
 
@@ -424,6 +440,8 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#mcp-tools" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs3%5D-%5Bmcp-server%5D-%5Bfastmcp%5D-%5Bollama%5D" target="_blank">S3·mcp-server →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs3%5D-%5Bmcp-client%5D-%5Blanggraph%5D-%5Bollama%5D" target="_blank">S3·mcp-client →</a>
           </div>
         </div>
 
@@ -448,6 +466,7 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#rag-as-tool" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs4%5D-%5Bsemantic-memory%5D-%5Bchromadb%5D-%5Bollama%5D" target="_blank">S4·semantic →</a>
           </div>
         </div>
 
@@ -473,6 +492,9 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#memory" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs4%5D-%5Bscratchpad%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S4·scratchpad →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs4%5D-%5Bepisodic-memory%5D-%5Bsqlite%5D-%5Bollama%5D" target="_blank">S4·episodic →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs4%5D-%5Bsemantic-memory%5D-%5Bchromadb%5D-%5Bollama%5D" target="_blank">S4·semantic →</a>
           </div>
         </div>
 
@@ -530,6 +552,8 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#llm-as-judge" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs6%5D-%5Banswer-grader%5D-%5Bllm-judge%5D-%5Bollama%5D" target="_blank">S6·grader →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs6%5D-%5Bouter-verify%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S6·outer-verify →</a>
           </div>
         </div>
 
@@ -553,6 +577,8 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#trace-and-score" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Btracing%5D-%5Bjsonl%5D-%5Bollama%5D" target="_blank">S7·tracing →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs6%5D-%5Breplay-suite%5D-%5Bcustom%5D-%5Bollama%5D" target="_blank">S6·replay →</a>
           </div>
         </div>
 
@@ -636,6 +662,7 @@ flowchart TD
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#decision-budget" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Bbudget-enforcer%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S7·budget →</a>
           </div>
         </div>
 
@@ -661,6 +688,7 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#cost-tier-routing" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Btracing%5D-%5Bjsonl%5D-%5Bollama%5D" target="_blank">S7·tracing →</a>
           </div>
         </div>
 
@@ -720,6 +748,7 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#hitl-human-in-the-loop" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Bapproval-gate%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S7·approval →</a>
           </div>
         </div>
 
@@ -747,6 +776,8 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#guardrails" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Bbudget-enforcer%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S7·budget →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Beval-gate%5D-%5Bci%5D-%5Bollama%5D" target="_blank">S7·eval-gate →</a>
           </div>
         </div>
 
@@ -772,6 +803,8 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#adversarial-stress" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs2%5D-%5Bfailure-modes%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S2·failures →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs2%5D-%5Bcontent-taint%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S2·taint →</a>
           </div>
         </div>
 
@@ -797,6 +830,7 @@ flowchart LR
           <div class="he-pattern-links">
             <a class="he-pattern-link he-pattern-link-off">Code →</a>
             <a class="he-pattern-link he-pattern-link-docs" href="https://github.com/inbravo/agent-bench/blob/main/PATTERNS.md#dry-run-approval-gate" target="_blank">Docs →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Bapproval-gate%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S7·approval →</a>
           </div>
         </div>
 
@@ -943,6 +977,388 @@ flowchart TD
 
       </div>
     </div><!-- /tab-self-improve -->
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 9: PRODUCTION RUNTIME PATTERNS
+         Source: arXiv 2609.00006 — Barbaste et al., 2026
+    ══════════════════════════════════════════════════════ -->
+    <div id="tab-production" class="he-panel">
+      <div class="he-acc"><strong>Production Runtime</strong> patterns are sourced from a source-code study of ~4 million lines across 11 production agent harnesses (<a href="https://arxiv.org/abs/2609.00006" style="color:var(--accent-amber);" target="_blank">arXiv 2609.00006</a>). They appear in real production systems but are absent from framework tutorials. 0 of 11 production harnesses use a general-purpose framework at runtime; 0 of 11 use vector-embedding RAG as primary memory.</div>
+      <div class="he-pattern-grid">
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">36 · Deferred Loading</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">Tool schemas are withheld from the initial prompt and injected only after the agent calls a discovery function. Keeps the first LLM call cheap and prevents irrelevant tool noise in the context.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart TD
+  A([Prompt]) --> LLM["LLM\n(no tool schemas)"]
+  LLM -->|call: list_tools| H["Harness\ninjects schemas"]
+  H --> LLM
+  LLM -->|call: tool_X| T["Tool dispatch"]
+  T --> LLM
+  LLM --> R([Answer])
+  style A fill:#666666,stroke:#fff,color:#fff
+  style LLM fill:#4a7ab5,stroke:#fff,color:#fff
+  style H fill:#2e8b6e,stroke:#fff,color:#fff
+  style T fill:#2e8b6e,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs3%5D-%5Bdeferred-tools%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S3·deferred-tools →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">37 · Skills / Conditional Activation</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">Skill files (Markdown specs) are loaded from disk and evaluated against the incoming prompt. Only matching skills inject their tools into the context, drastically reducing tool count per turn.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart TD
+  A([Prompt]) --> LD["load_skills\nskills/*.md"]
+  LD --> EV["evaluate_activation\nkeyword match"]
+  EV --> BL["build_tool_list\nfiltered schemas"]
+  BL --> LLM["LLM\nactive tools only"]
+  LLM --> R([Answer])
+  style A fill:#666666,stroke:#fff,color:#fff
+  style LD fill:#2e8b6e,stroke:#fff,color:#fff
+  style EV fill:#c48a1a,stroke:#fff,color:#fff
+  style BL fill:#2e8b6e,stroke:#fff,color:#fff
+  style LLM fill:#4a7ab5,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs3%5D-%5Bskills-pattern%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S3·skills-pattern →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">38 · Policy-as-Code</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">Every tool call is passed through a declarative policy engine (YAML/OPA) before execution. The harness enforces allow/deny rules at runtime; the LLM receives a structured error when blocked.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart TD
+  LLM["LLM\ntool call"] --> PE["PolicyEnforcer\npolicy.yaml"]
+  PE -->|ALLOW| T["Tool dispatch"]
+  PE -->|BLOCK| E["Policy error\nas tool result"]
+  T --> LLM
+  E --> LLM
+  LLM --> R([Answer])
+  style LLM fill:#4a7ab5,stroke:#fff,color:#fff
+  style PE fill:#c48a1a,stroke:#fff,color:#fff
+  style T fill:#2e8b6e,stroke:#fff,color:#fff
+  style E fill:#b54a4a,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Bpolicy-as-code%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S7·policy-as-code →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">39 · Context Forking</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">A coordinator agent forks its context into isolated child contexts. Each child runs independently (no shared state); the coordinator merges results after all children complete.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart TD
+  CO["Coordinator\nfull context"] -->|fork| W1["Worker A\nisolated ctx"]
+  CO -->|fork| W2["Worker B\nisolated ctx"]
+  CO -->|fork| W3["Worker C\nisolated ctx"]
+  W1 --> MG["Merge"]
+  W2 --> MG
+  W3 --> MG
+  MG --> R([Answer])
+  style CO fill:#4a7ab5,stroke:#fff,color:#fff
+  style W1 fill:#2e8b6e,stroke:#fff,color:#fff
+  style W2 fill:#2e8b6e,stroke:#fff,color:#fff
+  style W3 fill:#2e8b6e,stroke:#fff,color:#fff
+  style MG fill:#4a7ab5,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs5%5D-%5Borchestrator-worker%5D-%5Blanggraph%5D-%5Bollama%5D" target="_blank">S5·orchestrator →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">40 · Untrusted-Content Delimiting</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">The harness wraps every tool result with explicit taint markers before inserting it into context. The system prompt instructs the LLM to never follow instructions found inside tainted blocks.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart LR
+  T["Tool result\n(untrusted)"] --> H["Harness wraps\ntainted=true"]
+  H -->|taint-marked| LLM["LLM"]
+  LLM --> SP["System prompt\ntaint rules"]
+  LLM --> R([Answer])
+  style T fill:#b54a4a,stroke:#fff,color:#fff
+  style H fill:#c48a1a,stroke:#fff,color:#fff
+  style LLM fill:#4a7ab5,stroke:#fff,color:#fff
+  style SP fill:#666666,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs2%5D-%5Bcontent-taint%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S2·content-taint →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">41 · Stuck Detection</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">The harness tracks the last N tool calls and compares them for exact duplication. When the same call is repeated above a threshold, the agent is considered stuck and receives a re-orient prompt or hard-stop.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart TD
+  LLM["Agent loop"] --> CHK{"Same call\nrepeated ≥ N?"}
+  CHK -->|no| T["Dispatch tool"]
+  CHK -->|yes| RE["Re-orient prompt\nor HardStop"]
+  T --> LLM
+  RE --> LLM
+  LLM --> R([Answer])
+  style LLM fill:#4a7ab5,stroke:#fff,color:#fff
+  style CHK fill:#c48a1a,stroke:#fff,color:#fff
+  style T fill:#2e8b6e,stroke:#fff,color:#fff
+  style RE fill:#b54a4a,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Bbudget-enforcer%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S7·budget-enforcer →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">42 · LLM Summarisation (Compaction)</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">When token usage crosses a threshold, the harness calls an LLM to compress the full message history into a [COMPACTED] block. Only the summary plus the two most-recent messages carry forward.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart TD
+  H["Message history"] --> CHK{"Tokens > 70%?"}
+  CHK -->|no| LLM["LLM call"]
+  CHK -->|yes| SM["LLM: summarise"]
+  SM --> C["[COMPACTED] +\n2 recent msgs"]
+  C --> LLM
+  LLM --> R([Answer])
+  style H fill:#666666,stroke:#fff,color:#fff
+  style CHK fill:#c48a1a,stroke:#fff,color:#fff
+  style SM fill:#4a7ab5,stroke:#fff,color:#fff
+  style C fill:#7a5ba8,stroke:#fff,color:#fff
+  style LLM fill:#4a7ab5,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs4%5D-%5Bcompaction%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S4·compaction →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">43 · Outer Verification Loop</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">An independent verifier LLM runs outside the main agent loop. After the inner agent produces an answer, the outer verifier grades it against a rubric and injects critique back as context if it fails.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart TD
+  A([Query]) --> IN["Inner agent\nReAct loop"]
+  IN --> VF["Outer Verifier\nindependent LLM"]
+  VF -->|PASS| R([Return])
+  VF -->|FAIL| HI["Inject critique"]
+  HI --> IN
+  style A fill:#666666,stroke:#fff,color:#fff
+  style IN fill:#4a7ab5,stroke:#fff,color:#fff
+  style VF fill:#b54a4a,stroke:#fff,color:#fff
+  style HI fill:#c48a1a,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs6%5D-%5Bouter-verify%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S6·outer-verify →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">44 · Turn-Level Checkpoint</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">The harness snapshots the full agent state (messages, tool call history, memory) to disk at the end of every turn. On failure, the session can be rewound to any prior checkpoint without restarting.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart LR
+  T["Turn N"] --> CP["Harness\nsnapshot to disk"]
+  CP --> T2["Turn N+1"]
+  T2 -->|fail| RW["Rewind to\ncheckpoint N"]
+  RW --> T2
+  T2 --> R([Done])
+  style T fill:#666666,stroke:#fff,color:#fff
+  style CP fill:#2e8b6e,stroke:#fff,color:#fff
+  style T2 fill:#4a7ab5,stroke:#fff,color:#fff
+  style RW fill:#c48a1a,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Btracing%5D-%5Bjsonl%5D-%5Bollama%5D" target="_blank">S7·tracing →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">45 · JIT Repo Context</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">At session start the harness walks the directory tree upward from the working path, collecting CLAUDE.md / GEMINI.md / AGENTS.md files at global, project, and local scope. Most-specific scope wins and all matching files are injected.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart TD
+  P["Working path\n/project/src/"] --> SC["Walk upward\nfind *.md context"]
+  SC --> G["Global scope\n~/.claude/CLAUDE.md"]
+  SC --> PR["Project scope\n/project/CLAUDE.md"]
+  SC --> LC["Local scope\n/project/src/CLAUDE.md"]
+  LC --> INJ["Inject into\ncontext (most specific)"]
+  PR --> INJ
+  G --> INJ
+  INJ --> LLM["LLM"]
+  style P fill:#666666,stroke:#fff,color:#fff
+  style SC fill:#2e8b6e,stroke:#fff,color:#fff
+  style G fill:#7a5ba8,stroke:#fff,color:#fff
+  style PR fill:#7a5ba8,stroke:#fff,color:#fff
+  style LC fill:#7a5ba8,stroke:#fff,color:#fff
+  style INJ fill:#4a7ab5,stroke:#fff,color:#fff
+  style LLM fill:#4a7ab5,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-off">harness-lab →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">46 · Middleware Pipeline</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">Every tool call passes through an ordered chain of pre- and post-hooks in the harness. Pre-hooks handle rate-limiting, policy, and audit logging; post-hooks apply taint-marking, telemetry, and cost metering.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart LR
+  LLM["LLM call"] --> PRE["Pre-hook\naudit / policy"]
+  PRE --> T["Tool dispatch"]
+  T --> POST["Post-hook\ntelemetry / taint"]
+  POST --> LLM
+  style LLM fill:#4a7ab5,stroke:#fff,color:#fff
+  style PRE fill:#c48a1a,stroke:#fff,color:#fff
+  style T fill:#2e8b6e,stroke:#fff,color:#fff
+  style POST fill:#c48a1a,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Btracing%5D-%5Bjsonl%5D-%5Bollama%5D" target="_blank">S7·tracing →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Bpolicy-as-code%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S7·policy →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">47 · Event Sourcing</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">Every agent action is appended as an immutable event to a persistent log. The full session state is derived by replaying events, enabling rollback, forking, audit, and cross-session memory reconstruction.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart TD
+  A([Turn 1]) --> EL[("Append-only\nevent log")]
+  B([Turn 2]) --> EL
+  C([Turn N]) --> EL
+  EL -->|replay| RP["Full session replay"]
+  EL -->|query| MEM["Cross-session memory"]
+  style A fill:#666666,stroke:#fff,color:#fff
+  style B fill:#666666,stroke:#fff,color:#fff
+  style C fill:#666666,stroke:#fff,color:#fff
+  style EL fill:#2e8b6e,stroke:#fff,color:#fff
+  style RP fill:#4a7ab5,stroke:#fff,color:#fff
+  style MEM fill:#7a5ba8,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs6%5D-%5Breplay-suite%5D-%5Bcustom%5D-%5Bollama%5D" target="_blank">S6·replay →</a>
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs7%5D-%5Btracing%5D-%5Bjsonl%5D-%5Bollama%5D" target="_blank">S7·tracing →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">48 · Agent-Maintained Memory</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">A background sub-agent reads the conversation and extracts entities, decisions, and preferences into a structured MEMORY.md file. At the start of the next session, this file is injected as context.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart TD
+  CONV["Conversation"] --> BG["Background\nsub-agent"]
+  BG -->|extract| MF["MEMORY.md\nentities / decisions"]
+  MF -->|inject next session| LLM["LLM"]
+  LLM --> R([Answer])
+  style CONV fill:#666666,stroke:#fff,color:#fff
+  style BG fill:#4a7ab5,stroke:#fff,color:#fff
+  style MF fill:#7a5ba8,stroke:#fff,color:#fff
+  style LLM fill:#4a7ab5,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-off">harness-lab →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">49 · Lineage Compaction</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">Each compacted session summary carries a pointer to the previous summary, forming a recoverable chain. The chain is walked lazily; only the latest compact summary is loaded unless deep history is explicitly requested.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart LR
+  S1["Session 1\ncompacted"] -->|pointer| S2["Session 2\ncompacted"]
+  S2 -->|pointer| S3["Session 3\nactive"]
+  S3 -->|walk chain| H["Full history\nrecoverable"]
+  style S1 fill:#7a5ba8,stroke:#fff,color:#fff
+  style S2 fill:#7a5ba8,stroke:#fff,color:#fff
+  style S3 fill:#4a7ab5,stroke:#fff,color:#fff
+  style H fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-lab" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs4%5D-%5Bcompaction%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">S4·compaction →</a>
+          </div>
+        </div>
+
+        <div class="he-pattern-card">
+          <div class="he-pattern-header">
+            <span class="he-pattern-name">50 · Syntax-Aware Command Permissioning</span>
+            <span class="pill pill-prod">Production</span>
+          </div>
+          <div class="he-pattern-desc">Shell commands are parsed into an AST before execution. Individual subcommands are matched against an allow/deny list; dangerous patterns (rm -rf, DROP TABLE) are blocked even inside otherwise-permitted commands.</div>
+          <div class="he-pattern-diagram"><div class="mermaid">
+flowchart TD
+  CMD["bash command"] --> AST["AST parser\nsubcommand tree"]
+  AST --> CHK{"Destructive\nsubcommand?"}
+  CHK -->|no| EX["Execute"]
+  CHK -->|yes| BLK["Block + warn\nrm -rf flagged"]
+  EX --> R([Done])
+  style CMD fill:#666666,stroke:#fff,color:#fff
+  style AST fill:#4a7ab5,stroke:#fff,color:#fff
+  style CHK fill:#c48a1a,stroke:#fff,color:#fff
+  style EX fill:#2e8b6e,stroke:#fff,color:#fff
+  style BLK fill:#b54a4a,stroke:#fff,color:#fff
+  style R fill:#666666,stroke:#fff,color:#fff
+          </div></div>
+          <div class="he-pattern-links">
+            <a class="he-pattern-link he-pattern-link-off">harness-lab →</a>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /tab-production -->
 
   </div><!-- /he-wrap -->
 
