@@ -877,7 +877,7 @@ CREATE TABLE customers (
     <div class="plt-tabs">
       <div class="plt-tab active" data-plt="dbr" onclick="showPltTab('dbr')">Databricks</div>
       <div class="plt-tab" data-plt="snf" onclick="showPltTab('snf')">Snowflake</div>
-      <div class="plt-tab" data-plt="fab" onclick="showPltTab('fab')">Fabric IQ</div>
+      <div class="plt-tab" data-plt="fab" onclick="showPltTab('fab')">Microsoft Fabric</div>
       <div class="plt-tab" data-plt="aws" onclick="showPltTab('aws')">AWS Context</div>
       <div class="plt-tab" data-plt="oss" onclick="showPltTab('oss')">Apache Ossie</div>
     </div>
@@ -886,7 +886,7 @@ CREATE TABLE customers (
     <div class="plt-panel active" id="plt-dbr">
       <div class="plt-scenario">
         <strong>Databricks Genie Ontology</strong> · Unity Catalog + Metric Views + Genie Agent API ·
-        <span class="plat-status status-prev" style="margin-left:4px;">Public Preview · Sep 2026</span>
+        <span class="plat-status status-prev" style="margin-left:4px;">Preview · Sep 2026</span>
       </div>
 
       <div class="layer-block layer-1">
@@ -900,14 +900,21 @@ ALTER TABLE main.sales.orders ALTER COLUMN status
   COMMENT 'closed=booked revenue | cancelled=lost | open=in-flight';
 ALTER TABLE main.sales.orders ALTER COLUMN region
   COMMENT 'Sales territory: North, South, East, APAC';</code>
-<code class="plt-code">-- Step B: Genie Space AI Instructions (console or REST API)
--- POST /api/2.0/genie/spaces
-{
-  "display_name": "Acme Sales Analytics",
-  "ai_instructions": "When asked about revenue use net_revenue: SUM(amount)
-    WHERE status=closed. Never include open or cancelled orders.
-    Q4 2026 = Oct 1 to Dec 31 2026. Region means sales territory."
-}</code>
+<code class="plt-code">-- Step B: Genie Space AI Instructions — set in Databricks UI
+-- (Catalog Explorer → AI/BI Genie → your space → Instructions tab)
+-- Or programmatically via the spaces update endpoint:
+import json, requests
+
+instructions_text = (
+  "When asked about revenue, use net_revenue: SUM(amount) WHERE status=closed. "
+  "Never include open or cancelled orders. "
+  "Q4 2026 = Oct 1 to Dec 31 2026. Region means sales territory."
+)
+requests.patch(
+  f"{host}/api/2.0/genie/spaces/{space}",
+  headers={"Authorization": f"Bearer {TOKEN}"},
+  json={"serialized_space": json.dumps({"instructions": [instructions_text]})}
+)</code>
         </div>
       </div>
 
@@ -946,7 +953,7 @@ $$;</code>
       <div class="layer-block layer-3">
         <div class="layer-label">Layer 3 · Agent Entry Point — Genie REST API</div>
         <div class="layer-body">
-          <p>Stateful conversational API — Genie resolves ambiguity via the Learned Ontology before executing SQL. The agent may ask clarifying sub-questions within the same conversation.</p>
+          <p>Stateful conversational API — Genie resolves ambiguity via the <strong>Genie Ontology</strong> before executing SQL. The agent may ask clarifying sub-questions within the same conversation.</p>
 <code class="plt-code">import requests, time
 
 host  = "https://acme.azuredatabricks.net"
@@ -985,8 +992,6 @@ while True:
       "result_id": "01ef..."
     }
   }],
-  "learned_ontology_applied": true,
-  "authority_score": 0.94
 }</code>
         </div>
       </div>
@@ -994,7 +999,7 @@ while True:
       <div class="layer-block layer-ki">
         <div class="layer-label">Key Architectural Insight</div>
         <div class="layer-body">
-          <p class="plt-insight"><strong>Lineage-aware semantic layer.</strong> Databricks Genie is the only agent in this set that is lineage-aware — it knows which Metric Views have been queried most authoritatively and builds confidence scores from query history via the Learned Ontology. The semantic model is a first-class Unity Catalog object: versioned, permissioned, and tracked in the data lineage graph. Authority scoring improves with every analyst query.</p>
+          <p class="plt-insight"><strong>Lineage-aware semantic layer.</strong> Databricks Genie is the only agent in this set that is lineage-aware — it knows which Metric Views are certified and builds confidence scores from query history via the <strong>Genie Ontology</strong>. The semantic model is a first-class Unity Catalog object: versioned, permissioned, and tracked in the data lineage graph. Authority scoring (provenance × usage frequency × freshness × proximity to certified assets) improves with every analyst query.</p>
         </div>
       </div>
     </div><!-- /plt-dbr -->
@@ -1035,7 +1040,7 @@ verified_queries:
       <div class="layer-block layer-2">
         <div class="layer-label">Layer 2 · Semantic Model — Staged YAML</div>
         <div class="layer-body">
-          <p>Stored at a Snowflake Stage, versioned like code. Tables, dimensions, time dimensions, metrics, and cross-table relationships in one file.</p>
+          <p>Stored at a Snowflake Stage, versioned like code. Tables, dimensions, time dimensions, metrics, and cross-table relationships in one file. <strong>Note:</strong> Stage-based YAML is still valid but <code>CREATE SEMANTIC VIEW</code> is now Snowflake's recommended path — a first-class catalog object with the same YAML structure, no staging step required.</p>
 <code class="plt-code"># @SALES_DB.PUBLIC.STAGE/revenue_model.yaml
 name: revenue_model
 tables:
@@ -1125,37 +1130,38 @@ response = requests.post(
       </div>
     </div><!-- /plt-snf -->
 
-    <!-- ── FABRIC IQ ───────────────────────────────────────────── -->
+    <!-- ── MICROSOFT FABRIC ──────────────────────────────────── -->
     <div class="plt-panel" id="plt-fab">
       <div class="plt-scenario">
-        <strong>Microsoft Fabric IQ Ontology</strong> · Power BI DAX + IQ Entity Graph + Copilot ·
-        <span class="plat-status status-prev" style="margin-left:4px;">Preview · GA pending</span>
+        <strong>Microsoft Fabric · Fabric data agent</strong> · Power BI semantic model + SQL / DAX / KQL ·
+        <span class="plat-status status-ga" style="margin-left:4px;">GA · 2026</span>
       </div>
 
       <div class="layer-block layer-1">
         <div class="layer-label">Layer 1 · Business Cataloguing</div>
         <div class="layer-body">
-          <p>Two distinct systems. <strong>Power BI</strong> holds table/column descriptions — the calculation source. <strong>Fabric IQ Ontology</strong> holds the entity vocabulary — the domain concept layer, independent of which table or system holds the data.</p>
-<code class="plt-code">// Power BI semantic model: table and column descriptions
+          <p>Two inputs — no separate ontology file. <strong>Power BI Desktop</strong> holds table and column descriptions alongside DAX measures (the calculation layer). The <strong>Fabric data agent</strong> configuration holds natural-language instructions per data source, set in the Fabric UI.</p>
+<code class="plt-code">// Power BI Desktop — table and column descriptions (Properties pane)
 Table: orders
-  Description: "Completed sales orders; source of truth for revenue"
-  amount:     "Order value USD before discounts"
-  status:     "closed=booked revenue | cancelled=lost | open=in-flight"
-  region:     "Sales territory: North, South, East, APAC"
+  Description: "Completed sales orders; source of truth for all revenue reporting"
+  Columns:
+    amount:     "Order value USD before discounts"
+    status:     "closed=booked revenue | cancelled=lost | open=in-flight"
+    region:     "Sales territory: North, South, East, APAC"
 
-// Fabric IQ Ontology: entity vocabulary (created in Fabric UI or REST API)
-// SalesOrder entity — describes WHAT a SalesOrder IS in business terms,
-//   independent of which table holds the data.
-// Customer entity   — bound to lakehouse customers table, NOT Power BI.
-//   This cross-source binding is what IQ Ontology enables beyond Power BI alone.</code>
+// Fabric data agent instructions
+// (Fabric UI → data agent → Add data sources → Instructions for this source)
+"For revenue questions, always use the Net Revenue DAX measure.
+ Q4 2026 = Oct 1 to Dec 31 2026.
+ Never sum raw amounts — the measure handles status filtering."</code>
         </div>
       </div>
 
       <div class="layer-block layer-2">
-        <div class="layer-label">Layer 2 · Semantic Model — DAX in Power BI + IQ Ontology entity bindings</div>
+        <div class="layer-label">Layer 2 · Semantic Model — Power BI semantic model (DAX measures)</div>
         <div class="layer-body">
-          <p><strong>DAX measures</strong> define the calculation. <strong>IQ Ontology entity bindings</strong> define the concept, its properties, and its relationship to other entities — including those from different data sources.</p>
-<code class="plt-code">// Power BI Desktop: DAX measures (calculation layer — lives here, not in IQ)
+          <p>The Power BI semantic model <strong>is</strong> the semantic layer — no separate artefact needed. DAX measures encode the business logic. For lakehouse tables the SQL analytics endpoint exposes them directly (no DAX). Three query engines co-exist in one data agent.</p>
+<code class="plt-code">// Power BI Desktop — DAX measures (the semantic layer for agents)
 Net Revenue =
     CALCULATE(SUM(orders[amount]), orders[status] = "closed")
 
@@ -1164,83 +1170,68 @@ Net Revenue QoQ% =
         [Net Revenue] - CALCULATE([Net Revenue], PREVIOUSQUARTER(orders[order_date])),
         CALCULATE([Net Revenue], PREVIOUSQUARTER(orders[order_date]))
     )</code>
-<code class="plt-code">// Fabric IQ REST API: Create SalesOrder entity (concept layer)
-POST /v1/workspaces/{ws}/ontologies/{ont}/entityTypes
-{"name":"SalesOrder","description":"A customer sales transaction","properties":[
-  {"name":"orderId",   "dataType":"integer",  "keyProperty":true},
-  {"name":"region",    "dataType":"string"},
-  {"name":"orderDate", "dataType":"datetime"}
-]}
-
-// Bind entity to Power BI semantic model
-// metricBindings map DAX measures into the entity — read-only
-POST /v1/workspaces/{ws}/ontologies/{ont}/entityTypes/SalesOrder/bindings
-{"bindingType":"SemanticModel","semanticModelId":"sm-acme-sales",
- "tableBinding":"orders",
- "metricBindings":[{
-   "ontologyMetric":"NetRevenue",
-   "semanticModelMeasure":"Net Revenue"   // DAX measure — formula stays in Power BI
- }]}
-
-// Customer entity — bound to LAKEHOUSE table, NOT Power BI
-// This is the cross-source federation IQ enables:
-//   Customer.segment (lakehouse SQL) + SalesOrder.NetRevenue (Power BI DAX)
-//   answered in a single Copilot query via GQL graph traversal
-
-// Define the relationship — traversable by Copilot
-POST /v1/workspaces/{ws}/ontologies/{ont}/relationships
-{"name":"placed_by","sourceEntityType":"SalesOrder","targetEntityType":"Customer",
- "cardinality":"many_to_one",
- "joinOn":{"sourceProperty":"customerId","targetProperty":"customerId"}}</code>
+<code class="plt-code">// Fabric data agent — three data source types, three query engines:
+//   Power BI semantic model  → generates DAX → executeQueries REST API
+//   Lakehouse (Delta tables) → generates SQL → SQL analytics endpoint
+//   Eventhouse (KQL db)      → generates KQL → KQL endpoint</code>
         </div>
       </div>
 
       <div class="layer-block layer-3">
-        <div class="layer-label">Layer 3 · Agent Entry Point — Fabric Copilot (GQL graph traversal)</div>
+        <div class="layer-label">Layer 3 · Agent Entry Point — Power BI executeQueries REST API (DAX)</div>
         <div class="layer-body">
-          <p>No public external REST API. Copilot is the agent — it generates <strong>GQL (Graph Query Language)</strong> to traverse entity relationships <em>before</em> generating the final DAX or SQL query. This enables multi-source, multi-hop reasoning in a single question.</p>
-<code class="plt-code">// User: "Net revenue by region Q4 2026 — is APAC trending down?"
+          <p>External agents call the <strong>Power BI REST API</strong> to execute DAX queries against a published semantic model. The Fabric data agent calls this internally. Copilot Studio wraps it for no-code orchestration. No separate "Fabric Copilot" REST API exists for external callers.</p>
+<code class="plt-code">import requests
 
-// Copilot internal GQL traversal (not visible to callers):
-// 1. search_ontology("net revenue")
-//    → SalesOrder.NetRevenue → DAX "Net Revenue" measure in Power BI
-// 2. resolve_dimension("region")
-//    → SalesOrder.region → orders.region (Power BI semantic model)
-// 3. resolve_trend → needs QoQ% → DAX "Net Revenue QoQ%" measure
-// 4. Execute scoped DAX query to Power BI semantic model → answer
-
-// Multi-hop example showing why the entity graph matters:
-// "Net revenue for Enterprise customers in APAC"
-//
-// Without IQ Ontology: Power BI cannot join Customer.segment to revenue.
-//   Customer.segment lives in the lakehouse, NOT in the Power BI model.
-//
-// With IQ Ontology: Copilot traverses:
-//   Customer[segment=Enterprise] --[placed_by]--> SalesOrder[region=APAC]
-//     --[metric]--> NetRevenue (DAX)
-//   Generates scoped DAX filtered by customer_id list from lakehouse Customer table.
-//   Power BI executes the DAX. Lakehouse supplies the customer_id list.</code>
+# Power BI executeQueries REST API — executes DAX against a semantic model dataset
+response = requests.post(
+  "https://api.powerbi.com/v1.0/myorg/datasets/{datasetId}/executeQueries",
+  headers={
+    "Authorization": f"Bearer {AAD_TOKEN}",  # Entra ID, Dataset.Read.All scope
+    "Content-Type": "application/json"
+  },
+  json={
+    "queries": [{"query":
+      "EVALUATE SUMMARIZECOLUMNS("
+      "  orders[region],"
+      "  FILTER(DATESINPERIOD(orders[order_date], DATE(2026,12,31), -3, MONTH), TRUE),"
+      "  \"Net Revenue\", [Net Revenue],"
+      "  \"QoQ%\", [Net Revenue QoQ%]"
+      ")"
+    }],
+    "serializerSettings": {"includeNulls": true}
+  }
+)</code>
+<code class="plt-code"># Also available: semantic-link (SemPy) Python library for Fabric notebook agents
+# import sempy.fabric as fabric
+# df = fabric.evaluate_dax("Acme Sales", "EVALUATE SUMMARIZECOLUMNS(...)")
+#
+# External agents: Azure AI Foundry Fabric connector (preview) or Copilot Studio action
+# Fabric data agent management API: Create / Get / Delete only — no NL query endpoint</code>
         </div>
       </div>
 
       <div class="layer-block layer-4">
         <div class="layer-label">Layer 4 · Response</div>
         <div class="layer-body">
-<code class="plt-code">"Net revenue Q4 2026 by region:
- • North America: $4.2M (+12% QoQ)
- • EMEA:          $2.9M (+3% QoQ)
- • APAC:          $1.8M (-8% QoQ) ⚠ trending down
-
- Drilling into APAC: Enterprise customers drove 65% of the decline.
- Source: Acme Sales semantic model (Net Revenue · Net Revenue QoQ%)
- [View in Power BI] [Export to Excel]"</code>
+<code class="plt-code">{
+  "results": [{
+    "tables": [{
+      "rows": [
+        {"orders[region]": "North America", "[Net Revenue]": 4200000, "[QoQ%]":  0.12},
+        {"orders[region]": "EMEA",          "[Net Revenue]": 2900000, "[QoQ%]":  0.03},
+        {"orders[region]": "APAC",          "[Net Revenue]": 1800000, "[QoQ%]": -0.08}
+      ]
+    }]
+  }]
+}</code>
         </div>
       </div>
 
       <div class="layer-block layer-ki">
         <div class="layer-label">Key Architectural Insight</div>
         <div class="layer-body">
-          <p class="plt-insight"><strong>GQL graph traversal before data query.</strong> Fabric IQ is the only platform in this set that generates GQL to traverse entity relationships before generating the final DAX/SQL/KQL query. This makes multi-hop cross-source reasoning (DAX + lakehouse + eventhouse in one answer) first-class. <strong>DAX defines the calculation. The IQ Ontology entity defines the concept.</strong> Without the entity, Copilot is siloed in Power BI and cannot join Customer.segment from the lakehouse to a Power BI measure. No external agent REST API yet — Copilot is the only entry point.</p>
+          <p class="plt-insight"><strong>Three native query languages, one data agent.</strong> The Fabric data agent picks the engine automatically: <strong>DAX</strong> for Power BI semantic model measures, <strong>SQL</strong> for lakehouse Delta tables, <strong>KQL</strong> for Eventhouse real-time data. The Power BI semantic model IS the semantic layer — no separate YAML or ontology file. External agents call DAX directly via the <code>executeQueries</code> REST API or via the <code>semantic-link</code> (SemPy) library inside Fabric notebooks. <strong>GQL (Graph Query Language) is not part of Microsoft Fabric.</strong> Copilot Studio provides the no-code orchestration path; Azure AI Foundry integration is in preview.</p>
         </div>
       </div>
     </div><!-- /plt-fab -->
@@ -1248,7 +1239,7 @@ POST /v1/workspaces/{ws}/ontologies/{ont}/relationships
     <!-- ── AWS CONTEXT ────────────────────────────────────────── -->
     <div class="plt-panel" id="plt-aws">
       <div class="plt-scenario">
-        <strong>AWS Context</strong> · Glue Data Catalog + Neptune context graph + MCP tools ·
+        <strong>AWS Context</strong> · Glue Data Catalog + graph-based context store + MCP tools ·
         <span class="plat-status status-ga" style="margin-left:4px;">GA · Dec 2026</span>
       </div>
 
@@ -1288,29 +1279,18 @@ glue.update_table(
       <div class="layer-block layer-2">
         <div class="layer-label">Layer 2 · Semantic Model — AWS Context graph (auto-built from Glue)</div>
         <div class="layer-body">
-          <p>The Agent Context is created with one CLI command. AWS builds the Neptune graph automatically — the data team does not write the graph. Every change goes through a <strong>curation policy</strong> requiring human sign-off before any agent sees it.</p>
-<code class="plt-code">aws context create-agent-context \
-  --name "acme-sales-context" \
-  --data-sources '[{
-    "type": "GLUE_DATA_CATALOG",
-    "glueDataCatalog": {"catalogId": "123456789012", "databases": ["sales_db"]}
-  }]' \
-  --curation-policy '{
-    "mode": "REVIEW_BEFORE_APPLY",
-    "reviewers": ["arn:aws:iam::123456789012:role/DataSteward"]
-  }'
+          <p>The Agent Context is created via the AWS Console or CloudFormation — AWS builds the context graph automatically, the data team does not write the graph. Every derived definition enters a <strong>curation proposal</strong> requiring a human data steward to accept or reject before any agent sees it.</p>
+<code class="plt-code"># Agent Context created via AWS Console or CloudFormation (no confirmed public CLI command)
+# Data source: Glue Data Catalog — AWS Context reads table Comments and derives metric definitions
 
-# AWS Context builds this Neptune graph automatically — not written by the data team:
+# AWS Context builds the context graph automatically — not written by the data team:
 # Entity: orders
 #   term: net_revenue  → "SUM(amount) WHERE status = 'closed'"  (derived from Comment)
-#   confidence: 0.97   |  curated: PENDING_REVIEW (DataSteward must approve)
+#   confidence: 0.97   |  status: PENDING (DataSteward must accept curation proposal)
 # Relationship: orders → customers ON customer_id  (inferred from FK heuristics)
-
-# Alternative: skip Glue cataloguing — import an Ossie YAML directly (BYOO mode)
-aws context import-ontology \
-  --agent-context-id "ctx-01ef..." \
-  --format "OSSIE" \
-  --source "s3://acme-ontology/sales_analytics.ossie.yaml"</code>
+#
+# DataSteward accepts via: context___AcceptCurationProposal MCP tool
+#   or rejects via:        context___RejectCurationProposal MCP tool</code>
         </div>
       </div>
 
@@ -1323,17 +1303,17 @@ aws context import-ontology \
 async with ClientSession(stdio_client("aws-context-mcp")) as session:
 
   # Step 1: search the context graph for the concept
-  defn = await session.call_tool("search_context", {
+  defn = await session.call_tool("context___SearchAgentContext", {
     "query": "net revenue by region",
-    "context_id": "ctx-01ef..."
+    "agentContextId": "ctx-01ef..."
   })
   # → {term:"net_revenue", expression:"SUM(amount) WHERE status='closed'",
   #    source_table:"sales_db.orders", confidence:0.97, curated:true}
 
   # Step 2: resolve join path (multi-table)
-  path = await session.call_tool("follow_relationship", {
+  path = await session.call_tool("context___TraverseAgentContext", {
     "from_entity": "orders", "to_entity": "customers",
-    "context_id":  "ctx-01ef..."
+    "agentContextId": "ctx-01ef..."
   })
   # → {join: "orders.customer_id = customers.customer_id", type: "left"}
 
@@ -1371,7 +1351,7 @@ async with ClientSession(stdio_client("aws-context-mcp")) as session:
       <div class="layer-block layer-ki">
         <div class="layer-label">Key Architectural Insight</div>
         <div class="layer-body">
-          <p class="plt-insight"><strong>No metric YAML — metric definitions are derived from prose.</strong> AWS Context is the only platform where the data team writes no metric YAML file. Metric definitions emerge from natural language in Glue column <code>Comment</code> fields, extracted by LLM. The curation policy means no agent can use a definition until a human data steward approves it — governance-first by design. It is also the only platform that natively federates across Glue + Redshift + Athena + Databricks Unity Catalog + Snowflake Horizon in one context graph. BYOO mode accepts Ossie YAML directly.</p>
+          <p class="plt-insight"><strong>No metric YAML — metric definitions are derived from prose.</strong> AWS Context is the only platform where the data team writes no metric YAML file. Metric definitions emerge from natural language in Glue column <code>Comment</code> fields, extracted by LLM. Every derived definition enters a <strong>curation proposal</strong> — a human data steward must accept it before any agent can use it, governance-first by design. MCP tools use the full tool names (<code>context___SearchAgentContext</code>, <code>context___TraverseAgentContext</code>, <code>context___ExecuteSql</code>). It also federates across Glue + Redshift + Athena + Databricks Unity Catalog + Snowflake Horizon in one context graph.</p>
         </div>
       </div>
     </div><!-- /plt-aws -->
@@ -1405,7 +1385,7 @@ async with ClientSession(stdio_client("aws-context-mcp")) as session:
       <div class="layer-block layer-2">
         <div class="layer-label">Layer 2 · Semantic Model — Ossie YAML + portability bridge</div>
         <div class="layer-body">
-          <p>The Ossie YAML <em>is</em> the semantic model — and it is the <strong>only platform-portable artefact</strong> in this set. The same file compiles to Databricks Metric View SQL, Snowflake Semantic Model YAML, dbt MetricFlow, OWL/SHACL, and AWS Context BYOO import.</p>
+          <p>The Ossie YAML <em>is</em> the semantic model — and it is the <strong>only platform-portable artefact</strong> in this set. The same file compiles to Databricks Metric View SQL, Snowflake Semantic View, and dbt MetricFlow via converters in the <code>apache/ossie-converters</code> repo. Each converter is a standalone tool, not a unified CLI.</p>
 <code class="plt-code"># sales_analytics.ossie.yaml
 version: 0.3.0.dev0
 name: sales_analytics
@@ -1435,28 +1415,29 @@ relationships:
     left_dataset: orders,  left_field: customer_id
     right_dataset: customers, right_field: customer_id
     type: many_to_one</code>
-<code class="plt-code"># Ossie SDK compiles the same YAML to platform-specific artefacts:
+<code class="plt-code"># apache/ossie-converters — separate converters per target platform:
 #
 #   sales_analytics.ossie.yaml
 #            │
-#      ossie compile --target &lt;platform&gt;
-#       ┌────┼──────────────┬──────────────┐
-#       ▼    ▼              ▼              ▼
-#  Databricks  Snowflake   dbt          OWL/SHACL
-#  Metric View Semantic    MetricFlow   (Layer 4:
-#  SQL DDL     Model YAML  YAML          formal ontology)
-#                                        ↑ also feeds
-#                                     AWS Context BYOO</code>
+#   apache/ossie-converters (standalone tools per target)
+#       ┌────┼──────────────┐
+#       ▼    ▼              ▼
+#  Databricks  Snowflake   dbt
+#  Metric View Semantic    MetricFlow
+#  SQL DDL     View        YAML
+#
+# Note: dbt reads Ossie directly (osi/ directory, formats 0.1.0 / 0.1.1)
+# Snowflake Semantic View loader handles format 0.1.1 natively</code>
         </div>
       </div>
 
       <div class="layer-block layer-3">
         <div class="layer-label">Layer 3 · Agent Entry Point — NVIDIA Auto Ontology (tool-call loop)</div>
         <div class="layer-body">
-          <p>NVIDIA Auto Ontology uses a <strong>RAG-over-YAML</strong> pattern: vector search retrieves only the relevant metric and field definitions into the LLM context window, not the full YAML. The agent loops: <code>retrieve → run_sql → submit</code>.</p>
-<code class="plt-code">from auto_ontology import AnswerAgent  # NVIDIA Auto Ontology
+          <p>NVIDIA Auto Ontology ingests the Ossie YAML into <strong>Postgres with pgvector embeddings</strong> — vector search retrieves only the relevant metric and field definitions into the LLM context window, not the full YAML. The agent loops: <code>retrieve → run_sql → submit</code>.</p>
+<code class="plt-code">from auto_ontology import AutoOntologyAgent  # NVIDIA Auto Ontology
 
-agent = AnswerAgent(
+agent = AutoOntologyAgent(
   ontology_path="sales_analytics.ossie.yaml",
   database_uri="postgresql://warehouse/sales",  # or Databricks, Snowflake
   model="llama3.1:70b"   # Ollama local or cloud LLM
@@ -1467,7 +1448,7 @@ result = agent.answer(
 <code class="plt-code"># Internal tool-call loop:
 #
 # Step 1: retrieve("net revenue by region Q4 trend")
-#   → RAG over YAML: returns net_revenue defn + ai_context + region field
+#   → RAG over pgvector embeddings: returns net_revenue defn + ai_context + region field
 #   → ai_context injected into LLM context: "Use for all revenue questions.
 #     closed orders only."
 #
@@ -1491,8 +1472,8 @@ result = agent.answer(
     "ai_context_applied": true
   }],
   "portability": {
-    "also_compiles_to": ["databricks_metric_view", "snowflake_semantic_model",
-                         "dbt_metricflow", "aws_context_byoo", "owl_shacl"],
+    "also_compiles_to": ["databricks_metric_view", "snowflake_semantic_view", "dbt_metricflow"],
+    "converter_repo": "apache/ossie-converters",
     "same_yaml": true
   }
 }</code>
@@ -1502,7 +1483,7 @@ result = agent.answer(
       <div class="layer-block layer-ki">
         <div class="layer-label">Key Architectural Insight</div>
         <div class="layer-body">
-          <p class="plt-insight"><strong>The only platform-portable artefact.</strong> The same Ossie YAML compiles to Databricks Metric View SQL, Snowflake Semantic Model YAML, dbt MetricFlow, OWL/SHACL, and AWS Context BYOO import. The <code>ai_context</code> field stores per-metric natural language guidance alongside the SQL expression — the data team controls agent behaviour at the metric level, not in the application prompt. The NVIDIA Auto Ontology agent uses RAG over the YAML (vector search retrieves only relevant definitions into context, not the full file), making this the only approach that scales to large semantic models without flooding the LLM context window.</p>
+          <p class="plt-insight"><strong>The only platform-portable artefact.</strong> The same Ossie YAML compiles to Databricks Metric View SQL, Snowflake Semantic View, and dbt MetricFlow via the <code>apache/ossie-converters</code> repo. The <code>ai_context</code> field stores per-metric natural language guidance alongside the SQL expression — the data team controls agent behaviour at the metric level, not in the application prompt. NVIDIA Auto Ontology ingests the YAML into Postgres with <strong>pgvector embeddings</strong>, so the agent retrieves only the relevant metric definitions into context (not the full file) — the only approach that scales to large semantic models without flooding the LLM context window.</p>
         </div>
       </div>
     </div><!-- /plt-oss -->
