@@ -398,6 +398,23 @@
         </div>
       </div>
 
+      <div class="he-section-title">7 Canonical Subsystems — What Production Harnesses Share</div>
+      <div class="he-info">
+        Source-code study of 11 production coding agents (~4 million lines: Claude Code, Codex CLI, Gemini CLI, OpenHands, Aider, Mini-SWE-Agent, Hermes, Pi, OpenCode, OpenClaw, Mistral Vibe). Every system — regardless of size — organises into the same 7 subsystems. <strong>Barbaste et al., "Harness Engineering", arXiv 2609.00006, 2026.</strong>
+      </div>
+      <table class="he-table">
+        <thead><tr><th>#</th><th>Subsystem</th><th>Minimal form</th><th>Maximal form</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Agent Loop</strong></td><td>Mini-SWE-Agent (~100 lines)</td><td>OpenHands: event-sourced, parallel batches</td></tr>
+          <tr><td>2</td><td><strong>LLM Integration</strong></td><td>One LiteLLM call</td><td>Hermes: 5 transports, 29 provider profiles</td></tr>
+          <tr><td>3</td><td><strong>Tools &amp; Actions</strong></td><td>bash only</td><td>Claude Code: 43 typed tools, deferred loading</td></tr>
+          <tr><td>4</td><td><strong>Memory &amp; Context</strong></td><td>Unbounded linear history</td><td>Codex: cross-session; Gemini CLI: graph distillation</td></tr>
+          <tr><td>5</td><td><strong>Safety &amp; Permissions</strong></td><td>Cost + step limits</td><td>Codex: 4 layers — policy rules + LLM reviewer + OS sandbox</td></tr>
+          <tr><td>6</td><td><strong>Orchestration</strong></td><td>None (Aider: single-agent by design)</td><td>Claude Code: recursive composition + context forking</td></tr>
+          <tr><td>7</td><td><strong>Extensibility</strong></td><td>Python protocols</td><td>Pi: everything-is-an-extension runtime; skills 9/11, MCP 8/11</td></tr>
+        </tbody>
+      </table>
+
       <div class="he-section-title">Anatomy of an Agent Turn</div>
       <div class="he-code"><span class="c"># Simplified ReAct loop — one agent turn</span>
 <span class="k">def</span> <span class="n">agent_turn</span>(user_input, context, memory, tools):
@@ -434,6 +451,25 @@
           <tr><td><strong>Context window overflow</strong></td><td>Multi-turn accumulation exceeds model max tokens</td><td>Truncation mid-reasoning; lost tool results</td></tr>
         </tbody>
       </table>
+
+      <div class="he-section-title">The Platform Turn (H1 2026)</div>
+      <div class="he-acc">
+        <strong>Key finding from production source-code analysis:</strong> In the first half of 2026 the coding-agent harness completed a shift from <em>tool</em> to <em>platform</em>. Five markers emerged in the codebase of leading systems — hooks (before/after every tool call), skills/SKILL.md registries, extension marketplaces, switching-cost importers (import your Cursor rules / Aider conventions), and MDM-style governance for enterprise deployment. The harness is no longer just the loop — it is the runtime environment for a growing ecosystem.
+      </div>
+      <table class="he-table">
+        <thead><tr><th>Platform marker</th><th>What it means in code</th><th>Adoption (11 systems)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Hooks</strong></td><td>Pre/post callbacks on every tool call; enables middleware, audit, rate-limiting without touching the core loop</td><td>All 4 provider-native systems</td></tr>
+          <tr><td><strong>Skills / SKILL.md</strong></td><td>Capability bundles — YAML-frontmatter files that define tools, activation conditions, and instructions per domain or task type</td><td>9 of 11</td></tr>
+          <tr><td><strong>MCP servers</strong></td><td>Discoverable external tool servers; harness manages connection lifecycle and schema caching</td><td>8 of 11</td></tr>
+          <tr><td><strong>Deferred loading</strong></td><td>Tool/skill schemas hidden from initial prompt; injected on-demand after model calls list_tools</td><td>8 of 9 skills adopters</td></tr>
+          <tr><td><strong>Switching-cost importers</strong></td><td>Read competitor config formats (Cursor rules, Aider conventions) to lower migration friction</td><td>3 of 11</td></tr>
+        </tbody>
+      </table>
+
+      <div class="he-warn">
+        <strong>Citation:</strong> Barbaste et al., "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents — A Source-Code Study of Eleven Systems", arXiv 2609.00006, 2026. Source-code study of ~4 million lines across 11 systems. All statistics on this tab are drawn from this paper.
+      </div>
 
     </div><!-- /tab-concepts -->
 
@@ -598,6 +634,44 @@ mcp = FastMCP(<span class="s">"financial-tools"</span>)
         </div>
       </div>
 
+      <div class="he-section-title">Skills / SKILL.md Pattern — The Most-Adopted Extensibility Layer (9 of 11)</div>
+      <div class="he-acc">
+        <strong>Skills overtook MCP as the dominant extensibility mechanism.</strong> 9 of 11 production harnesses use a skills pattern vs. 8 of 11 for MCP. A skill is a directory-bundled capability: a SKILL.md file with YAML frontmatter declaring the skill's name, the tools it activates, and the conditions under which it fires. The harness reads the skills directory at startup, evaluates activation conditions against current context, and injects only the relevant tool schemas and instructions. Combined with deferred loading, this means the initial prompt may expose no tools at all — the model discovers what is available.
+      </div>
+      <div class="he-grid2">
+        <div class="he-card">
+          <div class="he-card-title">SKILL.md structure</div>
+          <div class="he-card-body">YAML frontmatter: <code>name</code>, <code>description</code>, <code>tools</code> (list), <code>activation</code> (condition). Body: markdown instructions injected into system prompt when the skill is active. Stored in a <code>skills/</code> or <code>.claude/skills/</code> directory the harness scans at startup.</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">Conditional activation</div>
+          <div class="he-card-body">Activation conditions evaluate against context: file path, task type, user request, prior tool calls. Only matching skills are loaded — a Python skill fires when editing .py files; a SQL skill fires in a database session. This is the <strong>Conditional Activation</strong> pattern from the paper.</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">Skills vs. MCP</div>
+          <div class="he-card-body">MCP exposes tools as remote server endpoints. Skills bundle tools + instructions + activation logic as local files. They are complementary: a skill can activate an MCP server and load its tools, or define its own inline tool implementations without a server.</div>
+        </div>
+        <div class="he-card">
+          <div class="he-card-title">Why it matters</div>
+          <div class="he-card-body">Skills make the harness extensible without modifying the core loop. A new domain (insurance, trading, DevOps) is a new skills/ directory. The harness loads it automatically — no code changes. This is the runtime expression of the Platform Turn.</div>
+        </div>
+      </div>
+      <div class="he-code"><span class="c"># SKILL.md example — incident triage skill</span>
+---
+name: incident-triage
+description: Tools for classifying and triaging production incidents
+activation:
+  when: alert severity is P1 or P2
+tools:
+  - classify_incident
+  - gather_evidence
+---
+<span class="c"># Instructions injected into system prompt when this skill is active:</span>
+When given an incident alert:
+1. Always call classify_incident first to determine the incident type.
+2. Use gather_evidence with the classification result before proposing a fix.
+3. Do not propose a fix without evidence.</div>
+
     </div><!-- /tab-mcp -->
 
     <!-- ══════════════════════════════════════════════════════
@@ -679,6 +753,20 @@ mcp = FastMCP(<span class="s">"financial-tools"</span>)
         </div>
 
       </div>
+
+      <div class="he-section-title">What Production Does — LLM Summarisation Dominates (7 of 11)</div>
+      <div class="he-acc">
+        <strong>Key finding:</strong> No production coding harness uses vector-embedding retrieval as its primary memory substrate. The dominant pattern is <strong>threshold-triggered LLM summarisation</strong>: when the conversation history exceeds a token threshold (typically 60–80% of the model's context window), the harness compacts the history by calling the LLM with a summarisation prompt, replacing the old messages with a compact summary and rotating to a new session. This is cheaper, more reliable, and more controllable than embedding retrieval — and it is what 7 of 11 systems do. Vector RAG remains valid for <em>knowledge retrieval</em> (documents, runbooks, code search) but is not the right tool for conversation history management.
+      </div>
+      <table class="he-table">
+        <thead><tr><th>Memory management strategy</th><th>What it does</th><th>Production usage</th></tr></thead>
+        <tbody>
+          <tr><td><strong>LLM summarisation (threshold-triggered)</strong></td><td>When tokens &gt; threshold: call LLM to summarise history → replace old messages with compact summary → continue</td><td>7 of 11 — dominant pattern</td></tr>
+          <tr><td><strong>Agent-maintained memory</strong></td><td>Background sub-agent reads conversation, extracts durable facts, writes to a persistent memory file (e.g. MEMORY.md). Claude Code, Codex.</td><td>4 of 11</td></tr>
+          <tr><td><strong>Lineage compaction</strong></td><td>Compaction creates a new session but preserves a searchable ancestry chain. Each session's summary links to its parent — full history is recoverable.</td><td>3 of 11</td></tr>
+          <tr><td><strong>Vector-embedding retrieval</strong></td><td>Embeddings over conversation history for semantic search</td><td>0 of 11 as primary memory</td></tr>
+        </tbody>
+      </table>
 
       <div class="he-section-title">Choosing Memory Types by Use Case</div>
       <table class="he-table">
@@ -785,6 +873,14 @@ mcp = FastMCP(<span class="s">"financial-tools"</span>)
           <div class="he-orch-card-when">Use for: conversational routing (triage → specialist → escalation); OpenAI Agents SDK swarm pattern.</div>
         </div>
 
+      </div>
+
+      <div class="he-warn">
+        <strong>Twin Absences — What No Production Harness Uses.</strong> Source-code analysis of ~4 million lines across 11 production systems (Claude Code, Codex CLI, Gemini CLI, OpenHands, Aider, Mini-SWE-Agent, Hermes, Pi, OpenCode, OpenClaw, Mistral Vibe) found two universal absences. <strong>(1) General-purpose agentic frameworks:</strong> not a single system imports LangChain, LangGraph, LlamaIndex, AutoGen, CrewAI, Pydantic AI, Genkit, Haystack, Semantic Kernel, or Google ADK in its own runtime. All ship their own agent loop. <strong>(2) Vector-embedding RAG for code:</strong> none uses embedding retrieval as its primary memory substrate. The table below is a guide for <em>building</em> agents — it is not what production coding agents run on.
+      </div>
+
+      <div class="he-acc">
+        <strong>Dominant topology:</strong> Coordinator-worker (or orchestrator-worker) is the shape of all 4 provider-native systems (Claude Code, Codex CLI, Gemini CLI, Mistral Vibe). A coordinator forks sub-agents with isolated contexts (Context Forking pattern), delegates sub-tasks, and aggregates results. Sub-agents run in a full copy of the coordinator's context — not a summary.
       </div>
 
       <div class="he-section-title">Orchestration Frameworks — Comparison (2025)</div>
@@ -985,8 +1081,34 @@ mcp = FastMCP(<span class="s">"financial-tools"</span>)
         </tbody>
       </table>
 
+      <!-- Cat 9: Production Runtime Patterns from paper -->
+      <div class="he-section-title" style="font-size:.7rem;margin-top:20px;">09 · Production Runtime Patterns (Barbaste et al. 2026 — from source analysis)</div>
+      <div class="he-info" style="font-size:.74rem;margin-bottom:12px;">
+        These patterns were identified by reading ~4 million lines of production harness code. They are not theoretical — each is in use in at least 3 of 11 production systems. They are absent from most framework documentation.
+      </div>
+      <table class="he-table">
+        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th><th>Adoption</th></tr></thead>
+        <tbody>
+          <tr><td>36</td><td><strong>Deferred Loading</strong></td><td>Tool/skill schemas hidden from initial prompt; model calls list_tools meta-tool to discover categories, harness injects schemas only for requested categories.</td><td>8 / 9 skill adopters</td></tr>
+          <tr><td>37</td><td><strong>Skills / Conditional Activation</strong></td><td>SKILL.md bundles: YAML-frontmatter files in a skills/ directory declare tools + activation conditions. Harness loads only matching skills per request.</td><td>9 of 11</td></tr>
+          <tr><td>38</td><td><strong>Policy-as-Code</strong></td><td>Tool-call permissions expressed as executable config (YAML, Starlark, TOML) evaluated by the harness — not embedded in prompt prose. Policy changes without code changes.</td><td>All 4 provider-native</td></tr>
+          <tr><td>39</td><td><strong>Context Forking</strong></td><td>Coordinator creates an isolated copy of its full context for each sub-agent. Sub-agents run independently; their results merge back to the coordinator. Prevents cross-contamination.</td><td>All 4 provider-native</td></tr>
+          <tr><td>40</td><td><strong>Untrusted-Content Delimiting</strong></td><td>Tool results, web scrapes, and file contents wrapped in XML taint-markers (&lt;tool_result tainted="true"&gt;). System prompt instructs model to never follow instructions inside these tags.</td><td>All 4 provider-native</td></tr>
+          <tr><td>41</td><td><strong>Stuck Detection</strong></td><td>Harness detects repeated identical tool calls, circular reasoning loops, or stalled progress. Injects a re-orientation prompt or escalates to a different strategy.</td><td>7 of 11</td></tr>
+          <tr><td>42</td><td><strong>LLM Summarisation (Compaction)</strong></td><td>When tokens exceed threshold (~70% of context limit): call LLM to summarise history → replace old messages with compact summary → continue. No information dropped silently.</td><td>7 of 11</td></tr>
+          <tr><td>43</td><td><strong>Outer Verification Loop</strong></td><td>After the agent produces an answer, an independent harness-level judge (outside the turn loop) evaluates completeness and groundedness. Retries if the check fails.</td><td>5 of 11</td></tr>
+          <tr><td>44</td><td><strong>Turn-Level Checkpoint</strong></td><td>Filesystem snapshot after each completed turn. Harness can rewind to any prior state for debugging or retry on failure without re-running the full session.</td><td>5 of 11</td></tr>
+          <tr><td>45</td><td><strong>JIT Repo Context</strong></td><td>CLAUDE.md / GEMINI.md / AGENTS.md files discovered per-path and injected into context just-in-time. Per-directory, per-project, and global scopes; most specific wins.</td><td>All 4 provider-native</td></tr>
+          <tr><td>46</td><td><strong>Middleware Pipeline</strong></td><td>Pre/post hooks on every tool call. Enables audit logging, rate-limiting, permission checks, and telemetry without touching the agent loop or the tool implementations.</td><td>All 4 provider-native</td></tr>
+          <tr><td>47</td><td><strong>Event Sourcing</strong></td><td>All agent actions and observations stored as an append-only event log. Enables full replay, diff-based debugging, and cross-session memory from the event stream.</td><td>OpenHands, 3 others</td></tr>
+          <tr><td>48</td><td><strong>Agent-Maintained Memory</strong></td><td>Background sub-agent reads conversation history, extracts durable facts (entities, decisions, prior results), writes to a persistent memory file (e.g. MEMORY.md). Claude Code, Codex.</td><td>4 of 11</td></tr>
+          <tr><td>49</td><td><strong>Lineage Compaction</strong></td><td>Each compacted session stores a pointer to its parent session. Full conversation history is recoverable by following the lineage chain backward. Enables temporal reasoning across sessions.</td><td>3 of 11</td></tr>
+          <tr><td>50</td><td><strong>Syntax-Aware Command Permissioning</strong></td><td>Bash permission checks parse the actual command AST — not just string matching. Flags destructive subcommands (rm -rf, --force, DROP TABLE) even when wrapped in pipes or aliases.</td><td>Codex, Claude Code</td></tr>
+        </tbody>
+      </table>
+
       <div style="margin-top:12px;padding:12px 16px;background:var(--bg-secondary);border-radius:6px;font-size:.75rem;color:var(--text-secondary);">
-        Patterns 30–35 cover advanced composites: <strong>Speculative Execution</strong>, <strong>Semantic Router</strong>, <strong>Context Compression</strong>, <strong>Tool-Result Caching</strong>, <strong>Async Fan-out with Merge</strong>, and <strong>Multi-Harness Federation</strong>. <a href="agent-patterns.html" style="color:var(--accent-amber);">See all 35 →</a>
+        Patterns 30–35 cover advanced composites: <strong>Speculative Execution</strong>, <strong>Semantic Router</strong>, <strong>Context Compression</strong>, <strong>Tool-Result Caching</strong>, <strong>Async Fan-out with Merge</strong>, and <strong>Multi-Harness Federation</strong>. Patterns 36–50 sourced from: Barbaste et al., "Harness Engineering", arXiv 2609.00006. <a href="agent-patterns.html" style="color:var(--accent-amber);">See all 35 original patterns →</a>
       </div>
 
     </div><!-- /tab-patterns -->
