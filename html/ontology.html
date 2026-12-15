@@ -142,6 +142,138 @@
       color: var(--accent-cyan, var(--accent-amber));
     }
 
+    /* ── 3-way semantic comparison (Platforms tab) ──────────────── */
+    .cmp3 { margin: 0 0 24px; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+    .cmp3-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: var(--border-color);
+      gap: 1px;
+    }
+    .cmp3-hcell {
+      padding: 10px 13px;
+      background: var(--bg-secondary);
+    }
+    .cmp3-h-owl { border-top: 3px solid rgba(124,58,237,.6); }
+    .cmp3-h-plt { border-top: 3px solid var(--accent-cyan, #00d4ff); }
+    .cmp3-h-oss { border-top: 3px solid var(--accent-green, #059669); }
+    .cmp3-sys {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+    .cmp3-sys-label {
+      font-size: 0.60rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+    .cmp3-dim {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      padding: 5px 13px;
+    }
+    .cmp3-cells {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: var(--border-color);
+      gap: 1px;
+    }
+    .cmp3-cell {
+      padding: 10px 13px;
+      background: var(--bg-primary, #121212);
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── CWA vs OWA (Platforms tab) ─────────────────────────────── */
+    .cwa-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+    @media (max-width: 540px) { .cwa-grid { grid-template-columns: 1fr; } }
+    .cwa-col {
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: var(--bg-secondary);
+      border-left-width: 3px;
+    }
+    .cwa-col-closed { border-left-color: rgba(239,68,68,.45); }
+    .cwa-col-open   { border-left-color: rgba(124,58,237,.50); }
+    .cwa-head {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    .cwa-code {
+      font-family: 'Courier New', monospace;
+      font-size: 0.67rem;
+      line-height: 1.65;
+      color: var(--text-primary, #1e293b);
+      background: rgba(0,0,0,.06);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      padding: 8px 10px;
+      margin: 6px 0;
+      white-space: pre-wrap;
+    }
+
+    /* ── FIBO callout (Platforms tab) ────────────────────────────── */
+    .fibo-note {
+      border-left: 3px solid rgba(180,130,0,.5);
+      background: rgba(180,130,0,.05);
+      border-radius: 0 6px 6px 0;
+      padding: 10px 14px;
+      margin: 0 0 24px;
+      font-size: 0.72rem;
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+    .fibo-note strong { color: #92650a; }
+
+    /* ── Decision guide (Platforms tab) ─────────────────────────── */
+    .dec-guide { display: flex; flex-direction: column; gap: 8px; margin: 0 0 24px; }
+    .dec-row {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+      gap: 12px;
+      align-items: start;
+      padding: 10px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      border-left-width: 3px;
+      background: var(--bg-secondary);
+    }
+    @media (max-width: 540px) { .dec-row { grid-template-columns: 1fr; } }
+    .dec-row-owl { border-left-color: rgba(124,58,237,.5); }
+    .dec-row-plt { border-left-color: var(--accent-cyan, #00d4ff); }
+    .dec-row-oss { border-left-color: var(--accent-green, #059669); }
+    .dec-row-all { border-left-color: rgba(180,130,0,.5); }
+    .dec-trigger { font-size: 0.72rem; color: var(--text-primary); line-height: 1.6; }
+    .dec-trigger strong {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+    .dec-tool { font-size: 0.72rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+    .dec-why  { font-size: 0.65rem; color: var(--text-secondary); line-height: 1.5; }
+
     /* ── Insurance ontology entities table ───────────────────── */
     .ent-table {
       width: 100%;
@@ -467,6 +599,77 @@
       background: var(--bg-secondary); color: var(--text-secondary); font-weight: 500;
     }
     .lnd-fn { font-size: 0.69rem; color: var(--text-secondary); margin-top: 10px; border-top: 1px solid var(--border-color); padding-top: 8px; line-height: 1.65; }
+
+    /* ── Platform deep-dive sub-tabs ───────────────────────── */
+    .plt-tabs { display: flex; gap: 3px; margin: 20px 0 0; flex-wrap: wrap; }
+    .plt-tab {
+      padding: 6px 16px;
+      border: 1px solid var(--border-color);
+      border-bottom: none;
+      border-radius: 5px 5px 0 0;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      transition: color 0.15s;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .plt-tab:hover { color: var(--text-primary); }
+    .plt-tab.active                 { background: var(--bg-primary,#0a1628); color: var(--text-primary); }
+    .plt-tab.active[data-plt="dbr"] { border-top: 2px solid #e05c2a; color: #e05c2a; }
+    .plt-tab.active[data-plt="snf"] { border-top: 2px solid #29b5e8; color: #29b5e8; }
+    .plt-tab.active[data-plt="fab"] { border-top: 2px solid #7c3aed; color: #7c3aed; }
+    .plt-tab.active[data-plt="aws"] { border-top: 2px solid #d97706; color: #d97706; }
+    .plt-tab.active[data-plt="oss"] { border-top: 2px solid #059669; color: var(--accent-green,#059669); }
+    .plt-panel { display: none; border: 1px solid var(--border-color); border-radius: 0 6px 6px 6px; padding: 18px 16px; }
+    .plt-panel.active { display: block; }
+
+    .layer-block { margin: 0 0 11px; border: 1px solid var(--border-color); border-radius: 7px; overflow: hidden; }
+    .layer-block:last-child { margin-bottom: 0; }
+    .layer-label {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.60rem; font-weight: 700; letter-spacing: 0.11em;
+      text-transform: uppercase; color: var(--text-secondary);
+      background: var(--bg-secondary); padding: 6px 13px;
+      border-bottom: 1px solid var(--border-color); border-left: 3px solid transparent;
+    }
+    .layer-shared { font-size: 0.57rem; font-weight: 600; letter-spacing: 0.05em; opacity: .55; text-transform: none; }
+    .layer-0  .layer-label { border-left-color: rgba(100,116,139,.4); }
+    .layer-1  .layer-label { border-left-color: rgba(239,68,68,.5); }
+    .layer-2  .layer-label { border-left-color: var(--accent-cyan,#00d4ff); }
+    .layer-3  .layer-label { border-left-color: rgba(124,58,237,.65); }
+    .layer-4  .layer-label { border-left-color: var(--accent-green,#059669); }
+    .layer-ki .layer-label { border-left-color: rgba(180,130,0,.55); }
+    .layer-body { padding: 11px 13px; font-size: 0.72rem; color: var(--text-secondary); line-height: 1.65; }
+    .layer-body p { margin: 0 0 7px; }
+    .layer-body p:last-child { margin-bottom: 0; }
+    .layer-body strong { color: var(--text-primary); }
+    .plt-code {
+      display: block;
+      font-family: 'Courier New', monospace;
+      font-size: 0.63rem; line-height: 1.65;
+      color: var(--text-primary,#e2e8f0);
+      background: rgba(0,0,0,.12);
+      border: 1px solid var(--border-color);
+      border-radius: 4px; padding: 10px 12px;
+      margin: 8px 0 0; white-space: pre; overflow-x: auto;
+    }
+    .plt-code + .plt-code { margin-top: 6px; }
+    .plt-insight { font-size: 0.73rem; color: var(--text-primary); line-height: 1.65; }
+    .plt-insight strong { color: #c47a0a; }
+    .plt-scenario {
+      font-size: 0.72rem; color: var(--text-secondary); line-height: 1.6;
+      margin: 0 0 14px; padding: 9px 13px;
+      background: var(--bg-secondary); border-radius: 6px;
+      border-left: 3px solid var(--border-color);
+    }
+    .plt-scenario strong { color: var(--text-primary); }
+    @media (max-width: 540px) {
+      .plt-tabs { gap: 2px; }
+      .plt-tab  { padding: 5px 10px; font-size: 0.70rem; }
+    }
   </style>
 </head>
 <body>
@@ -498,59 +701,811 @@
       <span class="cmp-aof">Research · December 2026 · Public sources only</span>
     </div>
 
-    <!-- ── Platform Implementations ────────────────────────────── -->
-    <div class="ont-h2">Platform Implementations · Dec 2026</div>
-    <div class="plat-grid">
-      <div class="plat-card">
-        <div class="plat-name">Databricks Genie Ontology</div>
-        <div class="plat-status status-prev">Public Preview · Sep 2026</div>
-        <div class="plat-line">Metadata layer inside <strong>Unity Catalog</strong> — metric views, domains, Pages, certification tags, agent instructions, and benchmark suites</div>
-        <div class="plat-line">Two complementary halves: <strong>Modeled Ontology</strong> (governed core — Metric Views, Pages, Domains) and <strong>Learned Ontology</strong> (auto-extracted from queries, dashboards, notebooks, stored as <em>Ontology Snippets</em> in a context graph)</div>
-        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">OntoRank</span> — authority-ranking engine (like PageRank for business context). Scores every candidate snippet by certification, provenance, usage, freshness, and source authority. Permission-aware at retrieval time.</div>
-        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">The 9-Rung Ladder</span> (Viral M Desai · Insurance Implementation)</div>
-        <div class="plat-line" style="font-size:0.70rem;line-height:1.8;color:var(--text-secondary,#aaa);">
-          Rung 0 · Raw table, wrong metric → <strong style="color:#f66;">10.6%</strong><br>
-          Rung 2 · Metric views (paid / incurred / ultimate) → 28.5%<br>
-          Rung 5 · <strong>Pages</strong> (governed default: long-tail → ultimate) → <strong style="color:#15803d;">52.1%</strong><br>
-          Rung 8 · Benchmark suite (30 trap questions) → 52.1% provable
+    <!-- ── What These Platforms Are — and Are Not ─────────────── -->
+    <div class="ont-h2">What These Platforms Are — and Are Not</div>
+    <p class="ont-p">Databricks, Snowflake, and Fabric IQ are frequently called ontology platforms. They solve a real problem — but answer a fundamentally different question from OWL/RDF. The distinction is not about maturity or depth. It is about what kind of knowledge each system can hold and act upon.</p>
+
+    <div class="cmp3">
+      <!-- Column headers -->
+      <div class="cmp3-header">
+        <div class="cmp3-hcell cmp3-h-owl">
+          <div class="cmp3-sys">OWL / RDF / SHACL</div>
+          <div class="cmp3-sys-label">Formal Logic</div>
         </div>
-        <div class="plat-line" style="margin-top:6px;color:#92400e;font-size:0.70rem;">⚑ Generic agents: 25–52% accuracy. With enterprise context layer: &gt;84%. Structured rollout accounts: 3× users · 3× agents in production · 4× captured context. (Databricks, 2026)</div>
-        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Strength:</span> Iceberg-native · no OWL tooling · <a class="ref-link" href="https://viralmdesai.github.io/genie-ontology-insurance/" target="_blank" style="font-size:0.70rem;">live insurance walkthrough ↗</a></div>
+        <div class="cmp3-hcell cmp3-h-plt">
+          <div class="cmp3-sys">Databricks · Snowflake · Fabric IQ</div>
+          <div class="cmp3-sys-label">Metadata Layer</div>
+        </div>
+        <div class="cmp3-hcell cmp3-h-oss">
+          <div class="cmp3-sys">Apache Ossie</div>
+          <div class="cmp3-sys-label">Interchange Bridge</div>
+        </div>
       </div>
-      <div class="plat-card">
-        <div class="plat-name">Snowflake Cortex Analyst · Semantic Model</div>
-        <div class="plat-status status-ga">GA · Jul 2026</div>
-        <div class="plat-line">YAML semantic model declaring tables, dimensions, measures, and verified SQL snippets</div>
-        <div class="plat-line">Cortex Sense adds ontology grounding: baseline accuracy <strong>24.1% → 86.3%</strong> with ontology-constrained reasoning</div>
-        <div class="plat-line">Semantic model lives in a Snowflake Stage, versioned like code</div>
-        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Strength:</span> Mature NL-to-SQL; integrates with Streamlit for self-service</div>
+
+      <!-- Question -->
+      <div class="cmp3-dim">Question — what problem does this solve?</div>
+      <div class="cmp3-cells">
+        <div class="cmp3-cell">What <em>are</em> things — and what new facts can be <em>derived</em> from first principles?</div>
+        <div class="cmp3-cell">Where does data live — and how can humans and AI query it in business terms?</div>
+        <div class="cmp3-cell">How is this metric calculated <em>consistently</em> across every platform?</div>
       </div>
-      <div class="plat-card">
-        <div class="plat-name">Microsoft Fabric IQ Ontology</div>
-        <div class="plat-status status-prev">Preview · GA pending</div>
-        <div class="plat-line">Ontology item in Fabric workspace — define entities on top of OneLake Medallion tables</div>
-        <div class="plat-line">Known blocker: <strong>Decimal column type bug</strong> (rounds financial figures) blocks insurance/finance data</div>
-        <div class="plat-line">CDM (Common Data Model) alignment built in; Power BI measures inherit ontology</div>
-        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Strength:</span> M365 / Copilot integration; single workspace governance</div>
+
+      <!-- Mechanism -->
+      <div class="cmp3-dim">Mechanism — how does it work?</div>
+      <div class="cmp3-cells">
+        <div class="cmp3-cell">Description Logic reasoner (HermiT, Pellet). Derives new facts via <strong>sound entailment</strong> — provably correct given the axioms.</div>
+        <div class="cmp3-cell">LLM-based text-to-SQL guided by metadata. Databricks adds <strong>authority scoring</strong> (certification, usage, freshness). Output is probabilistic — not provably correct from axioms.</div>
+        <div class="cmp3-cell">Portable YAML spec. No reasoner, no LLM. The formula is the value.</div>
       </div>
-      <div class="plat-card">
-        <div class="plat-name">Timbr.io (Cross-platform)</div>
-        <div class="plat-status status-ga">GA</div>
-        <div class="plat-line">Only commercial tool spanning Databricks <em>and</em> Snowflake <em>and</em> Fabric with a <strong>single shared ontology</strong></div>
-        <div class="plat-line">OWL + SPARQL on top of existing data warehouse — no ETL, no data copy</div>
-        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Use case:</span> Multi-cloud insurer or bank with data split across platforms</div>
+
+      <!-- Stores -->
+      <div class="cmp3-dim">Stores — what knowledge does it hold?</div>
+      <div class="cmp3-cells">
+        <div class="cmp3-cell">Triples (subject–predicate–object), class hierarchies, axioms, logical restrictions.</div>
+        <div class="cmp3-cell">Column descriptions, metric views, lineage, PII tags, certified queries.</div>
+        <div class="cmp3-cell">Metric expressions, dimensions, datasets — platform-independent.</div>
       </div>
-      <div class="plat-card">
-        <div class="plat-name">AWS Context</div>
-        <div class="plat-status status-ga">GA · Dec 2026</div>
-        <div class="plat-line">Governed context graph service connecting agents to structured databases, documents, and apps in one Neptune-backed graph — data stays in source systems</div>
-        <div class="plat-line">Three system ontologies built-in (Enterprise, Business Process, Data). <strong>BYOO:</strong> import any OWL/RDF ontology built in the Context Ontology Accelerator (COA)</div>
-        <div class="plat-line"><strong>CDLC</strong> (Context Development Life Cycle): five-phase loop — author &rarr; build &rarr; review &rarr; publish &rarr; maintain. Every change is a changeset gated by a curation policy before any agent sees it</div>
-        <div class="plat-line">MCP Tools expose three retrieval modes: Search &amp; Traverse (Neptune multi-hop), Agentic Retrieval (NL&rarr;cited answer), Data Query (DuckDB cross-source SQL). Identity propagated at query time per IAM/SAML/OIDC.</div>
-        <div class="plat-line" style="margin-top:6px;color:#92400e;font-size:0.70rem;">&#9873; BBVA: loan risk-of-default accuracy 54% &rarr; 97% after expert corrections via curation policies (GA launch, Dec 2026). 3M: accuracy on top questions doubled in preview.</div>
-        <div class="plat-line" style="margin-top:6px;"><span class="plat-highlight">Strength:</span> Free graph creation + storage for AWS-native sources · Databricks Unity Catalog + Snowflake Horizon as source connections (Preview) · Claude Code is a named integration</div>
+
+      <!-- Key note -->
+      <div class="cmp3-dim">Key note</div>
+      <div class="cmp3-cells">
+        <div class="cmp3-cell">SHACL validates constraints — it does <em>not</em> infer new facts. It is a data-quality tool, not a reasoner.</div>
+        <div class="cmp3-cell">"Learned knowledge" is extracted from query history and ranked by authority — not logical deduction.</div>
+        <div class="cmp3-cell">Four layers: L1 definitions → L3 analytics → L4 OWL/SHACL. Spans both worlds. See Interchange tab.</div>
+      </div>
+
+      <!-- Scope -->
+      <div class="cmp3-dim">Scope</div>
+      <div class="cmp3-cells">
+        <div class="cmp3-cell">Cross-organisation. SPARQL federates across heterogeneous systems worldwide.</div>
+        <div class="cmp3-cell">Closed within one vendor's ecosystem.</div>
+        <div class="cmp3-cell">Multi-platform. 50+ org coalition (Databricks, Snowflake, dbt Labs).</div>
       </div>
     </div>
+
+    <!-- ── The Deepest Divide ────────────────────────────────────── -->
+    <div class="ont-h2">The Deepest Divide — Closed vs Open World</div>
+    <p class="ont-p">Every SQL database, Databricks, Snowflake, and Fabric uses the <strong>Closed World Assumption (CWA)</strong>. OWL uses the <strong>Open World Assumption (OWA)</strong>. This single philosophical choice explains why they cannot substitute for each other — not which is better, but which question each answers.</p>
+
+    <div class="cwa-grid">
+      <div class="cwa-col cwa-col-closed">
+        <div class="cwa-head">Closed World — SQL · Databricks · Snowflake · Fabric</div>
+        <div class="cwa-code">IF John NOT IN PremiumCustomer table
+  → John is NOT a PremiumCustomer.</div>
+        <p style="font-size:0.70rem;color:var(--text-secondary);margin:6px 0 0;line-height:1.5;">What is not stored is assumed false. No derivation. Someone must tag John manually — or write a job to do it.</p>
+      </div>
+      <div class="cwa-col cwa-col-open">
+        <div class="cwa-head">Open World — OWL / Description Logic</div>
+        <div class="cwa-code">Axiom:
+  PremiumCustomer ≡ Customer ⊓
+    ∃totalSpend.(> 100000)
+
+New fact: John(totalSpend = 150000)
+
+Reasoner derives:
+  ∴ John isa PremiumCustomer</div>
+        <p style="font-size:0.70rem;color:var(--text-secondary);margin:6px 0 0;line-height:1.5;">If you have not stated John is NOT premium, it is unknown — not false. The reasoner checks whether the axioms force a conclusion. Nobody tagged John. The axiom did it.</p>
+      </div>
+    </div>
+
+    <div class="fibo-note">
+      <strong>⚑ FIBO in BFSI — the honest picture</strong><br>
+      FIBO (Financial Industry Business Ontology) is a real OWL ontology backed by Goldman Sachs, Deutsche Bank, State Street, the US Federal Reserve, and the CFTC. Its most common production use is as a <strong>shared formal vocabulary and reference model</strong> — a very precise data dictionary that survives platform changes and regulatory cycles. Live OWL inference deployments (running a DL reasoner against production data) are rare; FIBO's own site uses "could" when describing reasoning deployments. Banks implementing BCBS 239 today do so primarily through platform semantic layers and lineage tooling, not live OWL inference engines.
+    </div>
+
+    <!-- ── Decision Guide ────────────────────────────────────────── -->
+    <div class="ont-h2">Which One — Four Situations</div>
+    <div class="dec-guide">
+      <div class="dec-row dec-row-owl">
+        <div class="dec-trigger">
+          <strong>Use when</strong>
+          You need new data classified automatically as it arrives — no manual tagging. Or: federated SPARQL query across organisations that do not share a database. Or: a formal vocabulary (FIBO) that every vendor, regulator, and platform can reference as a stable baseline.
+        </div>
+        <div class="dec-answer">
+          <div class="dec-tool">OWL · RDF · SHACL</div>
+          <div class="dec-why">DL entailment is sound. SPARQL federates. FIBO provides a platform-independent conceptual baseline for BFSI.</div>
+        </div>
+      </div>
+
+      <div class="dec-row dec-row-plt">
+        <div class="dec-trigger">
+          <strong>Use when</strong>
+          Business users and AI agents need plain-English queries against your data warehouse. You need governance, lineage, and PII tagging within one primary platform — in weeks, not months.
+        </div>
+        <div class="dec-answer">
+          <div class="dec-tool">Databricks · Snowflake · Fabric IQ</div>
+          <div class="dec-why">LLM + metadata annotation is fast to deploy and accurate within the platform. No DL specialist needed.</div>
+        </div>
+      </div>
+
+      <div class="dec-row dec-row-oss">
+        <div class="dec-trigger">
+          <strong>Use when</strong>
+          The same metric (revenue, capital ratio, claims incurred) must compute identically across Databricks <em>and</em> Snowflake <em>and</em> dbt <em>and</em> Power BI. You are building multi-platform or migrating between platforms.
+        </div>
+        <div class="dec-answer">
+          <div class="dec-tool">Apache Ossie</div>
+          <div class="dec-why">Portable YAML. L3 connects to analytics platforms. L4 bridges to OWL. See the Interchange tab for the full four-layer model.</div>
+        </div>
+      </div>
+
+      <div class="dec-row dec-row-all">
+        <div class="dec-trigger">
+          <strong>Use when</strong>
+          Regulated reporting, long-lived conceptual model, multiple platforms, AI agents querying all of it.
+        </div>
+        <div class="dec-answer">
+          <div class="dec-tool">All three together</div>
+          <div class="dec-why">OWL/FIBO defines the concept. Platform layer makes it queryable. Ossie keeps the calculation portable. Each does one job none of the others can.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Platform Deep Dive — 5 sub-tabs ────────────────────── -->
+    <div class="ont-h2">Platform Deep Dive · Same Business Example · Five Stacks</div>
+    <p class="ont-p">One agent question. The same two warehouse tables. Five completely different journeys from raw data to answer. Each card shows the full stack: how the platform learns what your columns mean, the semantic artefact it builds, how an agent queries it, and what comes back.</p>
+
+    <!-- Shared: scenario + raw tables -->
+    <div class="layer-block layer-0">
+      <div class="layer-label">Business Scenario <span class="layer-shared">identical across all 5 platforms</span></div>
+      <div class="layer-body">
+        <p><strong>Agent asked:</strong> "What was net revenue by region in Q4 2026 — and is any region trending down?"</p>
+        <p>Company: Acme B2B SaaS · Domain: sales analytics · Metric: <strong>net_revenue = SUM(amount) WHERE status = 'closed'</strong> · Dimensions: region, time</p>
+      </div>
+    </div>
+    <div class="layer-block layer-0" style="margin-bottom:20px;">
+      <div class="layer-label">Layer 0 · Raw Tables <span class="layer-shared">identical across all 5 platforms</span></div>
+      <div class="layer-body">
+<code class="plt-code">-- Same schema on all five platforms
+CREATE TABLE orders (
+  order_id    INT      PRIMARY KEY,
+  customer_id INT,
+  region      VARCHAR,   -- North | South | East | APAC
+  amount      DECIMAL,   -- order value USD before tax
+  status      VARCHAR,   -- 'closed' | 'cancelled' | 'open'
+  order_date  DATE
+);
+CREATE TABLE customers (
+  customer_id INT  PRIMARY KEY,
+  name        VARCHAR,
+  segment     VARCHAR    -- Enterprise | Mid-Market | SMB
+);</code>
+      </div>
+    </div>
+
+    <!-- Sub-tab strip -->
+    <div class="plt-tabs">
+      <div class="plt-tab active" data-plt="dbr" onclick="showPltTab('dbr')">Databricks</div>
+      <div class="plt-tab" data-plt="snf" onclick="showPltTab('snf')">Snowflake</div>
+      <div class="plt-tab" data-plt="fab" onclick="showPltTab('fab')">Fabric IQ</div>
+      <div class="plt-tab" data-plt="aws" onclick="showPltTab('aws')">AWS Context</div>
+      <div class="plt-tab" data-plt="oss" onclick="showPltTab('oss')">Apache Ossie</div>
+    </div>
+
+    <!-- ── DATABRICKS ─────────────────────────────────────────── -->
+    <div class="plt-panel active" id="plt-dbr">
+      <div class="plt-scenario">
+        <strong>Databricks Genie Ontology</strong> · Unity Catalog + Metric Views + Genie Agent API ·
+        <span class="plat-status status-prev" style="margin-left:4px;">Public Preview · Sep 2026</span>
+      </div>
+
+      <div class="layer-block layer-1">
+        <div class="layer-label">Layer 1 · Business Cataloguing</div>
+        <div class="layer-body">
+          <p>Two steps: column-level descriptions in Unity Catalog (tracked in lineage), plus AI Instructions on the Genie Space (behavioural contract for the agent).</p>
+<code class="plt-code">-- Step A: Unity Catalog column descriptions
+ALTER TABLE main.sales.orders ALTER COLUMN amount
+  COMMENT 'Order value USD before discounts; closed orders only count as revenue';
+ALTER TABLE main.sales.orders ALTER COLUMN status
+  COMMENT 'closed=booked revenue | cancelled=lost | open=in-flight';
+ALTER TABLE main.sales.orders ALTER COLUMN region
+  COMMENT 'Sales territory: North, South, East, APAC';</code>
+<code class="plt-code">-- Step B: Genie Space AI Instructions (console or REST API)
+-- POST /api/2.0/genie/spaces
+{
+  "display_name": "Acme Sales Analytics",
+  "ai_instructions": "When asked about revenue use net_revenue: SUM(amount)
+    WHERE status=closed. Never include open or cancelled orders.
+    Q4 2026 = Oct 1 to Dec 31 2026. Region means sales territory."
+}</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-2">
+        <div class="layer-label">Layer 2 · Semantic Model — Metric View DDL</div>
+        <div class="layer-body">
+          <p>The Metric View is a <strong>first-class Unity Catalog object</strong> — versioned, permissioned, and tracked in the data lineage graph. SQL DDL with embedded YAML: dimensions in <code>fields</code>, aggregates in <code>measures</code>.</p>
+<code class="plt-code">CREATE OR REPLACE VIEW main.sales.revenue_metrics
+WITH METRICS LANGUAGE YAML AS
+$$
+version: 1.1
+source: main.sales.orders
+joins:
+  - name: c
+    source: main.sales.customers
+    on: "source.customer_id = c.customer_id"
+fields:
+  - name: region
+    expr: source.region
+  - name: order_month
+    expr: DATE_TRUNC('month', source.order_date)
+  - name: customer_segment
+    expr: c.segment
+measures:
+  - name: net_revenue
+    expr: SUM(source.amount)
+    filters: [{expr: "source.status = 'closed'"}]
+    comment: 'Total closed order value USD'
+  - name: order_count
+    expr: COUNT(DISTINCT source.order_id)
+    filters: [{expr: "source.status = 'closed'"}]
+$$;</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-3">
+        <div class="layer-label">Layer 3 · Agent Entry Point — Genie REST API</div>
+        <div class="layer-body">
+          <p>Stateful conversational API — Genie resolves ambiguity via the Learned Ontology before executing SQL. The agent may ask clarifying sub-questions within the same conversation.</p>
+<code class="plt-code">import requests, time
+
+host  = "https://acme.azuredatabricks.net"
+space = "01ef5a3b-c2d4-7890-abcd-ef1234567890"
+
+# Start conversation
+r = requests.post(
+  f"{host}/api/2.0/genie/spaces/{space}/start-conversation",
+  headers={"Authorization": f"Bearer {TOKEN}"},
+  json={"content": "What was net revenue by region in Q4 2026? Is APAC trending down?"}
+)
+conv_id = r.json()["conversation_id"]
+msg_id  = r.json()["message_id"]
+
+# Poll — Genie resolves, executes, returns COMPLETED
+while True:
+  s = requests.get(
+    f"{host}/api/2.0/genie/spaces/{space}/conversations/{conv_id}/messages/{msg_id}",
+    headers={"Authorization": f"Bearer {TOKEN}"}
+  ).json()
+  if s["status"] in ("COMPLETED", "FAILED"): break
+  time.sleep(2)</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-4">
+        <div class="layer-label">Layer 4 · Response</div>
+        <div class="layer-body">
+<code class="plt-code">{
+  "status": "COMPLETED",
+  "content": "NA: $4.2M (+12%), EMEA: $2.9M (+3%), APAC: $1.8M (-8% ⚠)",
+  "attachments": [{
+    "query": {
+      "query": "SELECT region, SUM(amount) FROM main.sales.orders WHERE status='closed'
+        AND order_date BETWEEN '2026-10-01' AND '2026-12-31' GROUP BY region",
+      "result_id": "01ef..."
+    }
+  }],
+  "learned_ontology_applied": true,
+  "authority_score": 0.94
+}</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-ki">
+        <div class="layer-label">Key Architectural Insight</div>
+        <div class="layer-body">
+          <p class="plt-insight"><strong>Lineage-aware semantic layer.</strong> Databricks Genie is the only agent in this set that is lineage-aware — it knows which Metric Views have been queried most authoritatively and builds confidence scores from query history via the Learned Ontology. The semantic model is a first-class Unity Catalog object: versioned, permissioned, and tracked in the data lineage graph. Authority scoring improves with every analyst query.</p>
+        </div>
+      </div>
+    </div><!-- /plt-dbr -->
+
+    <!-- ── SNOWFLAKE ──────────────────────────────────────────── -->
+    <div class="plt-panel" id="plt-snf">
+      <div class="plt-scenario">
+        <strong>Snowflake Cortex Analyst · Semantic Model</strong> · Staged YAML + Cortex Analyst REST API ·
+        <span class="plat-status status-ga" style="margin-left:4px;">GA · Jul 2026</span>
+      </div>
+
+      <div class="layer-block layer-1">
+        <div class="layer-label">Layer 1 · Business Cataloguing</div>
+        <div class="layer-body">
+          <p>Cataloguing lives <strong>inside the YAML itself</strong> — no separate step. The <code>description</code> and <code>synonyms</code> fields on every element map terminology variation to canonical metrics. The <code>verified_queries</code> section pre-approves high-stakes Q→SQL pairs that bypass the LLM entirely.</p>
+<code class="plt-code"># Cataloguing is embedded in the semantic model YAML
+metrics:
+  - name: net_revenue
+    description: "Total value of closed orders in USD"
+    synonyms: ["revenue", "sales", "ARR", "bookings", "top line"]
+    expr: SUM(CASE WHEN STATUS = 'closed' THEN AMOUNT ELSE 0 END)
+
+# verified_queries: pre-approved Q→SQL pairs — the CFO's number never touches the LLM
+verified_queries:
+  - name: q4_net_revenue_by_region
+    question: "What was net revenue by region in Q4 2026?"
+    sql: >
+      SELECT REGION_NAME,
+             SUM(CASE WHEN STATUS='closed' THEN AMOUNT ELSE 0 END) AS net_revenue
+      FROM   ORDERS
+      WHERE  YEAR(ORDER_DATE) = 2026 AND QUARTER(ORDER_DATE) = 4
+      GROUP BY 1 ORDER BY 2 DESC
+    verified_at: "2026-12-01"
+    verified_by: "data-team@acme.com"</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-2">
+        <div class="layer-label">Layer 2 · Semantic Model — Staged YAML</div>
+        <div class="layer-body">
+          <p>Stored at a Snowflake Stage, versioned like code. Tables, dimensions, time dimensions, metrics, and cross-table relationships in one file.</p>
+<code class="plt-code"># @SALES_DB.PUBLIC.STAGE/revenue_model.yaml
+name: revenue_model
+tables:
+  - name: orders
+    description: "Sales orders; source of truth for revenue reporting"
+    base_table: {database: SALES_DB, schema: PUBLIC, table: ORDERS}
+    primary_key: {columns: [ORDER_ID]}
+    dimensions:
+      - name: region
+        synonyms: ["territory", "geo", "market", "area"]
+        expr: REGION_NAME
+        data_type: VARCHAR
+    time_dimensions:
+      - name: order_date
+        expr: ORDER_DATE
+        data_type: DATE
+        synonyms: ["transaction date", "booking date"]
+    metrics:
+      - name: net_revenue
+        synonyms: ["revenue", "sales", "ARR", "bookings"]
+        expr: SUM(CASE WHEN STATUS = 'closed' THEN AMOUNT ELSE 0 END)
+  - name: customers
+    base_table: {database: SALES_DB, schema: PUBLIC, table: CUSTOMERS}
+    dimensions:
+      - name: segment
+        synonyms: ["tier", "customer type", "size"]
+        expr: SEGMENT
+relationships:
+  - name: order_to_customer
+    left_table: orders
+    right_table: customers
+    relationship_columns: [{left_column: CUSTOMER_ID, right_column: CUSTOMER_ID}]
+    join_type: left
+    relationship_type: many_to_one</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-3">
+        <div class="layer-label">Layer 3 · Agent Entry Point — Cortex Analyst REST API</div>
+        <div class="layer-body">
+          <p>Stateless per call — pass the full conversation history for multi-turn context. Returns SQL, text answer, and follow-up question suggestions in one response.</p>
+<code class="plt-code">import requests
+
+response = requests.post(
+  "https://acme.snowflakecomputing.com/api/v2/cortex/analyst/message",
+  headers={
+    "Authorization": f"Bearer {SNOWFLAKE_JWT}",
+    "Content-Type": "application/json"
+  },
+  json={
+    "messages": [{"role": "user", "content": [{"type": "text",
+      "text": "Net revenue by region Q4 2026 — is APAC trending down?"}]}],
+    "semantic_model_file": "@SALES_DB.PUBLIC.STAGE/revenue_model.yaml"
+  }
+)</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-4">
+        <div class="layer-label">Layer 4 · Response</div>
+        <div class="layer-body">
+<code class="plt-code">{
+  "message": {
+    "role": "analyst",
+    "content": [
+      {"type": "text",
+       "text": "NA: $4.2M (+12%), EMEA: $2.9M (+3%), APAC: $1.8M (-8% ⚠)"},
+      {"type": "sql",
+       "statement": "SELECT REGION_NAME, SUM(CASE WHEN STATUS='closed' THEN AMOUNT ELSE 0 END)
+         FROM ORDERS WHERE QUARTER(ORDER_DATE)=4 AND YEAR(ORDER_DATE)=2026 GROUP BY 1"},
+      {"type": "suggestions",
+       "suggestions": [
+         "Which APAC customers drove the revenue decline?",
+         "Compare Q4 2026 vs Q4 2025 by region"
+       ]}
+    ]
+  }
+}</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-ki">
+        <div class="layer-label">Key Architectural Insight</div>
+        <div class="layer-body">
+          <p class="plt-insight"><strong>verified_queries = governance at the metric level.</strong> High-stakes financial answers never touch the LLM — the CFO's revenue number uses pre-approved SQL directly. Synonyms map terminology variation ("ARR", "bookings", "top line") to one canonical metric. The same YAML drives both the Cortex Analyst REST API and native Semantic Views — one artefact, two consumption modes. The API is stateless per call, so multi-turn conversations require the caller to maintain history.</p>
+        </div>
+      </div>
+    </div><!-- /plt-snf -->
+
+    <!-- ── FABRIC IQ ───────────────────────────────────────────── -->
+    <div class="plt-panel" id="plt-fab">
+      <div class="plt-scenario">
+        <strong>Microsoft Fabric IQ Ontology</strong> · Power BI DAX + IQ Entity Graph + Copilot ·
+        <span class="plat-status status-prev" style="margin-left:4px;">Preview · GA pending</span>
+      </div>
+
+      <div class="layer-block layer-1">
+        <div class="layer-label">Layer 1 · Business Cataloguing</div>
+        <div class="layer-body">
+          <p>Two distinct systems. <strong>Power BI</strong> holds table/column descriptions — the calculation source. <strong>Fabric IQ Ontology</strong> holds the entity vocabulary — the domain concept layer, independent of which table or system holds the data.</p>
+<code class="plt-code">// Power BI semantic model: table and column descriptions
+Table: orders
+  Description: "Completed sales orders; source of truth for revenue"
+  amount:     "Order value USD before discounts"
+  status:     "closed=booked revenue | cancelled=lost | open=in-flight"
+  region:     "Sales territory: North, South, East, APAC"
+
+// Fabric IQ Ontology: entity vocabulary (created in Fabric UI or REST API)
+// SalesOrder entity — describes WHAT a SalesOrder IS in business terms,
+//   independent of which table holds the data.
+// Customer entity   — bound to lakehouse customers table, NOT Power BI.
+//   This cross-source binding is what IQ Ontology enables beyond Power BI alone.</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-2">
+        <div class="layer-label">Layer 2 · Semantic Model — DAX in Power BI + IQ Ontology entity bindings</div>
+        <div class="layer-body">
+          <p><strong>DAX measures</strong> define the calculation. <strong>IQ Ontology entity bindings</strong> define the concept, its properties, and its relationship to other entities — including those from different data sources.</p>
+<code class="plt-code">// Power BI Desktop: DAX measures (calculation layer — lives here, not in IQ)
+Net Revenue =
+    CALCULATE(SUM(orders[amount]), orders[status] = "closed")
+
+Net Revenue QoQ% =
+    DIVIDE(
+        [Net Revenue] - CALCULATE([Net Revenue], PREVIOUSQUARTER(orders[order_date])),
+        CALCULATE([Net Revenue], PREVIOUSQUARTER(orders[order_date]))
+    )</code>
+<code class="plt-code">// Fabric IQ REST API: Create SalesOrder entity (concept layer)
+POST /v1/workspaces/{ws}/ontologies/{ont}/entityTypes
+{"name":"SalesOrder","description":"A customer sales transaction","properties":[
+  {"name":"orderId",   "dataType":"integer",  "keyProperty":true},
+  {"name":"region",    "dataType":"string"},
+  {"name":"orderDate", "dataType":"datetime"}
+]}
+
+// Bind entity to Power BI semantic model
+// metricBindings map DAX measures into the entity — read-only
+POST /v1/workspaces/{ws}/ontologies/{ont}/entityTypes/SalesOrder/bindings
+{"bindingType":"SemanticModel","semanticModelId":"sm-acme-sales",
+ "tableBinding":"orders",
+ "metricBindings":[{
+   "ontologyMetric":"NetRevenue",
+   "semanticModelMeasure":"Net Revenue"   // DAX measure — formula stays in Power BI
+ }]}
+
+// Customer entity — bound to LAKEHOUSE table, NOT Power BI
+// This is the cross-source federation IQ enables:
+//   Customer.segment (lakehouse SQL) + SalesOrder.NetRevenue (Power BI DAX)
+//   answered in a single Copilot query via GQL graph traversal
+
+// Define the relationship — traversable by Copilot
+POST /v1/workspaces/{ws}/ontologies/{ont}/relationships
+{"name":"placed_by","sourceEntityType":"SalesOrder","targetEntityType":"Customer",
+ "cardinality":"many_to_one",
+ "joinOn":{"sourceProperty":"customerId","targetProperty":"customerId"}}</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-3">
+        <div class="layer-label">Layer 3 · Agent Entry Point — Fabric Copilot (GQL graph traversal)</div>
+        <div class="layer-body">
+          <p>No public external REST API. Copilot is the agent — it generates <strong>GQL (Graph Query Language)</strong> to traverse entity relationships <em>before</em> generating the final DAX or SQL query. This enables multi-source, multi-hop reasoning in a single question.</p>
+<code class="plt-code">// User: "Net revenue by region Q4 2026 — is APAC trending down?"
+
+// Copilot internal GQL traversal (not visible to callers):
+// 1. search_ontology("net revenue")
+//    → SalesOrder.NetRevenue → DAX "Net Revenue" measure in Power BI
+// 2. resolve_dimension("region")
+//    → SalesOrder.region → orders.region (Power BI semantic model)
+// 3. resolve_trend → needs QoQ% → DAX "Net Revenue QoQ%" measure
+// 4. Execute scoped DAX query to Power BI semantic model → answer
+
+// Multi-hop example showing why the entity graph matters:
+// "Net revenue for Enterprise customers in APAC"
+//
+// Without IQ Ontology: Power BI cannot join Customer.segment to revenue.
+//   Customer.segment lives in the lakehouse, NOT in the Power BI model.
+//
+// With IQ Ontology: Copilot traverses:
+//   Customer[segment=Enterprise] --[placed_by]--> SalesOrder[region=APAC]
+//     --[metric]--> NetRevenue (DAX)
+//   Generates scoped DAX filtered by customer_id list from lakehouse Customer table.
+//   Power BI executes the DAX. Lakehouse supplies the customer_id list.</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-4">
+        <div class="layer-label">Layer 4 · Response</div>
+        <div class="layer-body">
+<code class="plt-code">"Net revenue Q4 2026 by region:
+ • North America: $4.2M (+12% QoQ)
+ • EMEA:          $2.9M (+3% QoQ)
+ • APAC:          $1.8M (-8% QoQ) ⚠ trending down
+
+ Drilling into APAC: Enterprise customers drove 65% of the decline.
+ Source: Acme Sales semantic model (Net Revenue · Net Revenue QoQ%)
+ [View in Power BI] [Export to Excel]"</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-ki">
+        <div class="layer-label">Key Architectural Insight</div>
+        <div class="layer-body">
+          <p class="plt-insight"><strong>GQL graph traversal before data query.</strong> Fabric IQ is the only platform in this set that generates GQL to traverse entity relationships before generating the final DAX/SQL/KQL query. This makes multi-hop cross-source reasoning (DAX + lakehouse + eventhouse in one answer) first-class. <strong>DAX defines the calculation. The IQ Ontology entity defines the concept.</strong> Without the entity, Copilot is siloed in Power BI and cannot join Customer.segment from the lakehouse to a Power BI measure. No external agent REST API yet — Copilot is the only entry point.</p>
+        </div>
+      </div>
+    </div><!-- /plt-fab -->
+
+    <!-- ── AWS CONTEXT ────────────────────────────────────────── -->
+    <div class="plt-panel" id="plt-aws">
+      <div class="plt-scenario">
+        <strong>AWS Context</strong> · Glue Data Catalog + Neptune context graph + MCP tools ·
+        <span class="plat-status status-ga" style="margin-left:4px;">GA · Dec 2026</span>
+      </div>
+
+      <div class="layer-block layer-1">
+        <div class="layer-label">Layer 1 · Business Cataloguing</div>
+        <div class="layer-body">
+          <p>AWS Context's core bet: <strong>Glue column <code>Comment</code> fields ARE the semantic layer.</strong> The LLM reads prose descriptions and derives metric definitions automatically — no YAML file is ever written by the data team.</p>
+<code class="plt-code">import boto3
+glue = boto3.client('glue', region_name='us-east-1')
+
+glue.update_table(
+  DatabaseName='sales_db',
+  TableInput={
+    'Name': 'orders',
+    'Description': 'Completed sales orders. One row per order. '
+                   'Primary source of truth for all revenue reporting.',
+    'StorageDescriptor': {
+      'Columns': [
+        {'Name': 'amount', 'Type': 'double', 'Comment':
+          'Order value USD before discounts. '
+          'For NET REVENUE: SUM(amount) WHERE status = closed. '
+          'Never include cancelled or open orders in revenue metrics.'},
+        {'Name': 'region', 'Type': 'string', 'Comment':
+          'Sales territory. Values: North, South, East, APAC.'},
+        {'Name': 'status', 'Type': 'string', 'Comment':
+          'closed=booked revenue | cancelled=lost | open=in-flight'},
+        {'Name': 'customer_id', 'Type': 'int', 'Comment':
+          'FK to customers.customer_id. Join for segment and name.'}
+      ]
+    }
+  }
+)</code>
+          <p style="margin-top:8px;">The <code>Comment</code> on <code>amount</code> contains the full metric spec in prose. AWS Context reads it and derives <code>net_revenue</code> — the data team never writes a metric YAML.</p>
+        </div>
+      </div>
+
+      <div class="layer-block layer-2">
+        <div class="layer-label">Layer 2 · Semantic Model — AWS Context graph (auto-built from Glue)</div>
+        <div class="layer-body">
+          <p>The Agent Context is created with one CLI command. AWS builds the Neptune graph automatically — the data team does not write the graph. Every change goes through a <strong>curation policy</strong> requiring human sign-off before any agent sees it.</p>
+<code class="plt-code">aws context create-agent-context \
+  --name "acme-sales-context" \
+  --data-sources '[{
+    "type": "GLUE_DATA_CATALOG",
+    "glueDataCatalog": {"catalogId": "123456789012", "databases": ["sales_db"]}
+  }]' \
+  --curation-policy '{
+    "mode": "REVIEW_BEFORE_APPLY",
+    "reviewers": ["arn:aws:iam::123456789012:role/DataSteward"]
+  }'
+
+# AWS Context builds this Neptune graph automatically — not written by the data team:
+# Entity: orders
+#   term: net_revenue  → "SUM(amount) WHERE status = 'closed'"  (derived from Comment)
+#   confidence: 0.97   |  curated: PENDING_REVIEW (DataSteward must approve)
+# Relationship: orders → customers ON customer_id  (inferred from FK heuristics)
+
+# Alternative: skip Glue cataloguing — import an Ossie YAML directly (BYOO mode)
+aws context import-ontology \
+  --agent-context-id "ctx-01ef..." \
+  --format "OSSIE" \
+  --source "s3://acme-ontology/sales_analytics.ossie.yaml"</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-3">
+        <div class="layer-label">Layer 3 · Agent Entry Point — MCP tools + Bedrock AgentCore</div>
+        <div class="layer-body">
+          <p>Any MCP-compatible agent (Bedrock AgentCore, AWS Quick, LangGraph, custom Python) calls the context graph via MCP tools. The agent searches for the concept, resolves the join path, generates SQL, and executes against Athena or Redshift.</p>
+<code class="plt-code">from mcp import ClientSession, stdio_client
+
+async with ClientSession(stdio_client("aws-context-mcp")) as session:
+
+  # Step 1: search the context graph for the concept
+  defn = await session.call_tool("search_context", {
+    "query": "net revenue by region",
+    "context_id": "ctx-01ef..."
+  })
+  # → {term:"net_revenue", expression:"SUM(amount) WHERE status='closed'",
+  #    source_table:"sales_db.orders", confidence:0.97, curated:true}
+
+  # Step 2: resolve join path (multi-table)
+  path = await session.call_tool("follow_relationship", {
+    "from_entity": "orders", "to_entity": "customers",
+    "context_id":  "ctx-01ef..."
+  })
+  # → {join: "orders.customer_id = customers.customer_id", type: "left"}
+
+  # Step 3: agent generates SQL using context-provided definitions
+  sql = """
+    SELECT   o.region, SUM(o.amount) AS net_revenue
+    FROM     sales_db.orders o
+    WHERE    o.status = 'closed'
+      AND    o.order_date BETWEEN DATE '2026-10-01' AND DATE '2026-12-31'
+    GROUP BY o.region ORDER BY net_revenue DESC
+  """
+  # Execute against Athena / Redshift — data never moved to context graph</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-4">
+        <div class="layer-label">Layer 4 · Response</div>
+        <div class="layer-body">
+<code class="plt-code">{
+  "context_citations": [{
+    "term": "net_revenue",
+    "definition": "SUM(amount) WHERE status = 'closed'",
+    "source": "sales_db.orders.amount.Comment",
+    "confidence": 0.97,
+    "curated": true,
+    "curator": "DataSteward"
+  }],
+  "join_path_used": "orders → customers ON customer_id",
+  "generated_sql":  "SELECT o.region, SUM(o.amount) ...",
+  "answer": "NA: $4.2M (+12%), EMEA: $2.9M (+3%), APAC: $1.8M (-8% ⚠)"
+}</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-ki">
+        <div class="layer-label">Key Architectural Insight</div>
+        <div class="layer-body">
+          <p class="plt-insight"><strong>No metric YAML — metric definitions are derived from prose.</strong> AWS Context is the only platform where the data team writes no metric YAML file. Metric definitions emerge from natural language in Glue column <code>Comment</code> fields, extracted by LLM. The curation policy means no agent can use a definition until a human data steward approves it — governance-first by design. It is also the only platform that natively federates across Glue + Redshift + Athena + Databricks Unity Catalog + Snowflake Horizon in one context graph. BYOO mode accepts Ossie YAML directly.</p>
+        </div>
+      </div>
+    </div><!-- /plt-aws -->
+
+    <!-- ── APACHE OSSIE ───────────────────────────────────────── -->
+    <div class="plt-panel" id="plt-oss">
+      <div class="plt-scenario">
+        <strong>Apache Ossie</strong> · Portable YAML + NVIDIA Auto Ontology agent loop ·
+        <span class="plat-status status-prev" style="margin-left:4px;">Apache Incubating · v0.3.0.dev0</span>
+      </div>
+
+      <div class="layer-block layer-1">
+        <div class="layer-label">Layer 1 · Business Cataloguing</div>
+        <div class="layer-body">
+          <p>Cataloguing is <strong>built into the YAML itself</strong> — no external catalogue system. Two key fields: <code>description</code> (human-readable) and <code>ai_context</code> (LLM-readable guidance, written per metric by the data team and injected into the agent context window at retrieval time).</p>
+<code class="plt-code">datasets:
+  - name: orders
+    description: "Completed sales orders; primary revenue source; one row per order"
+    metrics:
+      - name: net_revenue
+        description: "Total value of closed orders in USD"
+        ai_context: |
+          Use when asked about 'revenue', 'sales', 'bookings', 'ARR', or 'top line'.
+          ALWAYS filter to status=closed. Never include cancelled or open orders.
+          This is the SINGLE authoritative revenue metric — do not construct an
+          alternative SUM(amount) formula outside this definition.</code>
+          <p style="margin-top:8px;"><code>ai_context</code> is the data team's natural language instruction to the LLM agent, stored alongside the SQL expression. It controls agent behaviour at the metric level, not in the application prompt.</p>
+        </div>
+      </div>
+
+      <div class="layer-block layer-2">
+        <div class="layer-label">Layer 2 · Semantic Model — Ossie YAML + portability bridge</div>
+        <div class="layer-body">
+          <p>The Ossie YAML <em>is</em> the semantic model — and it is the <strong>only platform-portable artefact</strong> in this set. The same file compiles to Databricks Metric View SQL, Snowflake Semantic Model YAML, dbt MetricFlow, OWL/SHACL, and AWS Context BYOO import.</p>
+<code class="plt-code"># sales_analytics.ossie.yaml
+version: 0.3.0.dev0
+name: sales_analytics
+datasets:
+  - name: orders
+    source: sales.public.orders
+    primary_key: [order_id]
+    fields:
+      - {name: region,      expression: {sql: region}}
+      - {name: order_month, expression: {sql: "DATE_TRUNC('month', order_date)"}}
+    metrics:
+      - name: net_revenue
+        expression:
+          sql: "SUM(CASE WHEN source.status='closed' THEN source.amount ELSE 0 END)"
+        datatype: Decimal
+        ai_context: "Use for all revenue questions. closed orders only."
+      - name: order_count
+        expression: {sql: "COUNT(DISTINCT source.order_id)"}
+        datatype: Integer
+  - name: customers
+    source: sales.public.customers
+    primary_key: [customer_id]
+    fields:
+      - {name: segment, expression: {sql: segment}}
+relationships:
+  - name: order_to_customer
+    left_dataset: orders,  left_field: customer_id
+    right_dataset: customers, right_field: customer_id
+    type: many_to_one</code>
+<code class="plt-code"># Ossie SDK compiles the same YAML to platform-specific artefacts:
+#
+#   sales_analytics.ossie.yaml
+#            │
+#      ossie compile --target &lt;platform&gt;
+#       ┌────┼──────────────┬──────────────┐
+#       ▼    ▼              ▼              ▼
+#  Databricks  Snowflake   dbt          OWL/SHACL
+#  Metric View Semantic    MetricFlow   (Layer 4:
+#  SQL DDL     Model YAML  YAML          formal ontology)
+#                                        ↑ also feeds
+#                                     AWS Context BYOO</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-3">
+        <div class="layer-label">Layer 3 · Agent Entry Point — NVIDIA Auto Ontology (tool-call loop)</div>
+        <div class="layer-body">
+          <p>NVIDIA Auto Ontology uses a <strong>RAG-over-YAML</strong> pattern: vector search retrieves only the relevant metric and field definitions into the LLM context window, not the full YAML. The agent loops: <code>retrieve → run_sql → submit</code>.</p>
+<code class="plt-code">from auto_ontology import AnswerAgent  # NVIDIA Auto Ontology
+
+agent = AnswerAgent(
+  ontology_path="sales_analytics.ossie.yaml",
+  database_uri="postgresql://warehouse/sales",  # or Databricks, Snowflake
+  model="llama3.1:70b"   # Ollama local or cloud LLM
+)
+result = agent.answer(
+  "What was net revenue by region in Q4 2026? Is APAC trending down?"
+)</code>
+<code class="plt-code"># Internal tool-call loop:
+#
+# Step 1: retrieve("net revenue by region Q4 trend")
+#   → RAG over YAML: returns net_revenue defn + ai_context + region field
+#   → ai_context injected into LLM context: "Use for all revenue questions.
+#     closed orders only."
+#
+# Step 2: run_sql(generated SQL — current + prior quarter for trend)
+#   → tabular result: NA/EMEA/APAC × Q3/Q4 with values
+#
+# Step 3: submit({answer: "APAC $1.8M (-8% QoQ) ⚠",
+#                 sql_used: "SELECT region, SUM(CASE WHEN status='closed'..."})</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-4">
+        <div class="layer-label">Layer 4 · Response</div>
+        <div class="layer-body">
+<code class="plt-code">{
+  "answer": "NA: $4.2M (+12%), EMEA: $2.9M (+3%), APAC: $1.8M (-8% ⚠)",
+  "sql": "SELECT region, SUM(CASE WHEN status='closed' THEN amount ELSE 0 END)...",
+  "ontology_sources": [{
+    "metric": "net_revenue",
+    "file":   "sales_analytics.ossie.yaml",
+    "ai_context_applied": true
+  }],
+  "portability": {
+    "also_compiles_to": ["databricks_metric_view", "snowflake_semantic_model",
+                         "dbt_metricflow", "aws_context_byoo", "owl_shacl"],
+    "same_yaml": true
+  }
+}</code>
+        </div>
+      </div>
+
+      <div class="layer-block layer-ki">
+        <div class="layer-label">Key Architectural Insight</div>
+        <div class="layer-body">
+          <p class="plt-insight"><strong>The only platform-portable artefact.</strong> The same Ossie YAML compiles to Databricks Metric View SQL, Snowflake Semantic Model YAML, dbt MetricFlow, OWL/SHACL, and AWS Context BYOO import. The <code>ai_context</code> field stores per-metric natural language guidance alongside the SQL expression — the data team controls agent behaviour at the metric level, not in the application prompt. The NVIDIA Auto Ontology agent uses RAG over the YAML (vector search retrieves only relevant definitions into context, not the full file), making this the only approach that scales to large semantic models without flooding the LLM context window.</p>
+        </div>
+      </div>
+    </div><!-- /plt-oss -->
 
   </div><!-- /tab-plt -->
 
@@ -2369,6 +3324,16 @@ WHERE lob = <span style="color:#d97706;">'{lob}'</span> AND accident_year_qtr = 
 
   <script>
     var VALID_TABS = ['fnd','lnd','plt','eng','itc','ins','bnk'];
+
+    var PLT_TABS = ['dbr','snf','fab','aws','oss'];
+    function showPltTab(id) {
+      document.querySelectorAll('.plt-tab').forEach(function(t) {
+        t.classList.toggle('active', t.getAttribute('data-plt') === id);
+      });
+      document.querySelectorAll('.plt-panel').forEach(function(p) {
+        p.classList.toggle('active', p.id === 'plt-' + id);
+      });
+    }
 
     function showTab(id, updateHash) {
       if (!VALID_TABS.includes(id)) id = 'fnd';
