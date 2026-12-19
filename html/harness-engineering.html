@@ -3,65 +3,184 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Harness Engineering — MCP servers, tool definitions, memory systems, and orchestration patterns for production AI agents">
+  <meta name="author" content="Amit Dixit">
+  <meta name="description" content="Harness engineering as one map: eight architecture layers, 20 design principles, benchmarked patterns, runnable lab examples and market frameworks, with an honest status for each link.">
   <link rel="icon" type="image/png" href="/images/inbravo.png">
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
   <script src="../js/jquery-1.11.3.min.js"></script>
   <script src="../js/csi.min.js"></script>
   <script src="../js/inbravo.js"></script>
+  <script src="../js/harness-map.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'base', flowchart: { htmlLabels: true, curve: 'basis' },
+      themeVariables: { primaryColor: '#f3f1ec', primaryTextColor: '#1c1c1c', primaryBorderColor: '#b9b5ae',
+        lineColor: '#8a8680', fontSize: '12px', fontFamily: 'Inter, sans-serif' } });
+  </script>
   <title>Harness Engineering</title>
   <style>
-    /* ── Page scaffold ───────────────────────────────────────── */
-    .he-wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 20px 60px;
-    }
-    .he-hero {
-      text-align: center;
-      padding: 32px 0 24px;
-    }
-    .he-hero-title {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin: 0 0 8px;
-    }
-    .he-hero-title span { color: var(--accent-amber); }
-    .he-hero-sub {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      max-width: 520px;
-      margin: 0 auto;
-      line-height: 1.65;
-    }
+    /* Shared UI (chips, badges, drawer, tables) lives in ../css/inbravo.css as ds-*.
+       Only what is specific to this page stays here. he-* is the legacy reference styling. */
+    html { font-size: 13px; }
 
-    /* ── Tab bar ─────────────────────────────────────────────── */
-    .he-tabs {
-      display: flex;
-      border-bottom: 2px solid var(--border-color);
-      gap: 2px;
-      margin-bottom: 28px;
-      flex-wrap: wrap;
-    }
-    .he-tab {
-      padding: 8px 18px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -2px;
-      color: var(--text-secondary);
-      transition: color 0.12s;
-      white-space: nowrap;
-    }
-    .he-tab.active {
-      color: var(--accent-amber);
-      border-bottom-color: var(--accent-amber);
-    }
+    /* ── tabs ─────────────────────────────────────────────── */
+    .hm-tabs { display: flex; gap: 2px; border-bottom: 2px solid var(--ds-border); margin: 14px 0 20px; flex-wrap: wrap; }
+    .hm-tab { border: 0; background: none; font: inherit; font-size: 10.8px; font-weight: 700; padding: 8px 16px; cursor: pointer;
+      color: var(--ds-muted); border-bottom: 2px solid transparent; margin-bottom: -2px; white-space: nowrap; }
+    .hm-tab:hover { color: var(--ds-text); }
+    .hm-tab[aria-selected="true"] { color: var(--ds-text); border-bottom-color: var(--ds-text); }
+    .hm-tab:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: -2px; }
     .he-panel { display: none; }
     .he-panel.active { display: block; }
 
+    /* ── hero chain strip ─────────────────────────────────── */
+    .hm-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .hm-stat { border: 1px solid var(--ds-border); background: var(--ds-surface); border-radius: 999px; padding: 3.6px 11px;
+      font-size: 9.9px; color: var(--ds-muted); }
+    .hm-stat b { color: var(--ds-text); font-weight: 800; }
+    .hm-stat em { font-style: normal; color: var(--ds-dim); }
+
+    .hm-lead { font-size: 10.8px; color: var(--ds-muted); max-width: 900px; margin: 0 0 12px; line-height: 1.65; }
+    .hm-lead b { color: var(--ds-text); }
+    .hm-fine { font-size: 9.1px; color: var(--ds-dim); max-width: 920px; margin: 8px 0 0; line-height: 1.6; }
+    .hm-h { font-family: var(--ds-font-display); font-size: 14px; font-weight: 800; margin: 26px 0 5px; }
+    .hm-h:first-child { margin-top: 0; }
+
+    /* ── five-piece grid on Foundations ───────────────────── */
+    .hm-five { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 10px 0 18px; }
+    .hm-five > div { background: var(--ds-surface); border: 1px solid var(--ds-border); border-top: 3px solid var(--ds-text);
+      border-radius: 6px; padding: 9px 11px; font-size: 9.9px; color: var(--ds-muted); line-height: 1.55; }
+    .hm-five h4 { font-family: var(--ds-font-display); font-size: 11px; font-weight: 800; color: var(--ds-text); margin-bottom: 3px; }
+    .hm-mermaid { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 7px; padding: 12px; overflow-x: auto; margin-bottom: 16px; }
+
+    /* ── principle filter + coverage map ──────────────────── */
+    .hm-filter { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 7px; padding: 8px 12px; margin-bottom: 12px; }
+    .hm-chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 4px 0; align-items: center; }
+    .hm-chips .ds-rl { min-width: 92px; }
+    .hm-pchip { border: 1px solid var(--ds-border); background: var(--ds-surface); border-radius: 999px; min-width: 28px; padding: 2.6px 8px;
+      font: inherit; font-size: 9.6px; font-weight: 700; cursor: pointer; color: var(--ds-text); }
+    .hm-pchip:hover { border-color: var(--ds-hover-border); background: var(--ds-hover-bg); }
+    .hm-pchip.on { background: var(--ds-text); color: #fff; border-color: var(--ds-text); }
+    .hm-pchip:focus-visible, .hm-row:focus-visible, .hm-thumb:focus-visible, .hm-pill:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+    .hm-pname { font-size: 9.9px; color: var(--ds-muted); min-height: 15px; margin-top: 3px; }
+
+    .hm-map { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+    .hm-maphead, .hm-row { display: grid; grid-template-columns: 38px minmax(180px, 1.5fr) minmax(130px, 1fr) 118px 152px minmax(160px, 1.2fr); gap: 10px; align-items: center; }
+    .hm-maphead { font-size: 7.9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ds-dim); padding: 0 12px; }
+    .hm-row { background: var(--ds-surface); border: 1px solid var(--ds-border); border-left: 4px solid var(--ds-border); border-radius: 6px;
+      padding: 8px 12px; cursor: pointer; text-align: left; font: inherit; width: 100%; color: inherit; }
+    .hm-row:hover { background: var(--ds-hover-bg); border-color: var(--ds-hover-border); }
+    .hm-row.fnd { border-left-color: #8a7a4a; background: #fdfcf8; }
+    .hm-row.sel { border-color: var(--ds-text); border-left-color: var(--ds-text); box-shadow: var(--ds-shadow); }
+    .hm-row.is-pri { outline: 2px solid var(--ds-text); outline-offset: 1px; }
+    .hm-row.is-sec { outline: 2px dashed #8a8680; outline-offset: 1px; }
+    .hm-row.is-dim { opacity: .42; }
+    .hm-id { font-family: var(--ds-font-mono); font-size: 10px; font-weight: 700; color: var(--ds-text); }
+    .hm-name { font-size: 11px; font-weight: 800; color: var(--ds-text); line-height: 1.3; }
+    .hm-name small { display: block; font-size: 9px; font-weight: 400; color: var(--ds-muted); margin-top: 1px; }
+    .hm-pri { display: flex; flex-wrap: wrap; gap: 3px; }
+    .hm-pn { font-size: 8.6px; font-weight: 700; border: 1px solid var(--ds-border); background: var(--ds-surface2); border-radius: 3px; padding: 0 5px; color: var(--ds-text); }
+    .hm-pn.hi { background: var(--ds-text); color: #fff; border-color: var(--ds-text); }
+    .hm-pn.none { font-weight: 400; border-style: dashed; color: var(--ds-dim); }
+    .hm-pat { font-size: 9.4px; color: var(--ds-muted); }
+    .hm-pat b { color: var(--ds-text); }
+    .hm-bar { display: flex; gap: 2px; align-items: center; }
+    .hm-seg { width: 17px; height: 15px; border-radius: 3px; font-size: 7.6px; font-weight: 800; text-align: center; line-height: 15px; color: #fff; }
+    .hm-seg.built { background: #3e8f4f; } .hm-seg.partial { background: #3b72d9; } .hm-seg.gap { background: #d9922b; } .hm-seg.defer { background: #9b9890; }
+    .hm-nosheet { font-size: 8.8px; color: var(--ds-dim); }
+    .hm-evl { font-size: 9px; color: var(--ds-muted); line-height: 1.4; }
+    .hm-legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 9.1px; color: var(--ds-muted); margin: 0 0 4px; align-items: center; }
+    .hm-legend .hm-seg { display: inline-block; width: 12px; height: 12px; line-height: 12px; vertical-align: -2px; margin-right: 4px; }
+    .hm-dash { display: inline-block; width: 22px; height: 11px; border: 2px dashed #8a8680; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+    .hm-solid { display: inline-block; width: 22px; height: 11px; border: 2px solid var(--ds-text); border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+
+    /* ── layer detail ─────────────────────────────────────── */
+    .hm-detail { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 8px; box-shadow: var(--ds-shadow); padding: 14px 16px 16px; scroll-margin-top: 70px; }
+    .hm-dh { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; margin-bottom: 4px; }
+    .hm-dh h3 { font-family: var(--ds-font-display); font-size: 15px; font-weight: 800; text-transform: none; letter-spacing: 0; color: var(--ds-text); margin: 0; }
+    .hm-dh .hm-id { font-size: 11px; background: var(--ds-text); color: #fff; border-radius: 4px; padding: 1px 7px; }
+    .hm-evtxt { font-size: 10px; color: var(--ds-muted); margin: 3px 0 12px; }
+    .hm-cols { display: grid; grid-template-columns: minmax(260px, 1.15fr) minmax(240px, 1fr); gap: 16px; margin-bottom: 14px; }
+    .hm-thumb { display: block; width: 100%; border: 1px solid var(--ds-border); border-radius: 6px; padding: 0; background: #fff; cursor: zoom-in; overflow: hidden; position: relative; }
+    .hm-thumb img { display: block; width: 100%; height: auto; }
+    .hm-thumb span { position: absolute; right: 8px; bottom: 8px; background: rgba(28,28,28,.85); color: #fff; font-size: 9px; font-weight: 700; border-radius: 4px; padding: 3px 8px; }
+    .hm-sheetbar { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .hm-pill { border: 1px solid var(--ds-border); background: var(--ds-surface); border-radius: 999px; padding: 2px 9px 2px 3px; font: inherit; font-size: 9.2px; font-weight: 600; cursor: pointer; display: inline-flex; gap: 5px; align-items: center; color: var(--ds-text); }
+    .hm-pill:hover { background: var(--ds-hover-bg); border-color: var(--ds-hover-border); }
+    .hm-pill .hm-seg { width: 15px; height: 15px; line-height: 15px; border-radius: 50%; }
+    .hm-nodiagram { border: 1px dashed var(--ds-border); border-radius: 6px; padding: 18px; font-size: 10px; color: var(--ds-muted); background: var(--ds-surface2); }
+    .hm-sub { font-size: 7.9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ds-dim); margin: 0 0 4px; }
+    .hm-sub:not(:first-child) { margin-top: 11px; }
+    .hm-chipset { display: flex; flex-wrap: wrap; gap: 4px; }
+    .hm-tag { font-size: 9.2px; border: 1px solid var(--ds-border); background: var(--ds-surface2); border-radius: 4px; padding: 1.5px 7px; color: var(--ds-text); text-decoration: none; display: inline-flex; gap: 5px; align-items: center; }
+    a.hm-tag:hover { background: var(--ds-hover-surface); text-decoration: none; }
+    .hm-tag.sec { border-style: dashed; background: transparent; }
+    .hm-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: #b9b5ae; }
+    .hm-dot.done { background: #3e8f4f; }
+    .hm-dot.part { background: #3b72d9; }
+    .hm-chain td, .hm-chain th { vertical-align: top; }
+    .hm-chain td:first-child { white-space: normal; font-weight: 600; }
+    .hm-chain .hm-pn { display: inline-block; margin-right: 4px; }
+    .hm-note { display: block; font-size: 8.8px; color: var(--ds-dim); margin-top: 2px; font-weight: 400; }
+    .hm-fw { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+    .hm-fw li { font-size: 9.4px; border: 1px solid var(--ds-border); border-radius: 4px; padding: 2px 8px; background: var(--ds-surface); color: var(--ds-muted); }
+    .hm-fw li:first-child { border-color: var(--ds-text); color: var(--ds-text); font-weight: 600; }
+    .hm-gap { margin-top: 12px; font-size: 10px; border-left: 3px solid #d9922b; background: #fdf6e8; padding: 7px 11px; border-radius: 0 5px 5px 0; color: #5c3f06; }
+    .hm-gap.defer { border-left-color: #9b9890; background: #f3f2ef; color: #4a4843; }
+    .hm-ref { margin-top: 14px; border: 1px solid var(--ds-border); border-radius: 6px; background: var(--ds-surface2); }
+    .hm-ref > summary { cursor: pointer; padding: 8px 12px; font-size: 10.2px; font-weight: 700; color: var(--ds-text); }
+    .hm-ref > div { padding: 4px 14px 14px; background: var(--ds-surface); border-top: 1px solid var(--ds-border); }
+
+    /* ── principles / patterns / build tabs ───────────────── */
+    .hm-tier { margin: 0 0 18px; }
+    .hm-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 9px; }
+    .hm-pcard { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 6px; padding: 8px 11px; scroll-margin-top: 80px; }
+    .hm-pcard.flash { background: var(--ds-flash); }
+    .hm-pcard h4, .hm-five h4 { text-transform: none; letter-spacing: 0; margin: 0 0 2px; }
+    .hm-pcard h4 { font-size: 10.4px; font-weight: 700; line-height: 1.35; display: flex; gap: 7px; }
+    .hm-pcard h4 b { flex: 0 0 auto; font-family: var(--ds-font-mono); color: var(--ds-dim); }
+    .hm-pmeta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; align-items: center; font-size: 8.8px; color: var(--ds-dim); }
+    .hm-cand { border: 1px dashed var(--ds-hover-border); border-radius: 6px; padding: 8px 11px; background: var(--ds-surface2); font-size: 9.9px; color: var(--ds-muted); margin-bottom: 7px; }
+    .hm-cand b { color: var(--ds-text); display: block; font-size: 10.4px; margin-bottom: 2px; }
+    table.ds-table td:first-child.wrap, table.ds-table td.wrap { white-space: normal; }
+    table.ds-table td a { color: var(--ds-link); }
+    .hm-linkbtn { border: 0; background: none; font: inherit; color: var(--ds-link); cursor: pointer; padding: 0; text-decoration: underline; font-size: inherit; }
+    .hm-ok { color: #2c6b2f; font-weight: 700; } .hm-no { color: #8a5f0a; font-weight: 700; }
+
+    /* ── diagram viewer ───────────────────────────────────── */
+    .hm-viewer { position: fixed; inset: 0; z-index: 100; background: rgba(20,20,20,.94); display: none; flex-direction: column; }
+    .hm-viewer.open { display: flex; }
+    html body > div.hm-viewer { max-width: none; margin: 0; padding: 0; } /* inbravo.css constrains every body > div after the header */
+    .hm-vbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; color: #fff; flex-wrap: wrap; }
+    .hm-vtitle { font-size: 11px; font-weight: 700; flex: 1; min-width: 180px; }
+    .hm-vbtn { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff; border-radius: 5px; font: inherit; font-size: 10.4px; font-weight: 600; padding: 4px 11px; cursor: pointer; }
+    .hm-vbtn:hover { background: rgba(255,255,255,.2); }
+    .hm-vbtn:focus-visible { outline: 2px solid #f5b83d; outline-offset: 2px; }
+    .hm-vscroll { flex: 1; overflow: auto; display: flex; padding: 0 12px 12px; cursor: zoom-in; touch-action: pan-x pan-y; }
+    .hm-vscroll.full { cursor: grab; }
+    .hm-vscroll.drag { cursor: grabbing; user-select: none; }
+    .hm-vstage { position: relative; margin: auto; flex: none; width: min(100%, calc((100vh - 110px) * 16 / 9)); background: #fff; border-radius: 4px; }
+    .hm-vscroll.full .hm-vstage { width: 3840px; margin: 0; }
+    .hm-vstage img { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
+    .hm-hot { position: absolute; border: 2px solid transparent; border-radius: 6px; background: transparent; cursor: pointer; padding: 0; }
+    .hm-hot:hover, .hm-hot:focus-visible, .hm-hot.act { border-color: #f5b83d; background: rgba(245,184,61,.13); outline: none; }
+    .hm-hot .hm-seg { position: absolute; left: -2px; top: -2px; width: 18px; height: 18px; line-height: 18px; border-radius: 5px 0 5px 0; font-size: 9px; }
+    .hm-vhint { color: rgba(255,255,255,.6); font-size: 9.4px; padding: 0 14px 6px; }
+    .hm-viewer .ds-drawer { z-index: 5; }
+
+    @media (max-width: 960px) {
+      .hm-maphead { display: none; }
+      .hm-row { grid-template-columns: 38px 1fr; row-gap: 5px; }
+      .hm-row > :nth-child(n+3) { grid-column: 2; }
+      .hm-cols { grid-template-columns: 1fr; }
+      .hm-chips .ds-rl { min-width: 100%; }
+    }
+    @media (max-width: 700px) {
+      .hm-tab { padding: 8px 11px; }
+      .hm-vscroll { padding: 0 6px 8px; }
+    }
+
+    /* ── legacy reference styling (he-*) used inside the folded-in reference blocks ── */
     /* ── Shared components ───────────────────────────────────── */
     .he-section-title {
       font-size: 0.72rem;
@@ -342,27 +461,48 @@
     <div data-include="header.html"></div>
   </div>
 
-  <div class="he-wrap">
+  <div class="ds-wrap">
+    <header class="ds-hero">
+      <div class="ds-eyebrow">Context &amp; Harness Engineering</div>
+      <h1 class="ds-title">Harness Engineering: How the Agent Runs</h1>
+      <p class="ds-sub">The scaffold that turns a model into an agent, laid out as one map. <b>Eight architecture layers</b> (plus two foundations) give the structure. <b>Twenty principles</b> give the rules. <b>Benchmarked patterns</b> and <b>runnable lab examples</b> show each rule working, and <b>market frameworks</b> are the variables we test them with. Every link carries an honest status: built, partial or gap.</p>
+      <div class="hm-strip" id="hm-strip" aria-label="Contents of the map"></div>
+    </header>
 
-    <div class="he-hero">
-      <div class="he-hero-title"><span>Harness Engineering</span> — How the Agent Runs</div>
-      <p class="he-hero-sub">Engineering the scaffold that turns a language model into an agent. MCP servers, tool definitions, memory architecture, and orchestration patterns.</p>
+    <div class="hm-tabs" role="tablist" aria-label="Harness engineering sections">
+      <button class="hm-tab" role="tab" id="t-concepts" data-tab="concepts" aria-controls="tab-concepts" aria-selected="true">Foundations</button>
+      <button class="hm-tab" role="tab" id="t-architecture" data-tab="architecture" aria-controls="tab-architecture" aria-selected="false">Architecture</button>
+      <button class="hm-tab" role="tab" id="t-principles" data-tab="principles" aria-controls="tab-principles" aria-selected="false">Principles</button>
+      <button class="hm-tab" role="tab" id="t-patterns" data-tab="patterns" aria-controls="tab-patterns" aria-selected="false">Patterns</button>
+      <button class="hm-tab" role="tab" id="t-build" data-tab="build" aria-controls="tab-build" aria-selected="false">Build &amp; Measure</button>
+      <button class="hm-tab" role="tab" id="t-frameworks" data-tab="frameworks" aria-controls="tab-frameworks" aria-selected="false">Frameworks</button>
     </div>
 
-    <!-- Tab bar -->
-    <div class="he-tabs">
-      <div class="he-tab active" onclick="showTab('concepts')">Concepts</div>
-      <div class="he-tab" onclick="showTab('mcp')">MCP &amp; Tools</div>
-      <div class="he-tab" onclick="showTab('memory')">Memory Systems</div>
-      <div class="he-tab" onclick="showTab('orchestration')">Orchestration</div>
-      <div class="he-tab" onclick="showTab('patterns')">Design Patterns</div>
-      <div class="he-tab" onclick="showTab('frameworks')">Frameworks</div>
-    </div>
+    <!-- ═══ FOUNDATIONS ═══════════════════════════════════════════ -->
+    <div id="tab-concepts" class="he-panel active" role="tabpanel" aria-labelledby="t-concepts">
 
-    <!-- ══════════════════════════════════════════════════════
-         TAB 1: CONCEPTS
-    ══════════════════════════════════════════════════════ -->
-    <div id="tab-concepts" class="he-panel active">
+      <div class="hm-h">How the five pieces fit</div>
+      <p class="hm-lead">Each piece answers a different question. The architecture says <b>where</b> a concern lives, the principles say <b>what to do</b> about it, agent-bench tests <b>which pattern and framework</b> does it best, and harness-lab shows <b>one hand-built version</b> in depth.</p>
+      <div class="hm-five">
+        <div><h4>Architecture layers</h4>Eight diagram sheets and two foundation rows. The map everything else attaches to.</div>
+        <div><h4>20 principles</h4>The rules, from the <a href="../hd/agent-journey-map.html">Agentic Journey Map</a>, each with an evidence level.</div>
+        <div><h4>agent-bench</h4>The framework axis: patterns × frameworks, scored by cost per correct decision (CPCD = token cost ÷ quality score).</div>
+        <div><h4>harness-lab</h4>The depth axis: 29 hand-built examples on one incident-triage scenario, stages S1 to S7.</div>
+        <div><h4>Market frameworks</h4>Variables inside agent-bench, not the subject. Production harnesses mostly avoid them at runtime.</div>
+      </div>
+      <div class="hm-mermaid"><pre class="mermaid">
+flowchart LR
+  L["Architecture layer<br/>(sheet panel)"] --> PT["Pattern<br/>(agent-bench / production)"]
+  PT --> PR["Principle<br/>(rule + evidence)"]
+  PR --> LB["Lab example<br/>(harness-lab)"]
+  LB --> BN["Bench result<br/>(CPCD)"]
+  FW["Frameworks"] -.-> BN
+  FW -.-> LB
+  style L fill:#f3f1ec,stroke:#8a8680
+  style BN fill:#e3f1e3,stroke:#2c6b2f
+  style FW fill:#ece8f6,stroke:#5b4a8a
+      </pre></div>
+      <p class="hm-fine">Read the chain left to right. Where a link is missing the Architecture tab says so, and says whether the gap is something production harnesses already do (a gap to fill) or a design-spec idea the evidence does not yet support (defer until proven).</p>
 
       <div class="he-acc">
         <strong>Discipline 02 of 3:</strong> Harness Engineering is the layer between the LLM and the world. Context Engineering determines what the agent knows; Harness Engineering determines what it can <em>do</em> and how it reasons about doing it. Agent Testing then proves the combination works.
@@ -474,26 +614,153 @@
       <table class="he-table">
         <thead><tr><th>Platform marker</th><th>What it means in code</th><th>Adoption (11 systems)</th></tr></thead>
         <tbody>
-          <tr><td><strong>Hooks</strong></td><td>Pre/post callbacks on every tool call; enables middleware, audit, rate-limiting without touching the core loop</td><td>All 4 provider-native systems</td></tr>
+          <tr><td><strong>Hooks</strong></td><td>Pre/post callbacks on every tool call; enables middleware, audit, rate-limiting without touching the core loop</td><td>Present across the corpus; the paper gives no single count</td></tr>
           <tr><td><strong>Skills / SKILL.md</strong></td><td>Capability bundles — YAML-frontmatter files that define tools, activation conditions, and instructions per domain or task type</td><td>9 of 11</td></tr>
           <tr><td><strong>MCP servers</strong></td><td>Discoverable external tool servers; harness manages connection lifecycle and schema caching</td><td>8 of 11</td></tr>
           <tr><td><strong>Deferred loading</strong></td><td>Tool/skill schemas hidden from initial prompt; injected on-demand after model calls list_tools</td><td>8 of 9 skills adopters</td></tr>
-          <tr><td><strong>Switching-cost importers</strong></td><td>Read competitor config formats (Cursor rules, Aider conventions) to lower migration friction</td><td>3 of 11</td></tr>
+          <tr><td><strong>Switching-cost importers</strong></td><td>Read competitor config formats (Cursor rules, Aider conventions) to lower migration friction</td><td>Several systems ship cross-vendor session importers; no count given</td></tr>
         </tbody>
       </table>
 
       <div class="he-warn">
         <strong>Citation:</strong> Barbaste et al., "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents — A Source-Code Study of Eleven Systems", arXiv 2609.00006, 2026. Source-code study of ~4 million lines across 11 systems. All statistics on this tab are drawn from this paper.
       </div>
-
     </div><!-- /tab-concepts -->
 
-    <!-- ══════════════════════════════════════════════════════
-         TAB 2: MCP & TOOLS
-    ══════════════════════════════════════════════════════ -->
-    <div id="tab-mcp" class="he-panel">
+    <!-- ═══ ARCHITECTURE ══════════════════════════════════════════ -->
+    <div id="tab-architecture" class="he-panel" role="tabpanel" aria-labelledby="t-architecture">
+      <p class="hm-lead">Ten rows: two foundations from the production study, then the <b>eight layers</b> of the multi-agent architecture diagrams. Pick a principle to see where it applies, or pick a row to open its diagram, patterns, lab examples and frameworks.</p>
 
-      <div class="he-acc">
+      <div class="hm-filter">
+        <div class="hm-chips" role="group" aria-label="Principles">
+          <span class="ds-rl">Principle</span><span id="hm-pchips" style="display:contents"></span>
+          <button class="ds-linkbtn" id="hm-pclear" type="button" hidden>Clear</button>
+        </div>
+        <div class="hm-pname" id="hm-pname" aria-live="polite">Select a principle number to highlight the layers it applies to.</div>
+      </div>
+
+      <div class="hm-legend" aria-label="Legend">
+        <span><i class="hm-solid"></i>primary layer for the principle</span>
+        <span><i class="hm-dash"></i>also applies</span>
+        <span><i class="hm-seg built">&nbsp;</i>panel built</span>
+        <span><i class="hm-seg partial">&nbsp;</i>partial</span>
+        <span><i class="hm-seg gap">&nbsp;</i>gap (seen in production)</span>
+        <span><i class="hm-seg defer">&nbsp;</i>defer until proven</span>
+      </div>
+
+      <div class="hm-map" id="hm-map" role="list"></div>
+      <section class="hm-detail" id="hm-detail" aria-live="polite" tabindex="-1"></section>
+
+      <p class="hm-fine">Diagram panel status is my assessment of harness-lab and agent-bench as of December 2026, from folder layout, READMEs and a code search; it is not a line-by-line audit. <b>Built</b> means a runnable lab example demonstrates the panel's core mechanism. <b>Partial</b> means a README design, a shared module or adjacent code only. Production counts are reported by Barbaste et al., <a href="https://arxiv.org/abs/2609.00006" target="_blank" rel="noopener">arXiv 2609.00006</a>, an analysis of 11 coding harnesses. The authors disclose heavy Claude Code assistance in the analysis and drafting, and the paper's benchmark figures are self-reported. These are local coding CLIs, so server-side designs such as task state machines and message brokers are not expected in them.</p>
+    </div><!-- /tab-architecture -->
+
+    <!-- ═══ PRINCIPLES ════════════════════════════════════════════ -->
+    <div id="tab-principles" class="he-panel" role="tabpanel" aria-labelledby="t-principles">
+      <p class="hm-lead">The 20 principles, grouped by tier. Each is tagged with the layers it applies to: <b>solid</b> for its main layer, <b>dashed</b> where it also applies. Select a layer to open it on the Architecture tab. The full evidence for each principle is on the <a href="../hd/agent-journey-map.html">Agentic Journey Map</a>.</p>
+      <div class="hm-legend" style="margin-bottom:12px">
+        <span><span class="ds-badge ds-badge--green">F</span> Foundation: build first</span>
+        <span><span class="ds-badge ds-badge--blue">P</span> Production: needed at scale</span>
+        <span><span class="ds-badge ds-badge--violet">X</span> Frontier: promising, less proven</span>
+      </div>
+      <div id="hm-principles"></div>
+      <div class="hm-h">Candidates, not counted in the 20</div>
+      <p class="hm-lead">Two come from the production study and three are my own inference from reading the eight diagrams. None has the evidence level of the 20, and none is observed in the 11 harnesses unless the note says so.</p>
+      <div id="hm-cands"></div>
+    </div><!-- /tab-principles -->
+
+    <!-- ═══ PATTERNS ══════════════════════════════════════════════ -->
+    <div id="tab-patterns" class="he-panel" role="tabpanel" aria-labelledby="t-patterns">
+      <p class="hm-lead">Two catalogues, kept separate because they answer different questions. <b>agent-bench patterns</b> are what we benchmark, scored by CPCD. <b>Production patterns</b> are what 11 shipped coding harnesses actually do, as reported by the paper. The full 50-pattern reference (35 original plus 15 production) is on <a href="agent-patterns.html">Agent Design Patterns</a>; agent-bench tracks 30 distinct patterns across 35 tracker rows.</p>
+      <div class="hm-filter"><div class="hm-chips" id="hm-pfilter" role="group" aria-label="Filter by layer"></div></div>
+
+      <div class="hm-h">agent-bench: 30 benchmarked patterns</div>
+      <div class="ds-tablewrap"><table class="ds-table" id="hm-bt"><thead><tr><th>Pattern</th><th>Layer</th><th>Principles</th><th>Lab example</th><th>Bench status</th></tr></thead><tbody></tbody></table></div>
+      <p class="hm-fine" id="hm-bcount"></p>
+
+      <div class="hm-h">Production: 29 patterns from the 11-harness study</div>
+      <div class="ds-tablewrap"><table class="ds-table" id="hm-pt"><thead><tr><th>Pattern</th><th>Layer</th><th>Used by (of 11)</th><th>Principles</th><th>Lab example</th><th>In the 50-pattern page</th></tr></thead><tbody></tbody></table></div>
+      <p class="hm-fine">Used-by lists and counts are as reported in the paper's Tables 11 and 12. The earlier version of this page gave different adoption figures for several patterns (for example "all 4 provider-native" for Context Forking and Untrusted-Content Delimiting); those have been replaced with the paper's per-system lists. Principle mapping is mine.</p>
+    </div><!-- /tab-patterns -->
+
+    <!-- ═══ BUILD & MEASURE ═══════════════════════════════════════ -->
+    <div id="tab-build" class="he-panel" role="tabpanel" aria-labelledby="t-build">
+      <p class="hm-lead">harness-lab matures <b>one</b> agent from a fixed pipeline to a controlled, evaluated one. The architecture has eight layers. The two do not line up one to one, which is why layers 3, 4 and 6 have little or nothing that runs.</p>
+
+      <div class="hm-h">Lab stages, S0 to S7</div>
+      <div class="ds-tablewrap"><table class="ds-table hm-chain" id="hm-stages"><thead><tr><th>Stage</th><th>Focus</th><th>Examples</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+
+      <div class="hm-h">What actually runs</div>
+      <p class="hm-lead" id="hm-labsum"></p>
+      <div class="ds-tablewrap"><table class="ds-table" id="hm-labs"><thead><tr><th>Example</th><th>What it shows</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+
+      <div class="hm-h">agent-bench: runs that exist</div>
+      <div class="ds-tablewrap"><table class="ds-table" id="hm-bench"><thead><tr><th>Run</th><th>Category</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+      <div class="hm-gap" style="margin-top:10px"><b>CPCD cannot rank anything yet.</b> CPCD is token cost divided by quality score. On local Ollama every cost is $0.00, so CPCD is $0 for every framework. The harness runs; to get a ranking, run it against a paid backend. Scenarios so far are toy tasks (weather, books, a blog crew), not the BFSI incident scenario the lab uses.</div>
+
+      <div class="hm-h">Next builds, in order of production evidence</div>
+      <div class="ds-tablewrap"><table class="ds-table"><thead><tr><th>#</th><th>Build</th><th>Why this order</th></tr></thead><tbody>
+        <tr><td>0</td><td class="wrap">S0 baseline: the paper's 90-line harness with a bash tool only</td><td class="wrap">The control row. Every later addition has to beat it on CPCD to stay.</td></tr>
+        <tr><td>1</td><td class="wrap">Turn-level checkpoint and resume</td><td class="wrap">Seen in 4 of 11 harnesses; nothing here yet (layer 7).</td></tr>
+        <tr><td>2</td><td class="wrap">Policy floor and sandbox</td><td class="wrap">Policy-as-code is in 6 of 11; a floor that bypass modes cannot lower is the paper's most repeated safety recommendation (layer 8).</td></tr>
+        <tr><td>3</td><td class="wrap">Prompt caching and a model-family prompt matrix</td><td class="wrap">Caching in 6 of 11, the matrix in 3. This is where cost is won (foundation F1).</td></tr>
+        <tr><td>4</td><td class="wrap">Context forking and recursive composition</td><td class="wrap">Present in the multi-agent harnesses; prerequisite for any honest layer 2 and 6 test.</td></tr>
+        <tr><td>5</td><td class="wrap">Design-spec layers (3, 4, 6, idempotency, cancellation)</td><td class="wrap">Only when a benchmark shows the single-agent control losing on quality.</td></tr>
+      </tbody></table></div>
+    </div><!-- /tab-build -->
+
+    <!-- ═══ FRAMEWORKS ════════════════════════════════════════════ -->
+    <div id="tab-frameworks" class="he-panel" role="tabpanel" aria-labelledby="t-frameworks">
+      <div class="hm-gap defer" style="margin:0 0 14px"><b>What production does.</b> None of the 11 harnesses imports a general-purpose agentic framework in its agent runtime, and none uses vector embeddings to retrieve code (embeddings appear only in conversation memory). Boundary cases: Aider ships an optional llama-index extra for doc search in <code>/help</code>, and OpenCode uses Vercel's AI SDK as a provider layer. The paper's recommendation is to hand-build the loop and use a harness SDK (Claude Agent SDK, openai-codex, openhands-sdk) if you want a library. This is about the runtime. Frameworks stay useful here as <b>benchmark variables</b>: agent-bench runs the same task through each and scores it.</div>
+
+      <div class="hm-h">Where each framework sits in this map</div>
+      <div class="ds-tablewrap"><table class="ds-table" id="hm-fwt"><thead><tr><th>Framework</th><th>Kind</th><th>Layers it touches</th><th>agent-bench</th><th>Notes</th></tr></thead><tbody>
+        <tr><td>Hand-built loop</td><td class="wrap">Control</td><td class="wrap">All</td><td class="wrap"><span class="ds-badge ds-badge--grey">S0 planned</span></td><td class="wrap">The row every framework has to beat. harness-lab is hand-built throughout.</td></tr>
+        <tr><td>LangGraph</td><td class="wrap">Framework</td><td class="wrap">L1, L2, L5, L6, L7</td><td class="wrap"><span class="ds-badge ds-badge--green">implemented</span></td><td class="wrap">Checkpointer and <code>interrupt()</code>. A vendor-side critique (Temporal) argues checkpoints are not crash-proof durable execution.</td></tr>
+        <tr><td>CrewAI</td><td class="wrap">Framework</td><td class="wrap">L1, L2, L6, L7</td><td class="wrap"><span class="ds-badge ds-badge--green">implemented</span></td><td class="wrap">Role crews. Flows add <code>@persist</code> and <code>@human_feedback</code>.</td></tr>
+        <tr><td>AG2</td><td class="wrap">Framework (AutoGen lineage)</td><td class="wrap">L1, L2</td><td class="wrap"><span class="ds-badge ds-badge--green">implemented</span></td><td class="wrap">Conversational multi-agent.</td></tr>
+        <tr><td>DSPy</td><td class="wrap">Prompt optimiser</td><td class="wrap">L8</td><td class="wrap"><span class="ds-badge ds-badge--green">implemented</span></td><td class="wrap">Not an agent runtime: it tunes prompts against a metric.</td></tr>
+        <tr><td>Claude Agent SDK</td><td class="wrap">Harness SDK</td><td class="wrap">F2, L1, L2, L7, L8</td><td class="wrap"><span class="ds-badge ds-badge--blue">planned</span></td><td class="wrap">Subagents, hooks, permissions, sessions. Anthropic models only, so it conflicts with the local-Ollama rule.</td></tr>
+        <tr><td>OpenAI Agents SDK</td><td class="wrap">Harness SDK</td><td class="wrap">L3, L5, L7, L8</td><td class="wrap"><span class="ds-badge ds-badge--blue">planned</span></td><td class="wrap">Handoffs, guardrails, sessions, tracing on by default, approvals.</td></tr>
+        <tr><td>Microsoft Agent Framework 1.0</td><td class="wrap">Framework</td><td class="wrap">L2, L3, L5, L7</td><td class="wrap"><span class="ds-badge ds-badge--blue">planned</span></td><td class="wrap">April 2026. Replaces AutoGen and Semantic Kernel. Graph workflows, checkpointing, human approval.</td></tr>
+        <tr><td>Google ADK</td><td class="wrap">Framework</td><td class="wrap">L2, L4, L5, L6</td><td class="wrap"><span class="ds-badge ds-badge--blue">planned</span></td><td class="wrap">Sequential, parallel and loop workflow agents, shared session state, A2A. The paper found Gemini CLI does not use it.</td></tr>
+        <tr><td>Databricks Mosaic</td><td class="wrap">Platform</td><td class="wrap">L2, L8</td><td class="wrap"><span class="ds-badge ds-badge--blue">planned</span></td><td class="wrap">Listed as a target in agent-bench.</td></tr>
+        <tr><td>Strands</td><td class="wrap">Framework</td><td class="wrap">L2, L6, L8</td><td class="wrap"><span class="ds-badge ds-badge--grey">not planned</span></td><td class="wrap">Agents-as-tools, swarm, graph, workflow; OpenTelemetry. Session manager applies at the orchestrator only.</td></tr>
+        <tr><td>MCP, ACP, A2A</td><td class="wrap">Protocols</td><td class="wrap">F2, L4</td><td class="wrap">n/a</td><td class="wrap">MCP in 8 of 11 harnesses, ACP shipped in 6, A2A only in Gemini CLI.</td></tr>
+      </tbody></table></div>
+      <p class="hm-fine">Framework descriptions come from vendor documentation and third-party write-ups, not from tests here. Local-Ollama support is <b>unverified</b> for every framework above, so check it before adding one to agent-bench. The earlier page's frameworks-in-harness-lab table has been removed because several of the examples it cited are README-only (see Build &amp; Measure).</p>
+
+      <div class="hm-h">When a framework is the right tool, and how to choose</div>
+      <details class="hm-ref" open><summary>Selection notes (carried over from the earlier version)</summary><div>
+      <div class="he-section-title">When Frameworks Are the Right Tool</div>
+      <table class="he-table" style="margin-bottom:28px;">
+        <thead><tr><th>Use a framework when…</th><th>Avoid at runtime when…</th></tr></thead>
+        <tbody>
+          <tr><td>Prototyping — time-to-first-demo matters more than control</td><td>You need to control every tool call before it dispatches (policy enforcement, taint-marking)</td></tr>
+          <tr><td>Learning — the abstraction makes the concept visible</td><td>Tool-call accuracy is a hard requirement (framework prompts compete with yours)</td></tr>
+          <tr><td>Sub-tasks with predictable, bounded structure (RAG retrieval, structured extraction)</td><td>Long-running sessions where framework version drift or hidden prompts create latent bugs</td></tr>
+          <tr><td>Demos and stakeholder previews where full control is not required</td><td>You need MCP as the primary tool protocol (most frameworks add an adapter layer, not native support)</td></tr>
+          <tr><td>Benchmarking across LLM providers (ecosystem coverage matters)</td><td>Switching cost must stay low — tightly coupled harnesses are hard to migrate off their framework</td></tr>
+        </tbody>
+      </table>
+
+      <!-- ── Selection guide ───────────────────────────────────── -->
+      <div class="he-section-title">Selection Guide — 5 Dimensions</div>
+      <table class="he-table" style="margin-bottom:28px;">
+        <thead><tr><th>Dimension</th><th>What to evaluate</th><th>Why it matters for harnesses</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Tool-call accuracy</strong></td><td>Does the framework's prompt wrapping degrade the model's tool selection vs. your own system prompt?</td><td>Hidden system instructions compete with yours — benchmark before committing</td></tr>
+          <tr><td><strong>MCP support</strong></td><td>Native MCP client, or adapter-based?</td><td>Adapter layers add latency and schema translation bugs; native means first-class stdin/stdout support</td></tr>
+          <tr><td><strong>Observability</strong></td><td>Can you get structured span events (tool name, args, latency, tokens) without patching internals?</td><td>D1–D3 benchmark dimensions and cost tracking require clean event streams</td></tr>
+          <tr><td><strong>Switching cost</strong></td><td>How much of your harness logic lives inside framework abstractions vs. in plain Python?</td><td>Framework lock-in is the main reason production harnesses stay hand-built</td></tr>
+          <tr><td><strong>Safety control surface</strong></td><td>Can you intercept every tool call before dispatch (pre-hook)?</td><td>Policy-as-code and untrusted-content delimiting require harness-level interception — not all frameworks expose this</td></tr>
+        </tbody>
+      </table>
+      </div></details>
+    </div><!-- /tab-frameworks -->
+  </div><!-- /ds-wrap -->
+
+  <!-- reference blocks from the earlier page, mounted under the layer they belong to -->
+  <template id="ref-ext"><div>      <div class="he-acc">
         <strong>Model Context Protocol (MCP)</strong> — Anthropic's open standard for connecting LLMs to tools and data sources. MCP defines a client/server architecture where MCP clients (Claude Desktop, IDEs, agents) connect to MCP servers that expose Tools, Resources, and Prompts.
       </div>
 
@@ -686,15 +953,8 @@ When given an incident alert:
 1. Always call classify_incident first to determine the incident type.
 2. Use gather_evidence with the classification result before proposing a fix.
 3. Do not propose a fix without evidence.</div>
-
-    </div><!-- /tab-mcp -->
-
-    <!-- ══════════════════════════════════════════════════════
-         TAB 3: MEMORY SYSTEMS
-    ══════════════════════════════════════════════════════ -->
-    <div id="tab-memory" class="he-panel">
-
-      <div class="he-info">
+</div></template>
+  <template id="ref-memory"><div>      <div class="he-info">
         Memory is what an agent can access beyond the current prompt. The five memory types operate at different timescales and have different engineering costs. Most production failures come from conflating them or choosing the wrong type for a use case.
       </div>
 
@@ -769,17 +1029,17 @@ When given an incident alert:
 
       </div>
 
-      <div class="he-section-title">What Production Does — LLM Summarisation Dominates (7 of 11)</div>
+      <div class="he-section-title">What Production Does — LLM Summarisation Dominates (9 of 11; threshold-triggered in 7)</div>
       <div class="he-acc">
-        <strong>Key finding:</strong> No production coding harness uses vector-embedding retrieval as its primary memory substrate. The dominant pattern is <strong>threshold-triggered LLM summarisation</strong>: when the conversation history exceeds a token threshold (typically 60–80% of the model's context window), the harness compacts the history by calling the LLM with a summarisation prompt, replacing the old messages with a compact summary and rotating to a new session. This is cheaper, more reliable, and more controllable than embedding retrieval — and it is what 7 of 11 systems do. Vector RAG remains valid for <em>knowledge retrieval</em> (documents, runbooks, code search) but is not the right tool for conversation history management.
+        <strong>Key finding:</strong> No production coding harness uses vector embeddings to retrieve code; embeddings appear only in conversation memory. The dominant pattern is <strong>threshold-triggered LLM summarisation</strong>: when the conversation history exceeds a token threshold (typically 60–80% of the model's context window), the harness compacts the history by calling the LLM with a summarisation prompt, replacing the old messages with a compact summary and rotating to a new session. This is cheaper, more reliable, and more controllable than embedding retrieval — and threshold-triggered compaction is what 7 of the 11 systems do (9 use LLM summarisation in some form). Vector RAG remains valid for <em>knowledge retrieval</em> (documents, runbooks, code search) but is not the right tool for conversation history management.
       </div>
       <table class="he-table">
         <thead><tr><th>Memory management strategy</th><th>What it does</th><th>Production usage</th></tr></thead>
         <tbody>
-          <tr><td><strong>LLM summarisation (threshold-triggered)</strong></td><td>When tokens &gt; threshold: call LLM to summarise history → replace old messages with compact summary → continue</td><td>7 of 11 — dominant pattern</td></tr>
-          <tr><td><strong>Agent-maintained memory</strong></td><td>Background sub-agent reads conversation, extracts durable facts, writes to a persistent memory file (e.g. MEMORY.md). Claude Code, Codex.</td><td>4 of 11</td></tr>
-          <tr><td><strong>Lineage compaction</strong></td><td>Compaction creates a new session but preserves a searchable ancestry chain. Each session's summary links to its parent — full history is recoverable.</td><td>3 of 11</td></tr>
-          <tr><td><strong>Vector-embedding retrieval</strong></td><td>Embeddings over conversation history for semantic search</td><td>0 of 11 as primary memory</td></tr>
+          <tr><td><strong>LLM summarisation (threshold-triggered)</strong></td><td>When tokens &gt; threshold: call LLM to summarise history → replace old messages with compact summary → continue</td><td>9 of 11 use LLM summarisation; 7 trigger it at a token threshold</td></tr>
+          <tr><td><strong>Agent-maintained memory</strong></td><td>Background sub-agent reads conversation, extracts durable facts, writes to a persistent memory file (e.g. MEMORY.md).</td><td>Codex; a human-gated variant in Gemini CLI</td></tr>
+          <tr><td><strong>Lineage compaction</strong></td><td>Compaction creates a new session but preserves a searchable ancestry chain. Each session's summary links to its parent — full history is recoverable.</td><td>Hermes</td></tr>
+          <tr><td><strong>Vector-embedding retrieval over code</strong></td><td>Embeddings used to find relevant code or files</td><td>0 of 11</td></tr>
         </tbody>
       </table>
 
@@ -831,15 +1091,8 @@ When given an incident alert:
           <tr><td>Freshness</td><td>Full re-index · Delta index · Streaming incremental</td><td>Delta index nightly + streaming for high-velocity sources</td></tr>
         </tbody>
       </table>
-
-    </div><!-- /tab-memory -->
-
-    <!-- ══════════════════════════════════════════════════════
-         TAB 4: ORCHESTRATION
-    ══════════════════════════════════════════════════════ -->
-    <div id="tab-orchestration" class="he-panel">
-
-      <div class="he-info">
+</div></template>
+  <template id="ref-orch"><div>      <div class="he-info">
         Orchestration is the control flow that determines how the agent sequences thoughts, tool calls, and responses. The choice of pattern has the largest single impact on latency, cost, and correctness in multi-step tasks.
       </div>
 
@@ -890,99 +1143,10 @@ When given an incident alert:
 
       </div>
 
-      <div class="he-warn">
-        <strong>Twin Absences — What No Production Harness Uses.</strong> Source-code analysis of ~4 million lines across 11 production systems (Claude Code, Codex CLI, Gemini CLI, OpenHands, Aider, Mini-SWE-Agent, Hermes, Pi, OpenCode, OpenClaw, Mistral Vibe) found two universal absences. <strong>(1) General-purpose agentic frameworks:</strong> not a single system imports LangChain, LangGraph, LlamaIndex, AutoGen, CrewAI, Pydantic AI, Genkit, Haystack, Semantic Kernel, or Google ADK in its own runtime. All ship their own agent loop. <strong>(2) Vector-embedding RAG for code:</strong> none uses embedding retrieval as its primary memory substrate. The table below is a guide for <em>building</em> agents — it is not what production coding agents run on.
-      </div>
+      <div class="he-warn"><strong>Twin absences.</strong> No harness imports a general-purpose agentic framework at runtime and none uses embeddings for code retrieval. Details are on the Frameworks tab.</div>
 
-      <div class="he-acc">
-        <strong>Dominant topology:</strong> Coordinator-worker (or orchestrator-worker) is the shape of all 4 provider-native systems (Claude Code, Codex CLI, Gemini CLI, Mistral Vibe). A coordinator forks sub-agents with isolated contexts (Context Forking pattern), delegates sub-tasks, and aggregates results. Sub-agents run in a full copy of the coordinator's context — not a summary.
-      </div>
-
-      <div class="he-section-title">Orchestration Frameworks — Comparison (2025)</div>
-      <table class="he-table">
-        <thead><tr><th>Framework</th><th>Model</th><th>Strengths</th><th>Limitations</th><th>Status</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><strong>LangGraph</strong></td>
-            <td>Stateful graph (nodes + edges)</td>
-            <td>Human-in-the-loop, time-travel debugging, persistence, streaming, wide tool ecosystem</td>
-            <td>Steep learning curve; verbose for simple flows</td>
-            <td><span class="pill pill-ga">GA</span></td>
-          </tr>
-          <tr>
-            <td><strong>CrewAI</strong></td>
-            <td>Role-based multi-agent crews</td>
-            <td>Readable role/goal definition; enterprise features (memory, delegation); quick multi-agent setup</td>
-            <td>Less control over low-level flow; can be "magic"</td>
-            <td><span class="pill pill-ga">GA</span></td>
-          </tr>
-          <tr>
-            <td><strong>AutoGen v0.4</strong></td>
-            <td>Actor model (async agents)</td>
-            <td>Async-first; compositional; strong multi-agent conversation management</td>
-            <td>Breaking changes from v0.2; smaller community</td>
-            <td><span class="pill pill-ga">GA</span></td>
-          </tr>
-          <tr>
-            <td><strong>OpenAI Agents SDK</strong></td>
-            <td>Agents + handoffs + guardrails</td>
-            <td>Native to OpenAI ecosystem; built-in tracing; swarm handoff pattern</td>
-            <td>Tightly coupled to OpenAI models; limited cross-provider</td>
-            <td><span class="pill pill-ga">GA</span></td>
-          </tr>
-          <tr>
-            <td><strong>Databricks Agent Framework</strong></td>
-            <td>MLflow-traced LangGraph agents</td>
-            <td>Native Unity Catalog tools, MLflow eval integration, Genie MCP, production deployment via AI Gateway</td>
-            <td>Databricks-only; overkill for non-Databricks stacks</td>
-            <td><span class="pill pill-ga">GA</span></td>
-          </tr>
-          <tr>
-            <td><strong>Anthropic Claude Agent SDK</strong></td>
-            <td>Tool loop + MCP client</td>
-            <td>Native Claude integration; MCP client built-in; simple API surface</td>
-            <td>Claude-only; less orchestration abstraction than LangGraph</td>
-            <td><span class="pill pill-ga">GA</span></td>
-          </tr>
-          <tr>
-            <td><strong>Semantic Kernel</strong></td>
-            <td>Plugin-based (Microsoft)</td>
-            <td>Strong Azure/Office integration; C# first class; enterprise auth</td>
-            <td>Python support secondary; heavy for lightweight use cases</td>
-            <td><span class="pill pill-ga">GA</span></td>
-          </tr>
-          <tr>
-            <td><strong>LlamaIndex Workflows</strong></td>
-            <td>Event-driven steps</td>
-            <td>Tight RAG integration; async step execution; LlamaParse for doc ingestion</td>
-            <td>Less suited for multi-agent; smaller orchestration ecosystem</td>
-            <td><span class="pill pill-ga">GA</span></td>
-          </tr>
-          <tr>
-            <td><strong>LangChain AgentExecutor</strong></td>
-            <td>ReAct loop wrapper</td>
-            <td>Large ecosystem; extensive docs; many integrations</td>
-            <td>Being superseded by LangGraph for production; verbose config</td>
-            <td><span class="pill pill-dep">Legacy</span></td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="he-section-title">Framework Selection Guide</div>
-      <table class="he-table">
-        <thead><tr><th>Starting point</th><th>Recommended framework</th><th>Reason</th></tr></thead>
-        <tbody>
-          <tr><td>Databricks stack</td><td>Databricks Agent Framework (LangGraph + MLflow)</td><td>Native Unity Catalog tools, Genie MCP, one-click deployment to AI Gateway</td></tr>
-          <tr><td>Need human-in-the-loop interrupts</td><td>LangGraph</td><td>Checkpoint persistence + interrupt() node support</td></tr>
-          <tr><td>Multi-agent, quick prototype</td><td>CrewAI</td><td>Readable role/goal YAML; built-in delegation; fast to get running</td></tr>
-          <tr><td>OpenAI-only stack</td><td>OpenAI Agents SDK</td><td>Native handoffs, guardrails, and tracing; no translation layer</td></tr>
-          <tr><td>Azure / Microsoft stack</td><td>Semantic Kernel</td><td>Native Azure OpenAI, Entra auth, Teams/Office plugins</td></tr>
-          <tr><td>Minimal dependency budget</td><td>Direct API (Anthropic or OpenAI) + custom ReAct loop</td><td>Framework overhead often > 50% of token cost for simple agents</td></tr>
-          <tr><td>Need async + multi-model</td><td>AutoGen v0.4</td><td>Actor model handles async well; supports multiple LLM backends</td></tr>
-        </tbody>
-      </table>
-
-      <div class="he-section-title">Observability — OTel for Agent Harnesses</div>
+      <div class="he-acc"><strong>Dominant topology:</strong> coordinator-worker is the most common multi-agent shape (7 of the 11 harnesses). Claude Code, Codex and Hermes fork sub-agents from a copy of the parent context (Context Forking); recursive composition appears in four more, config-gated or opt-in in two. 8 of the 9 multi-agent harnesses coordinate in-process, and the paper recommends keeping sub-agents in-process and exposing ACP to editors.</div></div></template>
+  <template id="ref-obs"><div>      <div class="he-section-title">Observability — OTel for Agent Harnesses</div>
       <div class="he-acc">
         <strong>OpenTelemetry Semantic Conventions for Generative AI</strong> (OTel GenAI, v1.29+) standardise span names and attributes for LLM calls, embedding calls, and agent runs. Use these rather than custom attributes to keep observability compatible with any vendor (Langfuse, Datadog, Honeycomb, Arize Phoenix).
       </div>
@@ -994,348 +1158,362 @@ When given an incident alert:
           <tr><td>gen_ai.agent.run</td><td>gen_ai.agent.name, gen_ai.agent.run.id</td><td>End-to-end agent latency, turn count, success rate</td></tr>
           <tr><td>gen_ai.retrieval.query</td><td>gen_ai.retrieval.source, gen_ai.retrieval.score_top1</td><td>RAG relevance, retrieval latency</td></tr>
         </tbody>
-      </table>
+      </table></div></template>
 
-    </div><!-- /tab-orchestration -->
-
-    <div id="tab-patterns" class="he-panel">
-
-      <div class="he-section-title">35 Agent Design Patterns — Overview</div>
-      <div class="he-acc">Reusable patterns across 8 categories. Each pattern is composable with the harness layers above. <a href="agent-patterns.html" style="color:var(--accent-amber);">Full detail + diagrams →</a></div>
-
-      <!-- Cat 1: Reasoning -->
-      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">01 · Reasoning Mechanics</div>
-      <table class="he-table">
-        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td>01</td><td><strong>Tool Use</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s1]-[fixed-pipeline]-[hand-built]-[ollama]" class="lab-link" target="_blank">S1·fixed-pipeline</a></td><td>Agent calls external functions; harness routes, executes, and returns typed results.</td></tr>
-          <tr><td>02</td><td><strong>ReAct</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s2]-[react-loop]-[hand-built]-[ollama]" class="lab-link" target="_blank">S2·react-loop</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s2]-[loop-tracing]-[hand-built]-[ollama]" class="lab-link" target="_blank">S2·loop-tracing</a></td><td>Interleaved Reason → Act → Observe loop until task is complete or budget exhausted.</td></tr>
-          <tr><td>03</td><td><strong>Reflection</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s6]-[outer-verify]-[hand-built]-[ollama]" class="lab-link" target="_blank">S6·outer-verify</a></td><td>Agent critiques its own output and rewrites before returning the final answer.</td></tr>
-          <tr><td>04</td><td><strong>Plan-and-Execute</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s1]-[decomposition]-[hand-built]-[ollama]" class="lab-link" target="_blank">S1·decomposition</a></td><td>Separate planner decomposes the task; executor runs each step independently.</td></tr>
-          <tr><td>05</td><td><strong>Chain-of-Verification (CoVe)</strong></td><td>Generates verification questions, answers them, then revises the original response.</td></tr>
-        </tbody>
-      </table>
-
-      <!-- Cat 2: Topology -->
-      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">02 · Topology</div>
-      <table class="he-table">
-        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td>06</td><td><strong>Framework Swap</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s1]-[dynamic-agent]-[langgraph]-[ollama]" class="lab-link" target="_blank">S1·dynamic-agent</a></td><td>Identical agent logic runs on LangChain, LlamaIndex, or raw SDK without code changes.</td></tr>
-          <tr><td>07</td><td><strong>Role-Based Crew</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[parallel-workers]-[crewai]-[ollama]" class="lab-link" target="_blank">S5·parallel-workers</a></td><td>Named agents with fixed roles collaborate under a shared task goal.</td></tr>
-          <tr><td>08</td><td><strong>Orchestrator-Worker</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[orchestrator-worker]-[langgraph]-[ollama]" class="lab-link" target="_blank">S5·orchestrator-worker</a></td><td>Orchestrator assigns subtasks to specialist workers; aggregates results.</td></tr>
-          <tr><td>09</td><td><strong>Parallel Fan-out</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[parallel-workers]-[crewai]-[ollama]" class="lab-link" target="_blank">S5·parallel-workers</a></td><td>Same prompt sent to N agents concurrently; results merged or voted on.</td></tr>
-        </tbody>
-      </table>
-
-      <!-- Cat 3: Tool & Context -->
-      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">03 · Tool &amp; Context Integration</div>
-      <table class="he-table">
-        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td>10</td><td><strong>MCP Tools</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[mcp-server]-[fastmcp]-[ollama]" class="lab-link" target="_blank">S3·mcp-server</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[mcp-client]-[langgraph]-[ollama]" class="lab-link" target="_blank">S3·mcp-client</a></td><td>Tools exposed via Model Context Protocol — discoverable, typed, server-hosted.</td></tr>
-          <tr><td>11</td><td><strong>RAG-as-Tool</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s4]-[semantic-memory]-[chromadb]-[ollama]" class="lab-link" target="_blank">S4·semantic-memory</a></td><td>Retrieval wrapped as a tool call; agent decides when to retrieve vs. reason from memory.</td></tr>
-          <tr><td>12</td><td><strong>Memory</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s4]-[scratchpad]-[hand-built]-[ollama]" class="lab-link" target="_blank">S4·scratchpad</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s4]-[episodic-memory]-[sqlite]-[ollama]" class="lab-link" target="_blank">S4·episodic</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s4]-[semantic-memory]-[chromadb]-[ollama]" class="lab-link" target="_blank">S4·semantic</a></td><td>Episodic, semantic, and procedural memory injected into context window per turn.</td></tr>
-          <tr><td>13</td><td><strong>GraphRAG</strong></td><td>Knowledge graph traversal enriches retrieved chunks with structured entity relationships.</td></tr>
-        </tbody>
-      </table>
-
-      <!-- Cat 4: Evaluation -->
-      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">04 · Evaluation &amp; Observability</div>
-      <table class="he-table">
-        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td>14</td><td><strong>LLM-as-Judge</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s6]-[answer-grader]-[llm-judge]-[ollama]" class="lab-link" target="_blank">S6·answer-grader</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s6]-[outer-verify]-[hand-built]-[ollama]" class="lab-link" target="_blank">S6·outer-verify</a></td><td>A second model scores the first model's output on defined rubric criteria.</td></tr>
-          <tr><td>15</td><td><strong>Trace-and-Score</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[tracing]-[jsonl]-[ollama]" class="lab-link" target="_blank">S7·tracing</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s6]-[replay-suite]-[custom]-[ollama]" class="lab-link" target="_blank">S6·replay-suite</a></td><td>Every agent turn is logged as a structured trace; scores attached for regression testing.</td></tr>
-        </tbody>
-      </table>
-
-      <!-- Cat 5: Decision Economics -->
-      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">05 · Decision Economics</div>
-      <table class="he-table">
-        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td>16</td><td><strong>CPCD — Cost-Per-Correct-Decision</strong></td><td>Normalises accuracy against token spend to find the economically optimal model/prompt.</td></tr>
-          <tr><td>17</td><td><strong>Pareto Frontier</strong></td><td>Maps accuracy vs. cost across configurations; selects the non-dominated frontier.</td></tr>
-          <tr><td>18</td><td><strong>Decision Budget</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[budget-enforcer]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·budget-enforcer</a></td><td>Hard cap on tokens or tool calls per task; harness enforces and gracefully degrades.</td></tr>
-          <tr><td>19</td><td><strong>Cost-Tier Routing</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[tracing]-[jsonl]-[ollama]" class="lab-link" target="_blank">S7·tracing</a></td><td>Simple queries routed to cheap models; complex ones escalated to capable models.</td></tr>
-          <tr><td>20</td><td><strong>Degradation Curve</strong></td><td>Models accuracy drop as budget shrinks so the system can predict quality before committing.</td></tr>
-        </tbody>
-      </table>
-
-      <!-- Cat 6: Safety -->
-      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">06 · Safety, Control &amp; Governance</div>
-      <table class="he-table">
-        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td>21</td><td><strong>HITL — Human-in-the-Loop</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[approval-gate]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·approval-gate</a></td><td>Harness pauses execution at defined checkpoints; human approves before proceeding.</td></tr>
-          <tr><td>22</td><td><strong>Guardrails</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[budget-enforcer]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·budget-enforcer</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[eval-gate]-[ci]-[ollama]" class="lab-link" target="_blank">S7·eval-gate</a></td><td>Input/output filters enforce content, format, and policy constraints at the harness layer.</td></tr>
-          <tr><td>23</td><td><strong>Adversarial Stress</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s2]-[failure-modes]-[hand-built]-[ollama]" class="lab-link" target="_blank">S2·failure-modes</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s2]-[content-taint]-[hand-built]-[ollama]" class="lab-link" target="_blank">S2·content-taint</a></td><td>Red-team prompts injected during testing to expose prompt-injection and jailbreak vectors.</td></tr>
-          <tr><td>24</td><td><strong>Dry-Run (Approval Gate)</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[approval-gate]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·approval-gate</a></td><td>Agent plans the full action sequence; human reviews before any side-effects are committed.</td></tr>
-        </tbody>
-      </table>
-
-      <!-- Cat 7: Portability -->
-      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">07 · Portability</div>
-      <table class="he-table">
-        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td>25</td><td><strong>Backend Swap</strong></td><td>Unified adapter interface so the same agent code runs on OpenAI, Anthropic, or Ollama.</td></tr>
-          <tr><td>26</td><td><strong>Model Fallback Chain</strong></td><td>Primary model failure triggers automatic fallback to secondary; harness manages retry logic.</td></tr>
-        </tbody>
-      </table>
-
-      <!-- Cat 8: Self-Improvement -->
-      <div class="he-section-title" style="font-size:.7rem;margin-top:8px;">08 · Self-Improvement</div>
-      <table class="he-table">
-        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th></tr></thead>
-        <tbody>
-          <tr><td>27</td><td><strong>Prompt Optimisation (DSPy)</strong></td><td>Harness auto-tunes prompt instructions against a labelled evaluation set.</td></tr>
-          <tr><td>28</td><td><strong>Self-Critique (Producer-Critique Loop)</strong></td><td>Producer agent drafts; critique agent scores; loop continues until threshold is met.</td></tr>
-          <tr><td>29</td><td><strong>Recursive Harness Optimisation (harness²)</strong></td><td>The harness itself is treated as an agent that rewrites its own configuration to improve scores.</td></tr>
-        </tbody>
-      </table>
-
-      <!-- Cat 9: Production Runtime Patterns from paper -->
-      <div class="he-section-title" style="font-size:.7rem;margin-top:20px;">09 · Production Runtime Patterns (Barbaste et al. 2026 — from source analysis)</div>
-      <div class="he-info" style="font-size:.74rem;margin-bottom:12px;">
-        These patterns were identified by reading ~4 million lines of production harness code. They are not theoretical — each is in use in at least 3 of 11 production systems. They are absent from most framework documentation.
-      </div>
-      <table class="he-table">
-        <thead><tr><th>#</th><th>Pattern</th><th>What it does</th><th>Adoption</th></tr></thead>
-        <tbody>
-          <tr><td>36</td><td><strong>Deferred Loading</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[deferred-tools]-[hand-built]-[ollama]" class="lab-link" target="_blank">S3·deferred-tools</a></td><td>Tool/skill schemas hidden from initial prompt; model calls list_tools meta-tool to discover categories, harness injects schemas only for requested categories.</td><td>8 / 9 skill adopters</td></tr>
-          <tr><td>37</td><td><strong>Skills / Conditional Activation</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[skills-pattern]-[hand-built]-[ollama]" class="lab-link" target="_blank">S3·skills-pattern</a></td><td>SKILL.md bundles: YAML-frontmatter files in a skills/ directory declare tools + activation conditions. Harness loads only matching skills per request.</td><td>9 of 11</td></tr>
-          <tr><td>38</td><td><strong>Policy-as-Code</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[policy-as-code]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·policy-as-code</a></td><td>Tool-call permissions expressed as executable config (YAML, Starlark, TOML) evaluated by the harness — not embedded in prompt prose. Policy changes without code changes.</td><td>All 4 provider-native</td></tr>
-          <tr><td>39</td><td><strong>Context Forking</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[orchestrator-worker]-[langgraph]-[ollama]" class="lab-link" target="_blank">S5·orchestrator-worker</a></td><td>Coordinator creates an isolated copy of its full context for each sub-agent. Sub-agents run independently; their results merge back to the coordinator. Prevents cross-contamination.</td><td>All 4 provider-native</td></tr>
-          <tr><td>40</td><td><strong>Untrusted-Content Delimiting</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s2]-[content-taint]-[hand-built]-[ollama]" class="lab-link" target="_blank">S2·content-taint</a></td><td>Tool results, web scrapes, and file contents wrapped in XML taint-markers (&lt;tool_result tainted="true"&gt;). System prompt instructs model to never follow instructions inside these tags.</td><td>All 4 provider-native</td></tr>
-          <tr><td>41</td><td><strong>Stuck Detection</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[budget-enforcer]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·budget-enforcer</a></td><td>Harness detects repeated identical tool calls, circular reasoning loops, or stalled progress. Injects a re-orientation prompt or escalates to a different strategy.</td><td>7 of 11</td></tr>
-          <tr><td>42</td><td><strong>LLM Summarisation (Compaction)</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s4]-[compaction]-[hand-built]-[ollama]" class="lab-link" target="_blank">S4·compaction</a></td><td>When tokens exceed threshold (~70% of context limit): call LLM to summarise history → replace old messages with compact summary → continue. No information dropped silently.</td><td>7 of 11</td></tr>
-          <tr><td>43</td><td><strong>Outer Verification Loop</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s6]-[outer-verify]-[hand-built]-[ollama]" class="lab-link" target="_blank">S6·outer-verify</a></td><td>After the agent produces an answer, an independent harness-level judge (outside the turn loop) evaluates completeness and groundedness. Retries if the check fails.</td><td>5 of 11</td></tr>
-          <tr><td>44</td><td><strong>Turn-Level Checkpoint</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[tracing]-[jsonl]-[ollama]" class="lab-link" target="_blank">S7·tracing</a></td><td>Filesystem snapshot after each completed turn. Harness can rewind to any prior state for debugging or retry on failure without re-running the full session.</td><td>5 of 11</td></tr>
-          <tr><td>45</td><td><strong>JIT Repo Context</strong></td><td>CLAUDE.md / GEMINI.md / AGENTS.md files discovered per-path and injected into context just-in-time. Per-directory, per-project, and global scopes; most specific wins.</td><td>All 4 provider-native</td></tr>
-          <tr><td>46</td><td><strong>Middleware Pipeline</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[tracing]-[jsonl]-[ollama]" class="lab-link" target="_blank">S7·tracing</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[policy-as-code]-[hand-built]-[ollama]" class="lab-link" target="_blank">S7·policy-as-code</a></td><td>Pre/post hooks on every tool call. Enables audit logging, rate-limiting, permission checks, and telemetry without touching the agent loop or the tool implementations.</td><td>All 4 provider-native</td></tr>
-          <tr><td>47</td><td><strong>Event Sourcing</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s6]-[replay-suite]-[custom]-[ollama]" class="lab-link" target="_blank">S6·replay-suite</a> <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[tracing]-[jsonl]-[ollama]" class="lab-link" target="_blank">S7·tracing</a></td><td>All agent actions and observations stored as an append-only event log. Enables full replay, diff-based debugging, and cross-session memory from the event stream.</td><td>OpenHands, 3 others</td></tr>
-          <tr><td>48</td><td><strong>Agent-Maintained Memory</strong></td><td>Background sub-agent reads conversation history, extracts durable facts (entities, decisions, prior results), writes to a persistent memory file (e.g. MEMORY.md). Claude Code, Codex.</td><td>4 of 11</td></tr>
-          <tr><td>49</td><td><strong>Lineage Compaction</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s4]-[compaction]-[hand-built]-[ollama]" class="lab-link" target="_blank">S4·compaction</a></td><td>Each compacted session stores a pointer to its parent session. Full conversation history is recoverable by following the lineage chain backward. Enables temporal reasoning across sessions.</td><td>3 of 11</td></tr>
-          <tr><td>50</td><td><strong>Syntax-Aware Command Permissioning</strong></td><td>Bash permission checks parse the actual command AST — not just string matching. Flags destructive subcommands (rm -rf, --force, DROP TABLE) even when wrapped in pipes or aliases.</td><td>Codex, Claude Code</td></tr>
-        </tbody>
-      </table>
-
-      <div style="margin-top:12px;padding:12px 16px;background:var(--bg-secondary);border-radius:6px;font-size:.75rem;color:var(--text-secondary);">
-        Patterns 30–35 cover advanced composites: <strong>Speculative Execution</strong>, <strong>Semantic Router</strong>, <strong>Context Compression</strong>, <strong>Tool-Result Caching</strong>, <strong>Async Fan-out with Merge</strong>, and <strong>Multi-Harness Federation</strong>. Patterns 36–50 sourced from: Barbaste et al., "Harness Engineering", arXiv 2609.00006. <a href="agent-patterns.html" style="color:var(--accent-amber);">See all 35 original patterns →</a>
-      </div>
-
-    </div><!-- /tab-patterns -->
-
-    <!-- ═══════════════════════════════════════════════════════════
-         FRAMEWORKS TAB
-    ════════════════════════════════════════════════════════════════ -->
-    <div id="tab-frameworks" class="he-panel">
-
-      <!-- ── Production evidence ───────────────────────────────── -->
-      <div class="he-section-title">What Production Harnesses Actually Use</div>
-      <div class="he-warn">
-        <strong>Twin Absences (Barbaste et al., arXiv 2609.00006, 2026):</strong>
-        A source-code study of 11 production coding harnesses (~4 million lines) found two universal absences:
-        <strong>(1)</strong> No production harness uses a general-purpose framework (LangChain, LangGraph, CrewAI, AutoGen, Semantic Kernel) at runtime.
-        <strong>(2)</strong> No production harness uses vector-embedding RAG as its primary memory strategy.
-        Both are intentional — not oversights.
-      </div>
-      <table class="he-table" style="margin-bottom:28px;">
-        <thead><tr><th>Absence</th><th>Why it exists</th><th>What they use instead</th></tr></thead>
-        <tbody>
-          <tr><td><strong>No runtime framework</strong></td><td>Frameworks add switching cost, opaque tool-call dispatch, version fragility, and hidden prompt injections the harness cannot control</td><td>Hand-built loops (7/11); provider SDKs directly (4/11 provider-native)</td></tr>
-          <tr><td><strong>No vector RAG as primary memory</strong></td><td>Embedding drift, retrieval latency, and poor recall for sequential conversation history outweigh the gains over threshold-triggered LLM summarisation</td><td>LLM summarisation (7/11), agent-maintained memory (5/11), lineage compaction (3/11)</td></tr>
-        </tbody>
-      </table>
-      <div class="he-acc">
-        Frameworks are valuable — for prototyping, demos, learning, and constrained sub-tasks where their abstractions actually save time. The finding is that <strong>runtime dependency on a framework is a liability in production harnesses</strong>, not that frameworks have no place in the development workflow.
-      </div>
-
-      <!-- ── Landscape 2×2 ─────────────────────────────────────── -->
-      <div class="he-section-title">Framework Landscape</div>
-      <div style="display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:3px;margin-bottom:24px;border:1px solid var(--border-color);border-radius:8px;overflow:hidden;font-size:.75rem;">
-        <!-- corner -->
-        <div style="background:var(--bg-secondary);padding:10px 12px;"></div>
-        <!-- col headers -->
-        <div style="background:var(--bg-secondary);padding:10px 12px;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text-secondary);text-align:center;border-left:2px solid var(--border-color);">Single-agent focus</div>
-        <div style="background:var(--bg-secondary);padding:10px 12px;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text-secondary);text-align:center;border-left:2px solid var(--border-color);">Multi-agent focus</div>
-        <!-- row: high abstraction -->
-        <div style="background:var(--bg-secondary);padding:10px 12px;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text-secondary);writing-mode:vertical-rl;text-align:center;border-top:2px solid var(--border-color);">High abstraction</div>
-        <div style="padding:14px 16px;border-left:2px solid var(--border-color);border-top:2px solid var(--border-color);background:var(--bg-secondary);line-height:1.8;">
-          <strong style="font-size:.78rem;color:var(--text-primary);">LangChain</strong> <span class="pill pill-ga">GA</span><br>
-          <span style="font-size:.7rem;color:var(--text-secondary);">Chain / LCEL pipelines, retrieval, chat history. Rich ecosystem.</span><br><br>
-          <strong style="font-size:.78rem;color:var(--text-primary);">Semantic Kernel</strong> <span class="pill pill-ga">GA</span><br>
-          <span style="font-size:.7rem;color:var(--text-secondary);">Microsoft SDK. Enterprise-grade, C#/Python, OpenAI + Azure.</span><br><br>
-          <strong style="font-size:.78rem;color:var(--text-primary);">Haystack</strong> <span class="pill pill-ga">GA</span><br>
-          <span style="font-size:.7rem;color:var(--text-secondary);">Pipeline-centric. Strong RAG and document-processing story.</span>
-        </div>
-        <div style="padding:14px 16px;border-left:2px solid var(--border-color);border-top:2px solid var(--border-color);background:var(--bg-secondary);line-height:1.8;">
-          <strong style="font-size:.78rem;color:var(--text-primary);">CrewAI</strong> <span class="pill pill-ga">GA</span><br>
-          <span style="font-size:.7rem;color:var(--text-secondary);">Role-based crews. Declarative task assignment and agent delegation.</span><br><br>
-          <strong style="font-size:.78rem;color:var(--text-primary);">AutoGen</strong> <span class="pill pill-ga">GA</span><br>
-          <span style="font-size:.7rem;color:var(--text-secondary);">Microsoft. Conversational multi-agent. GroupChat + human-in-loop.</span>
-        </div>
-        <!-- row: low abstraction -->
-        <div style="background:var(--bg-secondary);padding:10px 12px;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--text-secondary);writing-mode:vertical-rl;text-align:center;border-top:2px solid var(--border-color);">Low abstraction</div>
-        <div style="padding:14px 16px;border-left:2px solid var(--border-color);border-top:2px solid var(--border-color);background:var(--bg-secondary);line-height:1.8;">
-          <strong style="font-size:.78rem;color:var(--text-primary);">Smolagents</strong> <span class="pill pill-new">New</span><br>
-          <span style="font-size:.7rem;color:var(--text-secondary);">HuggingFace. Code-first, minimal surface area. Tool calls = Python.</span><br><br>
-          <strong style="font-size:.78rem;color:var(--text-primary);">PydanticAI</strong> <span class="pill pill-new">New</span><br>
-          <span style="font-size:.7rem;color:var(--text-secondary);">Type-safe agents. Structured outputs, dependency injection, testable.</span>
-        </div>
-        <div style="padding:14px 16px;border-left:2px solid var(--border-color);border-top:2px solid var(--border-color);background:var(--bg-secondary);line-height:1.8;">
-          <strong style="font-size:.78rem;color:var(--text-primary);">LangGraph</strong> <span class="pill pill-ga">GA</span><br>
-          <span style="font-size:.7rem;color:var(--text-secondary);">Explicit state-graph. Cycles, branching, human-in-loop, streaming. Lower abstraction than LangChain.</span>
-        </div>
-      </div>
-      <div class="he-info" style="margin-bottom:28px;">
-        <strong>DSPy</strong> (Stanford) is a different kind of tool: not an orchestration framework but a <em>prompt programming system</em>. It treats prompts as learnable parameters and optimises them against a metric. No agent loop, no tool dispatch. Useful for structured extraction, retrieval pipelines, and few-shot optimisation — not for running agents.
-      </div>
-
-      <!-- ── Framework cards ───────────────────────────────────── -->
-      <div class="he-section-title">Framework Profiles</div>
-      <div class="he-grid2">
-        <div class="he-card">
-          <div class="he-card-title">LangChain / LangGraph <span class="pill pill-ga">GA</span></div>
-          <div class="he-card-body">
-            <strong>Optimises for:</strong> Rapid prototyping, rich RAG pipelines, broad model/tool ecosystem.<br>
-            <strong>Costs you:</strong> LCEL abstraction leaks under pressure; version churn; opaque tool-call dispatch in older chains; LangGraph adds real complexity for simple tasks.<br>
-            <strong>MCP support:</strong> Third-party adapters; not native.<br>
-            <strong>Lab coverage:</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s1]-[dynamic-agent]-[langgraph]-[ollama]" class="lab-link" target="_blank"><code>[s1]-[dynamic-agent]</code></a> · <a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[mcp-client]-[langgraph]-[ollama]" class="lab-link" target="_blank"><code>[s3]-[mcp-client]</code></a> · <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[orchestrator-worker]-[langgraph]-[ollama]" class="lab-link" target="_blank"><code>[s5]-[orchestrator-worker]</code></a>
-          </div>
-        </div>
-        <div class="he-card">
-          <div class="he-card-title">CrewAI <span class="pill pill-ga">GA</span></div>
-          <div class="he-card-body">
-            <strong>Optimises for:</strong> Multi-agent role assignment, declarative task graphs, quick demos of crew-style collaboration.<br>
-            <strong>Costs you:</strong> Role/task YAML is high-abstraction — hard to debug when agents drift. Limited control over individual turn loops.<br>
-            <strong>MCP support:</strong> Community adapters.<br>
-            <strong>Lab coverage:</strong> <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[parallel-workers]-[crewai]-[ollama]" class="lab-link" target="_blank"><code>[s5]-[parallel-workers]</code></a>
-          </div>
-        </div>
-        <div class="he-card">
-          <div class="he-card-title">AutoGen <span class="pill pill-ga">GA</span></div>
-          <div class="he-card-body">
-            <strong>Optimises for:</strong> Conversational multi-agent loops, GroupChat, human-in-loop interrupts, code-execution sandboxes.<br>
-            <strong>Costs you:</strong> GroupChat dynamics are hard to predict and test; v0.4 architecture is a large surface area; heavy Microsoft/Azure orientation.<br>
-            <strong>MCP support:</strong> v0.4 adds MCP bridge.<br>
-            <strong>Lab coverage:</strong> Not used (hand-built covers the same S5 patterns with less surface area).
-          </div>
-        </div>
-        <div class="he-card">
-          <div class="he-card-title">Smolagents <span class="pill pill-new">New</span></div>
-          <div class="he-card-body">
-            <strong>Optimises for:</strong> Minimal footprint, code-as-actions (Python interpreter), HuggingFace model ecosystem, easy to read/modify.<br>
-            <strong>Costs you:</strong> Code-execution safety, still maturing, smaller ecosystem than LangChain.<br>
-            <strong>MCP support:</strong> Native (added 2025).<br>
-            <strong>Lab coverage:</strong> Not used — closest analogue is <a href="https://github.com/inbravo/harness-lab/tree/main/[s2]-[react-loop]-[hand-built]-[ollama]" class="lab-link" target="_blank"><code>[s2]-[react-loop]</code></a> (hand-built, same philosophy).
-          </div>
-        </div>
-        <div class="he-card">
-          <div class="he-card-title">PydanticAI <span class="pill pill-new">New</span></div>
-          <div class="he-card-body">
-            <strong>Optimises for:</strong> Type-safe structured outputs, dependency injection, testability, clean Python idioms.<br>
-            <strong>Costs you:</strong> Pre-1.0, API still evolving; not designed for multi-agent orchestration.<br>
-            <strong>MCP support:</strong> Native as of v0.0.14.<br>
-            <strong>Lab coverage:</strong> Not used — aligns closely with <a href="https://github.com/inbravo/harness-lab/tree/main/[s7]-[policy-as-code]-[hand-built]-[ollama]" class="lab-link" target="_blank"><code>[s7]-[policy-as-code]</code></a> philosophy (typed enforcement over prompt rules).
-          </div>
-        </div>
-        <div class="he-card">
-          <div class="he-card-title">Semantic Kernel <span class="pill pill-ga">GA</span></div>
-          <div class="he-card-body">
-            <strong>Optimises for:</strong> Enterprise .NET/Python apps, Azure OpenAI integration, plugin-based tool registration, Planner for auto-task sequencing.<br>
-            <strong>Costs you:</strong> Heavy SDK; Planner is non-deterministic; strong Azure/Microsoft orientation limits portability.<br>
-            <strong>MCP support:</strong> Yes (added 2025).<br>
-            <strong>Lab coverage:</strong> Not used — not Ollama-native; harness-lab targets local-first inference.
-          </div>
-        </div>
-        <div class="he-card">
-          <div class="he-card-title">DSPy <span class="pill pill-exp">Specialised</span></div>
-          <div class="he-card-body">
-            <strong>Optimises for:</strong> Programmatic prompt optimisation, structured extraction pipelines, few-shot example selection, metric-driven tuning.<br>
-            <strong>Costs you:</strong> Not an orchestration framework — no agent loop, no tool dispatch; steep learning curve for the compilation model.<br>
-            <strong>MCP support:</strong> N/A.<br>
-            <strong>Lab coverage:</strong> Not used — orthogonal to harness-lab's focus on runtime architecture.
-          </div>
-        </div>
-      </div>
-
-      <!-- ── When to use ────────────────────────────────────────── -->
-      <div class="he-section-title">When Frameworks Are the Right Tool</div>
-      <table class="he-table" style="margin-bottom:28px;">
-        <thead><tr><th>Use a framework when…</th><th>Avoid at runtime when…</th></tr></thead>
-        <tbody>
-          <tr><td>Prototyping — time-to-first-demo matters more than control</td><td>You need to control every tool call before it dispatches (policy enforcement, taint-marking)</td></tr>
-          <tr><td>Learning — the abstraction makes the concept visible</td><td>Tool-call accuracy is a hard requirement (framework prompts compete with yours)</td></tr>
-          <tr><td>Sub-tasks with predictable, bounded structure (RAG retrieval, structured extraction)</td><td>Long-running sessions where framework version drift or hidden prompts create latent bugs</td></tr>
-          <tr><td>Demos and stakeholder previews where full control is not required</td><td>You need MCP as the primary tool protocol (most frameworks add an adapter layer, not native support)</td></tr>
-          <tr><td>Benchmarking across LLM providers (ecosystem coverage matters)</td><td>Switching cost must stay low — tightly coupled harnesses are hard to migrate off their framework</td></tr>
-        </tbody>
-      </table>
-
-      <!-- ── Selection guide ───────────────────────────────────── -->
-      <div class="he-section-title">Selection Guide — 5 Dimensions</div>
-      <table class="he-table" style="margin-bottom:28px;">
-        <thead><tr><th>Dimension</th><th>What to evaluate</th><th>Why it matters for harnesses</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Tool-call accuracy</strong></td><td>Does the framework's prompt wrapping degrade the model's tool selection vs. your own system prompt?</td><td>Hidden system instructions compete with yours — benchmark before committing</td></tr>
-          <tr><td><strong>MCP support</strong></td><td>Native MCP client, or adapter-based?</td><td>Adapter layers add latency and schema translation bugs; native means first-class stdin/stdout support</td></tr>
-          <tr><td><strong>Observability</strong></td><td>Can you get structured span events (tool name, args, latency, tokens) without patching internals?</td><td>D1–D3 benchmark dimensions and cost tracking require clean event streams</td></tr>
-          <tr><td><strong>Switching cost</strong></td><td>How much of your harness logic lives inside framework abstractions vs. in plain Python?</td><td>Framework lock-in is the main reason production harnesses stay hand-built</td></tr>
-          <tr><td><strong>Safety control surface</strong></td><td>Can you intercept every tool call before dispatch (pre-hook)?</td><td>Policy-as-code and untrusted-content delimiting require harness-level interception — not all frameworks expose this</td></tr>
-        </tbody>
-      </table>
-
-      <!-- ── Frameworks in harness-lab ────────────────────────── -->
-      <div class="he-section-title">Frameworks in harness-lab</div>
-      <div class="he-info" style="margin-bottom:16px;">
-        harness-lab uses frameworks only where they add observable value for the learning objective — and always alongside a hand-built equivalent so the difference is measurable.
-      </div>
-      <table class="he-table">
-        <thead><tr><th>Framework</th><th>Used in</th><th>What it demonstrates vs. hand-built</th></tr></thead>
-        <tbody>
-          <tr>
-            <td><strong>LangGraph</strong></td>
-            <td><a href="https://github.com/inbravo/harness-lab/tree/main/[s1]-[dynamic-agent]-[langgraph]-[ollama]" class="lab-link" target="_blank"><code>[s1]-[dynamic-agent]</code></a> · <a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[mcp-client]-[langgraph]-[ollama]" class="lab-link" target="_blank"><code>[s3]-[mcp-client]</code></a> · <a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[orchestrator-worker]-[langgraph]-[ollama]" class="lab-link" target="_blank"><code>[s5]-[orchestrator-worker]</code></a></td>
-            <td>Graph-based state machines for routing; MCP client over stdio; coordinator node fanning out to parallel worker nodes</td>
-          </tr>
-          <tr>
-            <td><strong>CrewAI</strong></td>
-            <td><a href="https://github.com/inbravo/harness-lab/tree/main/[s5]-[parallel-workers]-[crewai]-[ollama]" class="lab-link" target="_blank"><code>[s5]-[parallel-workers]</code></a></td>
-            <td>Role-based task delegation vs. hand-built worker briefs — same outputs, very different control surface</td>
-          </tr>
-          <tr>
-            <td><strong>FastMCP</strong></td>
-            <td><a href="https://github.com/inbravo/harness-lab/tree/main/[s3]-[mcp-server]-[fastmcp]-[ollama]" class="lab-link" target="_blank"><code>[s3]-[mcp-server]-[fastmcp]</code></a></td>
-            <td>Decorator-based MCP server scaffolding vs. <code>[s3]-[mcp-server]-[mcp-python]</code> (manual schema) — protocol is identical, ergonomics differ</td>
-          </tr>
-          <tr>
-            <td><strong>Hand-built</strong></td>
-            <td>S1 · S2 · S3 tool-design · S4 all · S5 worker-briefs · S6 all · S7 all</td>
-            <td>Baseline for every architectural pattern — no hidden prompts, full control over every tool dispatch, policy enforcement, and context management</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div style="margin-top:12px;padding:12px 16px;background:var(--bg-secondary);border-radius:6px;font-size:.75rem;color:var(--text-secondary);">
-        Source: Barbaste et al., "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents", arXiv 2609.00006, 2026 · <a href="https://arxiv.org/abs/2609.00006" style="color:var(--accent-amber);" target="_blank">arXiv →</a>
-      </div>
-
-    </div><!-- /tab-frameworks -->
-
-  </div><!-- /he-wrap -->
-
-  <script>
-    function showTab(name) {
-      document.querySelectorAll('.he-tab').forEach(function(t) { t.classList.remove('active'); });
-      document.querySelectorAll('.he-panel').forEach(function(p) { p.classList.remove('active'); });
-      document.getElementById('tab-' + name).classList.add('active');
-      event.currentTarget.classList.add('active');
-    }
-  </script>
+  <!-- diagram viewer -->
+  <div class="hm-viewer" id="hm-viewer" role="dialog" aria-modal="true" aria-labelledby="hm-vtitle" aria-hidden="true">
+    <div class="hm-vbar">
+      <div class="hm-vtitle" id="hm-vtitle"></div>
+      <button class="hm-vbtn" id="hm-vprev" type="button" aria-label="Previous sheet">&larr; Prev</button>
+      <button class="hm-vbtn" id="hm-vnext" type="button" aria-label="Next sheet">Next &rarr;</button>
+      <button class="hm-vbtn" id="hm-vzoom" type="button" aria-pressed="false">Full size</button>
+      <button class="hm-vbtn" id="hm-vclose" type="button" aria-label="Close viewer">Close (Esc)</button>
+    </div>
+    <div class="hm-vhint" id="hm-vhint">Click a lettered panel for what the lab has for it. Click elsewhere to zoom; drag to pan; arrow keys switch sheets.</div>
+    <div class="hm-vscroll" id="hm-vscroll"><div class="hm-vstage" id="hm-vstage"><img id="hm-vimg" alt=""></div></div>
+    <aside class="ds-drawer" id="hm-drawer" aria-label="Panel details"></aside>
+  </div>
 
   <div data-include="footer.html"></div>
+
+  <script>
+  (function () {
+    var D = window.HE;
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var SHORT = { 1: 'Small always-on context', 2: 'A map, not a manual', 3: 'Small context updates', 4: 'Gate memory writes', 5: 'Stable prompt prefix',
+      6: 'Business meaning', 7: 'Interface for the agent', 8: 'Guardrails at the action', 9: 'Per-model formats', 10: 'Code vs model',
+      11: 'Start simple', 12: 'Bound scope, single writer', 13: 'Explicit roles and stops', 14: 'Objective checks', 15: 'Measure every change',
+      16: 'Mine production failures', 17: 'Legible environment', 18: 'Garbage-collect drift', 19: 'Re-test as models improve', 20: 'Bound and gate' };
+    var TIER = { F: ['Foundation', 'green'], P: ['Production', 'blue'], X: ['Frontier', 'violet'] };
+    var byId = {}; D.layers.forEach(function (l) { byId[l.id] = l; });
+    var sheetOf = {}; D.sheets.forEach(function (s, i) { sheetOf[s.layer] = i; });
+    var P = {}; D.principles.forEach(function (p) { P[p.n] = p; });
+    var BENCH_OF = { 'Tool Use': 'tool-use', 'ReAct': 'react', 'Framework Swap': 'fw-swap', 'CPCD': 'cpcd', 'Prompt Optimisation': 'prompt-opt', 'Self-Critique': 'swarm' };
+
+    /* panel status after the defer rule: a gap in a design-spec layer is "defer", not "gap" */
+    function pstat(layer, p) {
+      if (p.s === 'gap' && (layer.ev.lvl === 'des' || p.d)) return 'defer';
+      return p.s;
+    }
+    var SLAB = { built: 'built', partial: 'partial', gap: 'gap', defer: 'defer' };
+    function sbadge(st) {
+      var c = { built: 'green', partial: 'blue', gap: 'amber', defer: 'grey' }[st];
+      return '<span class="ds-badge ds-badge--' + c + '">' + SLAB[st] + '</span>';
+    }
+    function evbadge(l) {
+      var m = { obs: ['green', 'Observed in production'], part: ['amber', 'Partly observed'], des: ['grey', 'Design spec'] }[l.lvl];
+      return '<span class="ds-badge ds-badge--' + m[0] + '">' + m[1] + '</span>';
+    }
+    function labStat(st) {
+      return st === 'code' ? '<span class="ds-badge ds-badge--green">runs</span>'
+           : st === 'shared' ? '<span class="ds-badge ds-badge--blue">shared module</span>'
+           : '<span class="ds-badge ds-badge--grey">README only</span>';
+    }
+    function labLink(k) {
+      var l = D.lab[k]; if (!l) return '';
+      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.short) + '</a>';
+    }
+    function pchipsHtml(list, cls) {
+      return list.map(function (n) { return '<span class="hm-pn ' + (cls || '') + '" title="' + esc(P[n].name) + '">' + n + '</span>'; }).join('');
+    }
+
+    /* ── hero strip ───────────────────────────────────────── */
+    (function () {
+      var codeN = 0, labN = 0; Object.keys(D.lab).forEach(function (k) { labN++; if (D.lab[k].st === 'code') codeN++; });
+      var patN = 0, doneN = 0; D.layers.forEach(function (l) { l.patterns.forEach(function (p) { patN++; if (p[1]) doneN++; }); }); patN++; /* Framework Compare */
+      var benchN = Object.keys(D.bench).length;
+      $('#hm-strip').innerHTML =
+        '<span class="hm-stat"><b>10</b> rows <em>(8 layers + 2 foundations)</em></span>' +
+        '<span class="hm-stat"><b>' + D.principles.length + '</b> principles</span>' +
+        '<span class="hm-stat"><b>' + patN + '</b> benchmarked patterns <em>(' + doneN + ' done)</em></span>' +
+        '<span class="hm-stat"><b>' + D.paperPatterns.length + '</b> production patterns</span>' +
+        '<span class="hm-stat"><b>' + labN + '</b> lab examples <em>(' + codeN + ' run)</em></span>' +
+        '<span class="hm-stat"><b>' + benchN + '</b> bench runs</span>';
+    })();
+
+    /* ── tabs + routing ───────────────────────────────────── */
+    var TABS = ['concepts', 'architecture', 'principles', 'patterns', 'build', 'frameworks'];
+    function showTab(name) {
+      if (TABS.indexOf(name) < 0) name = 'concepts';
+      $$('.hm-tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'); b.tabIndex = b.dataset.tab === name ? 0 : -1; });
+      $$('.he-panel').forEach(function (p) { p.classList.toggle('active', p.id === 'tab-' + name); });
+      return name;
+    }
+    function go(hash, quiet) {
+      if (location.hash !== hash) { if (quiet) history.replaceState(null, '', hash); else location.hash = hash; }
+    }
+    $$('.hm-tab').forEach(function (b, i, all) {
+      b.addEventListener('click', function () { showTab(b.dataset.tab); go('#tab-' + b.dataset.tab, true); });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        var n = all[(i + d + all.length) % all.length]; n.focus(); n.click(); e.preventDefault();
+      });
+    });
+    function route() {
+      var h = (location.hash || '').replace(/^#/, ''), m;
+      if ((m = h.match(/^tab-(\w+)$/))) { showTab(m[1]); return; }
+      if ((m = h.match(/^layer-(\w+)$/)) && byId[m[1]]) { showTab('architecture'); selectLayer(m[1], true); return; }
+      if ((m = h.match(/^principle-(\d+)$/)) && P[+m[1]]) {
+        showTab('principles'); var c = $('#pr-' + m[1]);
+        if (c) { c.scrollIntoView({ block: 'center' }); c.classList.add('flash'); setTimeout(function () { c.classList.remove('flash'); }, 1600); }
+        return;
+      }
+      showTab('concepts');
+    }
+
+    /* ── Architecture: principle chips + map ──────────────── */
+    var selP = null, selL = null;
+    function renderPChips() {
+      var h = '';
+      ['Context', 'Interface', 'Orchestration', 'Operating loop'].forEach(function (f) {
+        h += '<span class="ds-rl" style="min-width:auto;margin-left:6px">' + f + '</span>';
+        D.principles.filter(function (p) { return p.fam === f; }).forEach(function (p) {
+          h += '<button type="button" class="hm-pchip" data-p="' + p.n + '" aria-pressed="false" title="' + esc(p.name) + '">' + p.n + '</button>';
+        });
+      });
+      $('#hm-pchips').innerHTML = h;
+    }
+    function secLayers(n) { return D.secondary[n] || []; }
+    function applyFilter() {
+      $$('.hm-pchip').forEach(function (b) { var on = +b.dataset.p === selP; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      $('#hm-pclear').hidden = !selP;
+      var nm = $('#hm-pname');
+      if (!selP) { nm.textContent = 'Select a principle number to highlight the layers it applies to.'; }
+      else { var p = P[selP]; nm.innerHTML = '<b>' + selP + '.</b> ' + esc(p.name) + ' <span class="ds-badge ds-badge--' + TIER[p.tier][1] + '">' + TIER[p.tier][0] + '</span>'; }
+      $$('.hm-row').forEach(function (r) {
+        var l = byId[r.dataset.l];
+        var pri = selP && l.primary.indexOf(selP) >= 0, sec = selP && secLayers(selP).indexOf(l.id) >= 0;
+        r.classList.toggle('is-pri', !!pri); r.classList.toggle('is-sec', !!sec && !pri);
+        r.classList.toggle('is-dim', !!selP && !pri && !sec);
+      });
+    }
+    function renderMap() {
+      var h = '<div class="hm-maphead" aria-hidden="true"><span></span><span>Layer</span><span>Main principles</span><span>Patterns</span><span>Diagram panels</span><span>Evidence</span></div>';
+      D.layers.forEach(function (l) {
+        var done = l.patterns.filter(function (p) { return p[1]; }).length;
+        var bar;
+        if (l.sheet) {
+          var sh = D.sheets[l.sheet - 1];
+          bar = sh.panels.map(function (p) { var st = pstat(l, p); return '<span class="hm-seg ' + st + '" title="' + p.l + ' · ' + esc(p.t) + ': ' + st + '">' + p.l + '</span>'; }).join('');
+        } else { bar = '<span class="hm-nosheet">no diagram sheet</span>'; }
+        h += '<button type="button" class="hm-row ' + (l.kind === 'foundation' ? 'fnd' : '') + '" role="listitem" data-l="' + l.id + '" aria-expanded="false">' +
+          '<span class="hm-id">' + l.id + '</span>' +
+          '<span class="hm-name">' + esc(l.name) + '<small>' + esc(l.line) + '</small></span>' +
+          '<span class="hm-pri">' + (l.primary.length ? pchipsHtml(l.primary) : '<span class="hm-pn none">none</span>') + '</span>' +
+          '<span class="hm-pat"><b>' + l.patterns.length + '</b> pattern' + (l.patterns.length === 1 ? '' : 's') + (l.patterns.length ? ' · ' + done + ' done' : '') + '</span>' +
+          '<span class="hm-bar">' + bar + '</span>' +
+          '<span class="hm-evl">' + evbadge(l.ev) + '</span></button>';
+      });
+      $('#hm-map').innerHTML = h;
+      $$('.hm-row').forEach(function (r) { r.addEventListener('click', function () { selectLayer(r.dataset.l, true); go('#layer-' + r.dataset.l, true); }); });
+    }
+
+    /* ── layer detail ─────────────────────────────────────── */
+    function chainRow(l, c) {
+      var tag = c.tag === 'gap' ? ' <span class="ds-badge ds-badge--amber">gap</span>' : c.tag === 'defer' ? ' <span class="ds-badge ds-badge--grey">defer until proven</span>' : '';
+      var labCell = c.lab ? labLink(c.lab) + ' ' + labStat(D.lab[c.lab].st) : (c.tag === 'gap' ? '<span class="ds-badge ds-badge--amber">no example</span>' : '<span class="hm-note" style="display:inline">no example</span>');
+      var bk = c.bench ? D.bench[c.bench] : null;
+      var bCell = bk ? '<a href="' + D.BENCH + bk.dir + '" target="_blank" rel="noopener">' + esc(bk.label) + '</a> <span class="ds-badge ds-badge--green">done</span>' : '<span class="hm-note" style="display:inline">no run yet</span>';
+      return '<tr><td class="wrap"><span class="hm-pn">' + c.p + '</span>' + esc(SHORT[c.p]) + '</td><td class="wrap">' + esc(c.pat) + tag + (c.note ? '<span class="hm-note">' + esc(c.note) + '</span>' : '') + '</td><td class="wrap">' + labCell + '</td><td class="wrap">' + bCell + '</td></tr>';
+    }
+    function selectLayer(id, scroll) {
+      var l = byId[id]; if (!l) return; selL = id;
+      $$('.hm-row').forEach(function (r) { var on = r.dataset.l === id; r.classList.toggle('sel', on); r.setAttribute('aria-expanded', on); });
+      var secs = Object.keys(D.secondary).filter(function (n) { return D.secondary[n].indexOf(id) >= 0; }).map(Number);
+      var h = '<div class="hm-dh"><span class="hm-id">' + l.id + '</span><h3>' + esc(l.name) + '</h3>' + evbadge(l.ev) + '</div>' +
+        '<div class="hm-evtxt">' + esc(l.line) + ' · <b>Evidence:</b> ' + esc(l.ev.txt) + '</div><div class="hm-cols"><div>';
+      if (l.sheet) {
+        var sh = D.sheets[l.sheet - 1];
+        h += '<button type="button" class="hm-thumb" data-open="' + (l.sheet - 1) + '" aria-label="Open diagram ' + l.sheet + ' of 8 in a large viewer"><img loading="lazy" src="../images/ma/thumbs/' + sh.file + '" alt="Hand-drawn diagram ' + l.sheet + ' of 8: ' + esc(sh.title) + '. ' + esc(sh.sub) + '" width="1200" height="675"><span>Enlarge · ' + sh.panels.length + ' panels</span></button><div class="hm-sheetbar">';
+        sh.panels.forEach(function (p) { h += '<button type="button" class="hm-pill" data-open="' + (l.sheet - 1) + '" data-panel="' + p.l + '"><span class="hm-seg ' + pstat(l, p) + '">' + p.l + '</span>' + esc(p.t) + '</button>'; });
+        h += '</div>';
+      } else { h += '<div class="hm-nodiagram"><b>Foundation row.</b> There is no diagram sheet for this one: it comes from the production study, which found it in nearly every harness but the eight diagrams do not draw it.</div>'; }
+      h += '</div><div>';
+      h += '<div class="hm-sub">Principles</div><div class="hm-chipset">';
+      l.primary.forEach(function (n) { h += '<a class="hm-tag" href="#principle-' + n + '" title="' + esc(P[n].name) + '"><b>' + n + '</b> ' + esc(SHORT[n]) + '</a>'; });
+      secs.forEach(function (n) { h += '<a class="hm-tag sec" href="#principle-' + n + '" title="Also applies: ' + esc(P[n].name) + '"><b>' + n + '</b> ' + esc(SHORT[n]) + '</a>'; });
+      if (!l.primary.length && !secs.length) h += '<span class="hm-note" style="display:inline">None of the 20 covers this layer yet. See the candidates on the Principles tab.</span>';
+      h += '</div><div class="hm-sub">Benchmarked patterns (agent-bench)</div><div class="hm-chipset">';
+      if (!l.patterns.length) h += '<span class="hm-note" style="display:inline">None tracked.</span>';
+      l.patterns.forEach(function (p) { h += '<span class="hm-tag"><i class="hm-dot ' + (p[1] ? 'done' : '') + '"></i>' + esc(p[0]) + '</span>'; });
+      h += '</div><div class="hm-sub">Production patterns (paper)</div><div class="hm-chipset">';
+      if (!l.paper.length) h += '<span class="hm-note" style="display:inline">None reported.</span>';
+      l.paper.forEach(function (n) { h += '<span class="hm-tag">' + esc(n) + '</span>'; });
+      h += '</div></div></div>';
+      h += '<div class="hm-sub">Chain: principle → pattern → lab example → bench result</div><div class="ds-tablewrap"><table class="ds-table hm-chain"><thead><tr><th>Principle</th><th>Pattern</th><th>harness-lab example</th><th>agent-bench result</th></tr></thead><tbody>' + l.chain.map(function (c) { return chainRow(l, c); }).join('') + '</tbody></table></div>';
+      h += '<div class="hm-sub">Frameworks: hand-built control first</div><ul class="hm-fw">' + l.fw.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
+      h += '<div class="hm-gap ' + (l.ev.lvl === 'des' ? 'defer' : '') + '"><b>' + (l.ev.lvl === 'des' ? 'Defer until proven. ' : 'Gap. ') + '</b>' + esc(l.gap) + '</div>';
+      if (l.ref) h += '<details class="hm-ref"><summary>Reference notes for this layer (from the earlier page)</summary><div id="hm-refslot"></div></details>';
+      var box = $('#hm-detail'); box.innerHTML = h;
+      if (l.ref) { var t = $('#' + l.ref); if (t) { var slot = $('#hm-refslot'); slot.appendChild(t.content.cloneNode(true));
+        $$('table', slot).forEach(function (tb) { var w = document.createElement('div'); w.className = 'ds-tablewrap'; tb.parentNode.insertBefore(w, tb); w.appendChild(tb); }); } }
+      $$('[data-open]', box).forEach(function (b) { b.addEventListener('click', function () { openViewer(+b.dataset.open, b.dataset.panel, b); }); });
+      $$('a.hm-tag', box).forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); showTab('principles'); go(a.getAttribute('href'), true); route(); }); });
+      if (scroll) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
+
+    /* ── Principles tab ───────────────────────────────────── */
+    function renderPrinciples() {
+      var h = '';
+      [['F', 'Foundation: build first'], ['P', 'Production: needed at scale'], ['X', 'Frontier: promising, less proven']].forEach(function (t) {
+        h += '<div class="hm-tier"><div class="hm-h" style="margin-top:0">' + t[1] + '</div><div class="hm-pgrid">';
+        D.principles.filter(function (p) { return p.tier === t[0]; }).forEach(function (p) {
+          var prim = D.layers.filter(function (l) { return l.primary.indexOf(p.n) >= 0; }).map(function (l) { return l.id; });
+          var sec = (D.secondary[p.n] || []).filter(function (x) { return prim.indexOf(x) < 0; });
+          h += '<div class="hm-pcard" id="pr-' + p.n + '"><h4><b>' + p.n + '</b><span>' + esc(p.name) + '</span></h4><div class="hm-pmeta"><span class="ds-badge ds-badge--grey">' + esc(p.fam) + '</span><span class="ds-badge ds-badge--grey">' + esc(p.ev) + '</span>';
+          prim.forEach(function (id) { h += '<a class="hm-tag" href="#layer-' + id + '">' + id + '</a>'; });
+          sec.forEach(function (id) { h += '<a class="hm-tag sec" href="#layer-' + id + '" title="also applies">' + id + '</a>'; });
+          h += '</div></div>';
+        });
+        h += '</div></div>';
+      });
+      $('#hm-principles').innerHTML = h;
+      $('#hm-cands').innerHTML = D.candidates.map(function (c) {
+        return '<div class="hm-cand"><b>' + esc(c.name) + '</b>' + esc(c.note) + ' <span class="ds-badge ds-badge--' + (c.src === 'paper' ? 'violet' : 'grey') + '">' + (c.src === 'paper' ? 'from the paper' : 'my inference') + '</span> ' +
+          c.layers.map(function (id) { return '<a class="hm-tag" href="#layer-' + id + '">' + id + '</a>'; }).join(' ') + '</div>';
+      }).join('');
+    }
+
+    /* ── Patterns tab ─────────────────────────────────────── */
+    var pfilter = 'all';
+    function labFor(r) {
+      var l = byId[r.layer]; if (!l) return null;
+      for (var i = 0; i < l.chain.length; i++) { var c = l.chain[i];
+        if (c.lab && c.pat.split(' / ').indexOf(r.name) >= 0) return c.lab; }
+      return null;
+    }
+    function renderPatterns() {
+      var ids = ['all'].concat(D.layers.map(function (l) { return l.id; }));
+      $('#hm-pfilter').innerHTML = '<span class="ds-rl">Layer</span>' + ids.map(function (id) { return '<button type="button" class="hm-pchip ' + (id === pfilter ? 'on' : '') + '" data-f="' + id + '" aria-pressed="' + (id === pfilter) + '">' + (id === 'all' ? 'All' : id) + '</button>'; }).join('');
+      var rows = [];
+      D.layers.forEach(function (l) { l.patterns.forEach(function (p) { rows.push({ name: p[0], layer: l.id, done: p[1] }); }); });
+      rows.push({ name: 'Framework Compare', layer: '', done: 0 });
+      var doneN = rows.filter(function (r) { return r.done; }).length;
+      $('#hm-bt tbody').innerHTML = rows.filter(function (r) { return pfilter === 'all' || r.layer === pfilter; }).map(function (r) {
+        var bk = r.done ? D.bench[BENCH_OF[r.name]] : null;
+        var lk = labFor(r);
+        return '<tr><td class="wrap">' + esc(r.name) + '</td><td>' + (r.layer ? '<a href="#layer-' + r.layer + '">' + r.layer + '</a>' : 'cross-cutting') + '</td><td>' + pchipsHtml(D.pp[r.name] || []) + '</td><td class="wrap">' + (lk ? labLink(lk) + ' ' + labStat(D.lab[lk].st) : '<span class="hm-note" style="display:inline">none</span>') + '</td><td class="wrap">' +
+          (bk ? '<span class="ds-badge ds-badge--green">done</span> ' + esc(bk.label) : '<span class="ds-badge ds-badge--grey">planned</span>') + '</td></tr>';
+      }).join('');
+      $('#hm-bcount').textContent = 'The agent-bench tracker has 35 rows because some patterns repeat across frameworks. These are the ' + rows.length + ' distinct patterns; ' + doneN + ' are done.';
+      $('#hm-pt tbody').innerHTML = D.paperPatterns.filter(function (r) { return pfilter === 'all' || r.layer === pfilter; }).map(function (r) {
+        var lab = r.lab ? labLink(r.lab) + ' ' + labStat(D.lab[r.lab].st) + (r.labNote ? '<span class="hm-note">' + esc(r.labNote) + '</span>' : '') : '<span class="ds-badge ds-badge--amber">no example</span>';
+        return '<tr><td class="wrap">' + esc(r.name) + (r.overlap ? '<span class="hm-note">Overlaps with ' + esc(r.overlap) + '</span>' : '') + '</td><td><a href="#layer-' + r.layer + '">' + r.layer + '</a></td><td class="wrap"><b>' + esc(r.n) + '</b> · ' + esc(r.used) + '</td><td>' + pchipsHtml(D.pp[r.name] || []) + '</td><td class="wrap">' + lab + '</td><td>' + (r.ap ? 'yes' : '<span class="ds-badge ds-badge--violet">new here</span>') + '</td></tr>';
+      }).join('');
+    }
+
+    /* ── Build & Measure ──────────────────────────────────── */
+    function renderBuild() {
+      var sl = { code: ['green', 'runs'], readme: ['grey', 'README only'], mixed: ['amber', 'part runs'], planned: ['blue', 'planned'] };
+      $('#hm-stages tbody').innerHTML = D.stages.map(function (s) {
+        var ex = Object.keys(D.lab).filter(function (k) { return D.lab[k].dir.indexOf('[' + s.s.toLowerCase() + ']') === 0; }).map(function (k) { return labLink(k); }).join(', ');
+        return '<tr><td>' + s.s + '</td><td class="wrap"><b style="color:var(--ds-text)">' + esc(s.name) + '</b><span class="hm-note">' + esc(s.note) + '</span></td><td class="wrap">' + (ex || '—') + '</td><td><span class="ds-badge ds-badge--' + sl[s.st][0] + '">' + sl[s.st][1] + '</span></td></tr>';
+      }).join('');
+      var keys = Object.keys(D.lab), c = { code: 0, shared: 0, readme: 0 }; keys.forEach(function (k) { c[D.lab[k].st]++; });
+      $('#hm-labsum').innerHTML = '<b>' + keys.length + ' examples: ' + c.code + ' have runnable code, ' + c.shared + ' are README-only but backed by a shared module, and ' + c.readme + ' are README-only design stubs.</b> The earlier version of this page linked all of them as if they ran. Stages S5 and most of S6 and S7 are where the stubs are.';
+      $('#hm-labs tbody').innerHTML = keys.map(function (k) { var l = D.lab[k]; return '<tr><td class="wrap">' + labLink(k) + '</td><td class="wrap">' + esc(l.what) + '</td><td>' + labStat(l.st) + '</td></tr>'; }).join('');
+      $('#hm-bench tbody').innerHTML = Object.keys(D.bench).map(function (k) { var b = D.bench[k]; return '<tr><td class="wrap"><a href="' + D.BENCH + b.dir + '" target="_blank" rel="noopener">' + esc(b.label) + '</a></td><td>' + esc(b.dir) + '</td><td><span class="ds-badge ds-badge--green">done</span></td></tr>'; }).join('');
+    }
+
+    /* ── Diagram viewer ───────────────────────────────────── */
+    var V = { i: 0, full: false, opener: null, drag: null, moved: false };
+    var vw = $('#hm-viewer'), vs = $('#hm-vscroll'), vstage = $('#hm-vstage'), vimg = $('#hm-vimg'), drawer = $('#hm-drawer');
+    function setZoom(full) {
+      V.full = full; vs.classList.toggle('full', full);
+      var b = $('#hm-vzoom'); b.setAttribute('aria-pressed', full); b.textContent = full ? 'Fit to screen' : 'Full size';
+      if (!full) { vs.scrollLeft = 0; vs.scrollTop = 0; }
+    }
+    function renderSheet() {
+      var s = D.sheets[V.i], l = byId[s.layer];
+      $('#hm-vtitle').textContent = s.n + ' of 8 · ' + s.title;
+      vimg.alt = 'Hand-drawn diagram ' + s.n + ' of 8: ' + s.title + '. ' + s.sub;
+      vimg.src = '../images/ma/thumbs/' + s.file; /* fast first paint, then the full-size file */
+      var full = new Image(); var want = V.i; full.onload = function () { if (V.i === want) vimg.src = full.src; }; full.src = '../images/ma/' + s.file;
+      $$('.hm-hot', vstage).forEach(function (n) { n.remove(); });
+      s.panels.forEach(function (p) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'hm-hot'; b.dataset.panel = p.l;
+        b.style.left = (p.box[0] / 12) + '%'; b.style.top = (p.box[1] / 6.75) + '%';
+        b.style.width = ((p.box[2] - p.box[0]) / 12) + '%'; b.style.height = ((p.box[3] - p.box[1]) / 6.75) + '%';
+        b.setAttribute('aria-label', 'Panel ' + p.l + ', ' + p.t + ': ' + pstat(l, p));
+        b.innerHTML = '<span class="hm-seg ' + pstat(l, p) + '">' + p.l + '</span>';
+        b.addEventListener('click', function (e) { e.stopPropagation(); openDrawer(p.l); });
+        vstage.appendChild(b);
+      });
+      closeDrawer();
+      $('#hm-vprev').disabled = V.i === 0; $('#hm-vnext').disabled = V.i === D.sheets.length - 1;
+    }
+    function openViewer(i, panel, opener) {
+      V.i = i; V.opener = opener || document.activeElement; vw.classList.add('open'); vw.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setZoom(window.innerWidth < 700); renderSheet();
+      if (panel) openDrawer(panel);
+      $('#hm-vclose').focus();
+    }
+    function closeViewer() {
+      vw.classList.remove('open'); vw.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; closeDrawer();
+      if (V.opener && V.opener.focus) V.opener.focus();
+    }
+    function step(d) { var n = V.i + d; if (n < 0 || n >= D.sheets.length) return; V.i = n; renderSheet(); }
+    function openDrawer(letter) {
+      var s = D.sheets[V.i], l = byId[s.layer], p = s.panels.filter(function (x) { return x.l === letter; })[0]; if (!p) return;
+      $$('.hm-hot', vstage).forEach(function (n) { n.classList.toggle('act', n.dataset.panel === letter); });
+      var h = '<button class="ds-drawer__x" type="button" id="hm-dx" aria-label="Close panel details">&times;</button>' +
+        '<div class="ds-drawer__meta">Sheet ' + s.n + ' · Panel ' + p.l + ' ' + sbadge(pstat(l, p)) + '</div>' +
+        '<div class="ds-drawer__title">' + esc(p.t) + '</div>' +
+        '<div class="ds-label">What the diagram shows</div><div class="ds-value">' + esc(p.w) + '</div>' +
+        '<div class="ds-label">What we have</div><div class="ds-value">' + esc(p.c) + '</div>';
+      if (p.lab.length) { h += '<div class="ds-label">Lab examples</div><ul class="ds-links">' + p.lab.map(function (k) { return '<li>' + labLink(k) + ' ' + labStat(D.lab[k].st) + '<br><span style="color:var(--ds-dim)">' + esc(D.lab[k].what) + '</span></li>'; }).join('') + '</ul>'; }
+      if (l.primary.length) h += '<div class="ds-label">Principles for this layer</div><div class="hm-pri" style="margin-bottom:4px">' + pchipsHtml(l.primary) + '</div><div class="ds-value" style="font-size:9.4px;color:var(--ds-muted)">' + l.primary.map(function (n) { return n + ' ' + SHORT[n]; }).join(' · ') + '</div>';
+      h += '<div class="ds-label">Engineering note on this sheet</div><div class="ds-value" style="font-size:9.8px;color:var(--ds-muted)">' + esc(s.note) + '</div>' +
+        '<p style="margin-top:12px"><button type="button" class="hm-linkbtn" id="hm-dlayer">Open layer ' + l.id + ' on the Architecture tab</button></p>';
+      drawer.innerHTML = h; drawer.classList.add('open');
+      if (V.full) { var hot = $('.hm-hot[data-panel="' + letter + '"]', vstage); if (hot) { vs.scrollLeft = Math.max(0, hot.offsetLeft - 10); vs.scrollTop = Math.max(0, hot.offsetTop - 10); } }
+      $('#hm-dx').addEventListener('click', closeDrawer);
+      $('#hm-dlayer').addEventListener('click', function () { closeViewer(); showTab('architecture'); selectLayer(l.id, true); go('#layer-' + l.id, true); });
+    }
+    function closeDrawer() { drawer.classList.remove('open'); $$('.hm-hot', vstage).forEach(function (n) { n.classList.remove('act'); }); }
+    $('#hm-vclose').addEventListener('click', closeViewer);
+    $('#hm-vprev').addEventListener('click', function () { step(-1); });
+    $('#hm-vnext').addEventListener('click', function () { step(1); });
+    $('#hm-vzoom').addEventListener('click', function () { setZoom(!V.full); });
+    vs.addEventListener('click', function (e) { if (V.moved) { V.moved = false; return; } if (e.target.closest('.hm-hot')) return; setZoom(!V.full); });
+    vs.addEventListener('pointerdown', function (e) { if (!V.full || e.button) return; V.drag = { x: e.clientX, y: e.clientY, sl: vs.scrollLeft, st: vs.scrollTop }; V.moved = false; });
+    window.addEventListener('pointermove', function (e) {
+      if (!V.drag) return; var dx = e.clientX - V.drag.x, dy = e.clientY - V.drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) { V.moved = true; vs.classList.add('drag'); }
+      if (V.moved) { vs.scrollLeft = V.drag.sl - dx; vs.scrollTop = V.drag.st - dy; }
+    });
+    window.addEventListener('pointerup', function () { V.drag = null; vs.classList.remove('drag'); setTimeout(function () { V.moved = false; }, 0); });
+    document.addEventListener('keydown', function (e) {
+      if (!vw.classList.contains('open')) return;
+      if (e.key === 'Escape') { if (drawer.classList.contains('open')) closeDrawer(); else closeViewer(); e.preventDefault(); return; }
+      if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+      if (e.key === 'Tab') { /* focus trap */
+        var f = $$('button:not([disabled])', vw).filter(function (n) { return n.offsetParent !== null || n === document.activeElement; });
+        if (!f.length) return; var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+        else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+        else if (!vw.contains(document.activeElement)) { first.focus(); e.preventDefault(); }
+      }
+    });
+
+    /* ── boot ─────────────────────────────────────────────── */
+    renderPChips(); renderMap(); renderPrinciples(); renderPatterns(); renderBuild();
+    $('#hm-pchips').addEventListener('click', function (e) { var b = e.target.closest('.hm-pchip'); if (!b) return; selP = selP === +b.dataset.p ? null : +b.dataset.p; applyFilter(); });
+    $('#hm-pclear').addEventListener('click', function () { selP = null; applyFilter(); });
+    $('#hm-pfilter').addEventListener('click', function (e) { var b = e.target.closest('.hm-pchip'); if (!b) return; pfilter = b.dataset.f; renderPatterns(); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#layer-"]'); if (!a) return;
+      if (a.closest('#hm-principles, #hm-cands, #hm-bt, #hm-pt')) { e.preventDefault(); showTab('architecture'); selectLayer(a.getAttribute('href').slice(7), true); go(a.getAttribute('href'), true); }
+    });
+    window.addEventListener('hashchange', route);
+    applyFilter();
+    if (/^#(layer|principle)-/.test(location.hash) || /^#tab-/.test(location.hash)) route(); else { selectLayer('L1', false); }
+    if (!selL) selectLayer('L1', false);
+  })();
+  </script>
 </body>
 </html>
