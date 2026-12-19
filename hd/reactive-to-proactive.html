@@ -9,9 +9,9 @@
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
 <title>Reactive to Proactive</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
+/* defined here: 'proactive' legend/badge and pattern card colours were undefined; values come from the portal tokens in ../css/inbravo.css */
+:root{ --p-bg:#E8F3E8; --p-bdr:#C5DFC5; --p-tx:#1F4D22; --p-dot:#2E7D32; --pat-bg:var(--bg-white); --pat-bdr:var(--border-color); --pat-tx:var(--text-secondary); }
 /* layout: header + per-company transformation rows + cross-company pattern grid */
 :root {
   --bg: var(--bg-primary); --surf: var(--bg-white); --bdr: var(--border-color); --bdr2: var(--border-color);
@@ -24,7 +24,7 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: 'Inter',system-ui,sans-serif;
   background: var(--bg);
   color: var(--tx1);
   line-height: 1.55;
@@ -97,6 +97,7 @@ h1 {
 }
 @media (max-width: 660px) {
   .co-body { grid-template-columns: 1fr; }
+  .co-body > * { min-width: 0; overflow-wrap: anywhere; }
   .co-arrow { display: none; }
 }
 

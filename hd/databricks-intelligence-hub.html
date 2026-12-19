@@ -9,6 +9,8 @@
 <title>Databricks Intelligence Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+/* defined here: radius and two signal colours were undefined; values come from the portal tokens in ../css/inbravo.css */
+:root{ --radius-sm:6px; --amber:var(--accent-amber); --purple:var(--accent-purple); --purple-bg:#EFEBF6; }
 :root {
   --bg: var(--bg-primary); --surface: var(--bg-white); --surface2: var(--bg-secondary);
   --border: var(--border-color); --text: var(--text-primary); --text-muted: var(--text-secondary); --text-dim: var(--text-muted);
@@ -1333,11 +1335,6 @@ function jumpTo(id) {
 }
 function toggleCard(id) {
   document.getElementById(id).classList.toggle('open');
-}
- else {
-    html.dataset.theme = 'dark';
-    btn.textContent = '☀ Light';
-  }
 }
 </script>
 

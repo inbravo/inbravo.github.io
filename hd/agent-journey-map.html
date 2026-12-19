@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Amit Dixit">
+<meta name="description" content="The Agent Line Map — six parallel workstreams that take an agentic use case from first workflow to a system that keeps improving in production.">
+<link rel="icon" type="image/png" href="/images/inbravo.png">
+<link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+<title>The Agent Line Map</title>
+<style>
+/* Shared UI (frame, panels, chips, cards, drawer, badges, accordion, tables) lives in ../css/inbravo.css as ds-*.
+   Only what is specific to the line map stays here. */
+:root{--V:#6D5BD0;--P:#3E9B5F;--E:#3B72D9;--C:#D9922B;--T:#D2433D;--H:#1E9BB8;--R:#3a3a3a;}
+html{font-size:13px}
+.mapwrap{overflow-x:auto;margin-top:.75rem}
+svg#map{display:block;min-width:1120px;width:100%;height:auto}
+#map text{font-family:Inter,system-ui,sans-serif}
+.phase{font-size:11px;font-weight:600;fill:#6b6b6b;letter-spacing:.06em}
+.phase b{font-weight:800}
+.stlabel{font-size:10.5px;fill:#2b2b2b}
+.gtlabel{font-size:11.5px;font-weight:700;fill:#1c1c1c}
+.num{font-size:8px;font-weight:700;fill:#1c1c1c;pointer-events:none}
+.zlabel{font-size:10px;font-weight:600;fill:#1c1c1c}
+.st{cursor:pointer;transition:opacity .2s}
+.st:focus-visible{outline:2px solid var(--ds-focus);outline-offset:2px}
+.st:hover circle.c{stroke-width:4.5}
+.lineg{transition:opacity .2s}
+.dim{opacity:.16}
+.hl circle.c{stroke-width:5}
+.hl .stlabel{font-weight:700}
+@keyframes pulse{0%{r:9}50%{r:15}100%{r:9}}
+.pulse circle.c{animation:pulse 1.2s ease-in-out 3}
+.fixroute{fill:none;stroke-width:3;stroke-dasharray:7 6}
+.pill{cursor:pointer}
+.pill:hover rect{filter:brightness(.96)}
+.pill.on rect{stroke-width:2.5}
+.sw{display:inline-block;width:.8rem;height:.8rem;border-radius:50%;vertical-align:-1px;margin-right:.3rem;border:3px solid #444;background:#fff;box-sizing:border-box}
+.ds-acc__body .ds-links{margin-top:.15rem}
+/* principle tiers: one colour per tier */
+.tdot{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.4rem;vertical-align:-1px}
+.t-F.tdot{background:#1d5e4c}.t-P.tdot{background:#274e86}.t-X.tdot{background:#8a3d12}
+.tb{display:inline-block;font-size:.58rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid;border-radius:3px;padding:0 .35rem;margin-right:.3rem;line-height:1.5;background:#fff}
+.tb.t-F{color:#1d5e4c;border-color:#1d5e4c}.tb.t-P{color:#274e86;border-color:#274e86}.tb.t-X{color:#8a3d12;border-color:#8a3d12}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;align-items:start}
+</style>
+</head>
+<body>
+<div class="ds-wrap">
+  <a class="ds-back" href="index.html">← Assets</a>
+  <header class="ds-hero">
+    <div class="ds-eyebrow">Context &amp; Harness Engineering · Customer journey</div>
+    <h1 class="ds-title">The Agent Line Map</h1>
+    <p class="ds-sub">Six workstreams run in parallel from the first workflow to a system that keeps improving. They are forced to meet at <b>five gates</b>. After go-live they merge into <b>one loop that never ends</b>. Built from what Anthropic, OpenAI, Google, Microsoft and AWS publish, plus the gaps none of them cover. Click any station for the evidence.</p>
+  </header>
+
+  <section class="ds-panel ds-controls" aria-label="Map controls">
+    <div class="ds-row"><span class="ds-rl">Follow a line</span><span id="lineChips"></span></div>
+    <div class="ds-row"><span class="ds-rl">Choose a goal</span><span id="goalChips"></span></div>
+    <div class="ds-row"><span class="ds-rl">What changed?</span><span id="disChips"></span></div>
+    <div class="ds-row"><span class="ds-rl">Principle tier</span><span id="tierChips"></span></div>
+    <div class="ds-row"><span class="ds-rl">View</span>
+      <span class="ds-seg" id="viewSeg"><button data-v="1" class="on">Use case 1 · builds the track</button><button data-v="2">Use case 2 · rides it</button></span>
+      <button class="ds-linkbtn" id="clearBtn" hidden>Clear selection</button></div>
+  </section>
+
+  <div class="ds-card" id="routeCard" role="status" aria-live="polite"></div>
+
+  <div class="ds-panel mapwrap"><svg id="map" viewBox="0 0 1290 1080" role="group" aria-label="Agent Line Map: six lines, five gates, and the Evolve loop"></svg></div>
+
+  <div class="ds-notes">
+    <div class="ds-note"><h4>How to read it</h4><span class="sw"></span>A station is a decision with an owner and an evidence artifact. A capsule is a <b>gate</b>: one shared stop where several lines must meet before anyone moves on. Lines never end at launch; they flow into the loop.</div>
+    <div class="ds-note"><h4>Use case 2 rides the same track</h4>Switch the view to see what a second use case reuses. Filled stations are platform assets built once, dashed stations are adapted, plain stations are new every time.</div>
+    <div class="ds-note"><h4>Evidence behind each station</h4><span class="ds-badge ds-badge--green">Strong</span> several primary sources agree · <span class="ds-badge ds-badge--amber">Moderate</span> one primary source or several secondary · <span class="ds-badge ds-badge--violet">Design</span> author synthesis. Ratings are the author's judgement.</div>
+  </div>
+
+  <section class="ds-section" id="zones">
+    <h2>Autonomy zones: earned on evidence, lost automatically</h2>
+    <p class="ds-lead">How much the agent may do alone is a ruling taken at Gate 4 and revisited in the loop. Promotion needs evidence and a named human. Demotion should not wait for a human to notice. Thresholds are yours to calibrate to the risk tier; the numbers in blogs are suggestions, not standards.</p>
+    <div class="ds-tablewrap"><table class="ds-table">
+      <thead><tr><th>Zone</th><th>What the agent may do</th><th>Human role</th><th>Move up when</th><th>Drop back when</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Shadow</td><td>Runs beside people on live work. Takes no action.</td><td>Owner compares its output to real decisions.</td><td>Agreement with humans meets the target across an observation window you set, with no severe misses.</td><td>Start state.</td></tr>
+        <tr><td>2 · Suggest</td><td>Drafts outputs. A person reviews every one.</td><td>Supervisor, reviewing everything.</td><td>Net improvement shown, error rate under the agreed ceiling, reliability (pass^k) acceptable, and a named human authorises the move.</td><td>Drift or an error spike: automatic.</td></tr>
+        <tr><td>3 · Act with approval</td><td>Prepares actions. Approval is required before any side effect, bound to the exact arguments.</td><td>Endorser approving or rejecting.</td><td>Stable in zone 3, regression and red-team suites clean, approval-rejection rate low, owner and risk sign-off.</td><td>Drift, incident, or any model change: drop a zone and re-observe.</td></tr>
+        <tr><td>4 · Act within limits</td><td>Acts alone inside budgets and executable policy.</td><td>Delegator, sampling and auditing.</td><td>Held while drift checks pass, spend stays inside limits, and seeded checks confirm reviewers are still reading.</td><td>Any breach: automatic. The agent cannot promote itself.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="ds-fine">Based on the four-tier model in the Digital Apprentice framework (a conceptual paper with a small pilot, not production evidence), OpenAI's approval lifecycle, and AWS tiered controls. "Restart shadow after a model change" is practitioner guidance. The AWS graduated-autonomy post could not be read in full.</p>
+  </section>
+
+  <section class="ds-section" id="principles">
+    <h2>Agentic Architecture Principles: 20, by tier</h2>
+    <p class="ds-lead">Twenty architecture principles for agents, covering context, interface, orchestration and operations. The stations say what to do and when. The principles say why, and how strong the evidence is. Start with <b>Foundation</b>, add <b>Production</b> once real users and real cost arrive, and take on <b>Frontier</b> only with a mature eval setup. The tier is a build order, not a ranking of importance. Open a principle for its evidence, then highlight where it lands on the map. These are context and harness principles, so most Value and People stations carry none.</p>
+    <div class="tiers" id="tierCols"></div>
+    <p class="ds-fine"><b>Evidence labels.</b> Tested: an ablation or controlled comparison. Reported: measured or described by the company or paper authors, not independently tested. Practice: several teams converge independently. Inference: the author's synthesis. Tiers and the mapping to stations are the author's judgement. Several figures are vendor-run, from older models, or partly summarised from the papers. Checked Dec 2026.</p>
+  </section>
+
+  <section class="ds-section">
+    <h2>Sources</h2>
+    <div class="ds-sources">
+      <h4>Labs and platforms</h4><ul>
+        <li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Anthropic · Building effective agents</a></li>
+        <li><a href="https://www.anthropic.com/engineering/writing-tools-for-agents" target="_blank" rel="noopener">Anthropic · Writing tools for agents</a></li>
+        <li><a href="https://www.anthropic.com/engineering/multi-agent-research-system" target="_blank" rel="noopener">Anthropic · Multi-agent research system</a></li>
+        <li><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents" target="_blank" rel="noopener">Anthropic · Effective harnesses</a></li>
+        <li><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Anthropic · Demystifying evals</a></li>
+        <li><a href="https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents" target="_blank" rel="noopener">Anthropic · Safe and trustworthy agents</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/evaluation-best-practices" target="_blank" rel="noopener">OpenAI · Evaluation best practices</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/agent-evals" target="_blank" rel="noopener">OpenAI · Agent evals</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/agents/guardrails-approvals" target="_blank" rel="noopener">OpenAI · Guardrails and approvals</a></li>
+        <li><a href="https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system" target="_blank" rel="noopener">Google · Choose a design pattern</a></li>
+        <li><a href="https://research.google/pubs/an-introduction-to-googles-approach-for-secure-ai-agents/" target="_blank" rel="noopener">Google · Secure AI agents</a></li>
+        <li><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/agent-ops-maturity-roadmap-for-enterprise-ai/platform-operations.html" target="_blank" rel="noopener">AWS · Agent Ops maturity roadmap</a></li>
+        <li><a href="https://azure.microsoft.com/en-us/blog/agent-factory-from-prototype-to-production-developer-tools-and-rapid-agent-development/" target="_blank" rel="noopener">Microsoft · Agent Factory</a></li>
+      </ul>
+      <h4>Security and regulation</h4><ul>
+        <li><a href="https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-for-2026/" target="_blank" rel="noopener">OWASP · Top 10 for Agentic Applications</a></li>
+        <li><a href="https://microsoft.com/en-us/security/blog/2026/06/04/updating-taxonomy-failure-modes-agentic-ai-systems-year-red-teaming-taught-us" target="_blank" rel="noopener">Microsoft · Failure-mode taxonomy</a></li>
+        <li><a href="https://www.nccoe.nist.gov/projects/software-and-ai-agent-identity-and-authorization" target="_blank" rel="noopener">NIST NCCoE · Agent identity and authorization</a></li>
+        <li><a href="https://artificialintelligenceact.eu/article/14/" target="_blank" rel="noopener">EU AI Act · Article 14</a>, <a href="https://artificialintelligenceact.eu/article/12/" target="_blank" rel="noopener">Article 12</a></li>
+      </ul>
+      <h4>Research and industry</h4><ul>
+        <li><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">τ-bench (pass^k)</a></li>
+        <li><a href="https://arxiv.org/html/2601.06112" target="_blank" rel="noopener">ReliabilityBench</a></li>
+        <li><a href="https://arxiv.org/abs/2604.25149" target="_blank" rel="noopener">Semantic layers for LLM analytics (paired benchmark)</a></li>
+        <li><a href="https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026" target="_blank" rel="noopener">dbt · Semantic layer vs text-to-SQL</a></li>
+        <li><a href="https://arxiv.org/html/2606.04321" target="_blank" rel="noopener">The Digital Apprentice (autonomy tiers)</a></li>
+        <li><a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/one-year-of-agentic-ai-six-lessons-from-the-people-doing-the-work" target="_blank" rel="noopener">McKinsey · One year of agentic AI</a></li>
+        <li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" target="_blank" rel="noopener">Gartner · 40% of agentic projects cancelled by 2027 (forecast)</a></li>
+        <li><a href="https://www.datadoghq.com/blog/from-traces-to-experiments-a-loop-for-improving-ai-agents/" target="_blank" rel="noopener">Datadog · Traces to experiments</a></li>
+        <li><a href="https://cmr.berkeley.edu/2026/03/governing-the-agentic-enterprise-a-new-operating-model-for-autonomous-ai-at-scale/" target="_blank" rel="noopener">Berkeley CMR · Governing the agentic enterprise</a></li>
+      </ul>
+    </div>
+    <p class="ds-fine">Caveats: OWASP category names and the NIST design tenets were not read first-hand. EU AI Act application dates conflict between sources after the Digital Omnibus, so check the Official Journal before quoting one. The dbt benchmark is vendor-run on its own product.</p>
+  </section>
+  <footer class="ds-footer">© Amit Dixit · Draft for discussion · Dec 2026</footer>
+</div>
+
+<aside class="ds-drawer" id="drawer" aria-label="Station details" aria-hidden="true">
+  <button class="ds-drawer__x" id="dClose" aria-label="Close details">×</button>
+  <div id="dBody"></div>
+</aside>
+
+<script>
+/* ───────── data ───────── */
+const LINES=[
+ {id:'V',name:'Value & workflow',color:'#6D5BD0',y:150,q:'Is it worth doing, and still worth doing?'},
+ {id:'P',name:'People & ops',color:'#3E9B5F',y:222,q:'Who owns it, checks it and supports it?'},
+ {id:'E',name:'Evals',color:'#3B72D9',y:294,q:'How do we know it works, every time?'},
+ {id:'C',name:'Context',color:'#D9922B',y:366,q:'What does the agent know, and may it use it?'},
+ {id:'T',name:'Trust & control',color:'#D2433D',y:438,q:'What can it touch, and who can stop it?'},
+ {id:'H',name:'Harness',color:'#1E9BB8',y:510,q:'What does it run on, and how does it fail safely?'}
+];
+const LI={};LINES.forEach((l,i)=>{LI[l.id]=i;});
+const PHASES=[['01','Frame',90,300],['02','Ground',300,450],['03','Build',450,690],['04','Prove',690,880],['05','Harden',880,1090],['06','Launch',1090,1260]];
+const PH=['','Frame','Ground','Build','Prove','Harden','Launch'];
+
+const U={
+ aEff:['Anthropic · Building effective agents','https://www.anthropic.com/engineering/building-effective-agents'],
+ aTools:['Anthropic · Writing tools for agents','https://www.anthropic.com/engineering/writing-tools-for-agents'],
+ aMulti:['Anthropic · Multi-agent research system','https://www.anthropic.com/engineering/multi-agent-research-system'],
+ aHarn:['Anthropic · Effective harnesses','https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents'],
+ aEvals:['Anthropic · Demystifying evals','https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents'],
+ aFw:['Anthropic · Safe and trustworthy agents','https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents'],
+ aCtx:['Anthropic · Effective context engineering','https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents'],
+ oEval:['OpenAI · Evaluation best practices','https://developers.openai.com/api/docs/guides/evaluation-best-practices'],
+ oAgEv:['OpenAI · Agent evals','https://developers.openai.com/api/docs/guides/agent-evals'],
+ oGuard:['OpenAI · Guardrails and approvals','https://developers.openai.com/api/docs/guides/agents/guardrails-approvals'],
+ oObs:['OpenAI · Agents observability','https://developers.openai.com/api/docs/guides/agents/integrations-observability'],
+ oSafe:['OpenAI · Safety best practices','https://developers.openai.com/api/docs/guides/safety-best-practices'],
+ gPat:['Google · Choose a design pattern','https://docs.cloud.google.com/architecture/choose-design-pattern-agentic-ai-system'],
+ gSec:['Google · Secure AI agents','https://research.google/pubs/an-introduction-to-googles-approach-for-secure-ai-agents/'],
+ awsOps:['AWS · Agent Ops maturity roadmap','https://docs.aws.amazon.com/prescriptive-guidance/latest/agent-ops-maturity-roadmap-for-enterprise-ai/platform-operations.html'],
+ awsPrep:['AWS · Preparing the business','https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-operationalizing-agentic-ai/preparing-business.html'],
+ awsLens:['AWS · Agentic AI lens: versioning and rollback','https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops02-bp03.html'],
+ awsRcpt:['AWS Builder · Every agent run should come with a receipt','https://builder.aws.com/content/3KexbQmMtjr4M9sB12oke2knKeL/every-agent-run-should-come-with-a-receipt'],
+ awsGA:['AWS · Graduated autonomy','https://aws.amazon.com/blogs/architecture/closing-the-ai-agent-trust-gap-with-graduated-autonomy/'],
+ owasp:['OWASP · Top 10 for Agentic Applications','https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-for-2026/'],
+ msTax:['Microsoft · Failure-mode taxonomy','https://microsoft.com/en-us/security/blog/2026/06/04/updating-taxonomy-failure-modes-agentic-ai-systems-year-red-teaming-taught-us'],
+ nist:['NIST NCCoE · Agent identity and authorization','https://www.nccoe.nist.gov/projects/software-and-ai-agent-identity-and-authorization'],
+ eu14:['EU AI Act · Article 14','https://artificialintelligenceact.eu/article/14/'],
+ eu12:['EU AI Act · Article 12','https://artificialintelligenceact.eu/article/12/'],
+ tau:['τ-bench (pass^k)','https://arxiv.org/abs/2406.12045'],
+ relb:['ReliabilityBench','https://arxiv.org/html/2601.06112'],
+ sem:['Semantic layers: paired benchmark','https://arxiv.org/abs/2604.25149'],
+ dbt:['dbt · Semantic layer vs text-to-SQL','https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026'],
+ app:['The Digital Apprentice (autonomy tiers)','https://arxiv.org/html/2606.04321'],
+ mck:['McKinsey · One year of agentic AI','https://www.mckinsey.com/capabilities/quantumblack/our-insights/one-year-of-agentic-ai-six-lessons-from-the-people-doing-the-work'],
+ gart:['Gartner · Agentic AI cancellations forecast','https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027'],
+ dd:['Datadog · Traces to experiments','https://www.datadoghq.com/blog/from-traces-to-experiments-a-loop-for-improving-ai-agents/'],
+ arz:['Arize · Continuous improvement','https://arize.com/glossary/continuous-improvement-for-ai-systems/'],
+ lc:['LangChain · Traces start the improvement loop','https://www.langchain.com/conceptual-guides/traces-start-agent-improvement-loop'],
+ ber:['Berkeley CMR · Governing the agentic enterprise','https://cmr.berkeley.edu/2026/03/governing-the-agentic-enterprise-a-new-operating-model-for-autonomous-ai-at-scale/'],
+ bnt:['Bounteous · Three fault lines in the agent operating model','https://www.bounteous.com/insights/2026/07/13/three-fault-lines-agent-operating-model-enterprise-scale/'],
+ three:['Three-Play Motion (context ladder walkthrough)','ce-three-plays.html'],
+ cursor:['Cursor · Continually improving our agent harness','https://cursor.com/blog/continually-improving-agent-harness'],
+ oHarn:['OpenAI · Harness engineering','https://openai.com/index/harness-engineering'],
+ oLoop:['OpenAI · Unrolling the Codex agent loop','https://openai.com/index/unrolling-the-codex-agent-loop'],
+ replit:['Replit · Evaluating and improving Replit Agent at scale','https://frontier.replit.com/evaluating-and-improving-agent-at-scale/'],
+ sf:['Salesforce · 5 engineering patterns for reliable agents','https://engineering.salesforce.com/how-to-build-reliable-ai-agents-5-engineering-patterns-from-a-production-system/'],
+ ace:['Agentic Context Engineering (ACE)','https://arxiv.org/html/2510.04618v3'],
+ swe:['SWE-agent (agent-computer interface)','https://arxiv.org/html/2405.15793'],
+ mast:['MAST · Why do multi-agent systems fail?','https://arxiv.org/html/2503.13657v3'],
+ mem:['Memory for autonomous LLM agents (survey)','https://arxiv.org/html/2603.07670'],
+ manus:['Manus · Context engineering lessons','https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus'],
+ cog:['Cognition · Don\'t build multi-agents','https://cognition.com/blog/dont-build-multi-agents'],
+ hl:['HumanLayer · 12-factor agents','https://github.com/humanlayer/12-factor-agents'],
+ chroma:['Chroma · Context rot','https://research.trychroma.com/context-rot'],
+ aHarn2:['Anthropic · Harness design for long-running apps','https://www.anthropic.com/engineering/harness-design-long-running-apps'],
+ awsDP:['AWS · Agentic AI Lens design principles','https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/design-principles.html'],
+ azApp:['Azure · Application design for AI workloads','https://learn.microsoft.com/en-us/azure/well-architected/ai/application-design']
+};
+
+/* ───────── principles ───────── */
+const TIERS=[
+ {id:'F',name:'Foundation',color:'#1d5e4c',d:'Cheap, and needed from day one. Skip these and failures become unreadable or unsafe.'},
+ {id:'P',name:'Production',color:'#274e86',d:'Needed once real users, real data or real cost appear.'},
+ {id:'X',name:'Frontier',color:'#8a3d12',d:'Pays off at scale or with a mature eval setup. Doing it early is waste.'}
+];
+const TORD={F:0,P:1,X:2}, TN={F:'Foundation',P:'Production',X:'Frontier'};
+const PR=[
+ {n:1,name:'Keep always-on context small; load the rest on demand',tier:'F',fam:'Context',ev:'Practice',st:['C1','H3','C3'],
+  what:'Treat context as a finite budget. Keep a small stable core and let the agent fetch the rest when it needs it.',
+  proof:'Anthropic, Cursor, OpenAI and Salesforce all do this independently. Cursor says its static context is "mostly long gone". Chroma found 18 models degraded as input grew, even on simple tasks.',
+  cav:'Convergence of practice, not a controlled test. Chroma sells a vector database.',src:['aCtx','cursor','oHarn','sf','chroma']},
+ {n:2,name:'Give the agent a map, not a manual',tier:'F',fam:'Context',ev:'Reported',st:['C2','H3','C6'],
+  what:'Keep the instruction file to a short table of contents and put the detail in a versioned docs tree the agent can open.',
+  proof:'OpenAI tried one big AGENTS.md and it "failed in predictable ways". They settled on about 100 lines pointing into a docs tree. Codex also caps AGENTS.md at 32 KiB.',
+  cav:'One company\'s experience.',src:['oHarn','oLoop']},
+ {n:3,name:'Evolve context by small structured updates, never a full rewrite',tier:'X',fam:'Context',ev:'Tested',st:['C6','R8'],
+  what:'When the agent learns, add or edit individual items. Do not ask a model to rewrite the whole playbook each time.',
+  proof:'In ACE, a full rewrite collapsed one context from 18,282 tokens to 122, and accuracy fell from 66.7 to 57.1, below the 63.7 no-adaptation baseline. Incremental updates gained about 17 points on AppWorld.',
+  cav:'Paper-reported, partly summarised. Needs a strong reflector, and noisy feedback can hurt.',src:['ace']},
+ {n:4,name:'Gate memory writes and keep raw records beside summaries',tier:'P',fam:'Context',ev:'Inference',st:['H3','T4','C5'],
+  what:'Validate what the agent writes to memory, and keep the raw record so a bad summary can be repaired.',
+  proof:'The memory survey says stale or hallucinated recall can be worse than none, and that one bad write can pollute many later steps. Microsoft\'s red team reports memory poisoning combined with injection.',
+  cav:'Survey analysis, no ablation. The principle is my inference from these.',src:['mem','msTax']},
+ {n:5,name:'Keep the prompt prefix stable and append-only',tier:'P',fam:'Context',ev:'Reported',st:['H3','V4','H5'],
+  what:'Put static content first, never edit earlier turns, keep tool lists in a fixed order, and avoid switching tools or model mid-run.',
+  proof:'The Codex loop post says cache hits need exact prefix matches, and mid-conversation changes cause misses. Manus reports cached input tokens cost about 10x less.',
+  cav:'The benefit is cost and latency, not answer quality.',src:['oLoop','manus','cursor']},
+ {n:6,name:'Encode business meaning explicitly',tier:'P',fam:'Context',ev:'Tested',st:['C2','C3','C4'],
+  what:'Write down definitions, formulas and grain, serve them through a governed layer, and measure the lift.',
+  proof:'A paired benchmark found a business-semantics document raised accuracy by 17 to 23 points across three frontier models. Semantic-layer failures tend to be refusals, while raw text-to-SQL failures are confident wrong numbers.',
+  cav:'dbt\'s own benchmark is vendor-run and scored 0% on many-hop questions. Coverage must be maintained.',src:['sem','dbt']},
+ {n:7,name:'Design the interface for the agent',tier:'F',fam:'Interface',ev:'Tested',st:['H1','H2'],
+  what:'Make actions simple, compact and efficient, and keep feedback informative but concise. A purpose-built interface beats a raw shell.',
+  proof:'SWE-agent ablations (paper-reported, GPT-4 Turbo, SWE-bench Lite, 18.0% baseline): no edit command 10.3%, a full-file viewer 12.7%, and a plain shell with no purpose-built tools 11.0%.',
+  cav:'2024 results on an older model and one benchmark. The direction is robust, the exact figures are not.',src:['swe','aTools']},
+ {n:8,name:'Put guardrails at the point of action; make errors carry the fix',tier:'F',fam:'Interface',ev:'Tested',st:['H2','T5'],
+  what:'Reject a bad action before it lands, and return an error that tells the agent how to recover.',
+  proof:'In SWE-agent, removing the edit-time linter dropped resolve rate from 18.0% to 15.0%. OpenAI writes lint errors so they carry remediation text into the agent\'s context.',
+  cav:'Same caveats as principle 7.',src:['swe','oHarn']},
+ {n:9,name:'Give each model the formats it was trained on',tier:'X',fam:'Interface',ev:'Reported',st:['H6','H4'],
+  what:'Tune tool formats and prompts per model. Do not assume one harness fits every model.',
+  proof:'Cursor gives each model the edit-tool format it saw in training, because unfamiliar formats cost extra reasoning tokens and mistakes. Onboarding a new model starts from the closest existing harness plus offline evals.',
+  cav:'One company\'s report. Cursor also recommends not switching models mid-chat.',src:['cursor']},
+ {n:10,name:'Use code for computation and the model for ambiguity',tier:'F',fam:'Interface',ev:'Reported',st:['V3','H4'],
+  what:'Do arithmetic, optimisation and exact rules in deterministic code. Keep the model for the parts that need judgement.',
+  proof:'Salesforce replaced LLM-driven optimisation with an integer linear programming solver: the same input always gave the same answer.',
+  cav:'One company\'s report.',src:['sf']},
+ {n:11,name:'Start simple; go multi-agent only on proof',tier:'F',fam:'Orchestration',ev:'Reported',st:['V3','H1','H4'],
+  what:'Use a workflow, then one agent, then several. If you split, brief each subagent with an objective, output format, tools and boundaries, and scale effort to the query.',
+  proof:'Anthropic, OpenAI and Google all say start simple. Anthropic\'s multi-agent system used about 15x the tokens of chat, and early vague briefs caused duplicated work and 50 subagents for simple queries.',
+  cav:'Anthropic\'s numbers are vendor-run on 2025 models.',src:['aEff','aMulti','gPat']},
+ {n:12,name:'Bound each agent\'s scope, share full context, keep writes single-threaded',tier:'P',fam:'Orchestration',ev:'Practice',st:['H4','H2','T3'],
+  what:'Give agents narrow, declared limits. Parallelise reading, but serialise anything that writes.',
+  proof:'The AWS lens recommends single-purpose agents with explicit limits. Cognition argues parallel agents make conflicting hidden decisions unless they share full traces.',
+  cav:'Combining the two is my inference. The sources emphasise different sides.',src:['awsDP','cog']},
+ {n:13,name:'Specify roles and stopping conditions explicitly',tier:'F',fam:'Orchestration',ev:'Tested',st:['H2','H5'],
+  what:'Say who does what, who has the final say, and when to stop.',
+  proof:'MAST analysed 1,642 traces from 7 multi-agent systems. The biggest failure modes were step repetition (15.7%), reasoning-action mismatch (13.2%) and unawareness of stopping conditions (12.4%). Prompt fixes lifted ChatDev\'s ProgramDev score from 25.0% to 34.4%.',
+  cav:'Author-run on one system, and no intervention fixed everything.',src:['mast']},
+ {n:14,name:'Verify with objective checks, using a judge that exercises the work',tier:'F',fam:'Orchestration',ev:'Reported',st:['E2','E4','E5'],
+  what:'Prefer builds, tests and running the app over a reviewer that only reads the output.',
+  proof:'Anthropic\'s separate evaluator drives the app with Playwright against hard thresholds. Salesforce dropped reviewer agents because they "didn\'t provide the reliability guarantees we needed". MAST lists missing or incorrect verification at 8.2% and 9.1% of failures.',
+  cav:'Both companies describe their own systems. These are consistent: the judge must test the work, not just read it.',src:['aHarn2','sf','mast']},
+ {n:15,name:'Measure every harness change, offline and online',tier:'F',fam:'Operating loop',ev:'Reported',st:['E1','E3','E6','P4','R5','R6'],
+  what:'Keep a golden set and traces for offline checks, and A/B changes on real traffic.',
+  proof:'Cursor A/B tests harness variants on keep rate, tool errors, latency and cache hits. Replit A/B tests prompts, tools and model swaps, and warns a benchmark score "can\'t tell the whole story".',
+  cav:'Company reports. The metrics are theirs, so choose your own.',src:['cursor','replit','aEvals']},
+ {n:16,name:'Mine production failures; treat unknown errors as harness bugs',tier:'P',fam:'Operating loop',ev:'Reported',st:['E6','R2','R3','R4'],
+  what:'Cluster real failures, find patterns you never defined a metric for, and turn each into a fix and a test.',
+  proof:'Cursor runs weekly log-mining automation and classifies errors, treating unknown ones as harness bugs. Replit clusters failure traces and feeds them into a self-improvement loop.',
+  cav:'Company reports with limited quantitative detail.',src:['cursor','replit','dd']},
+ {n:17,name:'Make the environment legible so the agent can verify itself',tier:'P',fam:'Operating loop',ev:'Reported',st:['E3','T3','H1'],
+  what:'Give the agent a way to run the app, read logs and traces, and check its own work. What it cannot find does not exist for it.',
+  proof:'OpenAI boots the app per worktree and gives Codex browser tooling plus local logs, metrics and traces. Its post says "if it isn\'t discoverable to the agent, it\'s illegible".',
+  cav:'Coding-agent context. Translate it to your data and tool environment.',src:['oHarn']},
+ {n:18,name:'Garbage-collect drift continuously',tier:'X',fam:'Operating loop',ev:'Reported',st:['C6','R8','R1'],
+  what:'Run recurring cleanup that scans for drift and opens small fixes, so quality does not decay between launches.',
+  proof:'OpenAI\'s team spent every Friday, about 20% of the week, cleaning up "AI slop" before moving to recurring background cleanup agents.',
+  cav:'One company\'s experience, in a coding setting.',src:['oHarn']},
+ {n:19,name:'Re-test every harness component as models improve; version behaviour',tier:'X',fam:'Operating loop',ev:'Reported',st:['H6','R5','E5','R8'],
+  what:'Every component encodes an assumption about a model weakness. Remove them one at a time and keep what is still load-bearing. Version prompts, tools and policies like code.',
+  proof:'Anthropic dropped sprints and context resets as models improved. Cursor removed lint-on-edit and a tool-call cap. The AWS lens says to treat agent behaviour as code, with staged rollout and rollback.',
+  cav:'Two companies and a vendor framework. No controlled comparison.',src:['aHarn2','cursor','awsDP']},
+ {n:20,name:'Bound and gate: budgets, least privilege, approvals, untrusted tool output',tier:'F',fam:'Operating loop',ev:'Practice',st:['T1','T2','T3','T4','T5','T6','H5','P5','R7'],
+  what:'Cap steps and spend, give each agent its own scoped identity, require approval before irreversible actions, treat tool output as untrusted, and scale oversight with autonomy.',
+  proof:'The AWS lens, Azure guidance, OpenAI and Google all converge on this set.',
+  cav:'Guidance from vendors, not a controlled study. See also the autonomy zones above.',src:['awsDP','azApp','oGuard','gSec']}
+];
+
+/* gates: shared stops where several lines must meet */
+const GATES={
+ G1:{x:300,name:'Definition of good',phase:'Frame → Ground',d:'The owner, the experts and the data agree what a good outcome is, and write it down as a golden set.',hosts:['V2','P2','E1','C2']},
+ G2:{x:560,name:'Tool contract',phase:'Build',d:'Every tool is a schema, a data path and a permission at once. Design them together.',hosts:['C3','T3','H2']},
+ G3:{x:830,name:'Complexity switch',phase:'Prove',d:'Architecture steps up from workflow to agent to multi-agent only when evals show lift that justifies the cost.',hosts:['V4','E4','H4']},
+ G4:{x:1020,name:'Autonomy ruling',phase:'Harden',d:'Evidence and a named owner decide which autonomy zone the agent may start in.',hosts:['V5','P5','E5','T5']},
+ G5:{x:1180,name:'Go-live evidence pack',phase:'Launch',d:'Every line shows its evidence. Nobody goes live on opinion.',hosts:['V6','P6','E6','C6','T6','H6']}
+};
+
+/* stations: l=line, ph=phase, g=gate id or x, s=evidence strength, r=reuse */
+const S={
+ V1:{l:'V',ph:1,x:150,t:'Pick one workflow',sl:'Pick one workflow',s:'M',r:'new',
+  w:'Choose one workflow with a clear owner and a measurable outcome. Do not start with a general-purpose agent.',
+  a:'One-page workflow brief: trigger, steps, decision, outcome.',o:'Business owner',
+  f:'Starting from the technology: a demo that impresses and a workflow nobody redesigned.',src:['mck','gart']},
+ V2:{l:'V',ph:2,g:'G1',t:'Baseline and value metric',s:'M',r:'new',
+  w:'Measure how the workflow performs today and agree the metric that will prove the agent helped.',
+  a:'Baseline report: time, cost, error rate, volume.',o:'Business owner with a finance partner',
+  f:'No baseline, so value can never be shown and the project joins the forecast cancellations.',src:['gart','awsPrep']},
+ V3:{l:'V',ph:3,x:490,t:'Off-ramp: is a workflow enough?',sl:'Off-ramp check',s:'S',r:'new',
+  w:'Test whether a deterministic workflow or plain automation already solves it. Stop here if it does.',
+  a:'Written decision: agent needed or not, and why.',o:'Architect',
+  f:'An agent used for a predictable task adds cost, latency and compounding errors for no gain.',src:['gPat','aEff']},
+ V4:{l:'V',ph:4,g:'G3',t:'Cost per successful task',s:'M',r:'adapt',
+  w:'Track the total cost of a completed, correct task, including retries and human review, not the cost per call.',
+  a:'Cost-per-success figure by task type.',o:'Product owner with FinOps',
+  f:'A cheap model that needs several attempts costs more than a strong one that succeeds once.',src:['awsRcpt','aMulti']},
+ V5:{l:'V',ph:5,g:'G4',t:'Kill or continue',s:'D',r:'new',
+  w:'At a fixed review, compare measured value and cost to the baseline and decide: continue, reshape or stop.',
+  a:'Decision record with the evidence pack attached.',o:'Executive sponsor',
+  f:'Pilots drift on for quarters with no decision. Gartner forecasts over 40% of agentic projects cancelled by 2027.',src:['gart']},
+ V6:{l:'V',ph:6,g:'G5',t:'Value review live',s:'M',r:'adapt',
+  w:'Put the value metric on a live dashboard and have the owner review it on a schedule.',
+  a:'Dashboard and review calendar.',o:'Business owner',
+  f:'Value is checked once at launch, then decays unnoticed as the workflow changes.',src:['awsPrep']},
+
+ P1:{l:'P',ph:1,x:150,t:'Name the owner',sl:'Name the owner',s:'S',r:'new',
+  w:'Assign one accountable business owner and one engineering owner for the agent\'s whole life.',
+  a:'Named owners and decision rights, written down.',o:'Executive sponsor',
+  f:'The agent has a builder but no owner, so nobody can approve a release or accept a risk.',src:['awsOps','eu14']},
+ P2:{l:'P',ph:2,g:'G1',t:'SME reviewers',s:'M',r:'adapt',
+  w:'Recruit domain experts to label cases, write the golden set and calibrate any LLM judge.',
+  a:'Labelled cases and a judge-agreement report.',o:'Domain lead',
+  f:'The judge drifts from what experts consider good and nobody notices.',src:['aEvals','oEval']},
+ P3:{l:'P',ph:3,x:470,t:'Platform vs use-case cell',sl:'Platform or cell',s:'S',r:'platform',
+  w:'Decide what is shared (runtime, evals, registry, policy engine) and what each use-case team owns.',
+  a:'Platform charter and cell responsibilities.',o:'Platform lead',
+  f:'Isolated deployments deliver local wins while every team rebuilds the same plumbing.',src:['awsPrep','awsOps']},
+ P4:{l:'P',ph:4,x:740,t:'Shadow with real users',sl:'Shadow with real users',s:'D',r:'new',
+  w:'Run the agent beside people on live work without letting it act. Compare its outputs to human decisions.',
+  a:'Shadow report: agreement rate, error types, severity.',o:'Domain lead',
+  f:'Going straight to write access means the first real mistakes happen in production.',src:['app']},
+ P5:{l:'P',ph:5,g:'G4',t:'Review capacity and on-call',s:'D',r:'adapt',
+  w:'Size the human review queue and the on-call rota to the agent\'s volume. Treat review capacity as a design constraint.',
+  a:'Review SLA, queue sizing, escalation paths.',o:'Operations lead',
+  f:'Human review just moves the bottleneck into a queue nobody staffed.',src:['bnt','ber','awsOps']},
+ P6:{l:'P',ph:6,g:'G5',t:'Training and change',s:'M',r:'adapt',
+  w:'Train each role on what the agent does, when to override it and how to report problems.',
+  a:'Role-based training and scheduled retrospectives.',o:'Change lead',
+  f:'Users distrust or over-trust the agent and oversight exists on paper only.',src:['awsPrep','eu14']},
+
+ E1:{l:'E',ph:1,g:'G1',t:'Seed golden set',s:'S',r:'new',
+  w:'Collect 20 to 50 real tasks, including past failures, with an agreed definition of a good outcome.',
+  a:'Golden set v1 with expected outcomes.',o:'Eval lead with SMEs',
+  f:'Waiting for a perfect suite and flying on vibes until after launch.',src:['aEvals','oEval']},
+ E2:{l:'E',ph:2,x:400,t:'Graders and judge calibration',sl:'Graders & judges',s:'S',r:'adapt',
+  w:'Combine code, model and human graders. Calibrate LLM judges against expert labels.',
+  a:'Grader spec and agreement score.',o:'Eval lead',
+  f:'Judge and experts disagree, so scores look good while quality drops.',src:['aEvals','oEval']},
+ E3:{l:'E',ph:3,x:510,t:'Trace everything',sl:'Trace everything',s:'S',r:'platform',
+  w:'Record every model call, tool call, handoff and guardrail so a failure can be read end to end.',
+  a:'Trace store with a run ID on every request.',o:'Engineer',
+  f:'Failures cannot be reproduced and debugging becomes guesswork.',src:['oObs','aMulti']},
+ E4:{l:'E',ph:4,g:'G3',t:'Reliability (pass^k)',s:'S',r:'new',
+  w:'Measure how often the agent succeeds on every one of k repeated trials, with perturbed inputs.',
+  a:'pass^k curve and perturbation results.',o:'Eval lead',
+  f:'One lucky run looks fine while consistency collapses as k rises.',src:['tau','relb']},
+ E5:{l:'E',ph:5,g:'G4',t:'Adversarial and regression suite',s:'S',r:'adapt',
+  w:'Graduate capability tests into a regression suite. Add adversarial and production-like cases. Run it on every change.',
+  a:'Regression suite in CI plus a red-team set.',o:'Eval lead',
+  f:'The suite saturates at 100% and stops telling you anything. A 0% task is usually a broken test.',src:['aEvals','oAgEv']},
+ E6:{l:'E',ph:6,g:'G5',t:'Production sampling',s:'M',r:'platform',
+  w:'Run the same graders on sampled live traffic to catch drift between releases.',
+  a:'Online-eval dashboard with alert thresholds.',o:'Eval lead',
+  f:'Offline scores stay green while live quality drifts.',src:['dd','arz','awsLens']},
+
+ C1:{l:'C',ph:1,x:150,t:'Source inventory',sl:'Source inventory',s:'M',r:'adapt',
+  w:'List the systems and documents the agent needs, with owners, quality and access rules.',
+  a:'Source register.',o:'Data owner',
+  f:'The agent is wired to whatever was easiest, not to what is authoritative.',src:['aCtx']},
+ C2:{l:'C',ph:2,g:'G1',t:'Business terms and metrics',s:'M',r:'adapt',
+  w:'Write down what the business means by its terms and metrics: definitions, formulas, grain.',
+  a:'Glossary and metric definitions signed off by their owners.',o:'Data steward with an SME',
+  f:'Two meanings of "revenue" exist and the agent picks one and sounds confident.',src:['sem','dbt']},
+ C3:{l:'C',ph:3,g:'G2',t:'Semantic layer',s:'M',r:'platform',
+  w:'Serve those definitions through a governed layer the agent queries instead of improvising joins.',
+  a:'Semantic or metric layer with certified entities.',o:'Data engineering',
+  f:'Questions outside what is modelled get refused or, worse, answered from raw tables.',src:['dbt','sem']},
+ C4:{l:'C',ph:4,x:750,t:'Lift and coverage test',sl:'Lift & coverage test',s:'M',r:'new',
+  w:'Re-run the golden set before and after each context change. Track lift, refusals and wrong answers.',
+  a:'Lift table per context change.',o:'Eval lead',
+  f:'Context is added without measuring. Coverage gaps surface only as confident wrong numbers.',src:['sem','three']},
+ C5:{l:'C',ph:5,x:940,t:'Permissions, lineage, freshness',sl:'Permissions & lineage',s:'M',r:'platform',
+  w:'Enforce who the agent may read as, trace every answer to its sources and set freshness limits.',
+  a:'Access policy, lineage map, freshness SLA.',o:'Data governance',
+  f:'The agent reads data the requesting user may not see, or answers from stale tables.',src:['gSec','owasp']},
+ C6:{l:'C',ph:6,g:'G5',t:'Refresh owners',s:'M',r:'platform',
+  w:'Name who updates definitions and coverage as the business changes.',
+  a:'Owner per domain and a review cadence.',o:'Data steward',
+  f:'The layer decays. New products and metrics are not modelled and coverage shrinks silently.',src:['dbt']},
+
+ T1:{l:'T',ph:1,x:150,t:'Risk tier and autonomy ceiling',sl:'Risk tier & ceiling',s:'M',r:'new',
+  w:'Classify the use case by consequence (and by regulation) and set the maximum autonomy it may ever have.',
+  a:'Risk-tier record, including regulatory classification.',o:'Risk and compliance',
+  f:'Everything is treated the same: either over-restricted or under-controlled.',src:['awsOps','eu14']},
+ T2:{l:'T',ph:2,x:400,t:'Threat model',sl:'Threat model',s:'M',r:'adapt',
+  w:'Map what an attacker or a plain mistake could make the agent do, before building controls.',
+  a:'Threat model against the OWASP agentic risks and the failure taxonomy.',o:'Security architect',
+  f:'Controls are bolted on ad hoc and injection or tool abuse is found by customers.',src:['owasp','msTax']},
+ T3:{l:'T',ph:3,g:'G2',t:'Identity, least privilege, sandbox',s:'S',r:'platform',
+  w:'Give the agent its own identity, minimal permissions and an isolated execution environment.',
+  a:'Agent identity, permission matrix, sandbox configuration.',o:'Security engineer',
+  f:'The agent runs as a shared super-user and one bad instruction reaches everything.',src:['gSec','nist','aFw']},
+ T4:{l:'T',ph:4,x:800,t:'Red-team',sl:'Red-team',s:'S',r:'adapt',
+  w:'Attack it: prompt injection through tools and documents, memory poisoning, tool misuse.',
+  a:'Red-team report with fixes tracked.',o:'Security',
+  f:'It is tested only with friendly inputs and untrusted content is treated as instructions.',src:['oSafe','msTax']},
+ T5:{l:'T',ph:5,g:'G4',t:'Approvals and policy-as-code',s:'S',r:'platform',
+  w:'Encode rules as executable policy and require human approval before irreversible or high-impact actions.',
+  a:'Policy file and an approval flow tested, including declined approvals.',o:'Security with the product owner',
+  f:'Safety rules live in prompts and a clever input overrides them.',src:['oGuard','gSec','awsOps']},
+ T6:{l:'T',ph:6,g:'G5',t:'Audit log and kill switch',s:'M',r:'platform',
+  w:'Keep tamper-evident logs of what the agent did and why, and a tested way to stop it.',
+  a:'Audit trail and a kill-switch drill.',o:'Platform with compliance',
+  f:'An incident cannot be explained and a misbehaving agent cannot be stopped quickly.',src:['eu12','eu14','nist']},
+
+ H1:{l:'H',ph:2,x:400,t:'Plain-API prototype',sl:'Plain-API prototype',s:'S',r:'adapt',
+  w:'Prototype with direct model calls and a simple loop before adopting any framework.',
+  a:'Working prototype without a framework.',o:'Engineer',
+  f:'A framework hides prompts and tool calls and nobody understands why it fails.',src:['aEff']},
+ H2:{l:'H',ph:3,g:'G2',t:'Tool contracts',s:'S',r:'adapt',
+  w:'Define few, purpose-built tools with clear names, parameters, errors and a side-effect class.',
+  a:'Tool spec and held-out tool tests.',o:'Engineer',
+  f:'Overlapping tools and vague parameters make the agent pick the wrong tool or loop.',src:['aTools','gPat','oGuard']},
+ H3:{l:'H',ph:3,x:640,t:'State, memory, context budget',sl:'State & memory',s:'S',r:'platform',
+  w:'Decide what stays in the window, what moves to notes or memory, and how sessions hand over cleanly.',
+  a:'State and memory design with a context budget.',o:'Engineer',
+  f:'It runs out of context mid-task, declares victory early, or trusts poisoned memory.',src:['aHarn','aCtx','msTax']},
+ H4:{l:'H',ph:4,g:'G3',t:'Complexity switch',s:'S',r:'new',
+  w:'Move from workflow to single agent to multi-agent only when evals show lift worth the cost.',
+  a:'Eval comparison across architectures.',o:'Architect',
+  f:'Multi-agent from day one: roughly 15 times the tokens for work a simpler design handles.',src:['oEval','aMulti','gPat']},
+ H5:{l:'H',ph:5,x:940,t:'Budgets, retries, fallbacks',sl:'Budgets & fallbacks',s:'S',r:'platform',
+  w:'Cap steps, time and spend. Add retries, fallbacks and explicit stopping conditions.',
+  a:'Budget policy and tested exit conditions.',o:'Engineer',
+  f:'Loops run without exit conditions and cost grows with every step.',src:['gPat','aEff']},
+ H6:{l:'H',ph:6,g:'G5',t:'Versioned canary and rollback',s:'M',r:'platform',
+  w:'Version prompt, model, tools and retrieval together. Roll out in stages with a known-good version to return to.',
+  a:'Versioned bundle and a rollback drill.',o:'Platform',
+  f:'An infrastructure-style canary misses behavioural regressions and there is no pinned fallback.',src:['awsLens','aMulti']}
+};
+
+/* the Evolve loop */
+const RING={cx:600,cy:880,r:118};
+const R=[
+ {id:'R1',t:'Observe traces',s:'S',w:'Watch live runs: success, cost, latency, tool errors and guardrail hits.',a:'Live dashboards tied to trace IDs.',o:'Operations',f:'Only averages are watched, so failures hide inside them.',src:['oObs','gSec']},
+ {id:'R2',t:'Read and cluster failures',s:'M',w:'Read samples of failed runs and cluster them to find patterns you never defined a metric for.',a:'Failure clusters with example traces.',o:'Eval lead',f:'Only known metrics are tracked, so new failure modes go unseen.',src:['lc','dd']},
+ {id:'R3',t:'Route the fix',s:'D',w:'Classify each failure by the line that owns the fix: tool, context, policy, rubric, workflow or people.',a:'Fix ticket tagged with its owning line.',o:'Product owner',f:'Every failure gets a prompt tweak, whatever its real cause.',src:['aTools']},
+ {id:'R4',t:'Write the test',s:'S',w:'Turn every real failure into a repeatable test before fixing it.',a:'New regression case linked to the incident.',o:'Eval lead',f:'The same failure comes back after the next change.',src:['oAgEv','lc']},
+ {id:'R5',t:'Regression run',s:'S',w:'Run the full suite before and after the change on identical records. Compare traces to find the regressed step.',a:'Before and after report.',o:'Eval lead',f:'A fix for one case quietly breaks three others.',src:['oAgEv','aEvals']},
+ {id:'R6',t:'Canary',s:'M',w:'Release to a small slice with behavioural metrics watched and the known-good version ready.',a:'Canary plan with rollback trigger.',o:'Platform',f:'Only latency and errors are watched while answer quality slips.',src:['awsLens','aMulti']},
+ {id:'R7',t:'Promote or demote autonomy',s:'M',w:'Raise autonomy only on evidence and human sign-off. Lower it automatically on drift, incidents or a model change.',a:'Zone record with the evidence behind each move.',o:'Owner with risk',f:'Autonomy only ever goes up, or humans must notice before it drops.',src:['app','awsGA']},
+ {id:'R8',t:'Review rubric and value',s:'M',w:'Refresh graders and metrics so they match today\'s definition of good and today\'s value case.',a:'Rubric changelog and value review.',o:'Eval lead with owner',f:'The program optimises for last quarter\'s definition of good.',src:['arz','aEvals']},
+ {id:'R9',t:'Check reviewer engagement',s:'M',w:'Seed known errors to confirm reviewers are still checking, not rubber-stamping.',a:'Seeded-error catch rate.',o:'Operations lead',f:'A low correction rate is read as competence when reviewers have stopped reading.',src:['app','bnt']}
+];
+
+const GOALS=[
+ {id:'first',name:'Ship my first agent',d:'The shortest honest route: one workflow, a golden set, a tool contract, reliability and red-team evidence, an autonomy ruling, then go live.',ids:['V1','P1','T1','V2','P2','E1','C2','H1','V3','H2','C3','T3','E3','E4','H4','T4','V5','P5','E5','T5','V6','P6','E6','C6','T6','H6']},
+ {id:'sec',name:'Pass the security review',d:'Everything the reviewer will ask for: risk tier, threat model, identity and privilege, red-team, policy and approvals, audit and the kill switch.',ids:['T1','T2','T3','T4','T5','T6','C5','H2','H5','E5','P5','R9']},
+ {id:'trust',name:'Trust the answers',d:'Quality is a line, not a phase: golden set, calibrated graders, traces, reliability, context lift, and production sampling.',ids:['E1','E2','E3','E4','E5','E6','C2','C3','C4','C5','P2','P4','H3','R2','R4','R5']},
+ {id:'cost',name:'Cut cost per run',d:'Cost per successful task, the complexity switch, context budget, spend caps and the loop that reviews them.',ids:['V4','H3','H4','H5','E3','E4','V5','V6','R1','R8']},
+ {id:'next',name:'Add a second use case',d:'Platform stations are built once and reused. Look at what you adapt and what is new every time.',view:2,ids:[]}
+];
+const DIS=[
+ {id:'model',name:'Model upgrade',d:'A new model version changes behaviour even if nothing else does. Re-run reliability and regression, restart shadow for the affected decisions, canary, and drop a zone until evidence returns.',ids:['E4','E5','P4','H4','H6','R5','R6','R7']},
+ {id:'source',name:'New data source or tool',d:'New inputs mean new definitions, new permissions and a new attack surface.',ids:['C1','C2','C5','T2','T3','H2','E1','T4']},
+ {id:'reg',name:'Policy or regulation change',d:'Re-tier the risk, re-check policy and logging, retrain the people who oversee it.',ids:['T1','T5','T6','C5','P1','P6']},
+ {id:'cost',name:'Cost spike',d:'Find which step grew, whether the architecture still earns its cost, and whether the context budget is leaking.',ids:['V4','H3','H4','H5','E3','R1','R8']},
+ {id:'incident',name:'Incident or near miss',d:'Read it, test it, route the fix to the line that owns it, and check whether autonomy should drop.',ids:['R2','R3','R4','R5','R7','T4','E5','P5','T6']},
+ {id:'drift',name:'Users or data drift',d:'Live quality moves while offline scores stay green. Sample production, refresh coverage and the rubric.',ids:['E6','R1','R2','C4','C6','E1','R8']}
+];
+const PILLS=[
+ {l:'H',text:'Harness · tool or contract',tg:'H2'},
+ {l:'C',text:'Context · term or coverage',tg:'C2'},
+ {l:'T',text:'Trust · policy or permission',tg:'T5'},
+ {l:'E',text:'Evals · test or rubric',tg:'E2'},
+ {l:'V',text:'Value · workflow or stop',tg:'V1'},
+ {l:'P',text:'People · training or capacity',tg:'P5'}
+];
+const REUSE={platform:'Platform asset: built once, reused by every use case.',adapt:'Adapted per use case from a shared starting point.',new:'New for every use case.'};
+const STR={S:'Strong',M:'Moderate',D:'Design'};
+
+/* ───────── layout ───────── */
+const SVGNS='http://www.w3.org/2000/svg';
+const pos={};   // station id -> {x,y}
+const gateBox={};
+Object.entries(GATES).forEach(([gid,g])=>{
+  const hs=g.hosts.slice().sort((a,b)=>LI[S[a].l]-LI[S[b].l]);
+  g.hosts=hs;
+  const yc=hs.reduce((a,h)=>a+LINES[LI[S[h].l]].y,0)/hs.length;
+  hs.forEach((h,i)=>{pos[h]={x:g.x,y:yc+(i-(hs.length-1)/2)*22};S[h].g=gid;});
+  const hgt=hs.length*22+8;
+  gateBox[gid]={x:g.x,y:yc,h:hgt,top:yc-hgt/2,bot:yc+hgt/2};
+});
+Object.entries(S).forEach(([id,s])=>{ if(!pos[id]) pos[id]={x:s.x,y:LINES[LI[s.l]].y}; s.id=id; });
+// numbering left to right, then by row
+Object.keys(S).sort((a,b)=>pos[a].x-pos[b].x||LI[S[a].l]-LI[S[b].l]||pos[a].y-pos[b].y).forEach((id,i)=>{S[id].n=String(i+1).padStart(2,'0');});
+R.forEach((r,i)=>{
+  const a=(-90+i*40)*Math.PI/180;
+  r.ang=a; r.x=RING.cx+RING.r*Math.cos(a); r.y=RING.cy+RING.r*Math.sin(a); r.l='R'; r.n='R'+(i+1);
+  S[r.id]=r; pos[r.id]={x:r.x,y:r.y};
+});
+const LINE_STATIONS={};
+LINES.forEach(l=>{LINE_STATIONS[l.id]=Object.keys(S).filter(id=>S[id].l===l.id).sort((a,b)=>pos[a].x-pos[b].x);});
+
+function route(pts){
+  let d='M'+pts[0].x+' '+pts[0].y;
+  for(let i=1;i<pts.length;i++){
+    const a=pts[i-1],b=pts[i];
+    const dx=Math.abs(b.x-a.x),dy=Math.abs(b.y-a.y);
+    if(dy<0.5){d+=' L'+b.x+' '+b.y;}
+    else if(dx>=dy){const h=(dx-dy)/2;d+=' L'+(a.x+h)+' '+a.y+' L'+(a.x+h+dy)+' '+b.y+' L'+b.x+' '+b.y;}
+    else{d+=' L'+b.x+' '+b.y;}
+  }
+  return d;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function wrap(t,n){const w=t.split(' ');const out=[];let cur='';w.forEach(x=>{if((cur+' '+x).trim().length>n&&cur){out.push(cur);cur=x;}else cur=(cur+' '+x).trim();});if(cur)out.push(cur);return out;}
+
+/* label side overrides: 'u' above, 'd' below */
+const SIDE={C4:'u',T4:'u',C1:'u',T1:'d',P3:'u'};
+
+/* ───────── render ───────── */
+const BADGE={S:'green',M:'amber',D:'violet',platform:'blue',adapt:'amber',new:'red'};
+const EVB={Tested:'green',Reported:'amber',Practice:'grey',Inference:'violet'};
+function render(){
+  let h='';
+  // defs
+  h+='<defs><marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3a3a3a"/></marker></defs>';
+  // phase bands
+  PHASES.forEach(([n,name,x0,x1],i)=>{
+    h+='<line x1="'+x0+'" y1="96" x2="'+x0+'" y2="620" stroke="#d9d5cc" stroke-dasharray="3 5"/>';
+    h+='<text class="phase" x="'+((x0+x1)/2)+'" y="34" text-anchor="middle"><tspan fill="#6D5BD0" font-weight="800">'+n+'</tspan> '+name.toUpperCase()+'</text>';
+  });
+  h+='<line x1="1260" y1="96" x2="1260" y2="620" stroke="#d9d5cc" stroke-dasharray="3 5"/>';
+  // autonomy zone band
+  [['Shadow',690,880,'#e9e4f3'],['Suggest',880,1020,'#e1eaf6'],['Act with approval',1020,1260,'#e3f0e6']].forEach(z=>{
+    h+='<rect x="'+z[1]+'" y="56" width="'+(z[2]-z[1]-3)+'" height="24" rx="4" fill="'+z[3]+'"/>';
+    h+='<text class="zlabel" x="'+((z[1]+z[2])/2-1)+'" y="72" text-anchor="middle">'+z[0]+'</text>';
+  });
+  h+='<text class="phase" x="690" y="52" fill="#6b6b6b" style="font-size:9px">AUTONOMY ZONE (EARNED AT GATE 4, REVISITED IN THE LOOP)</text>';
+
+  // lines
+  LINES.forEach(l=>{
+    const pts=[{x:48,y:l.y}].concat(LINE_STATIONS[l.id].map(id=>pos[id]));
+    const d=route(pts);
+    h+='<g class="lineg" data-line="'+l.id+'"><path d="'+d+'" fill="none" stroke="#fff" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+l.color+'" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/></g>';
+  });
+  // line badges
+  LINES.forEach(l=>{
+    h+='<g class="lineg" data-line="'+l.id+'"><circle cx="48" cy="'+l.y+'" r="15" fill="'+l.color+'" stroke="#fff" stroke-width="3"/><text x="48" y="'+(l.y+4.5)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">'+l.id+'</text></g>';
+  });
+  // strands into the loop
+  LINES.forEach((l,i)=>{
+    const o=(i-2.5)*6, g=gateBox.G5, sx=1180+o, ex=RING.cx+o;
+    h+='<path class="lineg" data-line="'+l.id+'" d="M'+sx+' '+(g.bot+2)+' C'+sx+' 650 '+ex+' 650 '+ex+' '+(RING.cy-RING.r-12)+'" fill="none" stroke="'+l.color+'" stroke-width="4" stroke-linecap="round"/>';
+  });
+  h+='<text class="phase" x="1010" y="610" transform="rotate(0)" style="font-size:10px">all six lines flow into one loop</text>';
+
+  // gate capsules
+  Object.entries(GATES).forEach(([gid,g])=>{
+    const b=gateBox[gid];
+    h+='<g class="gate" data-gate="'+gid+'"><rect x="'+(b.x-15)+'" y="'+b.top+'" width="30" height="'+b.h+'" rx="15" fill="#fff" stroke="#555" stroke-width="2"/></g>';
+    h+='<text class="gtlabel" data-gate="'+gid+'" x="'+b.x+'" y="'+(b.top-9)+'" text-anchor="middle">'+esc(g.name)+'</text>';
+    h+='<text data-gate="'+gid+'" x="'+b.x+'" y="'+(b.top-21)+'" text-anchor="middle" font-size="8.5" font-weight="700" fill="#8a8a8a" letter-spacing=".08em">GATE '+gid.slice(1)+'</text>';
+  });
+  // stations
+  Object.keys(S).filter(id=>id[0]!=='R'||/^R\d/.test(id)===false).forEach(id=>{
+    const s=S[id], p=pos[id], col=LINES[LI[s.l]].color;
+    let lab='';
+    if(!s.g){
+      const above = SIDE[id] ? SIDE[id]==='u' : (LI[s.l]%2===0);
+      const ls=wrap(s.sl||s.t,15);
+      const ty= above ? p.y-14-(ls.length-1)*12 : p.y+24;
+      lab='<text class="stlabel" text-anchor="middle" x="'+p.x+'" y="'+ty+'">'+ls.map((t,i)=>'<tspan x="'+p.x+'" dy="'+(i?12:0)+'">'+esc(t)+'</tspan>').join('')+'</text>';
+    }
+    h+='<g class="st" data-id="'+id+'" tabindex="0" role="button" aria-label="Station '+s.n+', '+esc(s.t)+', '+LINES[LI[s.l]].name+'"><title>'+s.n+' · '+esc(s.t)+(s.g?' (Gate: '+esc(GATES[s.g].name)+')':'')+'</title>'+
+       '<circle class="c" cx="'+p.x+'" cy="'+p.y+'" r="9" fill="#fff" stroke="'+col+'" stroke-width="3.5"/>'+
+       '<text class="num" x="'+p.x+'" y="'+(p.y+3)+'" text-anchor="middle">'+s.n+'</text>'+lab+'</g>';
+  });
+  // loop
+  const {cx,cy,r}=RING;
+  h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#fff" stroke-width="13"/>';
+  h+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#3a3a3a" stroke-width="6.5"/>';
+  for(let i=0;i<9;i++){const a=(-90+i*40+20)*Math.PI/180;const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);const t=a+Math.PI/2;
+    h+='<path d="M-5 -5 L5 0 L-5 5 z" fill="#fff" transform="translate('+x+' '+y+') rotate('+(t*180/Math.PI)+')"/>';}
+  h+='<text x="'+cx+'" y="'+(cy-6)+'" text-anchor="middle" font-size="15" font-weight="800" fill="#1c1c1c" letter-spacing=".1em">07 EVOLVE</text>';
+  h+='<text x="'+cx+'" y="'+(cy+12)+'" text-anchor="middle" font-size="10" fill="#6b6b6b">the loop never ends</text>';
+  R.forEach(rs=>{
+    const c=Math.cos(rs.ang), sn=Math.sin(rs.ang);
+    let lx=cx+(r+24)*c, ly=cy+(r+24)*sn+(sn>0.5?9:(sn<-0.5?-2:4));
+    let anc=c>0.3?'start':(c<-0.3?'end':'middle');
+    const ls=wrap(rs.t,16);
+    let yy=ly-(sn<-0.5?(ls.length-1)*12:0);
+    if(rs.id==='R1'){lx=rs.x;anc='middle';yy=rs.y+26;}       // inside the ring, clear of the incoming strands
+    if(rs.id==='R3'){lx=rs.x-12;anc='end';yy=rs.y-14;}       // inside the ring, clear of the fix lanes
+    const lab='<text class="stlabel" text-anchor="'+anc+'" x="'+lx+'" y="'+yy+'">'+ls.map((t,i)=>'<tspan x="'+lx+'" dy="'+(i?12:0)+'">'+esc(t)+'</tspan>').join('')+'</text>';
+    h+='<g class="st" data-id="'+rs.id+'" tabindex="0" role="button" aria-label="Loop station '+rs.n+', '+esc(rs.t)+'"><title>'+rs.n+' · '+esc(rs.t)+'</title><circle class="c" cx="'+rs.x+'" cy="'+rs.y+'" r="9" fill="#fff" stroke="#3a3a3a" stroke-width="3.5"/><text class="num" x="'+rs.x+'" y="'+(rs.y+3)+'" text-anchor="middle" style="font-size:7px">'+rs.n+'</text>'+lab+'</g>';
+  });
+  // explanatory text, lower left
+  const tx=[ 'After go-live the lines do not stop.','Every failure is read, turned into a test,','routed to the line that owns the fix,','and shipped behind a canary.','','Autonomy rises on evidence and falls','automatically. The loop is where the','use case keeps earning its place.'];
+  tx.forEach((t,i)=>{h+='<text x="60" y="'+(740+i*17)+'" font-size="12" fill="'+(i===0?'#1c1c1c':'#555')+'" font-weight="'+(i===0?700:500)+'">'+esc(t)+'</text>';});
+  // fix lanes
+  h+='<text class="phase" x="790" y="716" style="font-size:10px">ROUTE THE FIX · click a lane</text>';
+  const r3=R[2];
+  PILLS.forEach((p,i)=>{
+    const py=728+i*34, col=LINES[LI[p.l]].color;
+    h+='<path d="M'+(r3.x+10)+' '+r3.y+' C'+(r3.x+50)+' '+r3.y+' '+(760)+' '+(py+15)+' 790 '+(py+15)+'" fill="none" stroke="'+col+'" stroke-width="3" opacity=".8"/>';
+    h+='<g class="pill" data-pill="'+i+'" tabindex="0" role="button" aria-label="Show where a '+esc(p.text)+' fix lands"><rect x="790" y="'+py+'" width="206" height="30" rx="15" fill="#fff" stroke="'+col+'" stroke-width="1.8"/><text x="893" y="'+(py+19)+'" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1c1c1c">'+esc(p.text)+'</text></g>';
+  });
+  h+='<g id="overlay"></g>';
+  document.getElementById('map').innerHTML=h;
+}
+
+/* ───────── interaction state ───────── */
+const state={sel:null,view:1,route:null,pill:null};
+const svg=()=>document.getElementById('map');
+
+function applyHighlight(){
+  const set=state.sel?state.sel.ids:null;
+  document.querySelectorAll('#map .st').forEach(g=>{
+    const id=g.dataset.id; const on=!set||set.has(id);
+    g.classList.toggle('dim',!on); g.classList.toggle('hl',!!set&&on);
+  });
+  document.querySelectorAll('#map [data-gate]').forEach(g=>{
+    const gate=GATES[g.dataset.gate]; const on=!set||gate.hosts.some(h=>set.has(h));
+    g.classList.toggle('dim',!on);
+  });
+  document.querySelectorAll('#map .lineg').forEach(g=>{
+    const lid=g.dataset.line; const on=!set||LINE_STATIONS[lid].some(id=>set.has(id));
+    g.classList.toggle('dim',!on);
+  });
+}
+function applyView(){
+  document.querySelectorAll('#map .st').forEach(g=>{
+    const id=g.dataset.id, s=S[id]; const c=g.querySelector('circle.c'); const n=g.querySelector('.num');
+    if(id[0]==='R'&&/^R\d$/.test(id)){return;}
+    const col=LINES[LI[s.l]].color;
+    c.setAttribute('fill','#fff'); c.removeAttribute('stroke-dasharray'); n.setAttribute('fill','#1c1c1c'); n.style.fill='';
+    if(state.view===2){
+      if(s.r==='platform'){c.setAttribute('fill',col);n.style.fill='#fff';}
+      else if(s.r==='adapt'){c.setAttribute('stroke-dasharray','3 2.2');c.setAttribute('fill','#faf6ee');}
+    }
+  });
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.classList.toggle('on',+b.dataset.v===state.view));
+}
+function setSel(sel){
+  state.sel=sel; clearOverlay();
+  const card=document.getElementById('routeCard');
+  document.getElementById('clearBtn').hidden=!sel;
+  document.querySelectorAll('.ds-chip').forEach(c=>c.classList.toggle('on',!!sel&&c.dataset.key===sel.key));
+  if(!sel){card.classList.remove('show');card.innerHTML='';applyHighlight();return;}
+  const ids=[...sel.ids].sort((a,b)=>(S[a].n>S[b].n?1:-1));
+  let h='<h3>'+esc(sel.name)+'</h3><p>'+esc(sel.d)+'</p>';
+  if(sel.principles){
+    h+='<div class="ds-list">'+sel.principles.map(n=>'<button class="ds-mini" data-prscroll="'+n+'">'+n+' · '+esc(PR[n-1].name)+'</button>').join('')+'</div>';
+    h+='<p style="margin-top:.55rem;font-size:.72rem">Click a principle for its evidence. Highlighted on the map: where it applies.</p>';
+  }
+  if(sel.view===2){
+    const c={platform:0,adapt:0,new:0};Object.values(S).forEach(s=>{if(s.r)c[s.r]++;});
+    h+='<p><b>'+c.platform+'</b> of 36 stations are platform assets you already have after use case 1, <b>'+c.adapt+'</b> are adapted, <b>'+c.new+'</b> are new every time. These counts are typical, not measured.</p>';
+  }else if(ids.length){
+    h+='<div class="ds-list">'+ids.map(id=>'<button class="ds-mini" data-open="'+id+'">'+S[id].n+' · '+esc(S[id].t)+'</button>').join('')+'</div>';
+  }
+  card.style.borderLeftColor=sel.color||'#1c1c1c';
+  card.innerHTML=h; card.classList.add('show');
+  applyHighlight();
+}
+function clearOverlay(){state.pill=null;document.getElementById('overlay').innerHTML='';document.querySelectorAll('.pill').forEach(p=>p.classList.remove('on'));document.querySelectorAll('.pulse').forEach(p=>p.classList.remove('pulse'));}
+
+/* chips */
+function buildChips(){
+  const lc=document.getElementById('lineChips');
+  lc.innerHTML=LINES.map(l=>'<button class="ds-chip" data-key="L'+l.id+'"><span class="ds-chip__dot" style="background:'+l.color+'">'+l.id+'</span>'+esc(l.name)+'</button>').join(' ');
+  lc.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+    const l=LINES[i]; const key='L'+l.id;
+    if(state.sel&&state.sel.key===key){setSel(null);return;}
+    setSel({key,name:l.name+' line',d:l.q+' '+LINE_STATIONS[l.id].length+' stations, from the first workflow to go-live.',ids:new Set(LINE_STATIONS[l.id]),color:l.color});
+  });
+  const gc=document.getElementById('goalChips');
+  gc.innerHTML=GOALS.map(g=>'<button class="ds-chip" data-key="G_'+g.id+'">'+esc(g.name)+'</button>').join(' ');
+  gc.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+    const g=GOALS[i]; const key='G_'+g.id;
+    if(state.sel&&state.sel.key===key){setSel(null);return;}
+    if(g.view){state.view=g.view;applyView();}
+    setSel({key,name:g.name,d:g.d,ids:new Set(g.ids),view:g.view});
+  });
+  const dc=document.getElementById('disChips');
+  dc.innerHTML=DIS.map(g=>'<button class="ds-chip" data-key="D_'+g.id+'">'+esc(g.name)+'</button>').join(' ');
+  dc.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+    const g=DIS[i]; const key='D_'+g.id;
+    if(state.sel&&state.sel.key===key){setSel(null);return;}
+    setSel({key,name:'When this changes: '+g.name.toLowerCase(),d:g.d+' Revisit these stations:',ids:new Set(g.ids),color:'#D2433D'});
+  });
+  const tc=document.getElementById('tierChips');
+  tc.innerHTML=TIERS.map(t=>'<button class="ds-chip" data-key="TR_'+t.id+'"><span class="tdot t-'+t.id+'"></span>'+esc(t.name)+' <b>'+PR.filter(p=>p.tier===t.id).length+'</b></button>').join(' ');
+  tc.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+    const t=TIERS[i]; const key='TR_'+t.id;
+    if(state.sel&&state.sel.key===key){setSel(null);return;}
+    const ps=PR.filter(p=>p.tier===t.id);
+    setSel({key,name:t.name+' principles',d:t.d,ids:new Set(ps.flatMap(p=>p.st)),principles:ps.map(p=>p.n),color:t.color});
+  });
+  document.getElementById('clearBtn').onclick=()=>setSel(null);
+  document.querySelectorAll('#viewSeg button').forEach(b=>b.onclick=()=>{state.view=+b.dataset.v;applyView();});
+}
+
+/* drawer */
+function openStation(id){
+  const s=S[id]; const isR=id[0]==='R'&&/^R\d$/.test(id);
+  const ln=isR?{name:'Evolve loop',color:'#3a3a3a'}:LINES[LI[s.l]];
+  const g=!isR&&s.g?GATES[s.g]:null;
+  const ph=isR?'07 · Evolve':(g?g.phase:PH[s.ph]);
+  let h='<div class="ds-drawer__meta"><span class="ds-drawer__tag" style="background:'+ln.color+'">'+esc(ln.name)+'</span><span>Station '+s.n+'</span><span>'+esc(ph)+'</span></div>';
+  h+='<div class="ds-drawer__title">'+esc(s.t)+'</div>';
+  h+='<span class="ds-badge ds-badge--'+BADGE[s.s]+'">'+STR[s.s]+' evidence</span>';
+  if(!isR) h+='<span class="ds-badge ds-badge--'+BADGE[s.r]+'">'+s.r+'</span>';
+  h+='<div class="ds-label">What to do</div><div class="ds-value">'+esc(s.w)+'</div>';
+  h+='<div class="ds-label">Evidence to show</div><div class="ds-value">'+esc(s.a)+'</div>';
+  h+='<div class="ds-label">Owner</div><div class="ds-value">'+esc(s.o)+'</div>';
+  h+='<div class="ds-label">Typically fails when</div><div class="ds-value">'+esc(s.f)+'</div>';
+  if(!isR) h+='<div class="ds-label">Reuse</div><div class="ds-value">'+esc(REUSE[s.r])+'</div>';
+  if(g){
+    h+='<div class="ds-label">Gate: '+esc(g.name)+'</div><div class="ds-value">'+esc(g.d)+'</div><div class="ds-label">Decisions that meet here</div><div class="ds-list">'+g.hosts.filter(x=>x!==id).map(x=>'<button class="ds-mini" data-open="'+x+'">'+S[x].n+' · '+esc(S[x].t)+'</button>').join('')+'</div>';
+  }
+  const prs=PR.filter(p=>p.st.includes(id)).sort((a,b)=>TORD[a.tier]-TORD[b.tier]||a.n-b.n);
+  if(prs.length) h+='<div class="ds-label">Principles at work here</div><div class="ds-list ds-list--col">'+prs.map(p=>'<button class="ds-mini" data-prhl="'+p.n+'"><span class="tb t-'+p.tier+'">'+TN[p.tier]+'</span>'+p.n+' · '+esc(p.name)+'</button>').join('')+'</div>';
+  h+='<div class="ds-label">Sources</div><ul class="ds-links">'+s.src.map(k=>{const u=U[k];const ext=/^http/.test(u[1]);return '<li><a href="'+u[1]+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+esc(u[0])+'</a></li>';}).join('')+'</ul>';
+  if(s.s==='D') h+='<div class="ds-value" style="margin-top:.8rem;font-size:.72rem;color:var(--ds-muted)">Design station: the author\'s synthesis, supported by outcome data but not prescribed by a published source.</div>';
+  document.getElementById('dBody').innerHTML=h;
+  const d=document.getElementById('drawer'); d.classList.add('open'); d.setAttribute('aria-hidden','false');
+  state.openId=id;
+}
+function closeDrawer(){const d=document.getElementById('drawer');d.classList.remove('open');d.setAttribute('aria-hidden','true');}
+
+/* fix lanes */
+function togglePill(i){
+  const wasOn=state.pill===i; clearOverlay(); if(wasOn)return;
+  state.pill=i; const p=PILLS[i], col=LINES[LI[p.l]].color;
+  document.querySelector('.pill[data-pill="'+i+'"]').classList.add('on');
+  const a=pos.R3,b=pos[p.tg];
+  const d='M'+a.x+' '+a.y+' C'+(a.x+170)+' '+(a.y-60)+' '+b.x+' '+(b.y+260)+' '+b.x+' '+(b.y+11);
+  document.getElementById('overlay').innerHTML='<path class="fixroute" d="'+d+'" stroke="#fff" stroke-width="6" fill="none"/><path class="fixroute" d="'+d+'" stroke="'+col+'" marker-end="url(#arr)"/>';
+  const g=document.querySelector('.st[data-id="'+p.tg+'"]'); if(g){g.classList.add('pulse');}
+}
+
+/* wire up */
+render(); buildChips(); applyView(); renderPrinciples();
+if(/^#pr-\d+$/.test(location.hash)){setTimeout(()=>openPrinciple(+location.hash.slice(4)),300);}
+document.getElementById('map').addEventListener('click',e=>{
+  const st=e.target.closest('.st'); if(st){openStation(st.dataset.id);return;}
+  const pl=e.target.closest('.pill'); if(pl){togglePill(+pl.dataset.pill);}
+});
+document.getElementById('map').addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const st=e.target.closest('.st'); if(st){e.preventDefault();openStation(st.dataset.id);return;}
+  const pl=e.target.closest('.pill'); if(pl){e.preventDefault();togglePill(+pl.dataset.pill);}
+});
+/* principles section + links */
+function renderPrinciples(){
+  const col=document.getElementById('tierCols'); if(!col) return;
+  col.innerHTML=TIERS.map(t=>{
+    const ps=PR.filter(p=>p.tier===t.id);
+    return '<div class="ds-panel ds-panel--top" style="border-top-color:'+t.color+'"><h3>'+esc(t.name)+' <span style="font-weight:600;color:var(--ds-dim)">· '+ps.length+'</span></h3><div class="ds-panel__desc">'+esc(t.d)+'</div>'+
+      ps.map(p=>{
+        const stb=p.st.map(id=>'<button class="ds-mini" data-open="'+id+'">'+S[id].n+' · '+esc(S[id].t)+'</button>').join('');
+        const srcs=p.src.map(k=>{const u=U[k];return '<li><a href="'+u[1]+'" target="_blank" rel="noopener">'+esc(u[0])+'</a></li>';}).join('');
+        return '<details class="ds-acc" id="pr-'+p.n+'"><summary><span class="ds-acc__n">'+p.n+'</span><span class="ds-acc__title">'+esc(p.name)+'</span><span class="ds-badge ds-badge--'+EVB[p.ev]+'">'+p.ev+'</span></summary>'+
+          '<div class="ds-acc__body"><p class="ds-acc__kicker">'+esc(p.fam)+'</p><p>'+esc(p.what)+'</p><p><b>Evidence.</b> '+esc(p.proof)+'</p><p><b>Caveat.</b> '+esc(p.cav)+'</p>'+
+          '<button class="ds-mini" data-prhl="'+p.n+'">Highlight on the map ↑</button><div class="ds-label" style="margin-top:.3rem">Where it applies</div><div class="ds-list">'+stb+'</div>'+
+          '<div class="ds-label">Sources</div><ul class="ds-links">'+srcs+'</ul></div></details>';
+      }).join('')+'</div>';
+  }).join('');
+}
+function selectPrinciple(n){
+  const p=PR[n-1], t=TIERS.find(x=>x.id===p.tier);
+  setSel({key:'PR_'+n,name:'Principle '+n+': '+p.name,d:p.what+' ('+t.name+' tier, evidence: '+p.ev+'.)',ids:new Set(p.st),principles:[n],color:t.color});
+  document.getElementById('routeCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function openPrinciple(n){
+  const el=document.getElementById('pr-'+n); if(!el) return;
+  el.open=true; el.classList.add('is-flash');
+  el.scrollIntoView({behavior:'smooth',block:'center'});
+  setTimeout(()=>el.classList.remove('is-flash'),1600);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-open]'); if(b){openStation(b.dataset.open);return;}
+  const h=e.target.closest('[data-prhl]'); if(h){closeDrawer();selectPrinciple(+h.dataset.prhl);return;}
+  const s=e.target.closest('[data-prscroll]'); if(s){openPrinciple(+s.dataset.prscroll);}
+});
+document.getElementById('dClose').onclick=closeDrawer;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+</script>
+</body>
+</html>

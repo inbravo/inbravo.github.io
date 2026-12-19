@@ -1599,7 +1599,7 @@ function drawBubbles(){
     ctx.fillStyle=fill+'33';ctx.fill();
     ctx.strokeStyle=fill;ctx.lineWidth=activeFilter===b.id?2.5:1.5;ctx.stroke();
     if(activeFilter===b.id){ctx.beginPath();ctx.arc(x,y,r+3,0,Math.PI*2);ctx.strokeStyle=fill+'88';ctx.lineWidth=2;ctx.stroke();}
-    ctx.font=`600 9px Plus Jakarta Sans,sans-serif`;ctx.fillStyle=fill;ctx.textAlign='center';
+    ctx.font=`600 9px Inter,sans-serif`;ctx.fillStyle=fill;ctx.textAlign='center';
     const label=b.name.length>10?b.name.split(' ')[0]:b.name;
     ctx.fillText(label,x,y+3);
   });
@@ -1705,7 +1705,7 @@ function cloudBadges(name){
 function buildTable(){
   const tb=document.getElementById('acct-tbody');
   tb.innerHTML=ACCOUNTS.map((a,i)=>`<tr class="row-clickable" data-tech="${a.tech}" data-techid="${a.techId}" data-region="${a.region}" data-industry="${a.industry}" data-urgency="${a.urg}" data-company="${a.name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}">
-  <td><strong>${a.name}</strong>${CLOUD_INTEL[a.name]?'<span style="margin-left:.35rem;font-size:.55rem;font-weight:700;color:var(--accent);font-family:\'Plus Jakarta Sans\',sans-serif;vertical-align:middle" title="Cloud intel available">☁</span>':''}</td>
+  <td><strong>${a.name}</strong>${CLOUD_INTEL[a.name]?'<span style="margin-left:.35rem;font-size:.55rem;font-weight:700;color:var(--accent);font-family:\'Inter\',sans-serif;vertical-align:middle" title="Cloud intel available">☁</span>':''}</td>
   <td>${a.country}</td>
   <td>${a.industry}</td>
   <td style="white-space:nowrap">${a.rev}</td>

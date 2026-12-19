@@ -3,8 +3,7 @@
 <head>
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
   <!-- page-specific CSS restored from original -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;800;900&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <style>
+    <style>
   /* ─── TOKENS ─── */
   :root {
     --bg: var(--bg-primary);
@@ -80,7 +79,7 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-family: 'Inter',system-ui,sans-serif;
     font-size: 13px;
     color: var(--ink);
     line-height: 1.5;
@@ -101,7 +100,7 @@
     flex: 1 1 auto;
   }
   .eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 10px;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -109,7 +108,7 @@
     margin-bottom: 4px;
   }
   h1 {
-    font-family: 'Epilogue', sans-serif;
+    font-family: 'Syne',sans-serif;
     font-weight: 900;
     font-size: 22px;
     letter-spacing: -.03em;
@@ -121,7 +120,7 @@
     color: var(--accent);
   }
   .page-meta {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 10px;
     color: var(--ink-3);
     margin-top: 4px;
@@ -143,7 +142,7 @@
     min-width: 56px;
   }
   .stat-chip .num {
-    font-family: 'Epilogue', sans-serif;
+    font-family: 'Syne',sans-serif;
     font-weight: 800;
     font-size: 18px;
     line-height: 1;
@@ -151,7 +150,7 @@
     font-variant-numeric: tabular-nums;
   }
   .stat-chip .lbl {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 9px;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -177,7 +176,7 @@
     flex: 1;
   }
   .contra-banner strong {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 10px;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -192,7 +191,7 @@
     list-style: none;
   }
   .contra-list li {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 10.5px;
     color: var(--contra);
     background: color-mix(in srgb, var(--contra) 10%, transparent);
@@ -215,7 +214,7 @@
     flex-wrap: wrap;
   }
   .filter-label {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 9.5px;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -228,7 +227,7 @@
     flex-wrap: wrap;
   }
   .filter-btn {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 10.5px;
     padding: 3px 10px;
     border-radius: 4px;
@@ -258,7 +257,7 @@
     margin-left: auto;
   }
   #search {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 11px;
     padding: 4px 10px;
     border: 1px solid var(--border);
@@ -292,7 +291,7 @@
     line-height: 1;
   }
   .country-name {
-    font-family: 'Epilogue', sans-serif;
+    font-family: 'Syne',sans-serif;
     font-weight: 800;
     font-size: 11px;
     letter-spacing: .1em;
@@ -300,7 +299,7 @@
     color: var(--ink-2);
   }
   .country-count {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 10px;
     color: var(--ink-3);
     margin-left: 4px;
@@ -312,7 +311,7 @@
     min-width: 900px;
   }
   thead th {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 9.5px;
     font-weight: 500;
     letter-spacing: .12em;
@@ -343,12 +342,12 @@
   td {
     padding: 8px 10px;
     vertical-align: top;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 11px;
     color: var(--ink);
   }
   td.company-name {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter',system-ui,sans-serif;
     font-weight: 600;
     font-size: 12px;
     color: var(--ink);
@@ -383,7 +382,7 @@
     min-width: 100px;
   }
   .badge {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 9.5px;
     font-weight: 500;
     padding: 2px 7px;
@@ -406,7 +405,7 @@
 
   /* confidence chip */
   .conf {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 9px;
     font-weight: 500;
     padding: 2px 8px;
@@ -427,7 +426,7 @@
   .empty-state {
     padding: 60px 24px;
     text-align: center;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 12px;
     color: var(--ink-3);
     display: none;

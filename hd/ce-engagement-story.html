@@ -10,6 +10,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,800;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
+/* defined here: fonts were undefined (rendered Times); values come from the portal tokens in ../css/inbravo.css */
+:root{ --ff-body:'Inter',system-ui,sans-serif; --ff-display:'Syne',sans-serif; --ff-mono:'JetBrains Mono',monospace; }
 /* ── Layout: full-width bands, 1160px inner column ──────────────────────── */
 /* ── Palette: editorial white, ink navy, deep azure accent, crisis coral  ── */
 :root {
@@ -304,7 +306,7 @@ nav {
 .pt-icon { font-size: 18px; }
 .payoff-panel { display: none; }
 .payoff-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-@media(max-width:700px){ .payoff-panel.active{ grid-template-columns:1fr; } }
+@media(max-width:700px){ .payoff-panel.active{ grid-template-columns:1fr; } .payoff-panel.active > *{ min-width:0; } .payoff-persona, .payoff-source{ overflow-wrap:anywhere; } }
 .payoff-persona {
   border: 1px solid var(--border); border-radius: 6px; padding: 24px; background: var(--bg);
 }

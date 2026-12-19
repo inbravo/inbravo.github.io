@@ -3,7 +3,7 @@
 <head>
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
   <!-- page-specific CSS restored from original -->
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
 :root {
   --bg: var(--bg-primary);
@@ -29,7 +29,7 @@
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: 'Barlow', system-ui, sans-serif;
+  font-family: 'Inter',system-ui,sans-serif;
   font-size: 13px;
   line-height: 1.5;
   color: var(--text-1);
@@ -51,7 +51,7 @@ body {
   gap: 20px;
 }
 .header-title {
-  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-family: 'Syne',sans-serif;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -79,7 +79,7 @@ body {
   padding: 3px;
 }
 .scenario-btn {
-  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-family: 'Syne',sans-serif;
   font-size: 12px;
   font-weight: 600;
   padding: 4px 11px;
@@ -113,7 +113,7 @@ body {
 }
 .input-section:last-child { border-bottom: none; margin-bottom: 0; }
 .input-section-title {
-  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-family: 'Syne',sans-serif;
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
@@ -267,7 +267,7 @@ input[type="number"]:focus { border-color: var(--accent); }
   padding: 14px;
 }
 .card-title {
-  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-family: 'Syne',sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: var(--text-1);
@@ -341,7 +341,7 @@ canvas { display: block; max-width: 100%; }
   font-size: 12px;
 }
 .sens-table th {
-  font-family: 'Barlow Semi Condensed', sans-serif;
+  font-family: 'Syne',sans-serif;
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
@@ -350,7 +350,7 @@ canvas { display: block; max-width: 100%; }
   background: var(--surface-2);
 }
 .sens-table td { font-family: 'JetBrains Mono', monospace; font-weight: 500; }
-.sens-table .row-hdr { text-align: left; font-family: 'Barlow', sans-serif; font-weight: 600; color: var(--text-2); font-size: 11.5px; }
+.sens-table .row-hdr { text-align: left; font-family: 'Inter',system-ui,sans-serif; font-weight: 600; color: var(--text-2); font-size: 11.5px; }
 .sens-table .cur { background: var(--accent-muted); color: var(--accent); font-weight: 700; border-radius: 3px; }
 /* Per seller */
 .ps-grid {
@@ -392,6 +392,7 @@ canvas { display: block; max-width: 100%; }
 @media (max-width: 540px) {
   .kpi-grid { grid-template-columns: 1fr 1fr; }
   .header-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .hdr-right, .scenario-bar, .scenario-btns { flex-wrap: wrap; max-width: 100%; flex-shrink: 1; }
 }
 </style>
 
@@ -1199,12 +1200,12 @@ function drawFunnel(v, d) {
     // Label to right
     const lx = x + barAreaW + 14;
     ctx.fillStyle = text1;
-    ctx.font = '600 11.5px "Barlow Semi Condensed", sans-serif';
+    ctx.font = '600 11.5px Inter, sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
     ctx.fillText(step.label, lx, y + barH * 0.42);
     ctx.fillStyle = text2;
-    ctx.font = '400 10px "Barlow", sans-serif';
+    ctx.font = '400 10px Inter, sans-serif';
     ctx.fillText(step.sub, lx, y + barH * 0.78);
 
     // Arrow
@@ -1274,7 +1275,7 @@ function drawDonut(v, d) {
   ctx.textBaseline = 'middle';
   ctx.fillText(Math.ceil(d.qualOpps).toLocaleString(), cx, cy - 5);
   ctx.fillStyle = text2;
-  ctx.font = '400 10px "Barlow", sans-serif';
+  ctx.font = '400 10px Inter, sans-serif';
   ctx.fillText('qual. opps needed', cx, cy + 13);
 
   // Legend
@@ -1285,7 +1286,7 @@ function drawDonut(v, d) {
     ctx.fillStyle = s.color;
     ctx.fillRect(lx - 18, legendY, 9, 9);
     ctx.fillStyle = text2;
-    ctx.font = '500 10.5px "Barlow", sans-serif';
+    ctx.font = '500 10.5px Inter, sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText(s.pct + '% ' + s.label, lx - 6, legendY + 4.5);

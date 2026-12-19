@@ -438,7 +438,7 @@ function drawHeader(){
     ctx2.beginPath(); ctx2.moveTo(x,0); ctx2.lineTo(x,H); ctx2.stroke();
     ctx2.setLineDash([]);
     ctx2.fillStyle=reg.color;
-    ctx2.font=`600 8px "Plus Jakarta Sans",system-ui`;
+    ctx2.font=`600 8px Inter,system-ui`;
     ctx2.textAlign='left';
     ctx2.fillText(reg.name,x+4,11);
   });
@@ -450,7 +450,7 @@ function drawHeader(){
   ctx2.beginPath(); ctx2.moveTo(nowX,0); ctx2.lineTo(nowX,H); ctx2.stroke();
   ctx2.setLineDash([]);
   ctx2.fillStyle=c.nowCol;
-  ctx2.font=`700 8px "Plus Jakarta Sans",system-ui`;
+  ctx2.font=`700 8px Inter,system-ui`;
   ctx2.textAlign='center';
   ctx2.fillText('TODAY',nowX,11);
 }
@@ -513,7 +513,7 @@ function draw(){
     ctx.beginPath(); ctx.moveTo(0,rowY); ctx.lineTo(W,rowY); ctx.stroke();
 
     ctx.fillStyle=c.laneLabel;
-    ctx.font=`700 8.5px "Plus Jakarta Sans",system-ui`;
+    ctx.font=`700 8.5px Inter,system-ui`;
     ctx.textAlign='left';
     ctx.fillText(sl.label,10,rowY+HDR_H/2+3);
 

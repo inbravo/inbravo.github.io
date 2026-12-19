@@ -7,7 +7,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CE Accelerator Market</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
   :root {
     --bg: var(--bg-primary); --surface: var(--bg-white); --surface2: var(--bg-secondary);
@@ -20,13 +19,13 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: 'Inter',system-ui,sans-serif;
     background: var(--bg);
     color: var(--text);
     font-size: 14px;
     line-height: 1.65;
   }
-  code, .mono { font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+  code, .mono { font-family: 'JetBrains Mono',monospace; font-size: 12px; }
 
   /* ── HEADER ── */
   .header {
@@ -82,7 +81,7 @@
     text-align: right;
   }
   .h-num {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 28px;
     font-weight: 500;
     color: var(--accent);
@@ -133,7 +132,7 @@
     margin-bottom: 28px;
   }
   .section-num {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 11px;
     color: var(--dim);
     font-weight: 500;
@@ -241,7 +240,7 @@
     border-radius: 4px;
     padding: 3px 8px;
     color: var(--muted);
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
   }
   .deal-badge {
     display: inline-block;
@@ -249,7 +248,7 @@
     font-weight: 600;
     padding: 3px 8px;
     border-radius: 4px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
   }
   .d1 { background: rgba(56,189,248,.12); color: var(--accent); }
   .d2 { background: rgba(52,211,153,.12); color: var(--green); }
@@ -431,7 +430,7 @@
     padding: 4px 10px;
     border-radius: 100px;
     margin-top: 8px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
   }
   .cb-yes { background: rgba(52,211,153,.12); color: var(--green); border: 1px solid rgba(52,211,153,.2); }
   .cb-no  { background: rgba(106,144,176,.08); color: var(--muted); border: 1px solid var(--border); }
@@ -461,7 +460,7 @@
   }
   .region-flag { font-size: 18px; }
   .region-share {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 26px;
     font-weight: 500;
     color: var(--accent);
@@ -501,7 +500,7 @@
     border-radius: 4px;
     padding: 2px 7px;
     color: var(--dim);
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
   }
 
   /* ── DEAL STRUCTURE TABLE ── */
@@ -536,7 +535,7 @@
     color: var(--text);
   }
   .price-range {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-size: 13px;
     font-weight: 500;
     color: var(--green);
@@ -587,7 +586,7 @@
     border: 1px solid rgba(52,211,153,.2);
     border-radius: 4px;
     padding: 2px 7px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     white-space: nowrap;
   }
   .gap-chip {
@@ -597,7 +596,7 @@
     border: 1px solid rgba(251,191,36,.3);
     border-radius: 4px;
     padding: 2px 7px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-weight: 700;
   }
   .thin-chip {
@@ -607,7 +606,7 @@
     border: 1px solid var(--border);
     border-radius: 4px;
     padding: 2px 7px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-style: italic;
   }
 
@@ -635,7 +634,7 @@
   .gap-num {
     background: var(--accent);
     color: #fff;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     font-weight: 700;
     font-size: 11px;
     min-width: 26px;
@@ -664,7 +663,7 @@
     font-weight: 600;
     padding: 2px 8px;
     border-radius: 100px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
     border: 1px solid;
   }
   .gpb-fabric  { background: rgba(123,42,255,.08); color: #7B2AFF; border-color: rgba(123,42,255,.2); }
@@ -725,7 +724,7 @@
     border: 1px solid rgba(56,189,248,.2);
     border-radius: 4px;
     padding: 2px 7px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono',monospace;
   }
 
   /* ── MARKET SIZE BAR ── */
@@ -754,7 +753,7 @@
     border-radius: 100px;
     transition: width .4s ease;
   }
-  .mkt-bar-val { color: var(--text); font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 12px; text-align: right; }
+  .mkt-bar-val { color: var(--text); font-family: 'JetBrains Mono',monospace; font-weight: 500; font-size: 12px; text-align: right; }
   .mb1 { background: linear-gradient(90deg, var(--accent), #0EA5E9); }
   .mb2 { background: linear-gradient(90deg, var(--violet), #818CF8); }
   .mb3 { background: linear-gradient(90deg, var(--green), #059669); }
@@ -771,7 +770,7 @@
     flex-wrap: wrap;
     gap: 8px;
   }
-  footer span { font-size: 11px; color: var(--dim); font-family: 'IBM Plex Mono', monospace; }
+  footer span { font-size: 11px; color: var(--dim); font-family: 'JetBrains Mono',monospace; }
 </style>
   <script src="../js/jquery-1.11.3.min.js"></script>
   <script src="../js/csi.min.js"></script>
