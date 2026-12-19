@@ -14,6 +14,39 @@
     "Debugging is twice as hard as writing the code."
   ];
 
+  /* Shared site header (loaded by csi.min.js after window.onload, and scripts inside an
+     included file never run), so the active link and the mobile menu are wired here. */
+  function wireSiteNav(header) {
+    if (header.dataset.wired) return;
+    header.dataset.wired = '1';
+    var page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+    header.querySelectorAll('.sh-link[data-match]').forEach(function (a) {
+      if (a.dataset.match.split(/\s+/).indexOf(page) >= 0) a.classList.add('on');
+    });
+    var btn = document.querySelector('.sh-mobile-btn'),
+        close = document.querySelector('.sh-mp-close'),
+        overlay = document.querySelector('.sh-mobile-overlay'),
+        panel = document.querySelector('.sh-mobile-panel');
+    function setOpen(o) {
+      if (panel) panel.classList.toggle('open', o);
+      if (overlay) overlay.classList.toggle('open', o);
+    }
+    if (btn) btn.addEventListener('click', function () { setOpen(true); });
+    if (close) close.addEventListener('click', function () { setOpen(false); });
+    if (overlay) overlay.addEventListener('click', function () { setOpen(false); });
+  }
+  function initSiteNav() {
+    var h = document.querySelector('.site-header');
+    if (h) return wireSiteNav(h);
+    var mo = new MutationObserver(function () {
+      var x = document.querySelector('.site-header');
+      if (x) { mo.disconnect(); wireSiteNav(x); }
+    });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 8000);
+  }
+  initSiteNav();
+
   function initHeader() {
     const header = document.querySelector('header');
     if (!header) return;

@@ -339,7 +339,7 @@ window.HE = (function () {
       gap: 'No ACP or A2A example. The paper recommends an ACP server with sub-agents kept in-process.' },
     { id: 'L1', kind: 'layer', name: 'System anatomy', sheet: 1,
       line: 'The loop, the roles and what an agent is made of.',
-      primary: [7, 9], ref: null,
+      primary: [7, 9], ref: 'ref-anatomy',
       ev: { lvl: 'obs', txt: 'All 11 harnesses share the same seven subsystems; none imports a general-purpose framework in its runtime' },
       patterns: [['Tool Use', 1], ['ReAct', 1], ['Framework Swap', 1], ['Role-Based Crew', 0]],
       paper: ['Template Method', 'Client/Server Harness'],

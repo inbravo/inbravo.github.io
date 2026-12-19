@@ -1,0 +1,48 @@
+/* "Related in this portal": one data table, one renderer.
+   A page opts in with <div id="portal-related"></div> before its footer include
+   and <script src="…/js/portal.js"></script>. The page is found by file name. */
+(function () {
+  'use strict';
+  var P = {
+    context:   ['Context hub', '/html/context-hub.html'],
+    harness:   ['Harness hub', '/html/harness-hub.html'],
+    eval:      ['Evaluation hub', '/html/evaluation-hub.html'],
+    ce:        ['Context Engineering', '/html/context-engineering.html'],
+    onto:      ['Ontology', '/html/ontology.html'],
+    papers:    ['Papers', '/html/papers.html'],
+    heng:      ['Harness Engineering', '/html/harness-engineering.html'],
+    patterns:  ['Agent Patterns', '/html/agent-patterns.html'],
+    lab:       ['Harness Lab walkthrough', '/html/harness-lab.html'],
+    mcp:       ['MCP', '/html/mcp.html'],
+    testing:   ['Agent Testing', '/html/agent-testing.html'],
+    phil:      ['Agentic Philosophy', '/html/agentic-philosophy.html'],
+    bench:     ['Benchmarks', '/html/benchmarks.html'],
+    journey:   ['Agentic Journey Map', '/hd/agent-journey-map.html'],
+    field:     ['Field Intelligence', '/hd/index.html']
+  };
+  /* page slug -> [[key, why], ...] */
+  var R = {
+    'context-engineering': [['context', 'Pillar overview'], ['onto', 'The formal layer behind it'], ['heng', 'Working context: principles 1 to 6, layer L5'], ['testing', 'How data agents are tested'], ['field', 'The practice built on it']],
+    'ontology':            [['context', 'Pillar overview'], ['ce', 'Semantic layer vs context layer'], ['papers', 'Ontology and KG reading'], ['testing', 'Ontology-derived tests'], ['field', 'The practice built on it']],
+    'papers':              [['context', 'Context pillar'], ['eval', 'Evaluation pillar'], ['onto', 'Ontology'], ['testing', 'Agent assurance']],
+    'agent-testing':       [['eval', 'Pillar overview'], ['phil', 'Quality and cost as the two axes'], ['bench', 'Public benchmarks'], ['heng', 'Layer L8 of the architecture'], ['ce', 'The 9-rung accuracy ladder']],
+    'agentic-philosophy':  [['eval', 'Pillar overview'], ['testing', 'How you prove it works'], ['bench', 'Public benchmarks'], ['heng', 'Build and Measure tab'], ['lab', 'Lab walkthrough']],
+    'benchmarks':          [['eval', 'Pillar overview'], ['phil', 'The six dimensions'], ['testing', 'Frameworks and standards'], ['ce', 'Context failures'], ['heng', 'Execution failures']],
+    'harness-engineering': [['harness', 'Pillar overview'], ['patterns', 'The full pattern catalogue'], ['lab', 'Hands-on walkthrough'], ['eval', 'How each layer is measured'], ['ce', 'What the agent knows'], ['journey', 'The customer journey']],
+    'agent-patterns':      [['harness', 'Pillar overview'], ['heng', 'Patterns mapped to layers'], ['lab', 'Runnable examples'], ['phil', 'Benchmark-first rule']],
+    'harness-lab':         [['harness', 'Pillar overview'], ['heng', 'Live status of every example'], ['mcp', 'MCP in depth'], ['patterns', 'Pattern catalogue'], ['eval', 'Evaluation pillar']],
+    'mcp':                 [['harness', 'Pillar overview'], ['heng', 'Extensibility foundation'], ['lab', 'S3 walkthrough'], ['patterns', 'Pattern catalogue']],
+    'llm':                 [['harness', 'Pillar overview'], ['heng', 'Model integration foundation'], ['eval', 'Evaluation pillar']],
+    'posts':               [['harness', 'Pillar overview'], ['context', 'Context pillar'], ['eval', 'Evaluation pillar']]
+  };
+  function page() { return location.pathname.split('/').pop().replace(/\.html$/, ''); }
+  function render() {
+    var host = document.getElementById('portal-related'), list = R[page()];
+    if (!host || !list) return;
+    host.className = 'ds-related';
+    host.innerHTML = '<h2>Related in this portal</h2><ul>' + list.map(function (r) {
+      var p = P[r[0]]; return '<li><a href="' + p[1] + '">' + p[0] + '<small>' + r[1] + '</small></a></li>';
+    }).join('') + '</ul>';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render();
+})();

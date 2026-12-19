@@ -36,7 +36,7 @@ body {
   padding-right:max(16px,env(safe-area-inset-right,0px));
   padding-block:0;
 }
-h1,h2,h3,h4,h5{font-family:'Syne',sans-serif;font-weight:700;line-height:1.2;text-wrap:balance;color:var(--fg)}
+h1,h2,h3,h4,h5{font-family:'Inter',sans-serif;font-weight:700;line-height:1.2;text-wrap:balance;color:var(--fg)}
 code,pre,.mono{font-family:'JetBrains Mono',monospace;font-size:.85em}
 a{color:var(--acc);text-decoration:none}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -53,7 +53,7 @@ a{color:var(--acc);text-decoration:none}
   padding-right:max(16px,env(safe-area-inset-right,0px));
 }
 .brand {
-  font-family:'Syne',sans-serif; font-weight:800; font-size:13px;
+  font-family:'Inter',sans-serif; font-weight:800; font-size:13px;
   color:var(--acc); white-space:nowrap; margin-right:6px;
 }
 .navlinks {
@@ -86,7 +86,7 @@ a{color:var(--acc);text-decoration:none}
   border-radius:var(--r2); padding:14px 20px; min-width:130px;
 }
 .stat-n {
-  font-family:'Syne',sans-serif; font-size:22px; font-weight:800;
+  font-family:'Inter',sans-serif; font-size:22px; font-weight:800;
   color:var(--acc); font-variant-numeric:tabular-nums; line-height:1; margin-bottom:3px;
 }
 .stat-l { font-size:11px; color:var(--fg3); font-weight:500; text-transform:uppercase; letter-spacing:.05em; }
@@ -111,13 +111,13 @@ a{color:var(--acc);text-decoration:none}
 .phase-num {
   width:34px; height:34px; border-radius:50%; flex-shrink:0;
   background:var(--acc-dim); color:var(--acc);
-  font-family:'Syne',sans-serif; font-weight:700; font-size:14px;
+  font-family:'Inter',sans-serif; font-weight:700; font-size:14px;
   display:flex; align-items:center; justify-content:center;
   transition:background .2s,color .2s;
 }
 .phase.open .phase-num { background:var(--acc); color:#fff; }
 .phase-title-wrap { flex:1; min-width:0; }
-.phase-title { font-family:'Syne',sans-serif; font-weight:600; font-size:15px; color:var(--fg); }
+.phase-title { font-family:'Inter',sans-serif; font-weight:600; font-size:15px; color:var(--fg); }
 .phase-desc { font-size:12px; color:var(--fg3); margin-top:2px; }
 .phase-meta { display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap; justify-content:flex-end; }
 .phase-chevron { color:var(--fg3); font-size:11px; transition:transform .2s; flex-shrink:0; margin-left:4px; }
@@ -144,7 +144,7 @@ a{color:var(--acc);text-decoration:none}
   background:var(--acc-dim); color:var(--acc);
   border:1px solid color-mix(in srgb,var(--acc) 20%,transparent);
   border-radius:20px; padding:2px 9px;
-  font-size:11px; font-weight:600; font-family:'Syne',sans-serif;
+  font-size:11px; font-weight:600; font-family:'Inter',sans-serif;
 }
 
 /* ── Badges ── */
@@ -165,7 +165,7 @@ a{color:var(--acc);text-decoration:none}
 .tabs-nav::-webkit-scrollbar{display:none}
 .tbtn {
   padding:9px 16px; font-size:13px; font-weight:600;
-  font-family:'Syne',sans-serif; color:var(--fg3);
+  font-family:'Inter',sans-serif; color:var(--fg3);
   background:none; border:none; border-bottom:2px solid transparent;
   margin-bottom:-2px; cursor:pointer; white-space:nowrap;
   transition:color .15s,border-color .15s;
@@ -227,7 +227,7 @@ a{color:var(--acc);text-decoration:none}
   width:32px; height:32px; border-radius:8px; flex-shrink:0;
   background:var(--acc-dim); display:flex; align-items:center; justify-content:center; font-size:15px;
 }
-.capcard h4 { font-family:'Syne',sans-serif; font-weight:600; font-size:14px; }
+.capcard h4 { font-family:'Inter',sans-serif; font-weight:600; font-size:14px; }
 .capcard p { font-size:13px; color:var(--fg2); line-height:1.55; }
 .caphase { font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--fg3); margin-bottom:4px; }
 
@@ -236,7 +236,7 @@ a{color:var(--acc);text-decoration:none}
 .cmptbl { width:100%; border-collapse:collapse; font-size:13px; }
 .cmptbl th {
   background:var(--surf2); padding:10px 14px; text-align:left;
-  font-family:'Syne',sans-serif; font-size:12px; font-weight:600; color:var(--fg2);
+  font-family:'Inter',sans-serif; font-size:12px; font-weight:600; color:var(--fg2);
   border-bottom:2px solid var(--bdr);
 }
 .cmptbl td { padding:10px 14px; border-bottom:1px solid var(--bdr2); color:var(--fg2); vertical-align:top; min-width:0; }
@@ -247,7 +247,7 @@ a{color:var(--acc);text-decoration:none}
 .riskgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(295px,1fr)); gap:12px; }
 .rcard { background:var(--surf); border:1px solid var(--bdr); border-radius:var(--r); padding:17px 18px; box-shadow:var(--sh); }
 .rcard-top { display:flex; align-items:center; gap:10px; margin-bottom:9px; }
-.rcard h4 { font-family:'Syne',sans-serif; font-size:15px; font-weight:600; }
+.rcard h4 { font-family:'Inter',sans-serif; font-size:15px; font-weight:600; }
 .rcard p { font-size:13px; color:var(--fg2); margin-bottom:9px; line-height:1.55; }
 .rmit { background:var(--surf2); border-radius:var(--r2); padding:8px 11px; font-size:12px; color:var(--fg2); }
 .rmit strong { color:var(--grn); }
@@ -255,8 +255,8 @@ a{color:var(--acc);text-decoration:none}
 /* ── Next steps ── */
 .stepgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(275px,1fr)); gap:12px; }
 .stepcard { background:var(--surf); border:1px solid var(--bdr); border-radius:var(--r); padding:20px; box-shadow:var(--sh); }
-.stepcard-n { font-family:'Syne',sans-serif; font-size:30px; font-weight:800; color:var(--acc); line-height:1; margin-bottom:7px; }
-.stepcard h4 { font-family:'Syne',sans-serif; font-size:15px; margin-bottom:5px; }
+.stepcard-n { font-family:'Inter',sans-serif; font-size:30px; font-weight:800; color:var(--acc); line-height:1; margin-bottom:7px; }
+.stepcard h4 { font-family:'Inter',sans-serif; font-size:15px; margin-bottom:5px; }
 .stepcard p { font-size:13px; color:var(--fg2); line-height:1.55; }
 
 /* ── Footer ── */
@@ -306,15 +306,15 @@ footer {
     <div style="margin-top:20px;padding:14px 18px;background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r2);display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 16px;max-width:100%">
       <span style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--fg3);white-space:nowrap">Trusted for complex banking transformations by</span>
       <span style="width:1px;height:14px;background:var(--bdr);flex-shrink:0"></span>
-      <span style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--fg2)">American Express</span>
+      <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--fg2)">American Express</span>
       <span style="color:var(--bdr);font-size:11px">·</span>
-      <span style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--fg2)">Bank of America</span>
+      <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--fg2)">Bank of America</span>
       <span style="color:var(--bdr);font-size:11px">·</span>
-      <span style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--fg2)">Citigroup</span>
+      <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--fg2)">Citigroup</span>
       <span style="color:var(--bdr);font-size:11px">·</span>
-      <span style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--fg2)">Danske Bank</span>
+      <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--fg2)">Danske Bank</span>
       <span style="color:var(--bdr);font-size:11px">·</span>
-      <span style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--acc)">Barclays</span>
+      <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--acc)">Barclays</span>
     </div>
   </div>
 </header>
@@ -329,18 +329,18 @@ footer {
     <!-- 3-pillar HITL model -->
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:28px;border-radius:var(--r);overflow:hidden;border:1px solid var(--bdr)">
       <div style="background:var(--surf);padding:22px 20px">
-        <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--acc);line-height:1;margin-bottom:10px">①</div>
-        <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px">Impetus Designs</div>
+        <div style="font-family:'Inter',sans-serif;font-size:32px;font-weight:800;color:var(--acc);line-height:1;margin-bottom:10px">①</div>
+        <div style="font-family:'Inter',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px">Impetus Designs</div>
         <p style="font-size:13px;color:var(--fg2);line-height:1.65">12 years of financial services legacy migration patterns encoded into extraction playbooks. Every dynamic code case — parameterised table names, macro chains, subgraph recursion — has a resolution strategy authored by people who have seen it fail in production.</p>
       </div>
       <div style="background:var(--acc);padding:22px 20px">
-        <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:rgba(255,255,255,.4);line-height:1;margin-bottom:10px">②</div>
-        <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;color:#fff">Agentic Tool Executes</div>
+        <div style="font-family:'Inter',sans-serif;font-size:32px;font-weight:800;color:rgba(255,255,255,.4);line-height:1;margin-bottom:10px">②</div>
+        <div style="font-family:'Inter',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px;color:#fff">Agentic Tool Executes</div>
         <p style="font-size:13px;color:rgba(255,255,255,.82);line-height:1.65">Devin — or any capable agentic system — runs the Impetus playbooks at scale: 4 parallel extraction streams, nightly re-index via DeepWiki, continuous ODCS contract regeneration. The execution is autonomous. The intelligence behind it is not.</p>
       </div>
       <div style="background:var(--surf);padding:22px 20px">
-        <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--acc);line-height:1;margin-bottom:10px">③</div>
-        <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px">Impetus Validates</div>
+        <div style="font-family:'Inter',sans-serif;font-size:32px;font-weight:800;color:var(--acc);line-height:1;margin-bottom:10px">③</div>
+        <div style="font-family:'Inter',sans-serif;font-size:15px;font-weight:700;margin-bottom:8px">Impetus Validates</div>
         <p style="font-size:13px;color:var(--fg2);line-height:1.65">At every phase gate, Impetus reviews extraction accuracy against known patterns before the next phase begins. No unreviewed AI output enters the lineage catalog. The HITL checkpoint is what converts agentic speed into auditable, regulatory-grade quality.</p>
       </div>
     </div>
@@ -348,7 +348,7 @@ footer {
     <!-- Why HITL = risk-free for Barclays -->
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
       <div>
-        <h3 style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:12px">Why this is risk-free for Barclays</h3>
+        <h3 style="font-family:'Inter',sans-serif;font-size:15px;font-weight:700;margin-bottom:12px">Why this is risk-free for Barclays</h3>
         <div class="tbl-wrap">
           <table class="cmptbl">
             <thead><tr><th>Risk</th><th>How HITL eliminates it</th></tr></thead>
@@ -363,26 +363,26 @@ footer {
         </div>
       </div>
       <div>
-        <h3 style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:12px">Already proven at Barclays</h3>
+        <h3 style="font-family:'Inter',sans-serif;font-size:15px;font-weight:700;margin-bottom:12px">Already proven at Barclays</h3>
         <div style="display:flex;flex-direction:column;gap:8px">
           <div style="background:var(--surf);border:1px solid var(--bdr);border-left:3px solid var(--grn);border-radius:var(--r2);padding:12px 14px">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
               <span class="badge badge-g">Live · May 2026</span>
-              <span style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600">Wave 1</span>
+              <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600">Wave 1</span>
             </div>
             <p style="font-size:12px;color:var(--fg2)">Netezza / Informatica / AutoSys → Databricks migration. HITL model applied across full delivery lifecycle.</p>
           </div>
           <div style="background:var(--surf);border:1px solid var(--bdr);border-left:3px solid var(--amb);border-radius:var(--r2);padding:12px 14px">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
               <span class="badge badge-a">In Flight</span>
-              <span style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600">Wave 2 — GCA Lineage</span>
+              <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600">Wave 2 — GCA Lineage</span>
             </div>
             <p style="font-size:12px;color:var(--fg2)">11,896 files · 97% BTEQ accuracy · Impetus-designed extraction at scale. This engagement extends what is already working.</p>
           </div>
           <div style="background:var(--surf);border:1px solid var(--bdr);border-left:3px solid var(--acc);border-radius:var(--r2);padding:12px 14px">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
               <span class="badge badge-b">Proposed</span>
-              <span style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600">Wave 3 — Data Product Genesis</span>
+              <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600">Wave 3 — Data Product Genesis</span>
             </div>
             <p style="font-size:12px;color:var(--fg2)">Same HITL model. Agentic execution added as the scale multiplier. 4 structured outputs per attribute across all 8 LOBs.</p>
           </div>
@@ -412,7 +412,7 @@ footer {
         </thead>
         <tbody>
           <tr>
-            <td rowspan="4" style="font-weight:700;color:var(--acc);vertical-align:middle;font-family:'Syne',sans-serif">BTEQ / SQL</td>
+            <td rowspan="4" style="font-weight:700;color:var(--acc);vertical-align:middle;font-family:'Inter',sans-serif">BTEQ / SQL</td>
             <td><code>KSH variable construction</code></td>
             <td><code>"${ENV}_${REGION}_POSITIONS"</code> — table name invisible to any static scanner</td>
             <td>Shell pre-processor resolves env vars before BTEQ parse</td>
@@ -433,7 +433,7 @@ footer {
             <td>Shell variable resolver in Phase 0 pre-processing pass</td>
           </tr>
           <tr style="border-top:2px solid var(--bdr)">
-            <td rowspan="4" style="font-weight:700;color:var(--acc);vertical-align:middle;font-family:'Syne',sans-serif">Ab Initio</td>
+            <td rowspan="4" style="font-weight:700;color:var(--acc);vertical-align:middle;font-family:'Inter',sans-serif">Ab Initio</td>
             <td><code>.pset non-resolution</code></td>
             <td>GDE XML shows <code>$(LOOKUP_TABLE)</code> token — lineage records a parameter reference, not a table name</td>
             <td>Step 1 of 7-step playbook: .pset injection before any graph parse</td>
@@ -454,7 +454,7 @@ footer {
             <td>All branches enumerated; confidence flag added per edge</td>
           </tr>
           <tr style="border-top:2px solid var(--bdr)">
-            <td rowspan="4" style="font-weight:700;color:var(--acc);vertical-align:middle;font-family:'Syne',sans-serif">SAS</td>
+            <td rowspan="4" style="font-weight:700;color:var(--acc);vertical-align:middle;font-family:'Inter',sans-serif">SAS</td>
             <td><code>CALL SYMPUT / SYMGET</code></td>
             <td>Target table set from a data value mid-execution — unresolvable by any static parser</td>
             <td>Pass 1 macro simulator resolves SYMPUT/SYMGET chains before extraction</td>
@@ -475,7 +475,7 @@ footer {
             <td>Full macro simulation pass; all call sites resolved before lineage extraction</td>
           </tr>
           <tr style="border-top:2px solid var(--bdr)">
-            <td rowspan="4" style="font-weight:700;color:var(--acc);vertical-align:middle;font-family:'Syne',sans-serif">Informatica</td>
+            <td rowspan="4" style="font-weight:700;color:var(--acc);vertical-align:middle;font-family:'Inter',sans-serif">Informatica</td>
             <td><code>SQL Override on Source Qualifier</code></td>
             <td>Override query joins multiple tables — tools using repository metadata miss all override joins</td>
             <td>SQL Override extracted and parsed as a standalone SQL block</td>
@@ -496,7 +496,7 @@ footer {
             <td>All groups including default parsed explicitly; no silent drops</td>
           </tr>
           <tr style="border-top:2px solid var(--bdr)">
-            <td rowspan="3" style="font-weight:700;color:var(--acc);vertical-align:middle;font-family:'Syne',sans-serif">Cross-Stack</td>
+            <td rowspan="3" style="font-weight:700;color:var(--acc);vertical-align:middle;font-family:'Inter',sans-serif">Cross-Stack</td>
             <td><code>Shell as integration layer</code></td>
             <td>Data contract between Ab Initio and BTEQ lives in JIL/KSH — neither stack's parser sees the other side</td>
             <td>AutoSys JIL parser in Phase 0; shell wrapper resolver links cross-stack boundaries</td>
@@ -529,7 +529,7 @@ footer {
         </table>
       </div>
       <div style="background:var(--acc-dim);border:1px solid color-mix(in srgb,var(--acc) 22%,transparent);border-radius:var(--r);padding:18px 20px">
-        <p style="font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--acc);margin-bottom:8px">Devin executes. Impetus defines what gets executed.</p>
+        <p style="font-family:'Inter',sans-serif;font-size:13px;font-weight:700;color:var(--acc);margin-bottom:8px">Devin executes. Impetus defines what gets executed.</p>
         <p style="font-size:13px;color:var(--fg2);line-height:1.65">A Devin session running generic playbooks produces generic accuracy. The resolution strategies above — the .pset injector, the macro simulator, the shell variable resolver, the semantic rules library — are encoded as Impetus playbooks. That is the IP Devin executes at scale.</p>
       </div>
     </div>
@@ -579,16 +579,16 @@ footer {
     <!-- DeepWiki Continuous Lineage -->
     <div style="margin-top:8px">
       <p class="sec-label" style="margin-bottom:6px">DeepWiki Deep Dive</p>
-      <h3 style="font-size:20px;font-family:'Syne',sans-serif;font-weight:700;margin-bottom:6px">Continuous Lineage with DeepWiki</h3>
+      <h3 style="font-size:20px;font-family:'Inter',sans-serif;font-weight:700;margin-bottom:6px">Continuous Lineage with DeepWiki</h3>
       <p style="font-size:14px;color:var(--fg2);max-width:720px;margin-bottom:24px">DeepWiki is the intelligence layer that makes lineage <em>continuous</em>, not a one-time exercise. It auto-indexes all 4 stacks every few hours — the moment a BTEQ script or Ab Initio plan changes in source control, DeepWiki detects the delta and triggers the downstream pipeline automatically.</p>
 
       <!-- Lifecycle diagram -->
       <div style="background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:22px;margin-bottom:20px;box-shadow:var(--sh);overflow-x:auto">
-        <h4 style="font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--fg3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:18px">Continuous Lineage Lifecycle</h4>
+        <h4 style="font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--fg3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:18px">Continuous Lineage Lifecycle</h4>
         <div style="display:flex;align-items:stretch;gap:0;min-width:600px">
           <div style="flex:1;background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r2) 0 0 var(--r2);padding:14px 12px;text-align:center">
             <div style="font-size:18px;margin-bottom:6px">🔀</div>
-            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--fg);margin-bottom:3px">Code Change</div>
+            <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:var(--fg);margin-bottom:3px">Code Change</div>
             <div style="font-size:11px;color:var(--fg3)">git push / DDL alter</div>
           </div>
           <div style="display:flex;align-items:center;padding:0 2px;flex-shrink:0">
@@ -598,7 +598,7 @@ footer {
           </div>
           <div style="flex:1;background:var(--acc-dim);border:1px solid color-mix(in srgb,var(--acc) 25%,transparent);padding:14px 12px;text-align:center">
             <div style="font-size:18px;margin-bottom:6px">🗺</div>
-            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--acc);margin-bottom:3px">DeepWiki</div>
+            <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:var(--acc);margin-bottom:3px">DeepWiki</div>
             <div style="font-size:11px;color:var(--fg3)">Delta Index</div>
           </div>
           <div style="display:flex;align-items:center;padding:0 2px;flex-shrink:0">
@@ -608,7 +608,7 @@ footer {
           </div>
           <div style="flex:1;background:var(--surf2);border:1px solid var(--bdr);padding:14px 12px;text-align:center">
             <div style="font-size:18px;margin-bottom:6px">⚡</div>
-            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--fg);margin-bottom:3px">Devin Automation</div>
+            <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:var(--fg);margin-bottom:3px">Devin Automation</div>
             <div style="font-size:11px;color:var(--fg3)">Triggered</div>
           </div>
           <div style="display:flex;align-items:center;padding:0 2px;flex-shrink:0">
@@ -618,7 +618,7 @@ footer {
           </div>
           <div style="flex:1;background:var(--surf2);border:1px solid var(--bdr);padding:14px 12px;text-align:center">
             <div style="font-size:18px;margin-bottom:6px">🔁</div>
-            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--fg);margin-bottom:3px">Delta Extraction</div>
+            <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:var(--fg);margin-bottom:3px">Delta Extraction</div>
             <div style="font-size:11px;color:var(--fg3)">changed scripts only</div>
           </div>
           <div style="display:flex;align-items:center;padding:0 2px;flex-shrink:0">
@@ -628,7 +628,7 @@ footer {
           </div>
           <div style="flex:1;background:var(--surf2);border:1px solid var(--bdr);padding:14px 12px;text-align:center">
             <div style="font-size:18px;margin-bottom:6px">📊</div>
-            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--fg);margin-bottom:3px">Lineage Diff</div>
+            <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:var(--fg);margin-bottom:3px">Lineage Diff</div>
             <div style="font-size:11px;color:var(--fg3)">lineage_diff.json</div>
           </div>
           <div style="display:flex;align-items:center;padding:0 2px;flex-shrink:0">
@@ -638,7 +638,7 @@ footer {
           </div>
           <div style="flex:1;background:var(--surf2);border:1px solid var(--bdr);padding:14px 12px;text-align:center">
             <div style="font-size:18px;margin-bottom:6px">📋</div>
-            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--fg);margin-bottom:3px">ODCS Contracts</div>
+            <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:var(--fg);margin-bottom:3px">ODCS Contracts</div>
             <div style="font-size:11px;color:var(--fg3)">regenerated + validated</div>
           </div>
           <div style="display:flex;align-items:center;padding:0 2px;flex-shrink:0">
@@ -648,7 +648,7 @@ footer {
           </div>
           <div style="flex:1;background:var(--grn-bg);border:1px solid color-mix(in srgb,var(--grn) 30%,transparent);border-radius:0 var(--r2) var(--r2) 0;padding:14px 12px;text-align:center">
             <div style="font-size:18px;margin-bottom:6px">📂</div>
-            <div style="font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--grn);margin-bottom:3px">Catalog</div>
+            <div style="font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:var(--grn);margin-bottom:3px">Catalog</div>
             <div style="font-size:11px;color:var(--fg3)">published</div>
           </div>
         </div>
@@ -656,7 +656,7 @@ footer {
       </div>
 
       <!-- 4 roles table -->
-      <h4 style="font-family:'Syne',sans-serif;font-size:14px;font-weight:600;margin-bottom:12px">DeepWiki's 4 Roles Across the Lineage Lifecycle</h4>
+      <h4 style="font-family:'Inter',sans-serif;font-size:14px;font-weight:600;margin-bottom:12px">DeepWiki's 4 Roles Across the Lineage Lifecycle</h4>
       <div class="tbl-wrap" style="margin-bottom:20px">
         <table class="cmptbl">
           <thead><tr><th>Role</th><th>When It Fires</th><th>What Barclays Gets</th><th>Phase</th></tr></thead>

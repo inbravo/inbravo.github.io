@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evaluation pillar: how you prove the agent works. Quality and cost, benchmark-first.">
+  <link rel="icon" type="image/png" href="/images/inbravo.png">
+  <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
+  <title>Evaluation · InBravo</title>
+  <style>
+    .ds-wrap { max-width: 1040px; padding: 0 24px 8px; }
+    .ds-related { max-width: 1040px; padding-left: 24px; padding-right: 24px; }
+    .hub-conn { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 9.75px; margin: 10px 0 4px; }
+    .hub-conn .ds-note a { font-weight: 700; color: var(--ds-link); }
+    .hub-pn { display: flex; justify-content: space-between; gap: 10px; margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--ds-border); font-size: 10.4px; font-weight: 700; flex-wrap: wrap; }
+    .hub-pn a { color: var(--ds-link); }
+    .hub-fail { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 9.75px; margin: 8px 0; }
+    .hub-fail .ds-panel--top { padding: 10.4px 13px; }
+    .hub-fail p { font-size: 9.88px; color: var(--ds-muted); }
+    .hub-fail h3 { text-transform: none; letter-spacing: 0; color: var(--ds-text); font-size: 12.35px; }
+    .hub-fail a { color: var(--ds-link); font-weight: 700; }
+    .bm-row { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 13px; padding: 9.75px 0; border-top: 1px solid var(--ds-border); }
+    .bm-row:first-of-type { border-top: 0; }
+    .bm-row a { font-weight: 700; font-size: 11.05px; color: var(--ds-link); }
+    .bm-row p { font-size: 9.62px; color: var(--ds-muted); margin-top: 2px; }
+    .bm-sig { font-size: 8.06px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    @media (max-width: 640px) { .bm-row { grid-template-columns: 1fr; gap: 2px; } }
+  </style>
+</head>
+<body>
+  <div data-include="header.html"></div>
+  <div class="ds-wrap">
+    <div class="ds-hero">
+      <div class="ds-eyebrow">Pillar 3 of 3 · Evaluation</div>
+      <h1 class="ds-title">How do you prove it works?</h1>
+      <p class="ds-sub"><b>Quality and cost</b> are the only two questions worth asking before shipping anything agentic, and benchmarks are how you answer them honestly. This pillar holds the standard, the testing methods and the public benchmarks.</p>
+    </div>
+    <div class="ds-section" style="margin-top:18px">
+      <div class="ds-hubrow"><div class="ds-hubrow__k"><b>Understand</b>Read first</div><div>
+        <div class="ds-linkrow"><a href="agentic-philosophy.html">Agentic Philosophy</a><span>Cost and quality as the two axes, the six evaluation dimensions D1 to D6, the map to the lab steps, and the gap register.</span></div>
+        <div class="ds-linkrow"><a href="agent-testing.html">Agent Testing</a><span>Output, trajectory and ontology-derived scoring, LLM vs agent judges, eval-driven development, the testing maturity model and a framework comparison.</span></div>
+      </div></div>
+      <div class="ds-hubrow"><div class="ds-hubrow__k"><b>Build</b>Make it real</div><div>
+        <div class="ds-linkrow"><a href="benchmarks.html">Benchmarks</a><span>Public benchmarks for SQL, agents, ontology and LLMs, each tagged with the kind of failure it exposes.</span></div>
+        <div class="ds-linkrow"><a href="https://github.com/inbravo/agent-bench" target="_blank" rel="noopener">agent-bench ↗</a><span>Cost per correct decision across patterns and frameworks.</span></div>
+        <div class="ds-linkrow"><a href="harness-engineering.html#tab-build">Lab status: evals and guardrails</a><span>What actually runs today in the lab, including the golden fixtures and graders.</span></div>
+      </div></div>
+      <div class="ds-hubrow"><div class="ds-hubrow__k"><b>Apply</b>Use it with customers</div><div>
+        <div class="ds-linkrow"><a href="agentic-philosophy.html">Gap Register</a><span>Open evaluation gaps, ranked. Find it under the Gap Register tab.</span></div>
+        <div class="ds-linkrow"><a href="papers.html#agent-assurance">Papers: agent assurance</a><span>Pre-deployment trust certification, ReAct and Toolformer.</span></div>
+      </div></div>
+    </div>
+    <div class="ds-section"><h2>Where a failure lives</h2>
+      <p class="ds-lead">Every benchmark on the Benchmarks page is tagged with one of three failure signals. They map back to the pillars, which tells you where to fix it.</p></div>
+    <div class="hub-fail">
+      <div class="ds-panel ds-panel--top" style="border-top-color:#C0392B"><h3>Context fail</h3><p>The answer was wrong because the agent lacked or misread the knowledge. Fix it under <a href="context-hub.html">Context</a>.</p></div>
+      <div class="ds-panel ds-panel--top" style="border-top-color:#8B6B3D"><h3>Execution fail</h3><p>The agent knew enough but mis-sequenced tools or lost state. Fix it under <a href="harness-hub.html">Harness</a>.</p></div>
+      <div class="ds-panel ds-panel--top" style="border-top-color:#5A7A9A"><h3>Reasoning fail</h3><p>The model itself is the limit. No harness change closes it; change or wait for the model.</p></div>
+    </div>
+    <div class="ds-section"><h2>How it connects</h2></div>
+    <div class="hub-conn">
+      <div class="ds-note"><h4>The same rule in the lab</h4>Principle 15, measure every harness change, and layer L8 are on the <a href="harness-engineering.html">Harness Engineering</a> page.</div>
+    </div>
+    <div class="hub-pn"><a href="harness-hub.html">← Harness</a><a href="../index.html">Home →</a></div>
+  </div>
+  <div id="portal-related"></div>
+  <div data-include="footer.html"></div>
+  <script src="../js/portal.js"></script>
+</body>
+</html>

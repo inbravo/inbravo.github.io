@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="InBravo's Field Logbook by Amit Dixit">
+  <meta name="description" content="InBravo's Field Logbook by Amit Dixit. Agentic AI in three pillars: Context (what the agent knows), Harness (how it runs) and Evaluation (how you prove it).">
   <meta name="author" content="Amit Dixit">
   <link rel="icon" type="image/png" href="images/inbravo.png">
   <link rel="stylesheet" type="text/css" href="css/inbravo.css">
@@ -14,829 +14,211 @@
   <title>InBravo's Field Logbook</title>
   <style>
     body { background: var(--bg-primary); margin: 0; }
+    .hm-in { max-width: 1100px; margin: 0 auto; }
+    .hm-sec { padding: 30px 32px; border-bottom: 1px solid var(--border-color); }
+    .hm-lab { font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .hm-lab span { font-weight: 500; letter-spacing: .04em; text-transform: none; font-size: 10px; }
 
-    /* MASTHEAD */
-    .mast {
-      padding: 14px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-color);
-      background: var(--bg-primary);
-    }
-    .mast-tagline { font-size: 13px; color: var(--text-muted); font-style: italic; }
-    .mast-cta {
-      font-size: 11px;
-      color: var(--accent-amber);
-      text-decoration: none;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-    .mast-cta:hover { opacity: .75; }
+    /* hero */
+    .hero { padding: 64px 32px 56px; border-bottom: 1px solid var(--border-color); background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-white) 100%); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+    .hero-author { font-size: 11px; font-weight: 600; color: var(--accent-amber); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+    .hero-author::before { content: ""; width: 28px; height: 2px; background: var(--accent-amber); }
+    .hero-h { font-family: 'Inter', sans-serif; font-size: clamp(36px, 5.4vw, 64px); font-weight: 700; line-height: 1.04; color: var(--text-primary); letter-spacing: -.04em; margin: 0 0 22px; }
+    .hero-h em { font-style: normal; color: var(--accent-amber); display: block; }
+    .hero-thesis { font-size: 18px; color: var(--text-secondary); max-width: 540px; line-height: 1.6; margin: 0 0 26px; letter-spacing: -.005em; }
+    .hero-thesis b { color: var(--text-primary); font-weight: 600; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+    .btn { display: inline-block; font-size: 13px; font-weight: 600; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-white); color: var(--text-primary); transition: transform .15s, border-color .15s; }
+    .btn:hover { border-color: var(--text-muted); color: var(--text-primary); transform: translateY(-1px); }
+    .btn.primary { background: var(--text-primary); border-color: var(--text-primary); color: #fff; }
+    .btn.primary:hover { background: #000; color: #fff; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 8px 26px; padding-top: 18px; border-top: 1px solid var(--border-color); }
+    .hero-stats div { font-size: 11px; color: var(--text-muted); letter-spacing: .04em; text-transform: uppercase; }
+    .hero-stats b { display: block; font-size: 24px; letter-spacing: -.03em; color: var(--text-primary); text-transform: none; font-weight: 700; line-height: 1.1; }
+    .hero-art { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 14px; padding: 22px 22px 16px; box-shadow: 0 1px 3px rgba(0,0,0,.05), 0 10px 30px rgba(0,0,0,.05); margin: 0; }
+    .ja-k { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+    .ja-row { display: grid; grid-template-columns: 22px 1fr; gap: 14px; position: relative; padding-bottom: 16px; }
+    .ja-row.end { padding-bottom: 0; }
+    .ja-row::before { content: ""; position: absolute; left: 10px; top: 22px; bottom: -2px; width: 2px; background: var(--border-color); }
+    .ja-row.end::before { display: none; }
+    .ja-dot { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--c, #9E9E9E); background: #fff; margin-top: 1px; }
+    .ja-row.end .ja-dot { background: var(--c); }
+    .ja-t { font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: var(--text-primary); line-height: 1.3; }
+    .ja-d { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-top: 2px; }
+    .ja-fx { display: flex; gap: 6px; margin-top: 7px; }
+    .ja-fx span { font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: #EEF3EA; color: #4F7A3E; }
+    .ja-fx span.c { background: #F3EEE3; color: #8B6B3D; }
+    .ja-foot { font-size: 11.5px; color: var(--text-muted); border-top: 1px solid var(--border-color); margin-top: 18px; padding-top: 12px; }
 
-    /* HERO */
-    .hero { padding: 48px 32px 52px; border-bottom: 1px solid var(--border-color); }
-    .hero-author {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent-amber);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-    .hero-h {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 64px;
-      font-weight: 600;
-      line-height: 1.0;
-      color: var(--text-primary);
-      letter-spacing: -.5px;
-      margin: 0;
-    }
-    .hero-h em { font-style: italic; color: var(--accent-amber); }
+    /* the quote, as a light feature band */
+    .quote { background: #FBF6EC; border-top: 1px solid #EFE4CC; border-bottom: 1px solid #EFE4CC; padding: 72px 32px; position: relative; overflow: hidden; }
+    .quote::before { content: "\201C"; position: absolute; left: 24px; top: -34px; font-size: 300px; line-height: 1; font-weight: 800; color: var(--accent-amber); opacity: .13; pointer-events: none; }
+    .quote-k { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-amber); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; position: relative; }
+    .quote-k::before { content: ""; width: 28px; height: 2px; background: var(--accent-amber); }
+    .quote-big { color: var(--text-primary); font-size: clamp(26px, 4vw, 44px); font-weight: 700; letter-spacing: -.03em; line-height: 1.15; margin: 0 0 22px; max-width: 18em; position: relative; }
+    .quote-big em { font-style: normal; color: var(--accent-amber); }
+    .quote-small { font-size: 17px; line-height: 1.7; color: var(--text-secondary); max-width: 640px; margin: 0; position: relative; }
+    .quote-small b { color: var(--text-primary); font-weight: 600; }
 
-    /* SECTIONS */
-    .page-section { padding: 32px 32px; border-bottom: 1px solid var(--border-color); }
-    .sec-label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .sec-hint {
-      font-size: 9px;
-      font-style: italic;
-      color: var(--border-color);
-      text-transform: none;
-      letter-spacing: 0;
-      font-weight: 400;
-    }
+    /* pillars */
+    .hm-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .pc { display: flex; flex-direction: column; background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 14px; padding: 22px 24px 20px; box-shadow: 0 1px 3px rgba(0,0,0,.05), 0 10px 30px rgba(0,0,0,.04); }
+    .pc-n { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .pc-dot { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--c); background: #fff; flex: none; }
+    .pc-q { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+    .pc h3 { font-size: 22px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; text-transform: none; color: var(--text-primary); margin: 0 0 6px; }
+    .pc h3 a { color: inherit; }
+    .pc h3 a:hover { color: var(--c); }
+    .pc-d { font-size: 13px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 14px; }
+    .pc .ds-uba__k { font-size: 10px; }
+    .pc .ds-uba a { font-size: 13px; }
+    .pc .ds-uba .ds-uba__n { font-size: 11px; }
+    .hm-fb { margin: 22px auto 0; width: fit-content; max-width: 100%; font-size: 12.5px; color: #8B6B3D; background: #FBF6EC; border: 1px solid #EFE4CC; border-radius: 99px; padding: 7px 16px; display: flex; align-items: center; gap: 8px; text-align: center; }
+    .hm-fb::before { content: "\21BA"; font-size: 15px; line-height: 1; }
 
-    /* THEME GROUPS (AI Engineering) */
-    .theme-group { margin-bottom: 28px; }
-    .theme-group:last-child { margin-bottom: 0; }
-    .theme-group-h {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--accent-amber);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .theme-group-h::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border-color);
-    }
-    .thread-row {
-      display: grid;
-      grid-template-columns: 68px 1fr;
-      margin-bottom: 10px;
-    }
-    .thread-label {
-      font-size: 9px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .1em;
-      padding-top: 4px;
-      padding-right: 10px;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-    .thread-label.concept { color: var(--text-secondary); }
-    .thread-label.lab     { color: var(--accent-amber); }
-    .thread-label.field   { color: var(--text-secondary); }
-    .thread-links { display: flex; flex-direction: column; }
+    /* field intelligence */
+    .hm-field { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .hm-field > div { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px 14px; }
+    .hm-field .fh { font-family: 'Inter', sans-serif; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin: 0 0 6px; }
+    .hm-field a { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.45; }
+    .hm-field span { display: block; font-size: 11px; color: var(--text-secondary); margin-bottom: 6px; }
+    .hm-more { margin-top: 14px; text-align: right; font-size: 12px; font-weight: 700; }
 
-    /* FULL-WIDTH CARD */
-    .hub-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 26px 30px;
-    }
-    .hub-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 22px;
-    }
-    .hub-sup {
-      font-size: 10px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--accent-amber);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .hub-title {
-      font-family: 'Syne', sans-serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -.02em;
-      margin-bottom: 5px;
-    }
-    .hub-desc {
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-      max-width: 520px;
-    }
-    .hub-arrow {
-      font-size: 16px;
-      color: var(--accent-amber);
-      text-decoration: none;
-      flex-shrink: 0;
-    }
-    .hub-groups {
-      display: grid;
-      gap: 22px;
-    }
-    .hub-groups.g3 { grid-template-columns: repeat(3, 1fr); }
-    .hub-groups.g4 { grid-template-columns: repeat(4, 1fr); }
-    .g-label {
-      font-size: 10px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 10px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .g-label .soon {
-      display: inline-block;
-      background: var(--bg-secondary);
-      color: var(--text-muted);
-      font-size: 9px;
-      padding: 1px 5px;
-      border-radius: 6px;
-      letter-spacing: .04em;
-      vertical-align: middle;
-      margin-left: 4px;
-    }
-    .g-link {
-      font-size: 12px;
-      color: var(--text-primary);
-      text-decoration: none;
-      display: flex;
-      align-items: flex-start;
-      gap: 7px;
-      margin-bottom: 8px;
-      line-height: 1.4;
-      transition: color .15s;
-    }
-    .g-link::before {
-      content: '';
-      width: 3px;
-      height: 3px;
-      border-radius: 50%;
-      background: var(--border-color);
-      flex-shrink: 0;
-      margin-top: 5px;
-    }
-    .g-link:hover { color: var(--accent-amber); }
-    .g-link.dim { color: var(--border-color); font-style: italic; }
-    .g-link.dim::before { background: var(--border-light); }
-    .g-link.tbd { color: var(--text-muted); }
-    .g-link.tbd::before { background: var(--border-light); }
-
-    /* inline subtitle under existing links */
-    .g-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-style: italic;
-      margin: -5px 0 7px 10px;
-      line-height: 1.4;
-    }
-
-    /* tooltip on TBD items */
-    .g-tip {
-      position: relative;
-      display: block;
-    }
-    .g-tip .tip-box {
-      display: none;
-      position: absolute;
-      left: 0;
-      top: calc(100% + 4px);
-      background: var(--bg-white);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 11.5px;
-      color: var(--text-secondary);
-      font-style: italic;
-      width: 220px;
-      line-height: 1.55;
-      z-index: 20;
-      pointer-events: none;
-      box-shadow: 0 2px 10px rgba(0,0,0,.07);
-    }
-    .g-tip:hover .tip-box { display: block; }
-
-    .tbd-mark {
-      font-size: 9px;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--bg-secondary);
-      padding: 1px 5px;
-      border-radius: 4px;
-      letter-spacing: .04em;
-      margin-left: 4px;
-      vertical-align: middle;
-      flex-shrink: 0;
-    }
-    .hub-note {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border-color);
-      font-style: italic;
-    }
-    .ybadge {
-      display: inline-block;
-      background: var(--amber-bg);
-      color: var(--accent-amber);
-      font-size: 9px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 8px;
-      letter-spacing: .05em;
-      vertical-align: middle;
-      margin-left: 5px;
-    }
-
-    /* OTHERS — row list */
-    .others-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .ot-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 16px;
-      background: var(--bg-white);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      text-decoration: none;
-      transition: border-color .15s;
-    }
-    .ot-row:hover { border-color: var(--accent-amber); }
-    .ot-n { font-size: 10px; color: var(--border-color); font-weight: 600; min-width: 18px; }
-    .ot-b { flex: 1; }
-    .ot-t { font-size: 12px; font-weight: 500; color: var(--text-primary); }
-    .ot-s { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
-    .ot-tag {
-      font-size: 10px;
-      padding: 2px 6px;
-      background: var(--amber-bg);
-      border-radius: 8px;
-      color: var(--accent-amber);
-      white-space: nowrap;
-    }
-
-    /* BEYOND STRIP */
-    .beyond {
-      padding: 16px 32px;
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .beyond-label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-right: 8px;
-      flex-shrink: 0;
-    }
-    .b-chip {
-      font-size: 12px;
-      color: var(--text-secondary);
-      background: var(--bg-secondary);
-      padding: 5px 12px;
-      border-radius: 20px;
-      border: 1px solid transparent;
-      text-decoration: none;
-      transition: border-color .15s, color .15s;
-    }
+    /* beyond */
+    .beyond { padding: 16px max(32px, calc((100% - 1100px) / 2 + 32px)); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--border-color); }
+    .beyond-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-right: 8px; flex-shrink: 0; }
+    .b-chip { font-size: 12px; color: var(--text-secondary); background: var(--bg-secondary); padding: 5px 12px; border-radius: 20px; border: 1px solid transparent; text-decoration: none; transition: border-color .15s, color .15s; }
     .b-chip:hover { border-color: var(--border-color); color: var(--text-primary); }
-
-    /* FOOTER */
-    .foot {
-      padding: 16px 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .foot-left { font-size: 11px; color: var(--text-muted); }
-    .foot-right { display: flex; gap: 4px; }
-    .foot-right a {
-      font-size: 11px;
-      color: var(--text-muted);
-      text-decoration: none;
-      padding: 4px 8px;
-      border-radius: 4px;
-    }
-    .foot-right a:hover { color: var(--text-primary); background: var(--bg-secondary); }
-
-    /* EPIGRAPH */
-    .epigraph {
-      padding: 28px 32px;
-      border-bottom: 1px solid var(--border-color);
-    }
-    .epigraph-text {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 17px;
-      font-style: italic;
-      color: var(--text-secondary);
-      line-height: 1.75;
-      max-width: 640px;
-      border-left: 2px solid var(--amber-border);
-      padding-left: 20px;
-      margin: 0;
-    }
-
-    /* FIELD INTELLIGENCE TABS */
-    .fi-tabs {
-      display: flex;
-      border-bottom: 1px solid var(--border-color);
-      margin-bottom: 22px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .fi-tabs::-webkit-scrollbar { display: none; }
-    .fi-tab {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding: 9px 20px;
-      cursor: pointer;
-      border: none;
-      border-bottom: 2px solid transparent;
-      background: none;
-      white-space: nowrap;
-      letter-spacing: .02em;
-      transition: color .15s, border-color .15s;
-      flex-shrink: 0;
-    }
-    .fi-tab:hover { color: var(--text-secondary); }
-    .fi-tab.active { color: var(--accent-amber); border-bottom-color: var(--accent-amber); }
-    .fi-panel { display: none; }
-    .fi-panel.active { display: block; }
-    .fi-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; }
+    .b-chip.all { background: none; border-color: var(--border-color); font-weight: 600; }
 
     @media (max-width: 768px) {
-      .mast { padding: 12px 20px; }
-      .hero { padding: 36px 20px 40px; }
-      .hero-h { font-size: 38px; }
-      .page-section { padding: 24px 20px; }
-      .hub-groups.g3, .hub-groups.g4 { grid-template-columns: 1fr; }
-      .beyond { padding: 14px 20px; }
-      .foot { flex-direction: column; gap: 8px; padding: 16px 20px; text-align: center; }
-      .thread-row { grid-template-columns: 56px 1fr; }
-      .fi-two { grid-template-columns: 1fr; }
+      .hero { padding: 36px 20px 32px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+      .hero-thesis { font-size: 16px; }
+      .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+      .hero-cta .btn { flex: 1 1 100%; text-align: center; }
+      .quote { padding: 48px 20px; }
+      .quote::before { font-size: 200px; top: -20px; left: 8px; }
+      .quote-small { font-size: 15px; }
+      .hm-sec, .beyond { padding-left: 20px; padding-right: 20px; }
+      .hm-fb { border-radius: 14px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- MASTHEAD -->
-  <header class="mast">
-    <span class="mast-tagline">Two decades in — still surprised by what's possible</span>
-    <a href="https://www.linkedin.com/in/inbravo" target="_blank" class="mast-cta">LinkedIn ↗</a>
-  </header>
+  <div data-include="html/header.html"></div>
 
   <!-- HERO -->
   <div class="hero">
-    <div class="hero-author">Amit Dixit</div>
-    <h1 class="hero-h">InBravo's<br><em>Field</em><br>Logbook</h1>
+    <div class="hm-in hero-grid">
+      <div>
+        <div class="hero-author">Amit Dixit</div>
+        <h1 class="hero-h">InBravo's <em>Field Logbook</em></h1>
+        <p class="hero-thesis">Agentic AI, written down as it is built. Notes, working code and benchmarks on how an agent gets its <b>context</b>, how it <b>runs</b>, and how you <b>prove</b> it works.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="hd/agent-journey-map.html">Start with the journey map</a>
+          <a class="btn" href="#pillars">Explore the three pillars</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>3</b>pillars</div>
+          <div><b>8</b>architecture layers</div>
+          <div><b>20</b>principles</div>
+          <div><b>29</b>lab examples</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="ja-k">From first demo to production</div>
+        <div class="ja-row" style="--c:#9E9E9E"><div class="ja-dot"></div><div><div class="ja-t">First demo</div><div class="ja-d">It works once, on a good day. Nobody knows what it costs.</div></div></div>
+        <div class="ja-row" style="--c:#7A6A9A"><div class="ja-dot"></div><div><div class="ja-t">Context</div><div class="ja-d">Give the agent the right facts, and only those.</div><div class="ja-fx"><span>Fewer wrong answers</span><span class="c">Fewer tokens</span></div></div></div>
+        <div class="ja-row" style="--c:#8B6B3D"><div class="ja-dot"></div><div><div class="ja-t">Harness</div><div class="ja-d">Control how it runs: tools, limits, retries, guardrails.</div><div class="ja-fx"><span>Predictable behaviour</span><span class="c">No runaway loops</span></div></div></div>
+        <div class="ja-row" style="--c:#6B8F5A"><div class="ja-dot"></div><div><div class="ja-t">Evaluation</div><div class="ja-d">Measure quality and cost on every change.</div><div class="ja-fx"><span>Proof, not opinion</span><span class="c">Catches regressions</span></div></div></div>
+        <div class="ja-row end" style="--c:#1C1C1C"><div class="ja-dot"></div><div><div class="ja-t">Production</div><div class="ja-d">Higher quality at a lower cost, and you can show it.</div></div></div>
+      </div>
+    </div>
   </div>
 
-  <!-- EPIGRAPH -->
-  <div class="epigraph">
-    <p class="epigraph-text">
-      Intelligence without economy is a railroad to nowhere —<br>
-      in the age of AI, the question is never how much we can bring to a task,<br>
-      but how much the task is worth, and what it builds when it costs less.
-    </p>
+  <!-- THE QUOTE -->
+  <div class="quote">
+    <div class="hm-in">
+      <div class="quote-k">The working rule</div>
+      <p class="quote-big">Intelligence without economy is a <em>railroad to nowhere.</em></p>
+      <p class="quote-small">In the age of AI, the question is never <b>how much we can bring to a task</b>, but <b>how much the task is worth</b>, and what it builds when it costs less.</p>
+    </div>
   </div>
 
-  <!-- AI ENGINEERING -->
-  <div class="page-section">
-    <div class="sec-label">AI Engineering <span class="sec-hint">understand → build → apply</span></div>
+  <!-- THREE PILLARS -->
+  <div class="hm-sec" id="pillars">
+    <div class="hm-in">
+      <div class="hm-lab">Three pillars <span>understand → build → apply</span></div>
+      <div class="hm-pillars">
 
-    <!-- AI Engineering tab strip -->
-    <div class="fi-tabs">
-      <button class="fi-tab active" data-group="ae" onclick="showTab('ae','ae-context',this)">Context Engineering</button>
-      <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-harness',this)">Harness Engineering</button>
-      <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-eval',this)">Evaluation Engineering</button>
-      <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-papers',this)">Research &amp; Reading</button>
-      <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-infra',this)">Infra &amp; Reference</button>
-      <button class="fi-tab" data-group="ae" onclick="showTab('ae','ae-benchmarks',this)">Benchmarks</button>
-    </div>
+        <div class="pc" style="--c:#7A6A9A">
+          <div class="pc-n"><div class="pc-dot"></div><a class="pc-q" href="html/context-hub.html">Pillar 1 · Context</a></div>
+          <h3><a href="html/context-hub.html">What does the agent know?</a></h3>
+          <div class="pc-d">Governed data, ontologies and semantic layers.</div>
+          <div class="ds-uba"><div class="ds-uba__k">Understand</div>
+            <a href="html/context-engineering.html">Context Engineering</a>
+            <a href="html/ontology.html">Ontology</a></div>
+          <div class="ds-uba"><div class="ds-uba__k">Build</div>
+            <a href="https://github.com/inbravo/onto-foundry" target="_blank" rel="noopener">onto-foundry ↗</a></div>
+          <div class="ds-uba"><div class="ds-uba__k">Apply</div>
+            <a href="#field">Field Intelligence ↓</a></div>
+        </div>
 
-    <!-- Context Engineering panel -->
-    <div class="fi-panel active" id="ae-context" data-group="ae">
-      <div class="thread-row">
-        <span class="thread-label concept">Concept</span>
-        <div class="thread-links">
-          <a class="g-link" href="html/context-engineering.html">Context Engineering</a>
-          <div class="g-sub">What the agent knows — governed data, ontologies, semantic layers</div>
+        <div class="pc" style="--c:#8B6B3D">
+          <div class="pc-n"><div class="pc-dot"></div><a class="pc-q" href="html/harness-hub.html">Pillar 2 · Harness</a></div>
+          <h3><a href="html/harness-hub.html">How does the agent run?</a></h3>
+          <div class="pc-d">Loop, tools, memory, orchestration and safety.</div>
+          <div class="ds-uba"><div class="ds-uba__k">Understand</div>
+            <a href="html/harness-engineering.html">Harness Engineering</a>
+            <a href="html/agent-patterns.html">Agent Patterns</a>
+            <a href="html/mcp.html">MCP</a></div>
+          <div class="ds-uba"><div class="ds-uba__k">Build</div>
+            <a href="html/harness-lab.html">Harness Lab walkthrough</a></div>
+          <div class="ds-uba"><div class="ds-uba__k">Apply</div>
+            <a href="hd/agent-sdk.html">Agent SDK Landscape</a>
+            <a href="hd/ossie-roadmap.html">Ossie Roadmap</a></div>
         </div>
-      </div>
-      <div class="thread-row">
-        <span class="thread-label lab">Lab</span>
-        <div class="thread-links">
-          <a class="g-link" href="html/agent-patterns.html">Agent Patterns</a>
-          <div class="g-sub">35 reusable patterns for production agent systems</div>
-          <a class="g-link" href="html/harness-lab.html">Harness Lab</a>
-          <div class="g-sub">Progressive agentic examples — S1 workflow to S7 deployment guardrails</div>
-        </div>
-      </div>
-      <div class="thread-row">
-        <span class="thread-label field">Field</span>
-        <div class="thread-links">
-          <a class="g-link" href="hd/ce-three-plays.html">Three-Play Motion</a>
-          <div class="g-sub">Assessment → Ontology Accelerators → AgentOS</div>
-          <a class="g-link" href="hd/ce-assessment-playbook.html">Assessment Playbook</a>
-          <div class="g-sub">Fixed-price delivery — 4 weeks, $30–40K</div>
-          <a class="g-link" href="hd/ce-dialogue-demo.html">Dialogue with Data Demo</a>
-          <div class="g-sub">Marketing data lake → governed intelligence on Databricks</div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Harness Engineering panel -->
-    <div class="fi-panel" id="ae-harness" data-group="ae">
-      <div class="thread-row">
-        <span class="thread-label concept">Concept</span>
-        <div class="thread-links">
-          <a class="g-link" href="html/agentic-philosophy.html">Agentic Philosophy</a>
-          <div class="g-sub">Cost &amp; quality as the two axes — benchmark-first as the standard for all agentic work</div>
-          <a class="g-link" href="html/harness-engineering.html">Harness Engineering</a>
-          <div class="g-sub">How the agent runs — MCP, memory, orchestration, tools</div>
+        <div class="pc" style="--c:#6B8F5A">
+          <div class="pc-n"><div class="pc-dot"></div><a class="pc-q" href="html/evaluation-hub.html">Pillar 3 · Evaluation</a></div>
+          <h3><a href="html/evaluation-hub.html">How do you prove it works?</a></h3>
+          <div class="pc-d">Quality and cost, benchmark-first.</div>
+          <div class="ds-uba"><div class="ds-uba__k">Understand</div>
+            <a href="html/agentic-philosophy.html">Agentic Philosophy</a>
+            <a href="html/agent-testing.html">Agent Testing</a></div>
+          <div class="ds-uba"><div class="ds-uba__k">Build</div>
+            <a href="html/benchmarks.html">Benchmarks</a>
+            <a href="https://github.com/inbravo/agent-bench" target="_blank" rel="noopener">agent-bench ↗</a></div>
+          <div class="ds-uba"><div class="ds-uba__k">Apply</div>
+            <a href="html/papers.html#agent-assurance">Agent assurance papers</a></div>
         </div>
-      </div>
-      <div class="thread-row">
-        <span class="thread-label lab">Lab</span>
-        <div class="thread-links">
-          <a class="g-link" href="html/harness-engineering.html#tab-patterns">Design Patterns</a>
-          <div class="g-sub">High-level architectural patterns for harness engineering</div>
-          <a class="g-link" href="html/harness-lab.html">Harness Lab — S1 to S7</a>
-          <div class="g-sub">Step-by-step examples from fixed workflow to MCP and guardrails</div>
-        </div>
-      </div>
-      <div class="thread-row">
-        <span class="thread-label field">Field</span>
-        <div class="thread-links">
-          <a class="g-link" href="hd/agent-sdk.html">Agent SDK</a>
-          <div class="g-sub">What Anthropic's agent SDK means for harness design</div>
-          <a class="g-link" href="hd/ossie-roadmap.html">OSSIE Roadmap</a>
-          <div class="g-sub">Open-source agentic tooling trajectory</div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Evaluation Engineering panel -->
-    <div class="fi-panel" id="ae-eval" data-group="ae">
-      <div class="thread-row">
-        <span class="thread-label concept">Concept</span>
-        <div class="thread-links">
-          <a class="g-link" href="html/agent-testing.html">Agent Testing</a>
-          <div class="g-sub">How you prove it works — evals, trajectory scoring, CI/CD</div>
-        </div>
       </div>
-      <div class="thread-row">
-        <span class="thread-label lab">Lab</span>
-        <div class="thread-links">
-          <a class="g-link" href="html/harness-lab.html">Harness Lab S6 — Evals</a>
-          <div class="g-sub">16-fixture golden set · D1–D3 scoring rubric · subprocess benchmark runner — _shared/ infrastructure shipped</div>
-          <a class="g-link" href="html/harness-lab.html">Harness Lab S7 — Guardrails</a>
-          <div class="g-sub">Budget enforcer · approval gate · JSONL tracing · CI eval gate</div>
-          <a class="g-link" href="html/agentic-philosophy.html#gap-register">Gap Register</a>
-          <div class="g-sub">5 open eval gaps — P1 parameter accuracy grader through P5 parallelization metric</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Research Papers panel -->
-    <div class="fi-panel" id="ae-papers" data-group="ae">
-      <div class="thread-row">
-        <span class="thread-label concept">Concept</span>
-        <div class="thread-links">
-          <a class="g-link" href="html/papers.html">Research Papers</a>
-          <div class="g-sub">Annotated reading list — agent assurance, ontology, context engineering, BFSI AI</div>
-          <a class="g-link" href="html/posts.html">Posts</a>
-          <div class="g-sub">X, LinkedIn and docs worth keeping — takeaways, gaps, and links to related pages</div>
-        </div>
-      </div>
-      <div class="thread-row">
-        <span class="thread-label field">Field</span>
-        <div class="thread-links">
-          <a class="g-link" href="html/papers.html#agent-assurance">Agent Assurance</a>
-          <div class="g-sub">Pre-deployment trust certification, ReAct, Toolformer</div>
-          <a class="g-link" href="html/papers.html#ontology-kg">Ontology &amp; KG</a>
-          <div class="g-sub">OWL 2, SHACL, FIBO — formal standards</div>
-          <a class="g-link" href="html/papers.html#bfsi-ai">BFSI AI</a>
-          <div class="g-sub">BCBS 239, IFRS 17 — regulatory anchors</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Infra & Reference panel -->
-    <div class="fi-panel" id="ae-infra" data-group="ae">
-      <div class="thread-row">
-        <span class="thread-label concept">Concept</span>
-        <div class="thread-links">
-          <a class="g-link" href="html/mcp.html">MCP</a>
-          <div class="g-sub">Model Context Protocol — servers, tools, and agent integration</div>
-          <a class="g-link" href="html/ontology.html">Ontology</a>
-          <div class="g-sub">Knowledge graphs, OWL, SHACL — structure for AI agents</div>
-          <a class="g-link" href="html/llm.html">LLM</a>
-          <div class="g-sub">Model internals, capabilities, context, and selection</div>
-          <a class="g-link" href="html/algo.html">Algorithms</a>
-          <div class="g-sub">CS fundamentals — search, graph, sorting, complexity</div>
-        </div>
-      </div>
-    </div>
-    <!-- Benchmarks panel -->
-    <div class="fi-panel" id="ae-benchmarks" data-group="ae">
-      <div style="font-size:10px;color:var(--text-muted);margin-bottom:14px;letter-spacing:.04em;">
-        Failure signals — <span style="color:#C0392B;font-weight:600;">context fail</span> &nbsp;·&nbsp; <span style="color:#8B6B3D;font-weight:600;">execution fail</span> &nbsp;·&nbsp; <span style="color:#5A7A9A;font-weight:600;">reasoning fail</span>
-      </div>
-
-      <!-- NL → SQL / Data -->
-      <div class="thread-row">
-        <span class="thread-label concept">NL→SQL</span>
-        <div class="thread-links">
-          <a class="g-link" href="https://bird-bench.github.io" target="_blank">BIRD-SQL ↗</a>
-          <div class="g-sub">Text-to-SQL, 95 DBs, 12.7k questions — SOTA ~83% EX; human 93%. &nbsp;<span style="color:#C0392B;font-weight:600;font-size:10px;">context fail</span> — schema not grounded, not the model.</div>
-          <a class="g-link" href="https://bird-interact.github.io/?semanticLayer=true" target="_blank">BIRD-INTERACT ↗</a>
-          <div class="g-sub">Interactive multi-turn Text-to-SQL — ≈24% conversational, ≈18% agentic. &nbsp;<span style="color:#C0392B;font-weight:600;font-size:10px;">context fail</span> — clarification needed but context was absent.</div>
-          <a class="g-link" href="https://bird-critic.github.io" target="_blank">BIRD-Critic ↗</a>
-          <div class="g-sub">SQL debugging — agents fix broken user queries. Emerging standard for repair eval. &nbsp;<span style="color:#C0392B;font-weight:600;font-size:10px;">context fail</span> — repair needs richer schema context to converge.</div>
-          <a class="g-link" href="https://livesqlbench.ai" target="_blank">LiveSQLBench ↗</a>
-          <div class="g-sub">Contamination-free SQL with knowledge bases — ~36% SOTA (Gemini 2.5 Pro). &nbsp;<span style="color:#C0392B;font-weight:600;font-size:10px;">context fail</span> — knowledge base gaps drive most misses.</div>
-          <a class="g-link" href="https://livesqlbench.ai/data-intelligence-index/" target="_blank">BIRD DII ↗</a>
-          <div class="g-sub">500 sandboxed data tasks — Claude Opus 5.5: 71.2; GPT-6 Astra: 70.4 (Nov 2026). &nbsp;<span style="color:#8B6B3D;font-weight:600;font-size:10px;">execution fail</span> — multi-step tool orchestration is the bottleneck.</div>
-          <a class="g-link" href="https://www.basedash.com/bi-bench" target="_blank">BI-Bench ↗</a>
-          <div class="g-sub">End-to-end BI over real dashboards — frontier LLMs &lt;50%; BI-Agent +40pp. &nbsp;<span style="color:#8B6B3D;font-weight:600;font-size:10px;">execution fail</span> — join &amp; transform decomposition collapses without a harness.</div>
-        </div>
-      </div>
-
-      <!-- Agentic Tasks -->
-      <div class="thread-row">
-        <span class="thread-label lab">Agents</span>
-        <div class="thread-links">
-          <a class="g-link" href="https://www.swebench.com/" target="_blank">SWE-bench Verified ↗</a>
-          <div class="g-sub">Real GitHub issue resolution — ~70% SOTA. &nbsp;<span style="color:#8B6B3D;font-weight:600;font-size:10px;">execution fail</span> — file nav, patch application &amp; test feedback loop is where agents collapse.</div>
-          <a class="g-link" href="https://webarena.dev" target="_blank">WebArena ↗</a>
-          <div class="g-sub">Real browser tasks (e-commerce, forums, CMS) — SOTA ~40–50%. &nbsp;<span style="color:#8B6B3D;font-weight:600;font-size:10px;">execution fail</span> — navigation state &amp; memory across steps breaks the harness.</div>
-          <a class="g-link" href="https://github.com/sierra-research/tau-bench" target="_blank">TAU-bench ↗</a>
-          <div class="g-sub">Tool-augmented retail &amp; airline service tasks under real user instructions. &nbsp;<span style="color:#8B6B3D;font-weight:600;font-size:10px;">execution fail</span> — tool call sequencing under ambiguous user intent.</div>
-          <a class="g-link" href="https://huggingface.co/spaces/gaia-benchmark/leaderboard" target="_blank">GAIA ↗</a>
-          <div class="g-sub">Tool use, web search, multi-step reasoning — Level 1 ~75%; Level 3 unsolved. &nbsp;<span style="color:#5A7A9A;font-weight:600;font-size:10px;">reasoning fail</span> — Level 3 fails because the model can't chain abstract steps.</div>
-          <a class="g-link" href="https://github.com/lapisrocks/TerminalBench" target="_blank">Terminal-Bench ↗</a>
-          <div class="g-sub">CLI/shell agentic tasks without GUI scaffolding. Emerging standard. &nbsp;<span style="color:#8B6B3D;font-weight:600;font-size:10px;">execution fail</span> — raw terminal env exposes harness gaps that GUI wrappers hide.</div>
-        </div>
-      </div>
-
-      <!-- Ontology / Knowledge -->
-      <div class="thread-row">
-        <span class="thread-label field">Ontology</span>
-        <div class="thread-links">
-          <a class="g-link" href="https://github.com/HKUST-KnowComp/OntologyBench" target="_blank">OntologyBench ↗</a>
-          <div class="g-sub">Agent ontology construct / utilize / repair — 109 enterprise units, 4 LLMs. Gold ontologies +8–13pp; auto-build ≤0.59. &nbsp;<span style="color:#C0392B;font-weight:600;font-size:10px;">context fail</span> — without a verified ontology, downstream answers degrade regardless of model quality.</div>
-        </div>
-      </div>
-
-      <!-- LLM Capability -->
-      <div class="thread-row">
-        <span class="thread-label concept">LLM</span>
-        <div class="thread-links">
-          <a class="g-link" href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard" target="_blank">MMLU-Pro / Open LLM ↗</a>
-          <div class="g-sub">Professional reasoning across 57 domains — standard capability baseline; 14k+ models tracked. &nbsp;<span style="color:#5A7A9A;font-weight:600;font-size:10px;">reasoning fail</span> — pure knowledge &amp; reasoning; no tool or context fix helps.</div>
-          <a class="g-link" href="https://lastexam.ai" target="_blank">Humanity's Last Exam ↗</a>
-          <div class="g-sub">Near-frontier expert questions from 100+ domains — SOTA ~10%; designed to outlast current models. &nbsp;<span style="color:#5A7A9A;font-weight:600;font-size:10px;">reasoning fail</span> — the ceiling test: if it fails here, the model is the bottleneck.</div>
-          <a class="g-link" href="https://metr.org/" target="_blank">METR / ARC-AGI ↗</a>
-          <div class="g-sub">Autonomy &amp; novel pattern reasoning — ARC-AGI-2 SOTA ≈4%. Governance standard for all major labs. &nbsp;<span style="color:#5A7A9A;font-weight:600;font-size:10px;">reasoning fail</span> — generalization beyond training distribution; scaffolding doesn't close the gap.</div>
-          <a class="g-link" href="https://arena.ai/leaderboard" target="_blank">LM Arena ↗</a>
-          <div class="g-sub">Human preference Elo — most widely cited real-world ranking; crowdsourced blind A/B. &nbsp;<span style="color:#5A7A9A;font-weight:600;font-size:10px;">reasoning fail</span> — preference loss reflects model judgment &amp; tone, not context or harness.</div>
-        </div>
-      </div>
-
-    </div>
-
-    <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border-color);text-align:right">
-      <a href="html/ai-engineering.html" style="font-size:11px;color:var(--accent-amber);text-decoration:none;font-weight:600;letter-spacing:.04em;">AI Engineering Hub →</a>
+      <div class="hm-fb">Gaps and regressions found in evaluation feed back into context and harness</div>
     </div>
   </div>
 
   <!-- FIELD INTELLIGENCE -->
-  <div class="page-section">
-    <div class="sec-label">Field Intelligence</div>
-    <div class="hub-card">
-      <div class="hub-card-top">
-        <div>
-          <div class="hub-sup">Applied thinking · 2026 <span class="ybadge">2026</span></div>
-          <div class="hub-title">Field Intelligence</div>
-          <div class="hub-desc">Engineering, as it happens in practice — strategies, field briefs, platform intelligence, and practitioner notes.</div>
-        </div>
-        <a class="hub-arrow" href="hd/index.html">→</a>
+  <div class="hm-sec" id="field">
+    <div class="hm-in">
+      <div class="hm-lab">Field Intelligence <span>the Context Engineering practice, applied</span></div>
+      <div class="hm-field">
+        <div><div class="fh">Assessment &amp; Delivery</div><a href="hd/ce-assessment-playbook.html">CE Agent Readiness Playbook</a><span>Fixed price, four weeks</span></div>
+        <div><div class="fh">Market Intelligence</div><a href="hd/ce-accelerator-market.html">CE Accelerator Market</a><span>Where the demand is</span></div>
+        <div><div class="fh">Strategy Briefs</div><a href="hd/ce-three-plays.html">Three-Play Motion</a><span>Assessment, accelerators, AgentOS</span><a href="hd/ce-field-brief.html">CE Field Brief</a><span>Fifteen things to know, Nov 2026</span></div>
+        <div><div class="fh">Demos &amp; Stories</div><a href="hd/ce-dialogue-demo.html">Dialogue with Data</a><span>Governed intelligence on Databricks</span></div>
+        <div><div class="fh">Sales Intelligence</div><a href="hd/index.html#sales">EMEA hunt, pipeline and market maps</a><span>Eight tools</span></div>
       </div>
-      <!-- TAB STRIP -->
-      <div class="fi-tabs">
-        <button class="fi-tab active" data-group="fi" onclick="showTab('fi','fi-strategy',this)">AI Strategy</button>
-        <button class="fi-tab" data-group="fi" onclick="showTab('fi','fi-harness',this)">Harness &amp; Infra</button>
-        <button class="fi-tab" data-group="fi" onclick="showTab('fi','fi-platform',this)">Platform</button>
-        <button class="fi-tab" data-group="fi" onclick="showTab('fi','fi-thought',this)">Thought Leadership</button>
-      </div>
-
-      <!-- AI Strategy -->
-      <div class="fi-panel active" id="fi-strategy" data-group="fi">
-        <div class="fi-two">
-          <div>
-            <a class="g-link" href="hd/ce-three-plays.html">Three-Play Motion</a>
-            <div class="g-sub">Assessment → Ontology Accelerators → AgentOS</div>
-            <a class="g-link" href="hd/agent-journey-map.html">Agentic Journey Map</a>
-            <div class="g-sub">Six parallel lines, five gates, 20 principles — from first workflow to a loop that keeps improving</div>
-            <a class="g-link" href="hd/ce-ie-strategy-brief.html">IE Strategy Brief</a>
-            <div class="g-sub">Market positioning for CE/IE entry — research-backed</div>
-            <a class="g-link" href="hd/ce-2027-growth-plan.html">2027 Growth Plan</a>
-            <div class="g-sub">10-track plan to become a CE company: US, UK, Europe</div>
-            <a class="g-link" href="hd/ce-assessment-playbook.html">Assessment Playbook</a>
-            <div class="g-sub">Fixed-price delivery — 4 weeks, $30–40K</div>
-          </div>
-          <div>
-            <a class="g-link" href="hd/ce-engagement-story.html">Engagement Story</a>
-            <div class="g-sub">53 KPIs, 3 blocked rules, one sprint — CE fixes them</div>
-            <a class="g-link" href="hd/ce-field-brief.html">Field Brief</a>
-            <div class="g-sub">15 things to know across context, agents, accountability</div>
-            <a class="g-link" href="hd/ce-dialogue-demo.html">Dialogue with Data Demo</a>
-            <div class="g-sub">Marketing data lake → governed intelligence on Databricks</div>
-            <div class="g-tip">
-              <a class="g-link tbd" href="#">The Prompt That Didn't Work <span class="tbd-mark">TBD</span></a>
-              <div class="tip-box">A field note on prompt failures that taught more than the successes — what broke, why, and what it changed.</div>
-            </div>
-            <div class="g-tip">
-              <a class="g-link tbd" href="#">Context Window as a Product <span class="tbd-mark">TBD</span></a>
-              <div class="tip-box">Treating the context window like a scarce resource — prioritisation, compression, and what gets cut.</div>
-            </div>
-            <div class="g-tip">
-              <a class="g-link tbd" href="#">When RAG Lies <span class="tbd-mark">TBD</span></a>
-              <div class="tip-box">Retrieval hallucinations, misleading similarity scores, and how governed context prevents them.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Harness & Infra -->
-      <div class="fi-panel" id="fi-harness" data-group="fi">
-        <div class="fi-two">
-          <div>
-            <a class="g-link" href="hd/agent-sdk.html">Agent SDK</a>
-            <div class="g-sub">What Anthropic's agent SDK means for harness design</div>
-            <a class="g-link" href="hd/ossie-roadmap.html">OSSIE Roadmap</a>
-            <div class="g-sub">Open-source agentic tooling trajectory</div>
-            <div class="g-tip">
-              <a class="g-link tbd" href="#">The Harness I Wish I Had <span class="tbd-mark">TBD</span></a>
-              <div class="tip-box">Looking back at a production agent deployment — the scaffold that would have saved three weeks.</div>
-            </div>
-            <div class="g-tip">
-              <a class="g-link tbd" href="#">Observability for Agents <span class="tbd-mark">TBD</span></a>
-              <div class="tip-box">What to instrument, what to trace, and why agent logs are nothing like service logs.</div>
-            </div>
-            <div class="g-tip">
-              <a class="g-link tbd" href="#">Routing as Architecture <span class="tbd-mark">TBD</span></a>
-              <div class="tip-box">How the decision to route a task shapes the entire system — not a detail, a core design choice.</div>
-            </div>
-          </div>
-          <div>
-            <div class="g-tip">
-              <a class="g-link tbd" href="#">You Can't Unit Test Judgement <span class="tbd-mark">TBD</span></a>
-              <div class="tip-box">Why deterministic tests fail on non-deterministic systems, and what trajectory scoring does instead.</div>
-            </div>
-            <div class="g-tip">
-              <a class="g-link tbd" href="#">Red-Teaming My Own Agent <span class="tbd-mark">TBD</span></a>
-              <div class="tip-box">A structured adversarial session against a production agent — what it exposed and how we hardened it.</div>
-            </div>
-            <div class="g-tip">
-              <a class="g-link tbd" href="#">When the Agent Was Right <span class="tbd-mark">TBD</span></a>
-              <div class="tip-box">The harder story: an eval said the agent was wrong, but it wasn't — rethinking the ground truth.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Platform -->
-      <div class="fi-panel" id="fi-platform" data-group="fi">
-        <div class="fi-two">
-          <div>
-            <a class="g-link" href="hd/databricks-intelligence-hub.html">Databricks Intelligence Hub</a>
-            <div class="g-sub">AI/BI, Genie, and the intelligence layer on Databricks</div>
-            <a class="g-link" href="hd/fabric-2027.html">Fabric 2027</a>
-            <div class="g-sub">Microsoft Fabric direction and the agentic data estate</div>
-          </div>
-          <div>
-            <a class="g-link" href="hd/data-product-genesis.html">Data Product Genesis</a>
-            <div class="g-sub">From raw data to governed data products — the journey</div>
-            <a class="g-link" href="hd/bi-disruption.html">BI Disruption</a>
-            <div class="g-sub">Why traditional BI is being replaced by agentic intelligence</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Thought Leadership -->
-      <div class="fi-panel" id="fi-thought" data-group="fi">
-        <div class="fi-two">
-          <div>
-            <a class="g-link" href="hd/accountable-ai-by-design.html">Accountable AI by Design</a>
-            <div class="g-sub">Governance, explainability, and accountability frameworks</div>
-            <a class="g-link" href="hd/ai-stack.html">AI Stack</a>
-            <div class="g-sub">The full stack from data to agent — layers and decisions</div>
-            <div class="g-tip">
-              <a class="g-link tbd" href="#">Stigler's Law, Applied to AI Cost <span class="tbd-mark">TBD</span></a>
-              <div class="tip-box">Every cost reduction in AI gets claimed by someone who didn't build it — a note on attribution and incentives.</div>
-            </div>
-          </div>
-          <div>
-            <a class="g-link" href="hd/reactive-to-proactive.html">Reactive to Proactive</a>
-            <div class="g-sub">Moving from reactive analytics to proactive AI decisions</div>
-            <a class="g-link" href="hd/kam-description.html">KAM Description</a>
-            <div class="g-sub">Key account management reframed for the age of AI</div>
-            <div class="g-tip">
-              <a class="g-link tbd" href="#">The Day We Swapped the Model <span class="tbd-mark">TBD</span></a>
-              <div class="tip-box">What actually happened when we replaced one LLM with another mid-project — the real cost was not the API.</div>
-            </div>
-            <div class="g-tip">
-              <a class="g-link tbd" href="#">Return on Intelligence <span class="tbd-mark">TBD</span></a>
-              <div class="tip-box">A framework for measuring what AI actually delivers — beyond cost savings and token counts.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hub-note">Field Intelligence follows the same disciplines as AI Engineering — what I know, applied in practice.</div>
-    </div>
-  </div>
-
-  <!-- OTHERS -->
-  <div class="page-section">
-    <div class="sec-label">Others</div>
-    <div class="others-grid">
-      <a class="ot-row" href="html/design.html">
-        <span class="ot-n">01</span>
-        <div class="ot-b"><div class="ot-t">Software Architecture</div><div class="ot-s">Design patterns · SOLID · Distributed systems</div></div>
-        <span class="ot-tag">patterns</span>
-      </a>
-      <a class="ot-row" href="html/databricks.html">
-        <span class="ot-n">02</span>
-        <div class="ot-b"><div class="ot-t">Data Engineering</div><div class="ot-s">Lakehouse · Spark · Databricks · ETL</div></div>
-        <span class="ot-tag">databricks</span>
-      </a>
-      <a class="ot-row" href="html/aws.html">
-        <span class="ot-n">03</span>
-        <div class="ot-b"><div class="ot-t">Cloud &amp; Infrastructure</div><div class="ot-s">AWS · DevOps · Cloud-native · Security</div></div>
-        <span class="ot-tag">aws</span>
-      </a>
-      <a class="ot-row" href="html/jvm.html">
-        <span class="ot-n">04</span>
-        <div class="ot-b"><div class="ot-t">JVM Ecosystem</div><div class="ot-s">Java · Scala · GC · Concurrency</div></div>
-        <span class="ot-tag">jvm</span>
-      </a>
-      <a class="ot-row" href="html/llm.html">
-        <span class="ot-n">05</span>
-        <div class="ot-b"><div class="ot-t">ML Foundations</div><div class="ot-s">Embeddings · Semantic · Foundations</div></div>
-        <span class="ot-tag">ml</span>
-      </a>
-      <a class="ot-row" href="html/algo.html">
-        <span class="ot-n">06</span>
-        <div class="ot-b"><div class="ot-t">Computer Science</div><div class="ot-s">Algorithms · DSA · System fundamentals</div></div>
-        <span class="ot-tag">dsa</span>
-      </a>
+      <div class="hm-more"><a href="hd/index.html">Open Field Intelligence →</a></div>
     </div>
   </div>
 
   <!-- BEYOND CODE -->
   <div class="beyond">
-    <span class="beyond-label">Beyond code</span>
+    <span class="beyond-label">Beyond Code</span>
     <a href="html/mcycles.html" class="b-chip">Motorcycles</a>
     <a href="html/photography.html" class="b-chip">Photography</a>
     <a href="html/horology.html" class="b-chip">Horology</a>
@@ -844,27 +226,10 @@
     <a href="html/agrofarm.html" class="b-chip">Agro Farming</a>
     <a href="html/movies.html" class="b-chip">Entertainment</a>
     <a href="html/psych.html" class="b-chip">Learning &amp; Wellness</a>
+    <a href="html/beyond-code.html" class="b-chip all">All →</a>
   </div>
 
-  <!-- FOOTER -->
-  <footer class="foot">
-    <span class="foot-left">© Amit Dixit · InBravo's Field Logbook</span>
-    <div class="foot-right">
-      <a href="/docs/resume/amit-dixit.pdf" target="_blank">Resume</a>
-      <a href="https://www.linkedin.com/in/inbravo" target="_blank">LinkedIn</a>
-      <a href="https://www.instagram.com/indian.bravo/" target="_blank">Instagram</a>
-      <a href="https://www.goodreads.com/user/show/4629312" target="_blank">Goodreads</a>
-    </div>
-  </footer>
-
-  <script>
-    function showTab(group, panelId, btn) {
-      document.querySelectorAll(`.fi-panel[data-group="${group}"]`).forEach(p => p.classList.remove('active'));
-      document.querySelectorAll(`.fi-tab[data-group="${group}"]`).forEach(b => b.classList.remove('active'));
-      document.getElementById(panelId).classList.add('active');
-      btn.classList.add('active');
-    }
-  </script>
+  <div data-include="html/footer.html"></div>
 
 </body>
 </html>

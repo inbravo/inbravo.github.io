@@ -27,14 +27,14 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:13px;scroll-behavior:smooth}
 body{font-family:'Inter',system-ui,sans-serif;line-height:1.55;min-height:100vh}
-h1,h2,h3{font-family:'Syne',system-ui,sans-serif;line-height:1.2}
+h1,h2,h3{font-family:'Inter',system-ui,sans-serif;line-height:1.2}
 a{color:var(--accent);text-decoration:none}
 
 /* HEADER */
 .hdr{background:var(--hdr);color:var(--hdr-text);padding:.75rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:sticky;top:0;z-index:100}
 .hdr-brand{display:flex;align-items:center;gap:.75rem}
-.hdr-badge{background:var(--accent-amber);color:#fff;font-size:.65rem;font-weight:700;padding:.15rem .45rem;border-radius:.25rem;letter-spacing:.05em;font-family:'Syne',sans-serif}
-.hdr-title{font-size:.95rem;font-weight:700;font-family:'Syne',sans-serif;color:var(--hdr-text)}
+.hdr-badge{background:var(--accent-amber);color:#fff;font-size:.65rem;font-weight:700;padding:.15rem .45rem;border-radius:.25rem;letter-spacing:.05em;font-family:'Inter',sans-serif}
+.hdr-title{font-size:.95rem;font-weight:700;font-family:'Inter',sans-serif;color:var(--hdr-text)}
 .hdr-meta{display:flex;align-items:center;gap:.75rem;font-size:.72rem;color:#94A3B8}
 .theme-btn{background:none;border:1px solid #334155;color:#94A3B8;border-radius:.375rem;padding:.25rem .6rem;cursor:pointer;font-size:.8rem;font-family:inherit}
 .theme-btn:hover{border-color:var(--accent-amber);color:var(--hdr-text)}
@@ -43,7 +43,7 @@ a{color:var(--accent);text-decoration:none}
 .stats-strip{display:flex;gap:0;border-bottom:1px solid var(--border);background:var(--surface)}
 .stat-card{flex:1;padding:1rem 1.25rem;border-right:1px solid var(--border)}
 .stat-card:last-child{border-right:none}
-.stat-n{font-size:1.65rem;font-weight:800;font-family:'Syne',sans-serif;line-height:1;margin-bottom:.25rem}
+.stat-n{font-size:1.65rem;font-weight:800;font-family:'Inter',sans-serif;line-height:1;margin-bottom:.25rem}
 .stat-n.teal{color:#0D9488}.stat-n.sky{color:#0284C7}.stat-n.indigo{color:var(--accent-amber)}
 .stat-l{font-size:.72rem;color:var(--muted);line-height:1.4}
 
@@ -52,13 +52,13 @@ a{color:var(--accent);text-decoration:none}
 
 /* TILE MAP */
 .map-col{padding:1.25rem;border-right:1px solid var(--border);overflow-x:auto}
-.map-label{font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);font-family:'Syne',sans-serif;margin-bottom:.75rem}
+.map-label{font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);font-family:'Inter',sans-serif;margin-bottom:.75rem}
 .tile-grid{display:grid;grid-template-columns:repeat(8,64px);grid-template-rows:repeat(5,52px);gap:4px;width:fit-content}
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:.375rem;cursor:pointer;transition:transform .12s,box-shadow .12s;gap:2px;user-select:none}
 .tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);z-index:2}
 .tile.active{outline:2px solid var(--text);outline-offset:1px}
 .tile-flag{font-size:1.1rem;line-height:1}
-.tile-code{font-size:.62rem;font-weight:700;font-family:'Syne',sans-serif;letter-spacing:.04em}
+.tile-code{font-size:.62rem;font-weight:700;font-family:'Inter',sans-serif;letter-spacing:.04em}
 /* Cloud maturity — teal/blue/violet scale (distinct from red/orange regulatory map) */
 .tile[data-score="4"]{background:#0D9488;color:#fff}
 .tile[data-score="3"]{background:#0284C7;color:#fff}
@@ -74,20 +74,20 @@ a{color:var(--accent);text-decoration:none}
 /* COMPETE PANEL */
 .comp-col{padding:1.25rem;display:flex;flex-direction:column;gap:.75rem;overflow-y:auto}
 
-.panel-label{font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);font-family:'Syne',sans-serif}
+.panel-label{font-size:.65rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);font-family:'Inter',sans-serif}
 .placeholder{display:flex;align-items:center;justify-content:center;height:100%;color:var(--dim);font-size:.75rem;text-align:center;padding:2rem}
 
 .country-hero{display:flex;align-items:center;gap:.75rem}
 .country-flag-big{font-size:1.75rem;line-height:1}
-.country-name{font-size:1rem;font-weight:700;font-family:'Syne',sans-serif}
-.score-badge{display:inline-flex;align-items:center;font-size:.6rem;font-weight:700;font-family:'Syne',sans-serif;padding:.2rem .5rem;border-radius:.25rem;color:#fff}
+.country-name{font-size:1rem;font-weight:700;font-family:'Inter',sans-serif}
+.score-badge{display:inline-flex;align-items:center;font-size:.6rem;font-weight:700;font-family:'Inter',sans-serif;padding:.2rem .5rem;border-radius:.25rem;color:#fff}
 .score-badge.s4{background:#0D9488}.score-badge.s3{background:#0284C7}
 .score-badge.s2{background:#7C3AED}.score-badge.s1{background:#94A3B8}
 
 /* CLOUD / PLATFORM STRENGTH ROWS */
 .strength-section{display:flex;flex-direction:column;gap:.4rem}
 .strength-row{display:flex;align-items:center;gap:.5rem}
-.strength-label{font-size:.68rem;font-weight:600;font-family:'Syne',sans-serif;width:84px;flex-shrink:0}
+.strength-label{font-size:.68rem;font-weight:600;font-family:'Inter',sans-serif;width:84px;flex-shrink:0}
 .strength-dots{display:flex;gap:3px}
 .sdot{width:8px;height:8px;border-radius:50%;background:var(--border)}
 .sdot.on-aws{background:#F97316}
@@ -98,7 +98,7 @@ a{color:var(--accent);text-decoration:none}
 .sdot.on-fabric{background:#8B5CF6}
 
 /* CHIPS */
-.chip{font-size:.58rem;font-weight:700;font-family:'Syne',sans-serif;padding:.15rem .4rem;border-radius:.2rem;white-space:nowrap;display:inline-flex;align-items:center}
+.chip{font-size:.58rem;font-weight:700;font-family:'Inter',sans-serif;padding:.15rem .4rem;border-radius:.2rem;white-space:nowrap;display:inline-flex;align-items:center}
 .chip-aws    {background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA}
 .chip-azure  {background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
 .chip-gcp    {background:#F0FDF4;color:#15803D;border:1px solid #BBF7D0}
@@ -116,15 +116,15 @@ a{color:var(--accent);text-decoration:none}
 /* ENTERPRISE SIGNALS */
 .signal-list{display:flex;flex-direction:column;gap:.35rem}
 .signal-row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.4rem .6rem;background:var(--surface2);border-radius:.3rem;border:1px solid var(--border)}
-.signal-name{font-size:.72rem;font-weight:600;font-family:'Syne',sans-serif;color:var(--text)}
+.signal-name{font-size:.72rem;font-weight:600;font-family:'Inter',sans-serif;color:var(--text)}
 .signal-chips{display:flex;gap:3px;flex-wrap:wrap}
 
 /* COMPETITOR ROWS */
 .rival-list{display:flex;flex-direction:column;gap:.45rem}
 .rival-row{padding:.55rem .7rem;background:var(--surface2);border-radius:.375rem;border:1px solid var(--border)}
 .rival-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:.2rem}
-.rival-name{font-size:.75rem;font-weight:700;font-family:'Syne',sans-serif;color:var(--text)}
-.rival-badge{font-size:.58rem;font-weight:700;font-family:'Syne',sans-serif;padding:.1rem .4rem;border-radius:.2rem;color:#fff}
+.rival-name{font-size:.75rem;font-weight:700;font-family:'Inter',sans-serif;color:var(--text)}
+.rival-badge{font-size:.58rem;font-weight:700;font-family:'Inter',sans-serif;padding:.1rem .4rem;border-radius:.2rem;color:#fff}
 .rival-badge.dom{background:#DC2626}.rival-badge.str{background:#F97316}
 .rival-badge.act{background:#D97706}.rival-badge.pre{background:#94A3B8}
 .rival-note{font-size:.64rem;color:var(--muted);line-height:1.45}
@@ -158,7 +158,7 @@ a{color:var(--accent);text-decoration:none}
       background: var(--accent-amber); color: var(--bg-white);
     }
     .hdr-title {
-      font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700;
+      font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700;
       color: var(--text-primary);
     }
     .hdr-meta { font-size: 0.75rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
@@ -170,7 +170,7 @@ a{color:var(--accent);text-decoration:none}
       font-size: 0.65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
       color: var(--accent-amber); margin-bottom: 6px;
     }
-    .hero-title { font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin: 0 0 8px; }
+    .hero-title { font-family: 'Inter', sans-serif; font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin: 0 0 8px; }
     .hero-sub { font-size: 0.85rem; color: var(--text-secondary); max-width: 640px; margin: 0; }
 
     /* Card grid */
@@ -194,7 +194,7 @@ a{color:var(--accent);text-decoration:none}
 
     .card-body { padding: 16px; flex: 1; }
     .card-icon { font-size: 1.4rem; margin-bottom: 8px; }
-    .card-title { font-family: 'Syne', sans-serif; font-size: 0.90rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+    .card-title { font-family: 'Inter', sans-serif; font-size: 0.90rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
     .card-desc { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 10px; }
 
     /* Tags */
@@ -295,7 +295,7 @@ a{color:var(--accent);text-decoration:none}
 
 <header class="hdr">
   <div class="hdr-brand">
-    <a href="index.html" class="hdr-back"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H2M4 2L0 6l4 4"/></svg>All Tools</a>
+    <a href="../hd/index.html#sales" class="hdr-back"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6H2M4 2L0 6l4 4"/></svg>Field Intelligence</a>
     <div class="hdr-sep"></div>
     <span class="hdr-badge">INTEL</span>
     <span class="hdr-title">EMEA Cloud &amp; Platform Intelligence</span>

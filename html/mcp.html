@@ -11,8 +11,8 @@
   <script src="../js/inbravo.js"></script>
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: true, theme: 'base',
-      themeVariables: {
+    mermaid.initialize({ fontFamily: 'Inter, sans-serif', startOnLoad: true, theme: 'base',
+      themeVariables: { fontFamily: 'Inter, sans-serif',
         primaryColor: '#4a7ab5',
         primaryTextColor: '#ffffff',
         primaryBorderColor: '#6b8bb5',
@@ -651,6 +651,8 @@ flowchart LR
 
   </div><!-- /he-wrap -->
 
+  <div id="portal-related"></div>
+  <script src="../js/portal.js"></script>
   <div data-include="/html/footer.html"></div>
 
   <script>

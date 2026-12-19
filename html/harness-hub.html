@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Harness pillar: how the agent runs. Loop, tools, memory, orchestration, safety.">
+  <link rel="icon" type="image/png" href="/images/inbravo.png">
+  <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
+  <title>Harness · InBravo</title>
+  <style>
+    .ds-wrap { max-width: 1040px; padding: 0 24px 8px; }
+    .ds-related { max-width: 1040px; padding-left: 24px; padding-right: 24px; }
+    .hub-conn { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 9.75px; margin: 10px 0 4px; }
+    .hub-conn .ds-note a { font-weight: 700; color: var(--ds-link); }
+    .hub-pn { display: flex; justify-content: space-between; gap: 10px; margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--ds-border); font-size: 10.4px; font-weight: 700; flex-wrap: wrap; }
+    .hub-pn a { color: var(--ds-link); }
+    .hub-fail { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 9.75px; margin: 8px 0; }
+    .hub-fail .ds-panel--top { padding: 10.4px 13px; }
+    .hub-fail p { font-size: 9.88px; color: var(--ds-muted); }
+    .hub-fail h3 { text-transform: none; letter-spacing: 0; color: var(--ds-text); font-size: 12.35px; }
+    .hub-fail a { color: var(--ds-link); font-weight: 700; }
+    .bm-row { display: grid; grid-template-columns: 170px minmax(0,1fr); gap: 13px; padding: 9.75px 0; border-top: 1px solid var(--ds-border); }
+    .bm-row:first-of-type { border-top: 0; }
+    .bm-row a { font-weight: 700; font-size: 11.05px; color: var(--ds-link); }
+    .bm-row p { font-size: 9.62px; color: var(--ds-muted); margin-top: 2px; }
+    .bm-sig { font-size: 8.06px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    @media (max-width: 640px) { .bm-row { grid-template-columns: 1fr; gap: 2px; } }
+  </style>
+</head>
+<body>
+  <div data-include="header.html"></div>
+  <div class="ds-wrap">
+    <div class="ds-hero">
+      <div class="ds-eyebrow">Pillar 2 of 3 · Harness</div>
+      <h1 class="ds-title">How does the agent run?</h1>
+      <p class="ds-sub">A model alone turns text into text. The <b>harness</b> is the loop, tools, memory, limits and orchestration around it. This pillar maps the architecture, the principles and the patterns, then shows each one running in a small lab.</p>
+    </div>
+    <div class="ds-section" style="margin-top:18px">
+      <div class="ds-hubrow"><div class="ds-hubrow__k"><b>Understand</b>Read first</div><div>
+        <div class="ds-linkrow"><a href="harness-engineering.html">Harness Engineering</a><span>The map: eight architecture layers, twenty principles, benchmarked and production patterns, and what the lab actually runs. Start here.</span></div>
+        <div class="ds-linkrow"><a href="agent-patterns.html">Agent Patterns</a><span>The full pattern catalogue, nine categories, each with a diagram and links to runnable code.</span></div>
+        <div class="ds-linkrow"><a href="mcp.html">MCP</a><span>Model Context Protocol from basics to advanced: primitives, wire protocol, building a server, security.</span></div>
+        <div class="ds-linkrow"><a href="llm.html">LLM</a><span>Model internals, capabilities, context and how to choose.</span></div>
+      </div></div>
+      <div class="ds-hubrow"><div class="ds-hubrow__k"><b>Build</b>Make it real</div><div>
+        <div class="ds-linkrow"><a href="harness-lab.html">Harness Lab walkthrough</a><span>Step-by-step code for workflow vs agent, the ReAct loop and MCP tool design. Live status of every example is on the Harness Engineering page.</span></div>
+        <div class="ds-linkrow"><a href="https://github.com/inbravo/harness-lab" target="_blank" rel="noopener">harness-lab ↗</a><span>The examples: one incident-triage scenario, seven steps, local Ollama.</span></div>
+        <div class="ds-linkrow"><a href="https://github.com/inbravo/agent-bench" target="_blank" rel="noopener">agent-bench ↗</a><span>Patterns and frameworks measured side by side on cost and quality.</span></div>
+      </div></div>
+      <div class="ds-hubrow"><div class="ds-hubrow__k"><b>Apply</b>Use it with customers</div><div>
+        <div class="ds-linkrow"><a href="../hd/agent-sdk.html">Agent SDK Landscape</a><span>What the vendor agent SDKs mean for harness design.</span></div>
+        <div class="ds-linkrow"><a href="../hd/ossie-roadmap.html">Ossie Roadmap</a><span>Open-source agentic tooling trajectory.</span></div>
+        <div class="ds-linkrow"><a href="../hd/agent-journey-map.html">The Agentic Journey Map</a><span>Six parallel lines, five gates and the 20 principles, from first workflow to a loop that keeps improving.</span></div>
+        <div class="ds-linkrow"><a href="posts.html">Posts</a><span>Posts and docs worth keeping, with takeaways and gaps.</span></div>
+      </div></div>
+    </div>
+    <div class="ds-section"><h2>How it connects</h2></div>
+    <div class="hub-conn">
+      <div class="ds-note"><h4>What the agent knows</h4>The knowledge the harness feeds the model is covered under <a href="context-hub.html">Context</a>.</div>
+      <div class="ds-note"><h4>How you know it works</h4>Layer L8 and the Build and Measure tab connect every pattern to a benchmark. See <a href="evaluation-hub.html">Evaluation</a>.</div>
+    </div>
+    <div class="hub-pn"><a href="context-hub.html">← Context</a><a href="evaluation-hub.html">Evaluation →</a></div>
+  </div>
+  <div id="portal-related"></div>
+  <div data-include="footer.html"></div>
+  <script src="../js/portal.js"></script>
+</body>
+</html>

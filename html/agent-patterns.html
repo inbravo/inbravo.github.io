@@ -11,8 +11,8 @@
   <script src="../js/inbravo.js"></script>
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: true, theme: 'base',
-      themeVariables: { primaryColor: '#4a7ab5', primaryTextColor: '#fff',
+    mermaid.initialize({ fontFamily: 'Inter, sans-serif', startOnLoad: true, theme: 'base',
+      themeVariables: { fontFamily: 'Inter, sans-serif', primaryColor: '#4a7ab5', primaryTextColor: '#fff',
         primaryBorderColor: '#fff', lineColor: '#94a3b8', fontSize: '12px' }
     });
   </script>
@@ -1371,6 +1371,8 @@ flowchart TD
     }
   </script>
 
+  <div id="portal-related"></div>
+  <script src="../js/portal.js"></script>
   <div data-include="footer.html"></div>
 </body>
 </html>

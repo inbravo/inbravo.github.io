@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="harness-lab — a progressive learning path for agentic AI. Seven concepts, one domain, Ollama local backend.">
+  <meta name="description" content="harness-lab walkthrough: the code behind workflow vs agent, the ReAct loop and MCP tool design. Live status of every example is on the Harness Engineering page.">
   <link rel="icon" type="image/png" href="/images/inbravo.png">
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
   <script src="../js/jquery-1.11.3.min.js"></script>
@@ -11,8 +11,8 @@
   <script src="../js/inbravo.js"></script>
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: true, theme: 'base',
-      themeVariables: {
+    mermaid.initialize({ fontFamily: 'Inter, sans-serif', startOnLoad: false, theme: 'base',
+      themeVariables: { fontFamily: 'Inter, sans-serif',
         primaryColor: '#4a7ab5', primaryTextColor: '#ffffff',
         primaryBorderColor: '#6b8bb5', lineColor: '#94a3b8', fontSize: '12px',
         signalTextColor: '#c9d1d9', signalColor: '#94a3b8',
@@ -21,8 +21,14 @@
         actorLineColor: '#94a3b8',
       }
     });
+    /* Diagrams in hidden tabs have no size at load and render broken, so render per visible tab. */
+    window.renderTabDiagrams = function (root) {
+      var nodes = root.querySelectorAll('.mermaid:not([data-processed])');
+      if (nodes.length) mermaid.run({ nodes: nodes });
+    };
+    window.renderTabDiagrams(document.querySelector('.he-panel.active'));
   </script>
-  <title>harness-lab — Agentic Learning Path</title>
+  <title>harness-lab · Walkthrough</title>
   <style>
     .he-wrap       { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
     .he-hero       { text-align: center; padding: 32px 0 24px; }
@@ -128,14 +134,15 @@
 
     <!-- ── HERO ─────────────────────────────────────────────────── -->
     <div class="he-hero">
-      <div class="he-hero-title"><span>harness-lab</span> — Agentic Learning Path</div>
+      <div class="he-hero-title"><span>harness-lab</span> — Walkthrough</div>
       <div class="he-hero-sub">
-        Seven concepts. One domain. Ollama local backend.
-        Each step builds on the last — same incident-investigator tools,
-        progressively more capable agent architecture.
+        The code behind steps S1 to S3, explained. Same incident-investigator tools throughout;
+        only the agent architecture changes. The live status of all seven steps and every
+        example is kept in one place: the Harness Engineering page.
       </div>
       <div class="he-hero-links">
         <a class="he-hero-link" href="https://github.com/inbravo/harness-lab" target="_blank">⚙ GitHub — harness-lab</a>
+        <a class="he-hero-link" href="harness-engineering.html#tab-build">↗ Live lab status</a>
         <a class="he-hero-link" href="mcp.html">↗ MCP deep-dive</a>
         <a class="he-hero-link" href="agent-patterns.html">↗ Agent patterns</a>
       </div>
@@ -143,14 +150,10 @@
 
     <!-- ── TAB BAR ───────────────────────────────────────────────── -->
     <div class="he-tabs">
-      <div class="he-tab active" onclick="showTab('lp',this)">Learning Path</div>
+      <div class="he-tab active" onclick="showTab('lp',this)">Overview</div>
       <div class="he-tab"       onclick="showTab('s1',this)">S1 · Workflow vs. Agent</div>
       <div class="he-tab"       onclick="showTab('s2',this)">S2 · Reason-Act-Observe</div>
       <div class="he-tab"       onclick="showTab('s3',this)">S3 · Tool Design + MCP</div>
-      <div class="he-tab"       onclick="showTab('s4',this)">S4 · Memory</div>
-      <div class="he-tab"       onclick="showTab('s5',this)">S5 · Multi-agent</div>
-      <div class="he-tab"       onclick="showTab('s6',this)">S6 · Evals</div>
-      <div class="he-tab"       onclick="showTab('s7',this)">S7 · Deployment Guardrails</div>
     </div>
 
 
@@ -163,61 +166,17 @@
         Every step in harness-lab uses the <strong>same four tools</strong> — classify_incident, gather_evidence, lookup_runbook, check_deploy_history — and the same synthetic data store. Only the agent architecture changes. That makes the differences visible and the trade-offs measurable.
       </div>
 
-      <div class="he-section-title">The seven concepts</div>
+      <div class="he-section-title">The seven steps</div>
       <table class="lp-table">
-        <thead>
-          <tr><th>Step</th><th>Concept</th><th>Examples</th></tr>
-        </thead>
+        <thead><tr><th>Step</th><th>Concept</th><th>Where to read it</th></tr></thead>
         <tbody>
-          <tr>
-            <td>S1 <span class="pill pill-ga">built</span></td>
-            <td>Workflow vs. Agent</td>
-            <td>
-              <a class="ex-link" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs1%5D-%5Bfixed-pipeline%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">fixed-pipeline</a>
-              <span class="ex-sep">·</span>
-              <a class="ex-link" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs1%5D-%5Bdynamic-agent%5D-%5Blanggraph%5D-%5Bollama%5D" target="_blank">dynamic-agent</a>
-              <span class="ex-sep">·</span>
-              <span style="color:var(--text-secondary);font-size:.72rem">decomposition</span>
-            </td>
-          </tr>
-          <tr>
-            <td>S2 <span class="pill pill-ga">built</span></td>
-            <td>Reason-Act-Observe loop</td>
-            <td>
-              <a class="ex-link" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs2%5D-%5Breact-loop%5D-%5Bhand-built%5D-%5Bollama%5D" target="_blank">react-loop</a>
-              <span class="ex-sep">·</span>
-              <span style="color:var(--text-secondary);font-size:.72rem">failure-modes · loop-tracing</span>
-            </td>
-          </tr>
-          <tr>
-            <td>S3 <span class="pill pill-ga">built</span></td>
-            <td>Tool Design + MCP</td>
-            <td>
-              <a class="ex-link" href="https://github.com/inbravo/harness-lab/tree/main/%5Bs3%5D-%5Bmcp-server%5D-%5Bfastmcp%5D-%5Bollama%5D" target="_blank">mcp-server</a>
-              <span class="ex-sep">·</span>
-              <span style="color:var(--text-secondary);font-size:.72rem">tool-design · mcp-client</span>
-            </td>
-          </tr>
-          <tr>
-            <td>S4 <span class="pill pill-new">planned</span></td>
-            <td>Memory</td>
-            <td><span style="color:var(--text-secondary);font-size:.72rem">scratchpad · episodic-memory · semantic-memory</span></td>
-          </tr>
-          <tr>
-            <td>S5 <span class="pill pill-new">planned</span></td>
-            <td>Multi-agent</td>
-            <td><span style="color:var(--text-secondary);font-size:.72rem">orchestrator-worker · parallel-workers · worker-briefs</span></td>
-          </tr>
-          <tr>
-            <td>S6 <span class="pill pill-wip">in progress</span></td>
-            <td>Evals</td>
-            <td><span style="color:var(--text-secondary);font-size:.72rem">golden fixtures · scoring rubric · benchmark runner · replay-suite</span></td>
-          </tr>
-          <tr>
-            <td>S7 <span class="pill pill-new">planned</span></td>
-            <td>Deployment Guardrails</td>
-            <td><span style="color:var(--text-secondary);font-size:.72rem">budget-enforcer · approval-gate · tracing · eval-gate</span></td>
-          </tr>
+          <tr><td>S1</td><td>Workflow vs. Agent</td><td>Walkthrough tab on this page</td></tr>
+          <tr><td>S2</td><td>Reason-Act-Observe loop</td><td>Walkthrough tab on this page</td></tr>
+          <tr><td>S3</td><td>Tool Design + MCP</td><td>Walkthrough tab on this page, and the <a class="ex-link" href="mcp.html">MCP page</a></td></tr>
+          <tr><td>S4</td><td>Memory</td><td>Code in the repo; status on <a class="ex-link" href="harness-engineering.html#tab-build">Harness Engineering</a></td></tr>
+          <tr><td>S5</td><td>Multi-agent</td><td>Code in the repo; status on <a class="ex-link" href="harness-engineering.html#tab-build">Harness Engineering</a></td></tr>
+          <tr><td>S6</td><td>Evals</td><td>Code in the repo; status on <a class="ex-link" href="harness-engineering.html#tab-build">Harness Engineering</a></td></tr>
+          <tr><td>S7</td><td>Deployment Guardrails</td><td>Code in the repo; status on <a class="ex-link" href="harness-engineering.html#tab-build">Harness Engineering</a></td></tr>
         </tbody>
       </table>
 
@@ -226,13 +185,6 @@
         <div class="mermaid">
 flowchart LR
     S1["S1\nWorkflow vs.\nAgent"] --> S2["S2\nReason-Act-\nObserve"] --> S3["S3\nTool Design\n+ MCP"] --> S4["S4\nMemory"] --> S5["S5\nMulti-\nagent"] --> S6["S6\nEvals"] --> S7["S7\nDeployment\nGuardrails"]
-    style S1 fill:#2e8b6e,stroke:#fff,color:#fff
-    style S2 fill:#2e8b6e,stroke:#fff,color:#fff
-    style S3 fill:#2e8b6e,stroke:#fff,color:#fff
-    style S4 fill:#4a7ab5,stroke:#fff,color:#fff
-    style S5 fill:#4a7ab5,stroke:#fff,color:#fff
-    style S6 fill:#d97706,stroke:#fff,color:#fff
-    style S7 fill:#4a7ab5,stroke:#fff,color:#fff
         </div>
       </div>
 
@@ -479,148 +431,12 @@ mcp dev server.py
     <!-- ══════════════════════════════════════════════════════════
          TAB: S4 — MEMORY
     ══════════════════════════════════════════════════════════ -->
-    <div id="tab-s4" class="he-panel">
 
-      <div class="he-acc"><strong>Status: planned.</strong> S1–S3 agents are stateless — each run starts from a blank message list. S4 adds memory: the agent can recall what it did in previous runs, what services it already investigated, and what runbooks it already consulted.</div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">scratchpad</span></div>
-        <div class="he-road-desc">In-context memory — the agent maintains a scratchpad dict inside the message list. Cheapest form of memory; lost when the run ends.</div>
-        <div class="he-road-examples"><span class="he-road-ex">scratchpad.py</span></div>
-      </div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">episodic-memory</span></div>
-        <div class="he-road-desc">The agent writes a summary of each incident run to a JSON file. On the next run it reads past incidents and uses them as context — "last time checkout-service had a deploy issue it was the payment-sdk."</div>
-        <div class="he-road-examples"><span class="he-road-ex">episodic_memory.py</span><span class="he-road-ex">memory_store.json</span></div>
-      </div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">semantic-memory</span></div>
-        <div class="he-road-desc">Past incidents embedded in ChromaDB. The agent retrieves the most similar past incident before starting its investigation — semantic search over incident history.</div>
-        <div class="he-road-examples"><span class="he-road-ex">semantic_memory.py</span><span class="he-road-ex">chroma_store/</span></div>
-      </div>
-
-      <div class="he-insight">
-        <div class="he-insight-icon">💡</div>
-        <div class="he-insight-body"><strong>Concept:</strong> memory turns a one-shot agent into an agent that improves with use. The tradeoff is retrieval cost and the risk of retrieving the wrong past context. Episodic memory is cheap; semantic memory is accurate but needs an embedding model.</div>
-      </div>
-
-    </div><!-- /tab-s4 -->
-
-
-    <!-- ══════════════════════════════════════════════════════════
-         TAB: S5 — MULTI-AGENT
-    ══════════════════════════════════════════════════════════ -->
-    <div id="tab-s5" class="he-panel">
-
-      <div class="he-acc"><strong>Status: planned.</strong> A single agent investigates one alert at a time. S5 adds an orchestrator that can spin up worker agents in parallel — one per alert or one per investigation angle — and then synthesise their findings.</div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">orchestrator-worker</span></div>
-        <div class="he-road-desc">An orchestrator agent receives an alert and delegates to a worker agent. The worker investigates and reports back. Sequential handoff — the orchestrator waits for the worker's result before proceeding.</div>
-        <div class="he-road-examples"><span class="he-road-ex">orchestrator.py</span><span class="he-road-ex">worker.py</span></div>
-      </div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">parallel-workers</span></div>
-        <div class="he-road-desc">The orchestrator fans out to multiple worker agents concurrently — one investigates logs, another checks metrics, a third consults the runbook. Results are merged.</div>
-        <div class="he-road-examples"><span class="he-road-ex">parallel_orchestrator.py</span><span class="he-road-ex">workers/</span></div>
-      </div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">worker-briefs</span></div>
-        <div class="he-road-desc">The orchestrator writes a brief for each worker — context, scope, what NOT to investigate. Workers with briefs stay on task and don't duplicate each other's work.</div>
-        <div class="he-road-examples"><span class="he-road-ex">brief_orchestrator.py</span></div>
-      </div>
-
-      <div class="he-insight">
-        <div class="he-insight-icon">💡</div>
-        <div class="he-insight-body"><strong>Concept:</strong> parallelism is worth the complexity only when subproblems are truly independent. For incident investigation, log analysis and deploy history checks can usually run in parallel; root-cause synthesis must come after both.</div>
-      </div>
-
-    </div><!-- /tab-s5 -->
-
-
-    <!-- ══════════════════════════════════════════════════════════
-         TAB: S6 — EVALS
-    ══════════════════════════════════════════════════════════ -->
-    <div id="tab-s6" class="he-panel">
-
-      <div class="he-acc"><strong>Status: in progress.</strong> Benchmark infrastructure shipped to <code>_shared/</code> — 16-fixture golden set, D1–D3 graders, and a subprocess runner that feeds any agent trace through the rubric. The S6 step folder (memory, episodic replay) is still planned.</div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-ga">built</span><span class="he-road-title">golden fixtures</span></div>
-        <div class="he-road-desc">16 fixture scenarios in three layers: 8 canonical (normal incidents), 5 distractor (alert text misdirects), 3 edge cases (multi-service, ambiguous category, P3 alert returned as P2). Each fixture carries exact expected tool parameters derived from server.py's keyword matcher — not semantic expectations.</div>
-        <div class="he-road-examples"><span class="he-road-ex">_shared/fixtures/golden_fixtures.json</span><span class="he-road-ex">_shared/fixtures/fixture_schema.json</span></div>
-      </div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-ga">built</span><span class="he-road-title">scoring rubric</span></div>
-        <div class="he-road-desc">Four deterministic graders: D1 keyword coverage weighted across root-cause, evidence, fix fields; D2 tool selection with order checking and forbidden-tool penalty; D3 AST-level exact parameter match per (tool, param) pair; cost grader checks step and token budgets. Score thresholds: D1 ≥ 0.70, D2 ≥ 0.80, D3 ≥ 0.90.</div>
-        <div class="he-road-examples"><span class="he-road-ex">_shared/fixtures/scoring_rubric.py</span></div>
-      </div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-ga">built</span><span class="he-road-title">benchmark runner</span></div>
-        <div class="he-road-desc">Subprocess harness that feeds each fixture's alert to a trace-emitting probe agent. The probe emits JSONL to stdout (tool calls, final answer, token counts); the runner parses, scores, and prints a colour-coded report grouped by fixture layer. Exit 0 = all pass.</div>
-        <div class="he-road-examples"><span class="he-road-ex">_shared/benchmark.py</span><span class="he-road-ex">_shared/benchmark_probe.py</span></div>
-      </div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">replay-suite</span></div>
-        <div class="he-road-desc">Records a full agent run to disk. Re-runs the same inputs after a code change and diffs outputs — catches regressions without re-spending LLM tokens on every test case. Planned for the S6 step folder.</div>
-        <div class="he-road-examples"><span class="he-road-ex">replay.py</span><span class="he-road-ex">recordings/</span></div>
-      </div>
-
-      <div class="he-insight">
-        <div class="he-insight-icon">💡</div>
-        <div class="he-insight-body"><strong>Key insight:</strong> D2 checks process (right tools, right order?), D1 checks outcome (right answer?), D3 checks precision (right parameters?). All three are needed — a correct answer reached via the wrong tool sequence is a lucky guess, and a correct tool sequence with wrong parameters is broken infrastructure.</div>
-      </div>
-
-    </div><!-- /tab-s6 -->
-
-
-    <!-- ══════════════════════════════════════════════════════════
-         TAB: S7 — DEPLOYMENT GUARDRAILS
-    ══════════════════════════════════════════════════════════ -->
-    <div id="tab-s7" class="he-panel">
-
-      <div class="he-acc"><strong>Status: planned.</strong> An agent in production can run indefinitely, make costly LLM calls, or take actions that need human approval. S7 wraps the same agent in four guardrails that make it safe to deploy.</div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">budget-enforcer</span></div>
-        <div class="he-road-desc">Already present in S1–S3 as a context manager. S7 makes it a first-class guardrail: token budget, step budget, wall-clock budget. Exceeding any limit raises BudgetExceeded and returns a partial result instead of an error.</div>
-        <div class="he-road-examples"><span class="he-road-ex">budget_enforcer.py</span></div>
-      </div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">approval-gate</span></div>
-        <div class="he-road-desc">Before the agent takes a write action — filing a ticket, paging on-call — it pauses and writes a proposed action to a queue. A human (or a higher-confidence model) approves or rejects before the action executes.</div>
-        <div class="he-road-examples"><span class="he-road-ex">approval_gate.py</span><span class="he-road-ex">queue.json</span></div>
-      </div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">tracing</span></div>
-        <div class="he-road-desc">Full OpenTelemetry trace export for every agent run — span per tool call, attributes for model, tokens, latency. Compatible with Jaeger, Grafana Tempo, or any OTLP collector.</div>
-        <div class="he-road-examples"><span class="he-road-ex">otel_tracer.py</span></div>
-      </div>
-
-      <div class="he-road">
-        <div class="he-road-head"><span class="pill pill-new">planned</span><span class="he-road-title">eval-gate</span></div>
-        <div class="he-road-desc">Before deploying a new agent version, the eval-gate runs the replay suite and blocks the deploy if regression rate exceeds a threshold. CI/CD integration via a simple exit code.</div>
-        <div class="he-road-examples"><span class="he-road-ex">eval_gate.py</span><span class="he-road-ex">.github/workflows/eval.yml</span></div>
-      </div>
-
-      <div class="he-insight">
-        <div class="he-insight-icon">💡</div>
-        <div class="he-insight-body"><strong>Concept:</strong> guardrails are not features — they're pre-conditions for production. Budget limits prevent runaway cost. Approval gates prevent irreversible actions. Tracing makes failures diagnosable. Eval gates prevent regression. All four are needed before an agent touches real infrastructure.</div>
-      </div>
-
-    </div><!-- /tab-s7 -->
 
   </div><!-- /he-wrap -->
 
+  <div id="portal-related"></div>
+  <script src="../js/portal.js"></script>
   <div data-include="/html/footer.html"></div>
 
   <script>
@@ -628,6 +444,7 @@ mcp dev server.py
       document.querySelectorAll('.he-panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.he-tab').forEach(t => t.classList.remove('active'));
       document.getElementById('tab-' + id).classList.add('active');
+      if (window.renderTabDiagrams) window.renderTabDiagrams(document.getElementById('tab-' + id));
       el.classList.add('active');
     }
   </script>

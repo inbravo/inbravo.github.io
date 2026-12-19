@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 :root {
   --bg-primary:    #F7F6F3;
@@ -28,6 +28,9 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+/* form controls ignore the page font by default (they render in Arial) */
+button, input, select, textarea { font-family: inherit; }
 
 html {
   scroll-behavior: smooth;
@@ -72,7 +75,7 @@ a:hover {
 }
 
 .sh-brand {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 17px;
   font-weight: 800;
   color: var(--text-primary);
@@ -105,6 +108,22 @@ a:hover {
   color: var(--text-primary);
   background: var(--bg-secondary);
 }
+/* plain nav links (pillar items): same look as .sh-drop-btn, active state set by js/inbravo.js */
+.sh-link {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  text-decoration: none;
+  transition: color .15s, background .15s;
+}
+.sh-link:hover { color: var(--text-primary); background: var(--bg-secondary); }
+.sh-link.on { color: var(--text-primary); box-shadow: inset 0 -2px 0 var(--accent-amber); border-radius: 6px 6px 0 0; }
+.sh-plain { font-size: 12px; font-weight: 600; color: var(--text-secondary); text-decoration: none; padding: 6px 8px; }
+.sh-plain:hover { color: var(--accent-amber); }
+@media (max-width: 860px) { .sh-plain { display: none; } }
 .sh-arr { font-size: 9px; margin-left: 2px; transition: transform .15s; }
 .sh-drop:hover .sh-arr { transform: rotate(180deg); }
 
@@ -190,7 +209,7 @@ a:hover {
   padding: 16px 20px;
   border-bottom: 1px solid var(--border-color);
 }
-.sh-mp-title { font-size: 13px; font-weight: 700; color: var(--text-primary); font-family: 'Syne', sans-serif; }
+.sh-mp-title { font-size: 13px; font-weight: 700; color: var(--text-primary); font-family: 'Inter', sans-serif; }
 .sh-mp-close { background: none; border: none; cursor: pointer; font-size: 16px; color: var(--text-muted); }
 .sh-mp-body { padding: 16px 20px; }
 .sh-mp-sec { margin-bottom: 20px; }
@@ -324,7 +343,7 @@ a:hover {
   align-items: center;
   gap: 8px;
   text-decoration: none;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 15px;
   font-weight: 800;
   color: var(--text-primary);
@@ -459,7 +478,7 @@ table.tg a { color: var(--accent-amber); }
 table.tg th {
   background: var(--bg-secondary);
   color: var(--text-primary);
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .06em;
@@ -482,7 +501,7 @@ table:not(.tg) {
 table:not(.tg) th {
   background: var(--bg-secondary);
   color: var(--text-primary);
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .06em;
@@ -504,7 +523,7 @@ table:not(.tg) a { color: var(--accent-amber); }
 
 /* Headings in content */
 h1 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 22px;
   font-weight: 800;
   color: var(--text-primary);
@@ -512,7 +531,7 @@ h1 {
   margin: 28px 0 14px;
 }
 h2 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 16px;
   font-weight: 700;
   color: var(--text-primary);
@@ -522,7 +541,7 @@ h2 {
   border-bottom: 1px solid var(--border-light);
 }
 h3 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 12px;
   font-weight: 700;
   color: var(--accent-amber);
@@ -531,7 +550,7 @@ h3 {
   margin: 20px 0 8px;
 }
 h4, h5 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 13px;
   font-weight: 700;
   color: var(--text-secondary);
@@ -743,3 +762,45 @@ details.ds-acc.is-flash { background: var(--ds-flash); }
   .ds-rl { width: 100%; }
   .ds-title { font-size: 19.5px; }
 }
+
+/* ── hubs, pillars and related links (added with the portal restructure) ── */
+.ds-pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 11.7px; margin: 10.4px 0; }
+.ds-pillar { background: var(--ds-surface); border: 1px solid var(--ds-border); border-top: 4px solid var(--ds-text); border-radius: 7.8px; box-shadow: var(--ds-shadow); padding: 11.7px 13px 10.4px; display: flex; flex-direction: column; }
+.ds-pillar__q { font-size: 8.06px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ds-accent); }
+.ds-pillar h3 { font-family: var(--ds-font-display); font-size: 15.6px; font-weight: 800; margin: 2.6px 0 3.9px; text-transform: none; letter-spacing: 0; color: var(--ds-text); }
+.ds-pillar__d { font-size: 9.88px; color: var(--ds-muted); margin-bottom: 7.8px; }
+.ds-pillar__go { margin-top: auto; padding-top: 9.1px; font-size: 10.14px; font-weight: 700; color: var(--ds-link); }
+.ds-pillar__go:hover { color: var(--ds-text); }
+.ds-uba { margin-bottom: 6px; }
+.ds-uba__k { font-size: 7.54px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ds-dim); margin-bottom: 1.95px; }
+.ds-uba a { display: block; font-size: 10.14px; font-weight: 600; color: var(--ds-link); line-height: 1.5; }
+.ds-uba a:hover { color: var(--ds-text); }
+.ds-uba .ds-uba__n { font-size: 9.1px; color: var(--ds-dim); }
+
+/* hub page: one row per step (Understand / Build / Apply) */
+.ds-hubrow { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 13px; padding: 11.7px 0; border-top: 1px solid var(--ds-border); }
+.ds-hubrow:first-of-type { border-top: 0; }
+.ds-hubrow__k { font-size: 8.06px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ds-dim); padding-top: 2.6px; }
+.ds-hubrow__k b { display: block; font-size: 11.7px; letter-spacing: 0; text-transform: none; color: var(--ds-text); margin-bottom: 1.3px; }
+.ds-linkrow { display: block; padding: 3.9px 0; }
+.ds-linkrow a { font-size: 11.05px; font-weight: 700; color: var(--ds-link); }
+.ds-linkrow a:hover { color: var(--ds-text); }
+.ds-linkrow span { display: block; font-size: 9.62px; color: var(--ds-muted); line-height: 1.55; }
+@media (max-width: 640px) { .ds-hubrow { grid-template-columns: 1fr; gap: 3.9px; } }
+
+/* start-here path */
+.ds-path { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 9.1px; counter-reset: dsp; margin: 10.4px 0; }
+.ds-path a { counter-increment: dsp; display: block; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 6.5px; padding: 9.75px 13px 9.75px 40px; position: relative; color: var(--ds-text); }
+.ds-path a::before { content: counter(dsp); position: absolute; left: 11.7px; top: 9.75px; width: 19.5px; height: 19.5px; border-radius: 50%; background: var(--ds-text); color: #fff; font-size: 10.14px; font-weight: 800; text-align: center; line-height: 19.5px; }
+.ds-path a:hover { border-color: var(--ds-hover-border); background: var(--ds-hover-bg); }
+.ds-path b { display: block; font-size: 11.05px; }
+.ds-path span { font-size: 9.36px; color: var(--ds-muted); }
+
+/* related-in-this-portal block (rendered by js/portal.js) */
+.ds-related { max-width: 1320px; margin: 26px auto 0; padding: 13px 16.25px 0; border-top: 1px solid var(--ds-border); }
+.ds-related h2 { font-size: 8.06px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ds-dim); margin-bottom: 6.5px; }
+.ds-related ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6.5px; padding: 0; }
+.ds-related a { display: inline-block; border: 1px solid var(--ds-border); background: var(--ds-surface); border-radius: 999px; padding: 3.64px 10.4px; font-size: 9.62px; font-weight: 600; color: var(--ds-text); }
+.ds-related a:hover { border-color: var(--ds-hover-border); background: var(--ds-hover-bg); }
+.ds-related a small { color: var(--ds-dim); font-weight: 500; margin-left: 3.9px; }
+
