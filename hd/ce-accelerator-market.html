@@ -504,6 +504,8 @@
   }
 
   /* ── DEAL STRUCTURE TABLE ── */
+  .deal-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .deal-wrap .deal-table { display: table; min-width: 760px; overflow: visible; }
   .deal-table {
     width: 100%;
     border-collapse: collapse;
@@ -782,7 +784,7 @@
 <!-- HEADER -->
 <div class="header">
   <div class="header-left">
-    <div class="eyebrow">CE Accelerator Market · October 2026</div>
+    <div class="eyebrow">CE Accelerator Market · October 2026 · corrected December 2026</div>
     <h1>Five accelerator types.<br>Three industries buying.</h1>
     <p class="tagline">Where the context engineering market is, where each platform is going, and which gaps in the competitor field the SI can claim first.</p>
   </div>
@@ -838,7 +840,7 @@
         </div>
         <div class="meta-item">
           <span class="meta-label">Compliance anchor</span>
-          <span class="meta-val">BCBS 239, FHIR Jan-2027, EU AI Act Aug-2026</span>
+          <span class="meta-val">BCBS 239, FHIR Jan-2027, EU AI Act Dec-2027</span>
         </div>
       </div>
       <div>
@@ -861,7 +863,7 @@
           <div class="acc-tagline">Certified semantic layer → text-to-SQL → Genie/Cortex</div>
         </div>
       </div>
-      <div class="acc-desc">A governed semantic layer over a cloud data platform exposed as natural language. The platform delivery channel matters: Databricks Genie, Snowflake Cortex Analyst, or Microsoft Fabric IQ each have native text-to-SQL — the accelerator is the certified semantic model underneath, not the LLM on top. Only 8% of retail/CPG firms have scaled AI analytics; "missing semantic layer" is how buyers describe the problem.</div>
+      <div class="acc-desc">A governed semantic layer over a cloud data platform exposed as natural language. The platform delivery channel matters: Databricks Genie, Snowflake Cortex Analyst, or Microsoft Fabric Copilot each have native natural-language query — the accelerator is the certified semantic model underneath, not the LLM on top. Only 8% of retail/CPG firms have scaled AI analytics; "missing semantic layer" is how buyers describe the problem.</div>
       <div class="acc-meta">
         <div class="meta-item">
           <span class="meta-label">Primary buyers</span>
@@ -892,7 +894,7 @@
           <div class="acc-tagline">MCP server + tool definitions + structured context for AI agents</div>
         </div>
       </div>
-      <div class="acc-desc">The newest accelerator type. Agents hallucinate when they lack grounded context; this accelerator provides it — an MCP-compatible server that exposes enterprise data as structured context for multi-agent systems. MCP is now table-stakes for every AI agent framework (LangChain, Claude, OpenAI Assistants). The SI that builds pre-certified MCP context connectors for CRM, ERP, and domain data wins the agentic wave. IMO Health launched an MCP clinical context server in April 2026; Corvera signed 12+ CPG brands in five weeks with MCP-native product context.</div>
+      <div class="acc-desc">The newest accelerator type. Agents hallucinate when they lack grounded context; this accelerator provides it — an MCP-compatible server that exposes enterprise data as structured context for multi-agent systems. MCP is now table-stakes for every AI agent framework (LangChain, Claude, the OpenAI Responses API). The SI that builds pre-certified MCP context connectors for CRM, ERP, and domain data wins the agentic wave. IMO Health launched an MCP clinical context server in April 2026; Corvera signed 12+ CPG brands in five weeks with MCP-native product context.</div>
       <div class="acc-meta">
         <div class="meta-item">
           <span class="meta-label">Primary buyers</span>
@@ -900,7 +902,7 @@
         </div>
         <div class="meta-item">
           <span class="meta-label">Fastest-growing type</span>
-          <span class="meta-val">MCP GA'd Q4 2024; Corvera $4.2M seed May 2026</span>
+          <span class="meta-val">MCP released Nov 2024; Corvera $4.2M seed May 2026</span>
         </div>
       </div>
       <div>
@@ -996,7 +998,7 @@
         <div class="ind-icon">🏦</div>
         <div>
           <div class="ind-name">BFSI</div>
-          <div class="ind-catalyst">BCBS 239 + EU AI Act Annex III (mandatory Aug 2026)</div>
+          <div class="ind-catalyst">BCBS 239 + EU AI Act Annex III (high-risk duties from 2 Dec 2027 after the Digital Omnibus)</div>
         </div>
       </div>
       <div class="ind-body">
@@ -1006,7 +1008,7 @@
         </div>
         <div class="ind-kv">
           <span class="kv-key">G-SIB compliance rate</span>
-          <span class="kv-val">2 of 31 fully compliant</span>
+          <span class="kv-val">2 of 31 fully compliant (Basel Committee, Nov 2023)</span>
         </div>
         <div class="ind-kv">
           <span class="kv-key">Context assembly burden</span>
@@ -1161,7 +1163,7 @@
       <div class="plat-header">
         <div class="plat-bar pb-databricks"></div>
         <div class="plat-name">Databricks</div>
-        <div class="plat-sub">Governed AI query + agentic grounding. CE cert GA July 2026.</div>
+        <div class="plat-sub">Governed AI query + agentic grounding. CE cert launched July 2026.</div>
       </div>
       <div class="plat-body">
         <div class="plat-row">
@@ -1186,8 +1188,8 @@
         </div>
       </div>
       <div class="plat-footer">
-        <div class="plat-verdict"><strong>Databricks CE cert is available</strong> — Databricks Certified Context Engineer Associate, GA July 29 2026. $200/exam, 45 questions, 2-year validity. Tests Unity Catalog governance, MCP integrations, and multi-agent context strategies.</div>
-        <span class="cert-badge cb-yes">✓ Cert available — $200 · 45Qs</span>
+        <div class="plat-verdict"><strong>Databricks CE cert is available</strong> — Databricks Certified Context Engineer Associate: beta launched at Data + AI Summit 2026, first exam sat 29 Jul 2026. 45 scored questions, 2-year validity; check the current exam guide for price. Tests Unity Catalog governance, MCP integrations, and multi-agent context strategies.</div>
+        <span class="cert-badge cb-yes">✓ Cert available · 45 Qs</span>
       </div>
     </div>
 
@@ -1204,7 +1206,7 @@
         </div>
         <div class="plat-row">
           <div class="plat-dot dot-snowflake"></div>
-          <div class="plat-row-text"><strong>Semantic Views</strong> (GA Oct 2025) — CE substrate; defines governed metrics and entities once, consumed by all Cortex services</div>
+          <div class="plat-row-text"><strong>Semantic Views</strong> (GA Jun 2025) — CE substrate; defines governed metrics and entities once, consumed by all Cortex services</div>
         </div>
         <div class="plat-row">
           <div class="plat-dot dot-snowflake"></div>
@@ -1216,7 +1218,7 @@
         </div>
         <div class="plat-row">
           <div class="plat-dot dot-snowflake"></div>
-          <div class="plat-row-text"><strong>Heading:</strong> Snowflake Intelligence (announced 2026) — unified AI assistant over enterprise data; Snowpark Container Services for custom model hosting</div>
+          <div class="plat-row-text"><strong>Heading:</strong> Snowflake Intelligence (GA Nov 2025) — unified AI assistant over enterprise data; Snowpark Container Services for custom model hosting</div>
         </div>
       </div>
       <div class="plat-footer">
@@ -1234,7 +1236,7 @@
       <div class="plat-body">
         <div class="plat-row">
           <div class="plat-dot dot-fabric"></div>
-          <div class="plat-row-text"><strong>Fabric IQ</strong> — natural language to DAX/KQL; CE accelerator is the governed Semantic Model that Fabric IQ queries</div>
+          <div class="plat-row-text"><strong>Fabric IQ</strong> — Microsoft's ontology and semantic layer for agents over Fabric data; CE accelerator is the governed Semantic Model and ontology it builds on</div>
         </div>
         <div class="plat-row">
           <div class="plat-dot dot-fabric"></div>
@@ -1286,7 +1288,7 @@
         <span class="mkt-bar-val">$1.3B TAM</span>
       </div>
     </div>
-    <p style="font-size:11px; color:var(--dim); margin-top:10px;">TAM estimates derived from Gartner D&A 2026 semantic layer planning data, cloud partner co-sell multiples, and CE deal-size benchmarks. Treat as order-of-magnitude.</p>
+    <p style="font-size:11px; color:var(--dim); margin-top:10px;">Author's estimates, not published figures. Derived from Gartner D&A 2026 semantic layer planning data, cloud partner co-sell multiples, and CE deal-size benchmarks. Treat as order-of-magnitude.</p>
   </div>
 </section>
 
@@ -1296,7 +1298,7 @@
     <span class="section-num">04</span>
     <div>
       <h2>Market regions</h2>
-      <p class="section-sub">Three regions with distinct regulatory pressure, platform mix, and named accounts. A fourth is emerging.</p>
+      <p class="section-sub">Three regions with distinct regulatory pressure, platform mix, and named accounts. A fourth is emerging. Spend shares, labour rates and job-posting counts are the author's estimates, not published data.</p>
     </div>
   </div>
   <div class="region-grid">
@@ -1326,8 +1328,8 @@
       <span class="region-share">~22%</span>
       <span class="region-label">of global CE accelerator spend</span>
       <div class="region-drivers">
-        <div class="driver">EU AI Act Annex III mandatory Aug 1, 2026 for credit scoring, fraud, insurance AI</div>
-        <div class="driver">BCBS 239: ECB names it #2 supervisory priority for 2025–2027; fines expected</div>
+        <div class="driver">EU AI Act Annex III high-risk duties apply from 2 Dec 2027 (Digital Omnibus) for credit scoring, fraud, insurance AI</div>
+        <div class="driver">BCBS 239: risk data aggregation remains an ECB supervisory focus; fines expected</div>
         <div class="driver">GDPR data residency: on-prem or EU-hosted CE stacks required by most G-SIBs</div>
         <div class="driver">Pharma: AstraZeneca, Novartis, Bayer, Pfizer — Open Targets consortium signals shared infra investment</div>
       </div>
@@ -1387,6 +1389,7 @@
       <p class="section-sub">CE engagements follow a consistent three-phase model across all verticals. Regulated industries compress the assessment phase.</p>
     </div>
   </div>
+  <div class="deal-wrap">
   <table class="deal-table">
     <thead>
       <tr>
@@ -1425,7 +1428,8 @@
       </tr>
     </tbody>
   </table>
-  <p style="font-size:12px; color:var(--muted); margin-top:12px; font-style:italic;">Benchmarks derived from adjacent data governance consulting (Getmonetizely, Gartner D&A). BFSI/healthcare compliance urgency compresses assessment to 4–6 weeks and removes CFO threshold.</p>
+  </div>
+  <p style="font-size:12px; color:var(--muted); margin-top:12px; font-style:italic;">Price ranges are the author's estimates, derived from adjacent data governance consulting (Getmonetizely, Gartner D&A). BFSI/healthcare compliance urgency compresses assessment to 4–6 weeks and removes CFO threshold.</p>
 </section>
 
 <!-- SECTION 6: COMPETITOR FIELD GAPS -->
@@ -1553,11 +1557,11 @@
       <div class="gap-body">
         <div class="gap-col">
           <span class="gap-col-label">Why it's empty</span>
-          <div class="gap-col-text">All named CE practices (Persistent, Coforge, Tredence, Tiger) launched Databricks- or Snowflake-first. Fabric GA'd November 2023 — the partner ecosystem is ~18 months behind in CE-specific offerings. <strong>Avanade</strong>, the largest Microsoft SI (~50,000 staff), does Fabric implementation but has no named CE product. <strong>Hitachi Solutions, Slalom,</strong> and <strong>Softchoice</strong> are active on Fabric — none have a published CE reference architecture. Fabric DP-600 cert exists but is not a CE-specific credential.</div>
+          <div class="gap-col-text">All named CE practices (Persistent, Coforge, Tredence, Tiger) launched Databricks- or Snowflake-first. Fabric GA'd November 2023, about 35 months before this scan, yet CE-specific partner offerings are still missing. <strong>Avanade</strong>, the largest Microsoft SI (tens of thousands of staff), does Fabric implementation but has no named CE product. <strong>Hitachi Solutions, Slalom,</strong> and <strong>Softchoice</strong> are active on Fabric — none have a published CE reference architecture. Fabric DP-600 cert exists but is not a CE-specific credential.</div>
         </div>
         <div class="gap-col">
           <span class="gap-col-label">Evidence the gap is real</span>
-          <div class="gap-col-text">Header stat: <strong>0 named CE practices on Microsoft Fabric</strong> — sourced from a scan of Fabric marketplace listings and partner solution pages, Oct 2026. Fabric has ~30,000+ enterprise customers in the Microsoft 365 ecosystem. The CE TAM estimate for Fabric + Azure is <strong>$2.8B</strong> — the second-largest pool after Databricks and the least contested.</div>
+          <div class="gap-col-text">Header stat: <strong>0 named CE practices on Microsoft Fabric</strong> — sourced from a scan of Fabric marketplace listings and partner solution pages, Oct 2026. This is a negative claim: re-run the scan before citing it. Microsoft reports tens of thousands of Fabric customers across the Microsoft 365 ecosystem. The CE TAM estimate for Fabric + Azure is <strong>$2.8B</strong> — the second-largest pool after Databricks and the least contested.</div>
         </div>
         <div class="gap-col">
           <span class="gap-col-label">Entry path</span>
@@ -1591,7 +1595,7 @@
         </div>
         <div class="gap-col">
           <span class="gap-col-label">Evidence the gap is real</span>
-          <div class="gap-col-text">CMS final rule published January 2024; compliance date <strong>January 1, 2027</strong> — 10 weeks from today. Applies to all MA plans, Medicaid, CHIP, and QHP payers: UnitedHealth (84M members), Humana (17M), Cigna (18M), Centene (28M). <strong>No SI has published a named payer CE accelerator</strong> for FHIR PA compliance as of Oct 2026. Hard deadline creates compressed, non-discretionary budget.</div>
+          <div class="gap-col-text">CMS final rule published January 2024; compliance date <strong>January 1, 2027</strong>. Applies to MA plans, Medicaid and CHIP programs and QHP issuers on federal exchanges (Medicaid managed care is keyed to the rating period starting on or after that date): UnitedHealth (84M members), Humana (17M), Cigna (18M), Centene (28M). <strong>No SI has published a named payer CE accelerator</strong> for FHIR PA compliance as of Oct 2026. Hard deadline creates compressed, non-discretionary budget.</div>
         </div>
         <div class="gap-col">
           <span class="gap-col-label">Entry path</span>
@@ -1625,7 +1629,7 @@
         </div>
         <div class="gap-col">
           <span class="gap-col-label">Evidence the gap is real</span>
-          <div class="gap-col-text"><strong>Allianz, AXA, Zurich, Aviva,</strong> and <strong>Generali</strong> are deploying AI pricing models that fall under Annex III. <em>Note: EU Omnibus proposals may extend the Annex III enforcement timeline to Dec 2027 — monitor for updates.</em> Even if delayed, early movers gain 12–18 months of uncontested pipeline. ISG 2026 Insurance AI survey shows 73% of carriers are actively deploying underwriting AI — demand is not contingent on the regulatory clock.</div>
+          <div class="gap-col-text"><strong>Allianz, AXA, Zurich, Aviva,</strong> and <strong>Generali</strong> are deploying AI pricing models that fall under Annex III. <em>The Digital Omnibus has moved Annex III enforcement to 2 Dec 2027 (reported as in force since late July 2026; confirm against the Official Journal).</em> With the deadline moved, early movers gain 12–18 months of uncontested pipeline. ISG 2026 Insurance AI survey shows 73% of carriers are actively deploying underwriting AI — demand is not contingent on the regulatory clock.</div>
         </div>
         <div class="gap-col">
           <span class="gap-col-label">Entry path</span>
