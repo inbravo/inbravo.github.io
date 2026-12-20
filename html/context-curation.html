@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to curate the context that Databricks, Snowflake, Fabric and AWS build for agents: conflicting metric definitions, semantic views and ontologies, ten steps, platform controls and the research behind them. Evidence tags on every claim.">
+  <link rel="icon" type="image/png" href="/images/inbravo.png">
+  <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
+  <title>Curating Context — Semantic Views and Ontologies · InBravo</title>
+  <style>
+    /* Shared UI lives in ../css/inbravo.css as ds-*. Only what is specific to this page stays here. */
+    html { font-size: 13px; }
+    .ds-wrap { max-width: 1040px; padding: 0 24px 8px; }
+    .ds-related { max-width: 1040px; padding-left: 24px; padding-right: 24px; }
+    .cc-lead { font-size: 10.8px; color: var(--ds-muted); max-width: 900px; margin: 0 0 12px; line-height: 1.65; }
+    .cc-lead b { color: var(--ds-text); }
+    .cc-fine { font-size: 9.1px; color: var(--ds-dim); max-width: 920px; margin: 8px 0 0; line-height: 1.6; }
+    .cc-fine a, .cc-lead a, .ds-note a { color: var(--ds-link); font-weight: 600; }
+    .cc-jump { display: flex; flex-wrap: wrap; gap: 5px; margin: 12px 0 2px; }
+    .cc-jump a { border: 1px solid var(--ds-border); background: var(--ds-surface); border-radius: 999px; padding: 3px 10px; font-size: 9.6px; font-weight: 600; color: var(--ds-text); }
+    .cc-jump a:hover { border-color: var(--ds-hover-border); background: var(--ds-hover-bg); text-decoration: none; }
+    .cc-legend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; font-size: 9.1px; color: var(--ds-dim); }
+    .ev { display: inline-block; font-size: 8.6px; font-weight: 700; padding: 0 7px; border-radius: 10px; border: 1px solid; vertical-align: baseline; white-space: nowrap; line-height: 1.6; }
+    .ev-doc    { background: rgba(5,150,105,.10); color: #047857; border-color: rgba(5,150,105,.28); }
+    .ev-3p     { background: rgba(2,119,168,.09); color: #0277a8; border-color: rgba(2,119,168,.28); }
+    .ev-vendor { background: rgba(180,130,0,.10); color: #92650a; border-color: rgba(180,130,0,.30); }
+    .ev-un     { background: rgba(185,28,28,.08); color: #b91c1c; border-color: rgba(185,28,28,.25); }
+    .cc-fig { margin: 8px 0 18px; }
+    .cc-mermaid { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 7px; padding: 12px; overflow-x: auto; text-align: center; }
+    .cc-cap { font-size: 9.4px; line-height: 1.55; color: var(--ds-muted); margin-top: 6px; max-width: 920px; }
+    table.cc-t { font-size: 9.9px; }
+    table.cc-t th { font-size: 8.4px; }
+    table.cc-t td { line-height: 1.55; }
+    table.cc-t td:first-child { white-space: normal; min-width: 96px; }
+    table.cc-t td b { color: var(--ds-text); }
+    table.cc-t code, .cc-lead code { font-family: var(--ds-font-mono); font-size: 9.2px; background: var(--ds-surface2); padding: 0 4px; border-radius: 3px; }
+    .cc-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 8px 0; }
+    .cc-rules > div { background: var(--ds-surface); border: 1px solid var(--ds-border); border-top: 3px solid var(--ds-text); border-radius: 6px; padding: 9px 12px; font-size: 10px; color: var(--ds-muted); line-height: 1.6; }
+    .cc-rules h4 { font-family: var(--ds-font-display); font-size: 11.2px; font-weight: 800; color: var(--ds-text); margin: 0 0 3px; text-transform: none; letter-spacing: 0; }
+    .cc-gaps { margin: 4px 0 0 16px; font-size: 10.2px; color: var(--ds-muted); line-height: 1.65; max-width: 920px; }
+    .cc-gaps li { margin-bottom: 4px; }
+    .cc-gaps b { color: var(--ds-text); }
+    .hub-pn { display: flex; justify-content: space-between; gap: 10px; margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--ds-border); font-size: 10.4px; font-weight: 700; flex-wrap: wrap; }
+    .hub-pn a { color: var(--ds-link); }
+    section[id] { scroll-margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div data-include="header.html"></div>
+  <div class="ds-wrap">
+
+    <div class="ds-hero">
+      <div class="ds-eyebrow">Context · Practice</div>
+      <h1 class="ds-title">Curating the context a platform builds</h1>
+      <p class="ds-sub">Databricks, Snowflake, Fabric and AWS now build context for agents largely on their own: metric definitions, glossaries, ontologies, learned snippets. <b>Curating it</b> means deciding which definition wins, who owns it, what an agent may act on, and how change is released. This page covers two dimensions, the <b>semantic view</b> and the <b>ontology or knowledge graph</b>, with the platform controls and the research behind each step.</p>
+      <div class="cc-legend">Evidence tags:
+        <span class="ev ev-doc">primary doc</span>
+        <span class="ev ev-3p">third-party</span>
+        <span class="ev ev-vendor">vendor-reported</span>
+        <span class="ev ev-un">unverified</span>
+        · Reviewed 20 Dec 2026, public sources only. Papers are arXiv preprints unless stated.
+      </div>
+      <div class="cc-jump">
+        <a href="#bottom-line">Bottom line</a><a href="#dimensions">Two dimensions</a><a href="#conflicts">Conflicts</a><a href="#steps">Ten steps</a><a href="#lifecycle">Lifecycle</a><a href="#platforms">Platforms</a><a href="#evidence">Evidence</a><a href="#gaps">Not solved</a><a href="#sources">Sources</a>
+      </div>
+    </div>
+
+    <section id="bottom-line">
+      <div class="ds-notes">
+        <div class="ds-note"><h4>No complete method exists</h4>The research and the vendors agree on the pieces. Each platform covers only some of them, and none publishes a method for reviewing what it learns by itself or for detecting drift.</div>
+        <div class="ds-note"><h4>Not every conflict is an error</h4>A Google paper separates bugs, convention splits and schema ambiguity. Databricks' own example has three loss ratios that are each correct for their team. Delete only bugs and stale entries.</div>
+        <div class="ds-note"><h4>The model proposes, a person decides</h4>Models can find candidate conflicts and write drafts. Several papers warn against letting a model rewrite stored context in place. Which entry is current stays with a named owner.</div>
+      </div>
+    </section>
+
+    <section id="dimensions">
+      <div class="ds-section"><h2>Two dimensions, one lifecycle</h2></div>
+      <p class="cc-lead">The <b>semantic view</b> holds definitions that produce numbers: metrics, filters, joins, verified queries. The <b>ontology or knowledge graph</b> holds meaning that agents reason over: concepts, relationships, bindings to sources. They fail differently and are tested differently. What they share is where context comes from, and the gate it must pass before an agent can act on it.</p>
+      <figure class="cc-fig"><div class="cc-mermaid"><div class="mermaid">
+flowchart LR
+  subgraph SRC["Where context comes from"]
+    A["Authored<br>written by an owner"]:::good
+    I["Inferred<br>proposed by the platform"]:::pre
+    L["Learned<br>mined from usage"]:::pre
+  end
+  G{{"Gate<br>owner review and tests"}}:::gen
+  subgraph STORE["Curated store"]
+    SV["Semantic views<br>metrics, filters, joins,<br>verified queries"]:::sem
+    ON["Ontology or knowledge graph<br>concepts, relations,<br>bindings to sources"]:::ont
+  end
+  AG["Agent answers"]:::gen
+  BM["Benchmark and<br>production feedback"]:::gen
+  A --> G
+  I --> G
+  L --> G
+  G -->|approved| SV
+  G -->|approved| ON
+  SV --> AG
+  ON --> AG
+  AG --> BM
+  BM -->|"new tests and fixes"| G
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef sem fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef ont fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+      </div></div><figcaption class="cc-cap">A recommended model and a synthesis, not any one platform's design. No platform implements all of it. Dashed nodes are the sources least covered by published review methods.</figcaption></figure>
+
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>&nbsp;</th><th>Semantic view</th><th>Ontology or knowledge graph</th></tr></thead>
+        <tbody>
+          <tr><td>What you curate</td><td>Metrics, dimensions, filters, joins, verified queries</td><td>Concepts, relationships, rules, entity resolution, bindings to sources</td></tr>
+          <tr><td>Platform objects</td><td>Databricks metric views; Snowflake semantic views; Fabric Power BI semantic models and semantic views (preview); dbt and Ossie YAML</td><td>Databricks Genie Ontology (Pages, learned snippets); Snowflake Business Ontology and Cortex Sense (both preview); Fabric IQ ontology (preview); AWS Context graph and ontologies</td></tr>
+          <tr><td>Typical conflict</td><td>One metric calculated two ways, for example three loss ratios</td><td>One concept modelled two ways, or a term bound to the wrong source</td></tr>
+          <tr><td>Main failure</td><td>A wrong number that looks right</td><td>A wrong meaning or link that the agent then reasons over</td></tr>
+          <tr><td>Change control</td><td>Treated like an API: version control, owner approval, deprecation notice</td><td>Stable IDs, prior-version links, proposal-first review</td></tr>
+          <tr><td>Test</td><td>Question-to-SQL benchmark, rerun after every change</td><td>Validation against the data, plus questions that need the relationships</td></tr>
+          <tr><td>Evidence base</td><td>Better: platform docs, a vendor benchmark, several text-to-SQL papers</td><td>Thinner: two late-2026 preprints and platform docs that are still preview</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="conflicts">
+      <div class="ds-section"><h2>Classify the conflict before you resolve it</h2></div>
+      <p class="cc-lead">A Google paper on <a href="https://arxiv.org/html/2611.26775v1">context banks</a> <span class="ev ev-3p">third-party</span> names the failure "context bank rot": entries that each pass review but conflict as a set, so no per-entry check can see it. It traces flagged conflicts to three causes. Databricks adds the fourth, stale or look-alike assets.</p>
+      <figure class="cc-fig"><div class="cc-mermaid"><div class="mermaid">
+flowchart TB
+  F["Two definitions of one thing found<br>in the semantic views or the ontology"]:::gen --> Q{"What kind of conflict?"}:::gen
+  Q -->|"One is wrong for its own question"| B["Bug<br>fix it or remove it,<br>record why"]:::bad
+  Q -->|"Both are defensible"| S["Convention split<br>qualify the names, scope each,<br>certify both"]:::good
+  Q -->|"Two columns or entities could fit"| A["Ambiguity<br>owner decides and<br>writes the rule down"]:::pre
+  Q -->|"Was right, no longer is"| T["Stale<br>deprecate, keep for history,<br>do not serve"]:::gen
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+      </div></div><figcaption class="cc-cap">Bug, convention split and ambiguity follow the context-bank paper. Stale is added from the Databricks material below.</figcaption></figure>
+
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Kind</th><th>Example from the sources</th><th>Resolution</th></tr></thead>
+        <tbody>
+          <tr><td>Bug</td><td>One of two entries is wrong for its own question.</td><td>Fix or remove it, and keep a record of the reason. In the paper's cleaning ledger every removal carries its track, rule and reasons.</td></tr>
+          <tr><td>Convention split</td><td>Finance, underwriting and reserving each define loss ratio differently, and the post calls each correct for its purpose. Two definitions of "eligible for loans" in the context-bank paper.</td><td>One certified metric view per definition, plus a Page saying when each applies <span class="ev ev-vendor">vendor-reported</span>. Names that show the difference, for example "Board churn (60-day)" <span class="ev ev-vendor">vendor-reported</span>.</td></tr>
+          <tr><td>Schema ambiguity</td><td>Two columns could plausibly play the same role.</td><td>The owner chooses and writes the rule down so it can be tested.</td></tr>
+          <tr><td>Stale</td><td>Look-alike tables named <code>_v2</code> and <code>_test</code> and a personal copy sat beside the real ones. Definitions that changed with the business.</td><td>Mark deprecated and keep for history. Databricks marked decoys deprecated and the intended assets certified, and none changed an answer, though the authors say certification did not independently raise accuracy.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cc-fine">Why it matters: with half the entries conflicting, one model scored 58.1% against 57.3% with no context at all, and a second fell from 70.7% to 54.1% (49.2% without context). A conflicting bank can be worth no more than none <span class="ev ev-3p">third-party</span>. The paper is a preprint, read in full only for its first half, with LLM referees and one seed per run.</p>
+    </section>
+
+    <section id="steps">
+      <div class="ds-section"><h2>Ten steps to curate context</h2></div>
+      <p class="cc-lead">Steps 1 to 5 need no tooling, only owners and decisions. Steps 6 and 7 are where a small harness adds the most, and where the research is strongest.</p>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Step</th><th>Semantic view</th><th>Ontology or knowledge graph</th><th>Support</th></tr></thead>
+        <tbody>
+          <tr><td><b>1</b> Inventory</td><td>List metrics, filters, joins and verified queries, each with an owner and a source.</td><td>List concepts, relationships and bindings to sources, each with an owner.</td><td>Start with the 20 to 30 most-used terms <span class="ev ev-vendor">vendor-reported</span> (Atlan's number; a prescription, not evidence).</td></tr>
+          <tr><td><b>2</b> Classify conflicts</td><td>Bug, convention split, ambiguity or stale.</td><td>The same four, plus a concept bound to the wrong source.</td><td>Context-bank paper <span class="ev ev-3p">third-party</span></td></tr>
+          <tr><td><b>3</b> Resolve by kind</td><td>Qualify the names, certify the asset that implements each definition, deprecate look-alikes.</td><td>The same. If a concept's meaning changes materially, mint a new ID instead of editing the old one.</td><td>Databricks guidance <span class="ev ev-vendor">vendor-reported</span>; OBO Foundry term-stability principle <span class="ev ev-doc">primary doc</span></td></tr>
+          <tr><td><b>4</b> Gate changes</td><td>Pull-request review plus accuracy tests in CI before deploy.</td><td>Steward approval of drafts, or a curation policy that holds changes for a curator.</td><td>Snowflake docs, Business Ontology, AWS Context <span class="ev ev-doc">primary doc</span></td></tr>
+          <tr><td><b>5</b> Rank trust tiers</td><td>Certified metric views outrank learned snippets.</td><td>Approved nodes outrank AI inferences. Nothing moves up a tier without a named approver.</td><td>Databricks guide <span class="ev ev-vendor">vendor-reported</span>; Snowflake Business Ontology <span class="ev ev-doc">primary doc</span></td></tr>
+          <tr><td><b>6</b> Check the collection</td><td>Track conflict and duplicate rates across all definitions, in CI.</td><td>Validate the ontology against the data. Version validation shapes alongside the ontology.</td><td>Context-bank health index <span class="ev ev-3p">third-party</span>; SHACL practice guides <span class="ev ev-vendor">vendor-reported</span> (search results only)</td></tr>
+          <tr><td><b>7</b> Regression test</td><td>Rerun the question set after every definition change. Turn each wrong production answer into a test.</td><td>Rerun after every ontology or binding change. Some platforms apply ontology changes without an evaluation.</td><td>Databricks (one metric view change moved 12 answers) <span class="ev ev-vendor">vendor-reported</span>; Snowflake docs <span class="ev ev-doc">primary doc</span></td></tr>
+          <tr><td><b>8</b> Release and roll back</td><td>Deploy a versioned definition. Roll back by redeploying the last known-good YAML or DDL.</td><td>Immutable releases with a link to the prior version. Separate dev, test and production.</td><td>Snowflake docs; AWS promotion pattern; OBO Foundry versioning <span class="ev ev-doc">primary doc</span></td></tr>
+          <tr><td><b>9</b> Handle ambiguity at query time</td><td>If two certified metrics share a name, the agent asks. A lookup decides, not the model.</td><td>The same for competing concepts.</td><td>Business-truth paper <span class="ev ev-3p">third-party</span> (weak); Atlan's abstention rule <span class="ev ev-vendor">vendor-reported</span></td></tr>
+          <tr><td><b>10</b> Prune and review</td><td>Remove duplicates and unused context on a schedule. Review feedback weekly.</td><td>Re-certify concepts and bindings after source changes. Check bindings after any rename or drop.</td><td>EntSQL and LinkedIn results <span class="ev ev-3p">third-party</span>; Snowflake docs <span class="ev ev-doc">primary doc</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="cc-fine">Pruning is part of curating, not housekeeping. In LinkedIn's ablation, removing the domain-knowledge and jargon block did not hurt (49% good answers against 48% with it), while removing example queries halved the score.</p>
+    </section>
+
+    <section id="lifecycle">
+      <div class="ds-section"><h2>The lifecycle every entry goes through</h2></div>
+      <p class="cc-lead">Whatever the source of a change, an authored edit, an inferred proposal or a learned snippet, it should take the same path: proposed, reviewed against tests, released as a version, and later deprecated or rolled back. A change that alters meaning gets a new ID.</p>
+      <figure class="cc-fig"><div class="cc-mermaid"><div class="mermaid">
+flowchart LR
+  P["Proposed<br>draft, or a change<br>held for review"]:::pre --> R{"Owner review<br>and regression tests"}:::gen
+  R -->|approve| C["Certified<br>versioned release"]:::good
+  R -->|reject| X["Discarded<br>reason recorded"]:::bad
+  C -->|"no longer valid"| D["Deprecated<br>kept for history,<br>not served"]:::gen
+  C -->|"regression found"| B["Roll back to<br>last known good"]:::gen
+  C -.->|"meaning changes: new ID,<br>back through review"| P
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+      </div></div><figcaption class="cc-cap">Draws on Snowflake Business Ontology (draft, approved, deprecated) and AWS Context (apply, hold, discard) <span class="ev ev-doc">primary doc</span>, and the OBO Foundry rule that a materially changed term gets a new ID <span class="ev ev-doc">primary doc</span>. The combined loop is a recommended model.</figcaption></figure>
+
+      <h3 style="font-size:12px;margin:14px 0 4px">Three rules that cut across both dimensions</h3>
+      <div class="cc-rules">
+        <div><h4>Model proposes, code applies, a person decides</h4>ACE has the model write itemised changes with stable IDs and lets non-LLM logic merge them <span class="ev ev-3p">ICLR 2026</span>. Choosing the newest version works in deterministic code when the rule is given <span class="ev ev-3p">workshop poster</span>. None of these papers tests human approval.</div>
+        <div><h4>Never rewrite a curated entry in place</h4>One ACE context collapsed from 18,282 to 122 tokens in a single step and accuracy fell below baseline <span class="ev ev-3p">one case</span>. Forced in-place consolidation of agent memory did worse than keeping raw episodes <span class="ev ev-3p">abstract only</span>. Supersede the entry with a new version.</div>
+        <div><h4>Prune as you curate</h4>Concise, targeted expert evidence beat a long domain document in EntSQL (21.4% against 15.9%, from 6.8% with the question alone). More context is not better context.</div>
+      </div>
+    </section>
+
+    <section id="platforms">
+      <div class="ds-section"><h2>What each platform gives you</h2></div>
+      <p class="cc-lead">As documented on 20 Dec 2026. Preview features may change before GA.</p>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Platform</th><th>Semantic view side</th><th>Ontology or knowledge graph side</th><th>Gap</th></tr></thead>
+        <tbody>
+          <tr><td>Databricks</td>
+            <td>Certify the metric view that implements each definition and deprecate look-alikes. Genie Agents can be versioned as code across dev, staging and production, and scored on benchmark questions <span class="ev ev-doc">primary doc</span>.</td>
+            <td>Genie Ontology Pages are human-asserted and outrank inferred context in a conflict. Owners and a review cadence per domain <span class="ev ev-vendor">vendor-reported</span>.</td>
+            <td>No published method for reviewing learned snippets or detecting drift. A Community thread asks for a way to review what the ontology learned.</td></tr>
+          <tr><td>Snowflake</td>
+            <td>Git as source of truth, peer review, CI accuracy tests, rollback by redeploying. Business and data engineering share ownership. Autopilot saves a draft with no approval step <span class="ev ev-doc">primary doc</span>.</td>
+            <td>Business Ontology (preview): stewards approve, only approved nodes are served, deprecated nodes are kept, per-domain roles. Cortex Sense (preview): a new version per refresh, with an optional evaluation gate and manual publish <span class="ev ev-doc">primary doc</span>.</td>
+            <td>Feedback and ontology changes bypass the Cortex Sense gate. No versioning or CI/CD described for the ontology. Bound views are not revalidated when renamed or dropped. Conflicts between views are not addressed.</td></tr>
+          <tr><td>Microsoft Fabric</td>
+            <td>Copilot prefers certified and promoted semantic models. Prep data for AI adds AI instructions, verified answers and an AI data schema, then an Approved for Copilot mark. Keep a log of wrong answers <span class="ev ev-doc">primary doc</span>.</td>
+            <td>IQ ontology (preview): the ontology agent proposes changes for review, proposal-first <span class="ev ev-doc">primary doc</span>.</td>
+            <td>The overview describes no versioning, validation, or how upstream changes reach bindings.</td></tr>
+          <tr><td>AWS Context</td>
+            <td>Evaluation scenarios (a question plus an expected answer or assertions) run before and after a change. One Agent Context per environment <span class="ev ev-doc">primary doc</span>.</td>
+            <td>Every change is a changeset. A curation policy applies it, holds it for a curator, or discards it. Entity merges are held changes. Accept and reject need a revision ID, so a decision on a stale view is refused <span class="ev ev-doc">primary doc</span>.</td>
+            <td>Docs do not say who sets the policy. Ontologies and the feedback loop are preview. Feedback-derived skills can appear as unverified.</td></tr>
+          <tr><td>dbt and Ossie</td>
+            <td>dbt: treat metrics like APIs, with version control, owner approval, impact checks and deprecation notices <span class="ev ev-vendor">vendor-reported</span>. Ossie: a YAML exchange format for metrics, datasets and relationships, in the Apache Incubator.</td>
+            <td>Ossie has working groups for catalog and ontology. Their deliverables are not detailed.</td>
+            <td>Ossie has no conflict, deprecation or versioning policy yet. dbt says conversion fidelity loss is unresolved.</td></tr>
+          <tr><td>Catalog vendors</td>
+            <td>Atlan: one certified definition per term, conflicts routed to a steward. Alation: one master definition synced to platforms.</td>
+            <td>Alation: an extracted ontology is a draft that experts approve, and suggestions need a 75% confidence threshold. Collibra: approvals cover AI use cases, not definitions.</td>
+            <td>None describes deprecating a business term. All of it is <span class="ev ev-vendor">vendor-reported</span>.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="evidence">
+      <div class="ds-section"><h2>What the research says</h2></div>
+      <p class="cc-lead">Papers are arXiv preprints unless stated. Where I could read only part of a source, the trust column says so.</p>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Source</th><th>Finding</th><th>Trust</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://arxiv.org/html/2611.26775v1">Know Your Context Bank</a> (Google, 19 Nov 2026)</td><td>Conflicts live in the collection, not the entry. A health index counts conflict and duplicate rates. Cleaning removed 157 of 1,534 BIRD-dev entries and 1,332 of 6,980 BIRD-train entries (about 19%). Of removals on questions an independent expert audit also covered, 92.4% had corrected SQL. A model fine-tuned on the cleaned bank beat a random same-size subset by 2.6 points on average.</td><td>Half read in full. LLM referees. One seed.</td></tr>
+          <tr><td><a href="https://arxiv.org/abs/2612.10226">OntologyBench</a> (HKUST, 7 Dec 2026)</td><td>Human-verified ontologies lift every solver by 8.2 to 13.2 points over raw data. Auto-built ontologies score at most 0.59 and give no significant gain. Agents repair failures they saw but gain nothing significant on held-out questions.</td><td>Headline figures from the abstract. The gold ontology was drafted by a Claude model, then human-reviewed. Drift not studied.</td></tr>
+          <tr><td><a href="https://arxiv.org/abs/2610.37809">What Does an Ontology Catch?</a> (27 Oct 2026)</td><td>A curated ontology used as an answer checker raised many false alarms, and its flags were only marginally more precise than random on real answers. A data-derived ontology had fewer false alarms.</td><td>Under review. Numbers via a partial read, so treat as a lead.</td></tr>
+          <tr><td><a href="https://arxiv.org/html/2608.26157v1">GROUND</a> (single author, Jul 2026)</td><td>A semantic layer placed in the prompt still violated row-level security on 35% of questions. A validator with retries brought it to 0.</td><td>Synthetic, 100 questions. Does not study conflicts or versioning.</td></tr>
+          <tr><td><a href="https://arxiv.org/abs/2606.03363">EntSQL</a> (Jun 2026)</td><td>96% of questions need knowledge beyond the question and schema. Claude Code scored 6.8% on the question alone, 15.9% with a long domain document, 21.4% with concise expert evidence. Wrong filters caused 54.6% of one model's failures.</td><td>The evidence was written with the gold SQL in view, so it is closer to an oracle than to a glossary.</td></tr>
+          <tr><td><a href="https://arxiv.org/abs/2507.14372">LinkedIn text-to-SQL</a> (KDD workshop, 2025)</td><td>Removing example queries cut good answers from 48% to 24%, and removing table and column attributes cut them to 11%. Removing the domain-knowledge and jargon block did not hurt (49%).</td><td>Internal benchmark, 133 questions, one run per setting.</td></tr>
+          <tr><td><a href="https://arxiv.org/abs/2608.09254">Business Truth, not SQL Accuracy</a> (single author, Aug 2026)</td><td>When two metrics share a name in the semantic layer, a lookup triggers a clarifying question. Letting a 7B model choose between candidates produced four times as many false successes.</td><td>Synthetic, 80 test tasks. Confidence intervals include zero.</td></tr>
+          <tr><td><a href="https://arxiv.org/abs/2510.04618">ACE</a> (ICLR 2026)</td><td>Rewriting a whole context collapsed it. Itemised deltas with stable IDs merged by non-LLM logic avoid that.</td><td>Peer-reviewed venue. Collapse shown in one case.</td></tr>
+          <tr><td><a href="https://arxiv.org/abs/2605.06527">STALE</a>, <a href="https://arxiv.org/abs/2605.12978">Useful Memories</a>, <a href="https://arxiv.org/abs/2606.01435">post-retrieval assembly</a> (2026)</td><td>Models often retrieve the new fact and still answer from the stale one (best score 55.2% overall). Forced in-place consolidation did worse than keeping raw episodes. Newest-version selection in deterministic code works when the rule is given.</td><td>Only abstracts are fully reliable for the second paper. The third is a workshop poster. None tests human approval.</td></tr>
+          <tr><td><a href="https://obofoundry.org/principles/fp-004-versioning.html">OBO Foundry principles</a></td><td>A unique version ID per release, released files never edited, and a new term with a new ID when a term's meaning changes materially.</td><td><span class="ev ev-doc">primary doc</span></td></tr>
+          <tr><td><a href="https://academic.oup.com/bioinformatics/article/28/20/2671/204694">Gene Ontology impact study</a> (Bioinformatics, 2012)</td><td>Enrichment results shifted between yearly ontology versions. Stability scores for the two real datasets were 0.81 and 0.52 between 2007 and 2010.</td><td>Peer reviewed but dated. Numbers via a summary.</td></tr>
+          <tr><td><a href="https://www.databricks.com/blog/genie-one-accuracy-why-curated-agents-need-governed-context">Databricks Genie One benchmark</a> (19 Nov 2026)</td><td>125 questions on a fictional insurer: tables only 64%, curated agents plus a governed layer 95%. Updating one metric view and its Page moved all 12 related answers to the new definition.</td><td><span class="ev ev-vendor">vendor-reported</span> Fictional company, agents tuned by the vendor.</td></tr>
+          <tr><td>Collibra, +46% from removing duplicate versions</td><td>Claimed on its homepage, attributed to a "Deasy Labs" benchmark with no method shown.</td><td><span class="ev ev-un">unverified</span></td></tr>
+          <tr><td>Gartner, distinguish similar metrics instead of one truth</td><td>Reported from a search snippet of a paywalled abstract.</td><td><span class="ev ev-un">unverified</span> The Gartner page returned 403.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="gaps">
+      <div class="ds-section"><h2>What is not solved</h2></div>
+      <ul class="cc-gaps">
+        <li><b>Reviewing what a platform learns by itself.</b> Genie snippets, Cortex Sense feedback and AWS feedback skills have no published review method. Snowflake's feedback applies immediately, and AWS marks some feedback-derived skills as unverified.</li>
+        <li><b>Detecting drift.</b> Only vendor and practitioner ideas exist: assert expected metric values, compare distributions, grade changes by severity. None is evaluated, and there is no standard.</li>
+        <li><b>One metric on two platforms.</b> Ossie is at an early version and has no conflict mechanism.</li>
+        <li><b>Ontology change over time.</b> Neither ontology paper studies it, Fabric IQ versioning is undocumented, and I could not read the Ontology Development Kit paper.</li>
+        <li><b>A governed glossary against none, on a real enterprise.</b> No paper read tests it, and none evaluates human-in-the-loop governance.</li>
+        <li><b>Blocked sources.</b> Snowflake's context-layer and Open Semantic Interchange blogs and two Gartner pages returned 403. Several preprints were read only in part.</li>
+      </ul>
+    </section>
+
+    <section id="sources">
+      <div class="ds-section"><h2>Sources</h2></div>
+      <div class="ds-sources">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="https://arxiv.org/html/2611.26775v1">Know Your Context Bank</a></li>
+          <li><a href="https://arxiv.org/abs/2612.10226">OntologyBench</a></li>
+          <li><a href="https://arxiv.org/abs/2610.37809">What Does an Ontology Catch?</a></li>
+          <li><a href="https://arxiv.org/html/2608.26157v1">GROUND</a></li>
+          <li><a href="https://arxiv.org/abs/2606.03363">EntSQL</a></li>
+          <li><a href="https://arxiv.org/abs/2507.14372">Text-to-SQL for Enterprise Data Analytics</a></li>
+          <li><a href="https://arxiv.org/abs/2608.09254">Business Truth, not SQL Accuracy</a></li>
+          <li><a href="https://arxiv.org/abs/2610.09396">ARCS: structured disambiguation</a></li>
+          <li><a href="https://arxiv.org/abs/2510.04618">Agentic Context Engineering</a></li>
+          <li><a href="https://arxiv.org/abs/2605.06527">STALE</a></li>
+          <li><a href="https://arxiv.org/abs/2605.12978">Useful Memories Become Faulty</a></li>
+          <li><a href="https://arxiv.org/abs/2606.01435">Reliable Post-Retrieval Assembly</a></li>
+          <li><a href="https://obofoundry.org/principles/fp-004-versioning.html">OBO Foundry: versioning</a></li>
+          <li><a href="https://academic.oup.com/bioinformatics/article/28/20/2671/204694">Gene Ontology evolution and functional analyses</a></li>
+        </ul>
+        <h4>Databricks</h4>
+        <ul>
+          <li><a href="https://www.databricks.com/blog/genie-one-accuracy-why-curated-agents-need-governed-context">Genie One accuracy</a></li>
+          <li><a href="https://www.databricks.com/blog/operationalizing-genie-ontology-your-data-stack">Operationalizing Genie Ontology</a></li>
+          <li><a href="https://docs.databricks.com/gcp/en/genie/best-practices">Curate an effective Genie Agent</a></li>
+          <li><a href="https://community.databricks.com/t5/technical-blog/gold-isn-t-enough-building-the-context-layer-for-conversational/ba-p/175070">Gold Isn't Enough (Community)</a></li>
+        </ul>
+        <h4>Snowflake</h4>
+        <ul>
+          <li><a href="https://docs.snowflake.com/en/user-guide/views-semantic/best-practices-modeling">Modeling semantic views</a></li>
+          <li><a href="https://docs.snowflake.com/en/user-guide/views-semantic/best-practices-dev">Developing and deploying semantic views</a></li>
+          <li><a href="https://docs.snowflake.com/en/user-guide/views-semantic/autopilot">Semantic View Autopilot</a></li>
+          <li><a href="https://docs.snowflake.com/en/user-guide/snowflake-horizon/business-ontology">Business Ontology</a></li>
+          <li><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-sense">Cortex Sense</a></li>
+          <li><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-sense/evaluation-gated-refresh">Evaluation-gated refresh</a></li>
+        </ul>
+        <h4>Fabric and AWS</h4>
+        <ul>
+          <li><a href="https://learn.microsoft.com/en-us/fabric/iq/overview">Fabric IQ overview</a></li>
+          <li><a href="https://learn.microsoft.com/power-bi/create-reports/copilot-prepare-data-ai">Prepare data for AI</a></li>
+          <li><a href="https://aws.amazon.com/data/context/">AWS Context</a></li>
+          <li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS Context GA announcement</a></li>
+          <li><a href="https://docs.aws.amazon.com/context/">AWS Context documentation</a></li>
+        </ul>
+        <h4>Standards and vendors</h4>
+        <ul>
+          <li><a href="https://ossie.apache.org/">Apache Ossie</a></li>
+          <li><a href="https://www.getdbt.com/blog/metric-definitions-ai-agents">dbt: metric definitions for AI agents</a></li>
+          <li><a href="https://atlan.com/know/ai-agent/context-layer-for-data-governance-teams/">Atlan: context layer for governance teams</a></li>
+          <li><a href="https://www.alation.com/aios/curation-automation/">Alation: curation automation</a></li>
+          <li><a href="https://www.collibra.com/products/data-governance">Collibra: data governance</a></li>
+        </ul>
+      </div>
+      <p class="cc-fine">SHACL and ontology-governance guidance from TopQuadrant and metaphactory, and the Ontology Development Kit paper, appeared only in search results and are not cited as read.</p>
+    </section>
+
+    <div class="hub-pn"><a href="context-hub.html">← Context hub</a><a href="context-engineering.html#bench">Context Engineering: benchmark-first →</a></div>
+  </div>
+
+  <div id="portal-related"></div>
+  <div data-include="footer.html"></div>
+  <script src="../js/portal.js"></script>
+
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false, theme: 'base', fontFamily: 'Inter, sans-serif', flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }, themeVariables: { edgeLabelBackground: '#ffffff', clusterBkg: '#f8fafc', clusterBorder: '#cbd5e1', primaryColor: '#e0f2fe', primaryBorderColor: '#0277a8', lineColor: '#64748b', primaryTextColor: '#0f172a' } });
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
+    mermaid.run({ nodes: nodes }).then(function () {
+      if (window.innerWidth > 640) return;
+      nodes.forEach(function (n) {
+        var sv = n.querySelector('svg');
+        if (sv && sv.viewBox && sv.viewBox.baseVal && sv.viewBox.baseVal.width) { sv.style.minWidth = Math.min(sv.viewBox.baseVal.width, 760) + 'px'; }
+      });
+    });
+  </script>
+</body>
+</html>
