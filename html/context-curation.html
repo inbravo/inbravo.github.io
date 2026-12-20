@@ -233,7 +233,7 @@ flowchart LR
           <tr><td>Main failure</td><td>A wrong number that looks right</td><td>A wrong meaning or link that the agent then reasons over</td></tr>
           <tr><td>Change control</td><td>Treated like an API: version control, owner approval, deprecation notice</td><td>Stable IDs, prior-version links, proposal-first review</td></tr>
           <tr><td>Test</td><td>Question-to-SQL benchmark, rerun after every change</td><td>Validation against the data, plus questions that need the relationships</td></tr>
-          <tr><td>Evidence base</td><td>Better: platform docs, a vendor benchmark, several text-to-SQL papers</td><td>Thinner: two late-2026 preprints and platform docs that are still preview</td></tr>
+          <tr><td>Evidence base</td><td>Better: platform docs, a vendor benchmark, several text-to-SQL papers</td><td>Thinner: two late-2026 preprints and platform docs that are still preview. Why uptake is slow: see <a href="ontology.html#cost">the Ontology page</a>.</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -689,6 +689,7 @@ flowchart LR
         <li><b>A governed glossary against none, on a real enterprise.</b> No paper read tests it, and none evaluates human-in-the-loop governance.</li>
         <li><b>Customer-side rating.</b> No vendor publishes rater agreement, how conflicting ratings are resolved, or how a rating maps to a conflict type. The green, amber and red scheme here is untested.</li>
         <li><b>Handing over an evaluation loop.</b> I found ownership guidance (PostHog, dbt, a Databricks Community proposal for a "semantic steward") but nothing on how to transfer a running evaluation process, or what done looks like. The three-stage handover here is my design.</li>
+        <li><b>How fast ontologies are adopted.</b> No independent survey exists, and the figures in circulation conflict. The reasons usually given are collected on <a href="ontology.html#cost">the Ontology page</a> and are a pattern across sources, not a measurement.</li>
         <li><b>Rating participation.</b> No enterprise figures found for how many users rate answers. Explicit ratings are known to draw few.</li>
         <li><b>Cost and quality across platforms.</b> I found no cross-platform benchmark of cost per correct answer on enterprise data. Public agent studies rank by accuracy. A few newer ones add cost, and their numbers are provisional.</li>
         <li><b>Which managed agents allow a model swap.</b> Cortex Agents does. I could not confirm it for Genie or standalone Cortex Analyst, and I did not research Fabric or AWS cost tooling.</li>
