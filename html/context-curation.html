@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to curate the context that Databricks, Snowflake, Fabric and AWS build for agents: conflicting metric definitions, semantic views and ontologies, ten steps, platform controls and the research behind them. Evidence tags on every claim.">
+  <meta name="description" content="How to curate the context that Databricks, Snowflake, Fabric and AWS build for agents, and how to keep it right and affordable after delivery: joint evaluation with the customer, a continuous evaluation loop in their environment, and a cost-per-good-answer benchmark for model swaps. Evidence tags on every claim.">
   <link rel="icon" type="image/png" href="/images/inbravo.png">
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
   <script src="../js/jquery-1.11.3.min.js"></script>
   <script src="../js/csi.min.js"></script>
   <script src="../js/inbravo.js"></script>
-  <title>Curating Context — Semantic Views and Ontologies · InBravo</title>
+  <title>Curating Context: Evaluation and Economics · InBravo</title>
   <style>
     /* Shared UI lives in ../css/inbravo.css as ds-*. Only what is specific to this page stays here. */
     html { font-size: 13px; }
@@ -45,17 +45,51 @@
     .cc-gaps b { color: var(--ds-text); }
     .hub-pn { display: flex; justify-content: space-between; gap: 10px; margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--ds-border); font-size: 10.4px; font-weight: 700; flex-wrap: wrap; }
     .hub-pn a { color: var(--ds-link); }
+    .cc-mock { max-width: 560px; background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 8px; padding: 12px 14px; font-size: 10.2px; color: var(--ds-muted); }
+    .cc-mock-q { font-size: 11.2px; font-weight: 700; color: var(--ds-text); margin-bottom: 4px; }
+    .cc-mock-a { font-size: 17px; font-weight: 800; color: var(--ds-text); margin-bottom: 8px; }
+    .cc-mock-a span { font-size: 9.6px; font-weight: 400; color: var(--ds-muted); margin-left: 8px; }
+    .cc-mock-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; border-top: 1px solid var(--ds-border); padding-top: 8px; font-size: 9.4px; }
+    .cc-mock-meta i { display: block; font-style: normal; color: var(--ds-dim); }
+    .cc-mock-meta b { color: var(--ds-text); font-weight: 600; }
+    .cc-mock-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 6px; }
+    .cc-mock-btns span { border: 1px solid; border-radius: 6px; padding: 3px 10px; font-weight: 700; font-size: 9.8px; }
+    .cc-mock-btns .g { background: #dcfce7; border-color: #15803d; color: #166534; }
+    .cc-mock-btns .a { background: #fef3c7; border-color: #b45309; color: #92400e; }
+    .cc-mock-btns .r { background: #fee2e2; border-color: #b91c1c; color: #991b1b; }
+    .cc-mock-why { font-size: 9.4px; color: var(--ds-dim); }
     section[id] { scroll-margin-top: 14px; }
+
+    .cc-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; padding-bottom: 10px; border-bottom: 1px solid var(--ds-border); }
+    .cc-tab { font: inherit; cursor: pointer; border: 1px solid var(--ds-border); background: var(--ds-surface); border-radius: 8px; padding: 6px 14px; text-align: left; color: var(--ds-text); }
+    .cc-tab b { display: block; font-size: 11.4px; font-weight: 800; font-family: var(--ds-font-display); }
+    .cc-tab span { display: block; font-size: 8.8px; color: var(--ds-dim); margin-top: 1px; }
+    .cc-tab:hover { border-color: var(--ds-hover-border); background: var(--ds-hover-bg); }
+    .cc-tab[aria-selected="true"] { background: var(--ds-text); border-color: var(--ds-text); color: #fff; }
+    .cc-tab[aria-selected="true"] b { color: #fff; }
+    .cc-tab[aria-selected="true"] span { color: #cbd5e1; }
+    .cc-tab:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+    .cc-panel { display: none; padding-top: 4px; }
+    .cc-panel.active { display: block; }
+    .cc-next { margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--ds-border); font-size: 10.6px; font-weight: 700; }
+    .cc-next a { color: var(--ds-link); }
+    .cc-svg { background: var(--ds-surface); border: 1px solid var(--ds-border); border-radius: 7px; padding: 10px; }
+    .cc-svg svg { width: 100%; height: auto; display: block; max-width: 820px; margin: 0 auto; }
+    .cc-svg text { font-family: Inter, sans-serif; }
+    .cc-formula { border: 1px solid var(--ds-border); border-left: 4px solid #c2410c; background: var(--ds-surface); border-radius: 6px; padding: 10px 14px; font-size: 11.6px; font-weight: 700; color: var(--ds-text); margin: 8px 0 12px; max-width: 920px; line-height: 1.5; }
+    .cc-formula small { display: block; font-size: 9.4px; font-weight: 400; color: var(--ds-muted); margin-top: 3px; }
+    .cc-ph { color: var(--ds-dim); }
   </style>
 </head>
 <body>
+  <noscript><style>.cc-panel { display: block; }</style></noscript>
   <div data-include="header.html"></div>
   <div class="ds-wrap">
 
     <div class="ds-hero">
       <div class="ds-eyebrow">Context · Practice</div>
-      <h1 class="ds-title">Curating the context a platform builds</h1>
-      <p class="ds-sub">Databricks, Snowflake, Fabric and AWS now build context for agents largely on their own: metric definitions, glossaries, ontologies, learned snippets. <b>Curating it</b> means deciding which definition wins, who owns it, what an agent may act on, and how change is released. This page covers two dimensions, the <b>semantic view</b> and the <b>ontology or knowledge graph</b>, with the platform controls and the research behind each step.</p>
+      <h1 class="ds-title">Curating context, and keeping it right</h1>
+      <p class="ds-sub">AI agents answer from the context a data platform builds: definitions, glossaries, relationships. <b>Curating it</b> decides which definition wins and who owns it. <b>Continuous evaluation</b> proves it keeps working after we leave. A <b>cost benchmark</b> keeps it affordable as usage grows and lets the customer swap models with evidence. This page covers Databricks, Snowflake, Fabric and AWS, in two dimensions: the <b>semantic view</b> and the <b>ontology or knowledge graph</b>.</p>
       <div class="cc-legend">Evidence tags:
         <span class="ev ev-doc">primary doc</span>
         <span class="ev ev-3p">third-party</span>
@@ -63,19 +97,100 @@
         <span class="ev ev-un">unverified</span>
         · Reviewed 20 Dec 2026, public sources only. Papers are arXiv preprints unless stated.
       </div>
-      <div class="cc-jump">
-        <a href="#bottom-line">Bottom line</a><a href="#dimensions">Two dimensions</a><a href="#conflicts">Conflicts</a><a href="#steps">Ten steps</a><a href="#lifecycle">Lifecycle</a><a href="#platforms">Platforms</a><a href="#evidence">Evidence</a><a href="#gaps">Not solved</a><a href="#sources">Sources</a>
+      <div class="cc-tabs" role="tablist" aria-label="Page sections" id="ccTabs">
+        <button type="button" class="cc-tab" role="tab" id="t-idea" data-tab="idea" aria-controls="panel-idea" aria-selected="true"><b>Idea</b><span>For leaders</span></button>
+        <button type="button" class="cc-tab" role="tab" id="t-curate" data-tab="curate" aria-controls="panel-curate" aria-selected="false" tabindex="-1"><b>Curate</b><span>How to curate</span></button>
+        <button type="button" class="cc-tab" role="tab" id="t-evaluate" data-tab="evaluate" aria-controls="panel-evaluate" aria-selected="false" tabindex="-1"><b>Evaluate</b><span>Test, then keep it running</span></button>
+        <button type="button" class="cc-tab" role="tab" id="t-economics" data-tab="economics" aria-controls="panel-economics" aria-selected="false" tabindex="-1"><b>Economics</b><span>Cost and model swaps</span></button>
+        <button type="button" class="cc-tab" role="tab" id="t-evidence" data-tab="evidence" aria-controls="panel-evidence" aria-selected="false" tabindex="-1"><b>Evidence</b><span>Platforms, research, sources</span></button>
       </div>
     </div>
 
-    <section id="bottom-line">
-      <div class="ds-notes">
-        <div class="ds-note"><h4>No complete method exists</h4>The research and the vendors agree on the pieces. Each platform covers only some of them, and none publishes a method for reviewing what it learns by itself or for detecting drift.</div>
-        <div class="ds-note"><h4>Not every conflict is an error</h4>A Google paper separates bugs, convention splits and schema ambiguity. Databricks' own example has three loss ratios that are each correct for their team. Delete only bugs and stale entries.</div>
-        <div class="ds-note"><h4>The model proposes, a person decides</h4>Models can find candidate conflicts and write drafts. Several papers warn against letting a model rewrite stored context in place. Which entry is current stays with a named owner.</div>
+    <div class="cc-panel active" id="panel-idea" role="tabpanel" aria-labelledby="t-idea">
+
+    <section id="why">
+      <div class="ds-section"><h2>Right context, not more context</h2></div>
+      <p class="cc-lead">An AI agent can only answer from what it is given to read. Give it too little and it <b>guesses</b>. Give it everything and it <b>gets lost</b>: it finds two definitions of the same word, follows the wrong one, and costs more to run. The best answers come from a smaller set that is correct, current and owned by a named person. Choosing that set is <b>curation</b>. Keeping it right, and affordable, while the business and the AI models change is the rest of this page.</p>
+      <figure class="cc-fig"><div class="cc-svg">
+<svg viewBox="0 0 760 360" role="img" aria-labelledby="curveT curveD">
+  <title id="curveT">Answer quality and cost against the amount of information given to an AI agent</title>
+  <desc id="curveD">Illustrative. With curation, quality peaks at a moderate amount of well-chosen information, then falls as noise and contradictions grow. Without curation the peak is lower and narrower. Cost to run rises steadily with the amount of information.</desc>
+  <rect x="70" y="24" width="660" height="262" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="300" y="24" width="200" height="262" fill="rgba(21,128,61,.09)"/>
+  <text x="400" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#166534" letter-spacing="1">SWEET SPOT</text>
+  <text x="400" y="60" text-anchor="middle" font-size="10.5" fill="#475569">correct, current, owned</text>
+  <path d="M90,278 C260,270 460,214 710,100" fill="none" stroke="#c2410c" stroke-width="2.5"/>
+  <path d="M90,274 C170,268 250,190 330,166 C390,148 450,172 520,222 C580,262 640,272 710,276" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <path d="M90,266 C190,256 280,92 400,84 C520,78 610,186 710,246" fill="none" stroke="#166534" stroke-width="3.5"/>
+  <circle cx="400" cy="84" r="6" fill="#166534"/>
+  <g font-size="10.5" fill="#334155">
+    <line x1="84" y1="44" x2="110" y2="44" stroke="#166534" stroke-width="3.5"/><text x="118" y="48">With curation</text>
+    <line x1="84" y1="62" x2="110" y2="62" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="6 5"/><text x="118" y="66">Without curation</text>
+    <line x1="84" y1="80" x2="110" y2="80" stroke="#c2410c" stroke-width="2.5"/><text x="118" y="84">Cost to run</text>
+  </g>
+  <text x="26" y="155" font-size="11" fill="#475569" text-anchor="middle" transform="rotate(-90 26 155)">Answer quality (higher is better)</text>
+  <g text-anchor="middle">
+    <text x="185" y="308" font-size="12" font-weight="700" fill="#0f172a">Too little</text><text x="185" y="324" font-size="10.5" fill="#475569">The model guesses</text>
+    <text x="400" y="308" font-size="12" font-weight="700" fill="#0f172a">Curated</text><text x="400" y="324" font-size="10.5" fill="#475569">The right set, kept right</text>
+    <text x="615" y="308" font-size="12" font-weight="700" fill="#0f172a">Everything</text><text x="615" y="324" font-size="10.5" fill="#475569">Noise, contradictions, a bigger bill</text>
+    <text x="400" y="348" font-size="11" fill="#475569">Amount of information given to the AI agent</text>
+  </g>
+</svg></div><figcaption class="cc-cap"><b>Illustrative, not measured.</b> The shape matches what the research below reports. With only tables an agent scored 64% in a Databricks test, against 95% for curated agents with a governed layer <span class="ev ev-vendor">vendor-reported</span>. A bank of conflicting entries was worth no more than none <span class="ev ev-3p">third-party</span>. Concise expert evidence beat a long domain document, 21.4% against 15.9% <span class="ev ev-3p">third-party</span>. Where the peak sits depends on the task and the model, and the cost line depends on the price list. We plan to measure this on real questions (harness-lab EXP-003).</figcaption></figure>
+    </section>
+
+    <section id="picture">
+      <div class="ds-section"><h2>How it works, in one picture</h2></div>
+      <p class="cc-lead">Two stages. We <b>set it up once</b> with the customer. After that it <b>runs for good in the customer's environment</b>, owned by them, fed by what users say and what the tests find. A cost check runs alongside, so a cheaper, already-tested model is ready if the bill climbs.</p>
+      <figure class="cc-fig"><div class="cc-mermaid"><div class="mermaid">
+flowchart TB
+  subgraph A["Set up once, with us (weeks)"]
+    direction LR
+    A1["Collect<br>what each platform<br>already says"]:::gen --> A2["Compare<br>where definitions<br>disagree"]:::gen --> A3["Decide<br>a named owner picks<br>the right one"]:::own --> A4["Prove together<br>the customer tries it on<br>their own questions"]:::cust --> A5["Price it<br>same questions on<br>several AI models"]:::eco
+  end
+  subgraph B["Runs for good, in the customer's environment"]
+    direction LR
+    B1["Watch<br>users rate answers,<br>test questions re-run"]:::cust --> B2["Sort<br>what kind of<br>problem is it?"]:::own --> B3["Fix<br>owner decides,<br>tests must pass"]:::own --> B4["Release<br>new version,<br>can be rolled back"]:::gen
+    B4 --> B1
+  end
+  C["Cost meter<br>cost per good answer, re-checked on every release,<br>price change and usage spike. A tested cheaper model is on standby."]:::eco
+  A --> B
+  B -->|"every release, price change or spike"| C
+  C -.->|"approved model swap, same tests"| B
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef cust fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef eco fill:#ffedd5,stroke:#c2410c,color:#0f172a
+      </div></div><figcaption class="cc-cap">Blue: customer users act. Purple: a data owner decides. Orange: cost. Grey: the delivery team. <b>The AI suggests. People approve.</b> A recommended design assembled from platform practice and research, not any one vendor's product. Details: Curate (Collect to Decide), Evaluate (Prove together to Release), Economics (Price it and the cost meter).</figcaption></figure>
+    </section>
+
+    <section id="owns">
+      <div class="ds-section"><h2>What the customer owns at the end</h2></div>
+      <p class="cc-lead">The deliverable is a running capability, not a document. At handover the customer's environment holds:</p>
+      <div class="cc-rules">
+        <div><h4>1. The curated context</h4>Versioned, with a named owner for every definition and a record of every change.</div>
+        <div><h4>2. Their own test questions</h4>Written with their experts, held out of the context, and re-run automatically.</div>
+        <div><h4>3. A one-click rating</h4>Green, amber or red, with a reason, inside the tools users already work in.</div>
+        <div><h4>4. A review queue and owners</h4>Each problem is sorted by kind and goes to the person who decides.</div>
+        <div><h4>5. A scorecard</h4>Accuracy by area and trend, open issues, stale entries, and what each good answer costs.</div>
+        <div><h4>6. A model price-and-quality table</h4>For each agent: which AI models were tested on their questions, what each costs per good answer, and the approved fallback.</div>
+        <div><h4>7. A runbook</h4>What happens weekly, monthly and quarterly, what triggers an extra run, and who signs off a model swap.</div>
       </div>
     </section>
 
+    <section id="bottom-line">
+      <div class="ds-section"><h2>Bottom line</h2></div>
+      <div class="ds-notes">
+        <div class="ds-note"><h4>A loop, not a project</h4>Context changes with the business, the data and the AI models. A one-off clean-up decays, so the evaluation loop has to keep running in the customer's environment after we leave.</div>
+        <div class="ds-note"><h4>The AI suggests, a person decides</h4>Models can find candidate conflicts and write drafts. Several papers warn against letting a model rewrite stored context in place. Which entry is current stays with a named owner.</div>
+        <div class="ds-note"><h4>Quality and cost are measured together</h4>The same test questions that protect quality also price each model. Cost per good answer, not cost per token, turns a model swap into a tested decision instead of a guess.</div>
+      </div>
+      <p class="cc-fine">No complete method exists for all of this. The research and the vendors agree on the pieces, each platform covers some of them, and none publishes how to hand over a running evaluation loop. The Evidence tab lists what is not solved.</p>
+    </section>
+    <div class="cc-next"><a href="#curate">Next: Curate, how to decide which definition wins →</a></div>
+    </div>
+
+    <div class="cc-panel" id="panel-curate" role="tabpanel" aria-labelledby="t-curate">
+    <div class="cc-jump"><a href="#dimensions">Two dimensions</a><a href="#conflicts">Conflicts</a><a href="#steps">Ten steps</a><a href="#lifecycle">Lifecycle</a></div>
     <section id="dimensions">
       <div class="ds-section"><h2>Two dimensions, one lifecycle</h2></div>
       <p class="cc-lead">The <b>semantic view</b> holds definitions that produce numbers: metrics, filters, joins, verified queries. The <b>ontology or knowledge graph</b> holds meaning that agents reason over: concepts, relationships, bindings to sources. They fail differently and are tested differently. What they share is where context comes from, and the gate it must pass before an agent can act on it.</p>
@@ -153,7 +268,7 @@ flowchart TB
 
     <section id="steps">
       <div class="ds-section"><h2>Ten steps to curate context</h2></div>
-      <p class="cc-lead">Steps 1 to 5 need no tooling, only owners and decisions. Steps 6 and 7 are where a small harness adds the most, and where the research is strongest.</p>
+      <p class="cc-lead">Steps 1 to 5 need no tooling, only owners and decisions. Steps 6 and 7 are where a small harness adds the most, and where the research is strongest. On the one-page picture, step 1 is Collect, steps 2 and 6 are Compare, steps 3 to 5 are Decide, and step 7 is Prove together. Steps 8 to 10 become the standing loop described on the Evaluate tab.</p>
       <div class="ds-tablewrap"><table class="ds-table cc-t">
         <thead><tr><th>Step</th><th>Semantic view</th><th>Ontology or knowledge graph</th><th>Support</th></tr></thead>
         <tbody>
@@ -196,10 +311,281 @@ flowchart LR
         <div><h4>Prune as you curate</h4>Concise, targeted expert evidence beat a long domain document in EntSQL (21.4% against 15.9%, from 6.8% with the question alone). More context is not better context.</div>
       </div>
     </section>
+    <div class="cc-next"><a href="#evaluate">Next: Evaluate, prove it with the customer and keep it running →</a></div>
+    </div>
 
+    <div class="cc-panel" id="panel-evaluate" role="tabpanel" aria-labelledby="t-evaluate">
+    <div class="cc-jump"><a href="#joint-evaluation">Joint evaluation</a><a href="#keep-running">Keep it running</a></div>
+
+    <section id="joint-evaluation">
+      <div class="ds-section"><h2>Joint Evaluation with Customer</h2></div>
+      <p class="cc-lead">A benchmark shows whether one release beats another. It cannot show whether the <b>customer's own definitions</b> are right. So customer users and data owners test together, in a sandbox copy of the context, and rate the answers. The ratings enter the same lifecycle as any other change. A rating is evidence, not approval: a named owner still decides. <b>This is round one.</b> The next section is what happens when the rounds never stop.</p>
+      <figure class="cc-fig"><div class="cc-mermaid"><div class="mermaid">
+flowchart TB
+  subgraph S["Set up"]
+    direction LR
+    A["1 Scope<br>owners, about 30 questions"]:::gen --> B["2 Baseline<br>three test sets"]:::gen --> C["3 Curate v1<br>fix, then release"]:::gen
+  end
+  subgraph L["Joint evaluation, repeated"]
+    direction LR
+    D["4 Rate<br>customer users rate<br>in a sandbox"]:::cust --> E["5 Triage<br>steward routes by reason"]:::own --> F["6 Release fix<br>gated by golden set"]:::own --> G{"7 Scorecard<br>exit met?"}:::gen
+    G -->|"no: next round"| D
+  end
+  S --> L
+  L -->|"yes"| H["8 Production<br>same loop, now owned<br>by the customer"]:::cust
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef cust fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+      </div></div><figcaption class="cc-cap">Blue: customer users act. Purple: a data owner decides. Grey: the delivery team. A recommended design assembled from the platform practices on the Evidence tab, not a documented product.</figcaption></figure>
+      <h3 style="font-size:12px;margin:14px 0 4px">Three test sets, three jobs</h3>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Test set</th><th>What it tells you</th><th>What it cannot tell you</th></tr></thead>
+        <tbody>
+          <tr><td>Public (BIRD, Spider, BEAVER)</td><td>Whether the model and harness are sound, and whether a harness change regressed. BEAVER was built from private enterprise warehouses because the authors argue public sets overstate enterprise ability. It reports 10.8% execution accuracy for agentic frameworks <span class="ev ev-un">search summary</span>.</td><td>Anything about this customer's definitions.</td></tr>
+          <tr><td>Synthetic, with injected conflicts</td><td>How much conflicting definitions hurt this agent, measured before touching customer data. The Context Bank paper used the same idea.</td><td>Whether the customer's real conflicts are resolved.</td></tr>
+          <tr><td>Customer golden set</td><td>Whether the curation worked. Written with the owners, one named owner and a one-line rationale per question. It is the regression set for step 7.</td><td>Nothing, if it leaks into the context. Hold it out.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 style="font-size:12px;margin:14px 0 4px">What a rating routes to</h3>
+      <p class="cc-lead" style="margin-bottom:6px">Amber means needs review, as in Genie's Correct and Needs Review labels. A reason is required for amber and red, so a rating arrives already classified.</p>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Rating</th><th>Reason</th><th>Goes to</th></tr></thead>
+        <tbody>
+          <tr><td>Green</td><td>None</td><td>A draft golden case. It counts only after an owner confirms it.</td></tr>
+          <tr><td>Amber</td><td>Two definitions</td><td>Convention split: qualify the names and certify both.</td></tr>
+          <tr><td>Amber</td><td>Depends what I meant</td><td>Ambiguity: the owner writes the rule (step 9).</td></tr>
+          <tr><td>Red</td><td>Wrong definition or filter</td><td>Bug: fix or remove it, and record why.</td></tr>
+          <tr><td>Red</td><td>Outdated</td><td>Stale: deprecate it, keep it for history.</td></tr>
+          <tr><td>Red</td><td>Cannot see data I should</td><td>A permissions issue, not a context issue. Route to the platform admin.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cc-fine">Each fix is then promoted into the semantic view or ontology, or kept as a retrieved lesson that loads only when a question needs it (Snowflake's recipe uses the same two tiers). An implicit signal helps too: a user who re-asks the same question in different words is probably unhappy.</p>
+
+      <h3 style="font-size:12px;margin:14px 0 4px">Three rules for the evaluation</h3>
+      <div class="cc-rules">
+        <div><h4>A rating is a vote, not a verdict</h4>ThoughtSpot says a thumb "does not add coaching" <span class="ev ev-doc">primary doc</span>. Snowflake has a domain owner approve each lesson <span class="ev ev-doc">primary doc</span>. A 2024 paper argues that user validation of SQL answers is error-prone <span class="ev ev-un">search summary</span>.</div>
+        <div><h4>Hold the golden set out of the context</h4>Snowflake's evaluation removes a verified query from the semantic view while it is being tested. A query can guide the agent or test it, not both <span class="ev ev-doc">primary doc</span>.</div>
+        <div><h4>Stamp the context version, keep the user's permissions</h4>Without the version on each rating you cannot tell whether a fix worked. GROUND found 35% row-level-security violations when the semantic layer sat in the prompt alone, so run the sandbox as the user or on masked data.</div>
+      </div>
+
+      <h3 style="font-size:12px;margin:14px 0 4px">Capturing ratings: native tools or a custom screen</h3>
+      <div class="ds-notes">
+        <div class="ds-note"><h4>Native is enough on one platform</h4>Databricks' Review App has an expert chat screen with custom labeling schemas. ThoughtSpot has a conversations dashboard. Snowflake has a Feedback API and a Streamlit review-app recipe.</div>
+        <div class="ds-note"><h4>Build a thin layer across platforms</h4>It sits in front of each platform's agent API and writes one event per answer: question, answer, definitions used, context version, cost, rater, rating, reason. It adds the traffic light with reasons, held-out tests and one scorecard.</div>
+        <div class="ds-note"><h4>Three screens</h4>The customer rating screen (below), the steward queue where each item gets one action (add to golden, promote, save as lesson, reject), and the scorecard: colour mix per metric, golden pass rate, regressions, cost.</div>
+      </div>
+      <figure class="cc-fig" style="margin-top:10px"><div class="cc-mock">
+        <div class="cc-mock-q">What was net revenue for Q3 in EMEA?</div>
+        <div class="cc-mock-a">$4.2M<span>Jul to Sep, EMEA, after returns</span></div>
+        <div class="cc-mock-meta"><div><i>Definition used</i><b>net_revenue, certified v3</b></div><div><i>Trust tier</i><b>Authored by Finance</b></div><div><i>Context version</i><b>2026.12-r4</b></div><div><i>Cost</i><b>4 steps, 3.1k tokens</b></div></div>
+        <div class="cc-mock-btns"><span class="g">Green: right, I'd use it</span><span class="a">Amber: needs review</span><span class="r">Red: wrong</span></div>
+        <div class="cc-mock-why">Amber or red needs one reason: two definitions · depends what I meant · missing detail · wrong definition or filter · outdated · cannot see data I should</div>
+      </div><figcaption class="cc-cap">Illustrative layout, not a built product. Showing the definition and the context version lets a user judge the evidence, and lets the steward trace a rating to a release.</figcaption></figure>
+      <p class="cc-fine">The evaluation loop and the traffic light are a recommended design. A 2025 user study and a 2024 paper point the same way on risk: a thumbs-up mostly reflects perceived usefulness, not verified correctness. Where users rank two answers instead of rating one, a legal study by Snorkel and Harvey found pairwise preferences recovered expert intent more reliably than rubric scores <span class="ev ev-un">search summary</span>.</p>
+    </section>
+
+    <section id="keep-running">
+      <div class="ds-section"><h2>Keep it running</h2></div>
+      <p class="cc-lead">After round one, the same loop runs inside the customer's environment on their schedule and with their owners. It has to, because four things change on their own, and any of them can break an answer that passed last month.</p>
+
+      <h3 style="font-size:12px;margin:14px 0 4px">Four things change on their own</h3>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>What changes</th><th>Example</th><th>What re-runs</th></tr></thead>
+        <tbody>
+          <tr><td>The context</td><td>A definition is edited, a source is added, the platform learns a new snippet.</td><td>The golden set, before release, every time.</td></tr>
+          <tr><td>The AI model</td><td>The vendor retires or upgrades a model, or we swap one to save money.</td><td>The golden set on the new model, with a case-by-case comparison, before any user sees it.</td></tr>
+          <tr><td>The data</td><td>A column is renamed, a source is dropped, values drift.</td><td>Binding checks, then the scheduled run.</td></tr>
+          <tr><td>Time</td><td>The business changes what "active customer" means.</td><td>Owner review of entries not reviewed in 90 days, and the scheduled run.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cc-fine">Models retire on the vendor's schedule, not yours. One migration guide calls a retirement without a regression harness an uncontrolled experiment on production users <span class="ev ev-un">search summary</span>, and others describe the same pattern: a fixed, versioned golden set as a gate, then a staged rollout <span class="ev ev-un">search summary</span>.</p>
+
+      <h3 style="font-size:12px;margin:14px 0 4px">Where it lives</h3>
+      <figure class="cc-fig"><div class="cc-mermaid"><div class="mermaid">
+flowchart LR
+  U["Users ask<br>and rate"]:::cust --> AG["Agent on the<br>customer's platform"]:::gen
+  SCH["Scheduled run<br>golden questions"]:::gen --> AG
+  AG --> EV[("Event log<br>question, answer, definition used,<br>context version, rating, cost")]:::gen
+  EV --> Q["Review queue<br>sorted by reason"]:::own
+  Q --> FX["Owner decides,<br>tests pass, release"]:::own
+  FX --> CX["Curated context<br>versioned"]:::good
+  CX --> AG
+  EV --> SC["Scorecard<br>quality and cost"]:::eco
+  SCH --> SC
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef cust fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+  classDef eco fill:#ffedd5,stroke:#c2410c,color:#0f172a
+      </div></div><figcaption class="cc-cap">Ratings and traces stay in the customer's environment, and the agent runs under each user's own permissions. A recommended design. Databricks, Snowflake and Microsoft each provide parts of the monitoring (Evidence tab), and none spans platforms.</figcaption></figure>
+
+      <h3 style="font-size:12px;margin:14px 0 4px">Cadence</h3>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>When</th><th>What happens</th><th>Who</th></tr></thead>
+        <tbody>
+          <tr><td>Every change</td><td>Regression gate: the golden set and the conflict check must pass before release.</td><td>Context owner approves.</td></tr>
+          <tr><td>Weekly</td><td>Clear the review queue. Scheduled run of golden questions, plus a sample of live questions.</td><td>Steward.</td></tr>
+          <tr><td>Monthly</td><td>Scorecard review. Prune unused and duplicate entries. Check how many users are rating.</td><td>Owners and the delivery lead.</td></tr>
+          <tr><td>Quarterly</td><td>Re-baseline on the full golden set. Add new confirmed answers to it. Re-test fallback models (Economics tab). Re-certify entries not reviewed in 90 days.</td><td>Owners, with finance for the model check.</td></tr>
+          <tr><td>On an event</td><td>A new model, a price change, a retirement notice, a schema change or a new source triggers an extra run.</td><td>Steward starts it. Owner decides.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cc-fine">A recommended starting cadence, not a documented standard. Tune it with the customer.</p>
+
+      <h3 style="font-size:12px;margin:14px 0 4px">What the scorecard shows</h3>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Measure</th><th>Why it matters</th></tr></thead>
+        <tbody>
+          <tr><td>Pass rate on the golden set, by area, with trend</td><td>An average can hide one broken area. Quality drift shows here first.</td></tr>
+          <tr><td>Share of answers rated amber or red, by reason</td><td>Shows which kind of conflict is growing: two definitions, ambiguity, outdated, missing detail.</td></tr>
+          <tr><td>Time to fix an amber or red item</td><td>If it stretches, owners are overloaded.</td></tr>
+          <tr><td>Share of entries reviewed in the last 90 days</td><td>The direct measure of staleness.</td></tr>
+          <tr><td>Rating participation</td><td>If users stop rating, the loop is starved.</td></tr>
+          <tr><td>Cost lines</td><td>Spend per agent, cost per good answer and tokens per answer. See the Economics tab.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cc-fine">Agree a target for each measure with the owners. I give none here because I found no published benchmark for them.</p>
+
+      <h3 style="font-size:12px;margin:14px 0 4px">Handing it over</h3>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Stage</th><th>Who runs the loop</th><th>Move on when</th></tr></thead>
+        <tbody>
+          <tr><td>1. We run it</td><td>Our team triages and releases, with the customer's owners deciding.</td><td>Owners are named for every domain and know the queue.</td></tr>
+          <tr><td>2. We run it together</td><td>The customer's stewards triage. We review and coach.</td><td>Stewards have cleared a full cycle, weekly to quarterly, without our help.</td></tr>
+          <tr><td>3. They run it</td><td>The customer runs it. We are on call for new models, new sources and reviews.</td><td>Ongoing.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cc-fine">A recommended design. I found no published method for handing over a running evaluation process (see Evidence, what is not solved).</p>
+
+      <h3 style="font-size:12px;margin:14px 0 4px">Three ways it goes wrong</h3>
+      <div class="ds-notes">
+        <div class="ds-note"><h4>Raters drop off</h4>Explicit thumbs draw few responses, and asking too often disrupts users <span class="ev ev-un">search summary</span>. Keep it to one click, add implicit signals such as a user re-asking the same question, and show "you said, we changed".</div>
+        <div class="ds-note"><h4>Nobody owns it</h4>PostHog's docs say agents can draft metric definitions but a person is accountable, and describe a weekly review queue run by a data owner <span class="ev ev-doc">primary doc</span>. Name owners per domain before go-live.</div>
+        <div class="ds-note"><h4>The judge is biased</h4>LLM judges tend to favour their own outputs or their own family's <span class="ev ev-3p">third-party</span>, though one paper argues part of the measured effect is an artefact. Use a judge from a different family, and check it against a human-labelled sample.</div>
+      </div>
+    </section>
+    <div class="cc-next"><a href="#economics">Next: Economics, what a good answer costs and how to swap models →</a></div>
+    </div>
+
+    <div class="cc-panel" id="panel-economics" role="tabpanel" aria-labelledby="t-economics">
+    <div class="cc-jump"><a href="#unit">Cost per good answer</a><a href="#benchmark">Model benchmark</a><a href="#spike">Cost spikes</a><a href="#swap-rule">Swap rule</a><a href="#swappable">Which agents can swap</a><a href="#meters">Where to see spend</a></div>
+
+    <section id="unit">
+      <div class="ds-section"><h2>Cost per good answer</h2></div>
+      <p class="cc-lead">Usage grows after launch, and the bill grows with it. The goal is not the cheapest model. It is to know what a <b>correct</b> answer costs on each model, on the customer's own questions, so a swap during a cost spike is a tested decision.</p>
+      <div class="cc-formula">Cost per good answer = (model cost + compute + review time) ÷ share of answers that are correct<small>A cheaper model that is wrong more often, or retries more, can cost more per good answer.</small></div>
+      <div class="ds-notes">
+        <div class="ds-note"><h4>Where the cost comes from</h4>Model: tokens in (the context you load), tokens out, and every extra step an agent loops. Compute: the warehouse that runs the SQL, billed separately on both Genie and Cortex Analyst <span class="ev ev-un">search summary</span>. People: stewards and raters.</div>
+        <div class="ds-note"><h4>Why not cost per token</h4>Princeton's "AI Agents That Matter" argues agents should be compared on an accuracy and cost frontier, because a more costly agent can win a leaderboard on accuracy alone. On HumanEval, simple baselines beat state-of-the-art agents on that frontier <span class="ev ev-3p">third-party</span>.</div>
+        <div class="ds-note"><h4>Curation is a cost lever</h4>A smaller, cleaner context uses fewer tokens and fewer retries, and may let a cheaper model reach the same quality. Concise expert evidence beat a long document in EntSQL, and removing LinkedIn's jargon block did not hurt. Neither study measured cost, so this is untested.</div>
+      </div>
+    </section>
+
+    <section id="benchmark">
+      <div class="ds-section"><h2>The model benchmark</h2></div>
+      <p class="cc-lead">Run the customer's golden questions on each candidate model, with the same context version and the same harness. Repeat each question several times, because answers vary run to run. Score by question area, and report the cases that changed, not just the average <span class="ev ev-un">search summary</span>. Use a judge from a different model family than the one being tested.</p>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Candidate</th><th>Pass rate, by area</th><th>Passes every run</th><th>Cost per question</th><th>Cost per good answer</th><th>Latency</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Current model</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td>Primary</td></tr>
+          <tr><td>Fallback A</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td>Approved standby</td></tr>
+          <tr><td>Cheaper B</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td>Tested, not approved</td></tr>
+          <tr><td>Newest model C</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td class="cc-ph">–</td><td>Test on release</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cc-fine">Layout only. There are no results yet. harness-lab already scores quality and cost on 16 fixtures, but there cost is informational: it lowers a cost score and does not fail a run. In the customer's environment a swap should fail on either.</p>
+      <figure class="cc-fig" style="margin-top:12px"><div class="cc-svg">
+<svg viewBox="0 0 680 320" role="img" aria-labelledby="frT frD">
+  <title id="frT">Illustrative cost and quality frontier for four candidate models</title>
+  <desc id="frD">Illustrative values. The current model has the highest quality and highest cost. Fallback A costs much less and is still above the quality floor. Cheaper B falls below the floor. Models C and D are worse than another model on both cost and quality.</desc>
+  <rect x="70" y="20" width="580" height="240" fill="#ffffff" stroke="#cbd5e1"/>
+  <line x1="70" y1="130" x2="650" y2="130" stroke="#b91c1c" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="78" y="122" font-size="10.5" fill="#b91c1c" font-weight="700">Quality floor</text>
+  <polyline points="170,196 270,96 520,56" fill="none" stroke="#0277a8" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="400" y="104" font-size="10" fill="#0277a8" font-style="italic" text-anchor="middle">frontier: no model is both cheaper and better</text>
+  <circle cx="170" cy="196" r="6" fill="#94a3b8"/><text x="182" y="200" font-size="10.5" fill="#334155">Cheaper B: below the floor</text>
+  <circle cx="270" cy="96" r="8" fill="#166534"/><text x="284" y="122" font-size="10.5" fill="#166534" font-weight="700">Fallback A: cheapest above the floor</text>
+  <circle cx="360" cy="170" r="6" fill="#94a3b8"/><text x="372" y="174" font-size="10.5" fill="#334155">Model C: dominated</text>
+  <circle cx="520" cy="56" r="7" fill="#0277a8"/><text x="520" y="40" font-size="10.5" fill="#0f172a" font-weight="700" text-anchor="middle">Current</text>
+  <circle cx="590" cy="110" r="6" fill="#94a3b8"/><text x="590" y="96" font-size="10.5" fill="#334155" text-anchor="middle">Model D: dominated</text>
+  <text x="360" y="296" font-size="11" fill="#475569" text-anchor="middle">Cost per good answer (lower is better) →</text>
+  <text x="26" y="140" font-size="11" fill="#475569" text-anchor="middle" transform="rotate(-90 26 140)">Share of answers correct</text>
+</svg></div><figcaption class="cc-cap"><b>Illustrative values, not results.</b> Plot each candidate on the customer's own questions. A model is dominated when another is both cheaper and better. The floor is a quality level the owner has agreed in advance. The cheapest model above it is the candidate fallback.</figcaption></figure>
+    </section>
+
+    <section id="spike">
+      <div class="ds-section"><h2>When costs spike: a ladder</h2></div>
+      <p class="cc-lead">Try the cheapest, quality-preserving levers first. Every rung passes the regression gate, then a staged rollout with a rollback ready.</p>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Rung</th><th>Lever</th><th>Quality risk</th><th>What the sources say</th></tr></thead>
+        <tbody>
+          <tr><td><b>1</b> Trim the context</td><td>Remove duplicates, stale entries and unused context. This is curation itself.</td><td>Low, if the golden set still passes.</td><td>Concise evidence beat a long document in EntSQL. No study measured the cost saving.</td></tr>
+          <tr><td><b>2</b> Cache and cap</td><td>Reuse cached prompt prefixes and answers. Cap agent steps and set a budget per agent. Send non-urgent work to batch.</td><td>Low.</td><td>Cached reads are often discounted 50 to 90%, but writing the cache costs extra, so it pays only when entries are reused. Batch work is typically about half price <span class="ev ev-un">search summary</span>. Check each vendor's current rates.</td></tr>
+          <tr><td><b>3</b> Route</td><td>Send easy questions to a cheaper model and hard ones to a stronger one.</td><td>Medium. Test it on the customer's own mix of questions.</td><td>RouteLLM reports 35 to 85% savings on public benchmarks at a chosen quality level, and its authors advise calibrating on queries like your own <span class="ev ev-3p">third-party</span>.</td></tr>
+          <tr><td><b>4</b> Swap the model</td><td>Move one agent to its approved fallback.</td><td>Known, from the benchmark table.</td><td>Needs the benchmark above. This is why the matrix is built before the spike.</td></tr>
+          <tr><td><b>5</b> Limit usage</td><td>Question limits, or restrict which services may ask.</td><td>Hits adoption, not accuracy.</td><td>Last resort.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="swap-rule">
+      <div class="ds-section"><h2>The swap rule</h2></div>
+      <p class="cc-lead">Make cost a gate, not a note. A swap goes live only if all four hold.</p>
+      <div class="cc-rules">
+        <div><h4>1. Quality holds in every area</h4>Within the margin the owner agreed, on the golden set, area by area, not only on average.</div>
+        <div><h4>2. No new safety or permission failures</h4>Rows a user must not see stay hidden. Refusals still fire.</div>
+        <div><h4>3. Cost per good answer is under budget</h4>Measured on the same questions, not estimated from a price list.</div>
+        <div><h4>4. Staged rollout, rollback ready, two sign-offs</h4>The context owner for quality, the budget owner for cost.</div>
+      </div>
+      <p class="cc-fine"><b>Keep a fallback ready.</b> For each agent, hold one pre-approved fallback model. Re-test it whenever a new model ships, a price changes or a retirement notice arrives, so the swap on the day of a spike takes minutes, not a project.</p>
+    </section>
+
+    <section id="swappable">
+      <div class="ds-section"><h2>Which agents can you swap?</h2></div>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Kind of agent</th><th>Examples</th><th>What you can change</th></tr></thead>
+        <tbody>
+          <tr><td>Platform-managed analytics agent</td><td>Databricks Genie, Cortex Analyst as a standalone service</td><td>The context (size, instructions), the warehouse size and auto-stop, who and what may ask, budgets. I did not find a documented way to choose the model. Genie is unverified.</td></tr>
+          <tr><td>Platform agent builder</td><td>Snowflake Cortex Agents, Microsoft Foundry agents</td><td>Cortex Agents lets you pick a model or leave it on automatic, which Snowflake recommends <span class="ev ev-doc">primary doc</span>. Snowflake also describes a gateway that routes each task by cost and quality <span class="ev ev-un">search summary</span>.</td></tr>
+          <tr><td>Custom agent</td><td>Your own harness</td><td>Everything: model, routing, caching, batch, step limits. The benchmark applies in full.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cc-fine">My inference: an "automatic" setting trades control for convenience. You cannot pin a tested model, so re-run the benchmark whenever the platform changes what automatic picks. For platform-managed agents the cost levers are rungs 1, 2 and 5 of the ladder, not 3 and 4.</p>
+    </section>
+
+    <section id="meters">
+      <div class="ds-section"><h2>Where to see the spend today</h2></div>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Platform</th><th>How it is metered</th><th>Where to look</th><th>Watch for</th></tr></thead>
+        <tbody>
+          <tr><td>Databricks Genie</td><td>Per DBU, plus a separate SQL warehouse. Reported free for users' LLM usage until 31 Jan 2027, with service principals billed <span class="ev ev-un">search summary</span>.</td><td><code>system.billing.usage</code> joined to <code>list_prices</code>. Genie rows carry the tag <code>databricks-product: genie</code>, and budgets can track that tag <span class="ev ev-doc">primary doc</span>.</td><td>A budget with extra tags may not track Genie. System tables lag by hours and can disagree with the budget screen. I found no per-space breakdown.</td></tr>
+          <tr><td>Snowflake</td><td>Cortex Analyst standalone: reported 0.067 credits per successful message, marked legacy. Through Cortex Agents: token-based AI credits <span class="ev ev-un">search summary</span>.</td><td><code>CORTEX_AGENT_USAGE_HISTORY</code> has per-model token counts. Join to traces on the request ID <span class="ev ev-doc">primary doc</span>.</td><td>Snowflake says treat the usage views, not the trace table, as the source of truth for spend, because traces can under-report. Warehouse compute is billed separately.</td></tr>
+          <tr><td>Microsoft Foundry and Fabric</td><td>Not researched for price.</td><td>Foundry publishes evaluation and trace data to Azure Monitor <span class="ev ev-doc">primary doc</span>.</td><td>I could not confirm that Fabric data agents feed Foundry continuous evaluation.</td></tr>
+          <tr><td>AWS Context</td><td>Not researched.</td><td>Not researched.</td><td>-</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cc-fine">Prices and promotions move. Confirm current rates on the <a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/pricing">Snowflake</a> and <a href="https://www.databricks.com/product/pricing/genie">Databricks</a> pricing pages before budgeting. The figures above come from third-party summaries of those pages.</p>
+    </section>
+
+    <section id="econ-scorecard">
+      <div class="ds-section"><h2>Cost lines on the scorecard</h2></div>
+      <ul class="cc-gaps">
+        <li><b>Spend per agent, per team, per week</b>, against its budget, with an alert at a soft threshold. You cannot cap spend you cannot attribute to an owner <span class="ev ev-un">search summary</span>.</li>
+        <li><b>Cost per good answer</b>, by agent and by model, from the same questions as quality.</li>
+        <li><b>Tokens per answer, trended.</b> A rising number is the early warning that the context is bloating.</li>
+        <li><b>The cost of evaluating.</b> Models times questions times repeats adds up. Sample live traffic and set a budget for the benchmark itself.</li>
+      </ul>
+    </section>
+    <div class="cc-next"><a href="#evidence">Next: Evidence, platforms, research and what is not solved →</a></div>
+    </div>
+
+    <div class="cc-panel" id="panel-evidence" role="tabpanel" aria-labelledby="t-evidence">
+    <div class="cc-jump"><a href="#platforms">Platforms</a><a href="#research">Research</a><a href="#gaps">Not solved</a><a href="#sources">Sources</a></div>
     <section id="platforms">
       <div class="ds-section"><h2>What each platform gives you</h2></div>
       <p class="cc-lead">As documented on 20 Dec 2026. Preview features may change before GA.</p>
+      <h3 style="font-size:12px;margin:14px 0 4px">Curation controls</h3>
       <div class="ds-tablewrap"><table class="ds-table cc-t">
         <thead><tr><th>Platform</th><th>Semantic view side</th><th>Ontology or knowledge graph side</th><th>Gap</th></tr></thead>
         <tbody>
@@ -229,9 +615,36 @@ flowchart LR
             <td>None describes deprecating a business term. All of it is <span class="ev ev-vendor">vendor-reported</span>.</td></tr>
         </tbody>
       </table></div>
+
+      <h3 style="font-size:12px;margin:14px 0 4px">Customer feedback and evaluation tools</h3>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Vendor</th><th>Feedback signal</th><th>Who decides</th><th>How it becomes a test or a change</th></tr></thead>
+        <tbody>
+          <tr><td>Databricks</td><td>Users request a review of an answer. Experts chat with the agent in the Review App and label traces.</td><td>Genie admins correct the SQL. Experts add the expected answer.</td><td>"Add to dataset" turns a trace into a test case. Benchmark questions are graded Correct or Needs Review <span class="ev ev-doc">primary doc</span>.</td></tr>
+          <tr><td>Snowflake</td><td>Thumbs with a category and comment through the Feedback API. Re-asking a question counts.</td><td>A domain owner approves each lesson.</td><td>Recipes turn thumbs-down and rephrases into draft eval cases, and approved feedback into lessons. One recipe lifted a synthetic agent from 48% to 100% on 33 questions <span class="ev ev-doc">primary doc</span> <span class="ev ev-vendor">vendor-reported</span>.</td></tr>
+          <tr><td>ThoughtSpot</td><td>Thumbs, visible to admins only. A user can save the business terms behind an answer.</td><td>The admin. Coaching is a separate act.</td><td>Reference questions. Pilot in a copy of the data model, at user level until promoted <span class="ev ev-doc">primary doc</span>.</td></tr>
+          <tr><td>Google</td><td>Thumbs on a Looker dashboard. Admins review traces and feedback.</td><td>Admins.</td><td>Verified queries guide the agent. Prism, open source, runs test suites and compares versions <span class="ev ev-doc">primary doc</span>.</td></tr>
+          <tr><td>AWS, Microsoft, Salesforce, Palantir</td><td>QuickSight Q: thumbs and a comment to the topic owner. Power BI: thumbs. Salesforce: user acceptance tests in a dedicated sandbox.</td><td>Topic owners, report authors, admins. Palantir has domain experts define "correct" and tracks judge-expert agreement.</td><td>Verified answers (Q, Power BI). Batch tests with expected outcomes (Salesforce). Sandbox tests use credits and can change data <span class="ev ev-vendor">vendor-reported</span>.</td></tr>
+          <tr><td>Braintrust, LangSmith, Datadog</td><td>Reviewers work an annotation queue.</td><td>The reviewing team.</td><td>Reviewed traces are promoted to a golden dataset <span class="ev ev-vendor">vendor-reported</span>.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cc-fine">The AWS, Microsoft, Salesforce, Palantir and eval-tool rows come from search summaries of vendor pages, not full reads. Every vendor keeps feedback and context change apart. None uses green, amber and red, and none publishes rater agreement or how it resolves two users who disagree.</p>
+
+
+      <h3 style="font-size:12px;margin:14px 0 4px">Running it: monitoring and evaluation after launch</h3>
+      <div class="ds-tablewrap"><table class="ds-table cc-t">
+        <thead><tr><th>Platform</th><th>What it gives you</th><th>Limits and gaps</th></tr></thead>
+        <tbody>
+          <tr><td>Databricks</td><td>MLflow production monitoring runs scorers on a sampled share of live traces on a schedule, with results attached to each trace. Built-in and custom LLM judges, code scorers and multi-turn judges <span class="ev ev-doc">primary doc</span>.</td><td>Beta. At most 20 scorers per experiment. The agent must log MLflow traces, and Unity Catalog traces need a SQL warehouse. One page says only predefined scorers are supported, others describe custom ones.</td></tr>
+          <tr><td>Snowflake</td><td>AI Observability: live monitoring traces to an event table, and batch evaluations that score correctness and run custom judges on a dataset <span class="ev ev-doc">primary doc</span>.</td><td>Reading the data needs a specific application role. Trace delivery is best effort. Page names for one usage view disagree.</td></tr>
+          <tr><td>Microsoft</td><td>Foundry continuous evaluation samples live traffic, runs scheduled evaluations on test datasets to detect drift, sets alerts, and publishes to Azure Monitor. Fabric data agents have a Python evaluation workflow that writes results to a table <span class="ev ev-doc">primary doc</span>.</td><td>Needs Application Insights and managed-identity roles. I found no source linking Fabric data agents to Foundry continuous evaluation.</td></tr>
+          <tr><td>AWS Context</td><td>Evaluation scenarios run before and after a change <span class="ev ev-doc">primary doc</span> (see curation controls above).</td><td>Production monitoring not researched.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cc-fine">Each platform covers its own agents. I found none that spans platforms, or that provides a scorecard combining quality, cost and owner decisions.</p>
     </section>
 
-    <section id="evidence">
+    <section id="research">
       <div class="ds-section"><h2>What the research says</h2></div>
       <p class="cc-lead">Papers are arXiv preprints unless stated. Where I could read only part of a source, the trust column says so.</p>
       <div class="ds-tablewrap"><table class="ds-table cc-t">
@@ -249,6 +662,17 @@ flowchart LR
           <tr><td><a href="https://obofoundry.org/principles/fp-004-versioning.html">OBO Foundry principles</a></td><td>A unique version ID per release, released files never edited, and a new term with a new ID when a term's meaning changes materially.</td><td><span class="ev ev-doc">primary doc</span></td></tr>
           <tr><td><a href="https://academic.oup.com/bioinformatics/article/28/20/2671/204694">Gene Ontology impact study</a> (Bioinformatics, 2012)</td><td>Enrichment results shifted between yearly ontology versions. Stability scores for the two real datasets were 0.81 and 0.52 between 2007 and 2010.</td><td>Peer reviewed but dated. Numbers via a summary.</td></tr>
           <tr><td><a href="https://www.databricks.com/blog/genie-one-accuracy-why-curated-agents-need-governed-context">Databricks Genie One benchmark</a> (19 Nov 2026)</td><td>125 questions on a fictional insurer: tables only 64%, curated agents plus a governed layer 95%. Updating one metric view and its Page moved all 12 related answers to the new definition.</td><td><span class="ev ev-vendor">vendor-reported</span> Fictional company, agents tuned by the vendor.</td></tr>
+          <tr><td><a href="https://arxiv.org/abs/2409.02038">BEAVER</a> (enterprise text-to-SQL benchmark)</td><td>Built from private enterprise warehouses. The authors report that agentic frameworks reach 10.8% execution accuracy in the latest version, and argue public benchmarks overstate enterprise ability.</td><td>Figures from a search summary. Not read in full.</td></tr>
+          <tr><td><a href="https://docs.snowflake.com/developer-guide/cortex-ai-cookbook/agent-feedback-to-memory">Snowflake feedback-to-memory recipe</a></td><td>Three approved lessons took a synthetic agent from 48% to 100% on 33 new questions, with no regressions. Snowflake notes that hand-writing the same rules would likely score the same.</td><td><span class="ev ev-vendor">vendor-reported</span> Synthetic data, three planted rules.</td></tr>
+          <tr><td><a href="https://arxiv.org/html/2411.12128v3">Accuracy and validation in conversational business analytics</a>, <a href="https://arxiv.org/html/2511.14718v1">NLIDB user study</a></td><td>User-based validation of SQL answers is error-prone. Persistent errors are the main threat to trust, and a 10 to 25% error rate is significant in business-critical work.</td><td>Search summaries only. Neither tests a thumbs-up as a correctness signal.</td></tr>
+          <tr><td><a href="https://snorkel.ai/judgmentbench-rubric-vs-preference-evaluation/">JudgmentBench</a> (Snorkel, Harvey, Stanford)</td><td>On 30 legal tasks, pairwise preference judgments recovered expert-intended quality more reliably than rubric scores, at lower annotation cost.</td><td>Search summary. Legal tasks, not analytics.</td></tr>
+          <tr><td><a href="https://arxiv.org/abs/2407.01502">AI Agents That Matter</a> (Princeton, 2024)</td><td>Agent evaluations should control for cost, because costly agents can top a leaderboard on accuracy alone. Plot accuracy against cost as a frontier. On HumanEval, simple baselines offered better trade-offs than state-of-the-art agents.</td><td>Read via search summary. Code benchmarks, not enterprise analytics.</td></tr>
+          <tr><td><a href="https://sky.cs.berkeley.edu/project/routellm/">RouteLLM</a> and FrugalGPT</td><td>A router that picks a strong or weak model per query cut cost by 35 to 85% on public benchmarks at a chosen quality level. Savings depend on the benchmark and the threshold, and the authors advise calibrating on queries like yours. The FrugalGPT figures come from a secondary comparison.</td><td>Project page for RouteLLM. FrugalGPT via a <a href="https://arxiv.org/pdf/2611.15911">secondary comparison</a> I could not verify.</td></tr>
+          <tr><td><a href="https://arxiv.org/abs/2604.06996">Self-preference in LLM judges</a>, <a href="https://arxiv.org/abs/2601.22548">a rebuttal</a></td><td>Judges tend to favour outputs from themselves or their own model family. One paper argues most measured self-preference is an artefact of judge uncertainty. A different-family judge is a sensible default, not a full fix.</td><td>Abstracts only. Not tested on text-to-SQL.</td></tr>
+          <tr><td>Model-swap and regression guidance (<a href="https://tianpan.co/blog/2026/04/20/model-deprecation-systems-migration">tianpan.co</a>, <a href="https://futureagi.com/blog/llm-regression-testing-model-swap/">FutureAGI</a>, <a href="https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change/">OpenRouter</a>, <a href="https://www.testmuai.com/blog/model-drift-llm-agents/">TestMu</a>)</td><td>Define "good" with a golden set before switching, compare case by case, gate in CI, and roll out in stages with a rollback.</td><td><span class="ev ev-un">search summary</span> Practitioner blogs, no measurements.</td></tr>
+          <tr><td><a href="https://docs.helicone.ai/features/advanced-usage/feedback">Helicone feedback docs</a>, Microsoft HAX guidelines</td><td>Thumbs ratings draw few responses, and proactive requests for feedback can disrupt users. Implicit signals from behaviour help.</td><td><span class="ev ev-un">search summary</span> No enterprise participation figures found.</td></tr>
+          <tr><td><a href="https://posthog.com/docs/semantic-layer/governance">PostHog</a>, <a href="https://www.getdbt.com/blog/semantic-layer-ownership">dbt</a> on ownership</td><td>Agents can draft definitions but a person is accountable. A weekly review queue run by a data owner. dbt favours a hybrid of data-team and business ownership.</td><td><span class="ev ev-vendor">vendor-reported</span> Practice, not evidence of outcomes.</td></tr>
+          <tr><td><a href="https://www.techtarget.com/ai/tip/How-to-apply-FinOps-to-optimize-agentic-AI-costs">FinOps guidance</a></td><td>Attribute spend to an owner first, then set soft alerts and hard stops for runaway loops. Cached reads are often cheaper, and batch is about half price.</td><td><span class="ev ev-un">search summary</span> Industry guidance. Rates vary by provider.</td></tr>
           <tr><td>Collibra, +46% from removing duplicate versions</td><td>Claimed on its homepage, attributed to a "Deasy Labs" benchmark with no method shown.</td><td><span class="ev ev-un">unverified</span></td></tr>
           <tr><td>Gartner, distinguish similar metrics instead of one truth</td><td>Reported from a search snippet of a paywalled abstract.</td><td><span class="ev ev-un">unverified</span> The Gartner page returned 403.</td></tr>
         </tbody>
@@ -263,6 +687,13 @@ flowchart LR
         <li><b>One metric on two platforms.</b> Ossie is at an early version and has no conflict mechanism.</li>
         <li><b>Ontology change over time.</b> Neither ontology paper studies it, Fabric IQ versioning is undocumented, and I could not read the Ontology Development Kit paper.</li>
         <li><b>A governed glossary against none, on a real enterprise.</b> No paper read tests it, and none evaluates human-in-the-loop governance.</li>
+        <li><b>Customer-side rating.</b> No vendor publishes rater agreement, how conflicting ratings are resolved, or how a rating maps to a conflict type. The green, amber and red scheme here is untested.</li>
+        <li><b>Handing over an evaluation loop.</b> I found ownership guidance (PostHog, dbt, a Databricks Community proposal for a "semantic steward") but nothing on how to transfer a running evaluation process, or what done looks like. The three-stage handover here is my design.</li>
+        <li><b>Rating participation.</b> No enterprise figures found for how many users rate answers. Explicit ratings are known to draw few.</li>
+        <li><b>Cost and quality across platforms.</b> I found no cross-platform benchmark of cost per correct answer on enterprise data. Public agent studies rank by accuracy. A few newer ones add cost, and their numbers are provisional.</li>
+        <li><b>Which managed agents allow a model swap.</b> Cortex Agents does. I could not confirm it for Genie or standalone Cortex Analyst, and I did not research Fabric or AWS cost tooling.</li>
+        <li><b>Judges on enterprise data.</b> Judge bias is studied in general. I found no study on SQL answers over a semantic layer.</li>
+        <li><b>Pricing is moving.</b> Genie's free period and Snowflake's move from per-message to token-based billing both have dates. Any cost model needs re-baselining.</li>
         <li><b>Blocked sources.</b> Snowflake's context-layer and Open Semantic Interchange blogs and two Gartner pages returned 403. Several preprints were read only in part.</li>
       </ul>
     </section>
@@ -311,6 +742,49 @@ flowchart LR
           <li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/">AWS Context GA announcement</a></li>
           <li><a href="https://docs.aws.amazon.com/context/">AWS Context documentation</a></li>
         </ul>
+        <h4>Customer feedback and testing</h4>
+        <ul>
+          <li><a href="https://docs.databricks.com/aws/mlflow3/genai/human-feedback/concepts/review-app">Databricks: collect feedback and build datasets</a></li>
+          <li><a href="https://www.databricks.com/blog/building-confidence-your-genie-space-benchmarks-and-ask-review">Genie benchmarks and Request Review</a></li>
+          <li><a href="https://docs.snowflake.com/user-guide/snowflake-cortex/cortex-analyst-evaluations">Cortex Analyst evaluations</a></li>
+          <li><a href="https://docs.snowflake.com/developer-guide/cortex-ai-cookbook/agent-feedback-to-evals">Snowflake: feedback to evaluation dataset</a></li>
+          <li><a href="https://docs.snowflake.com/developer-guide/cortex-ai-cookbook/agent-feedback-to-memory">Snowflake: feedback to long-term memory</a></li>
+          <li><a href="https://docs.thoughtspot.com/cloud/26.6.0.cl/spotter-coach-after">ThoughtSpot: after coaching Spotter</a></li>
+          <li><a href="https://cloud.google.com/blog/products/ai-machine-learning/run-evals-for-conversational-analytics-agents-using-prism">Google: Prism evals</a></li>
+          <li><a href="https://docs.aws.amazon.com/en_us/quicksight/latest/user/quicksight-q-feedback.html">QuickSight Q feedback</a></li>
+          <li><a href="https://admin.salesforce.com/blog/2025/ensuring-ai-accuracy-5-steps-to-test-agentforce">Salesforce: test Agentforce</a></li>
+          <li><a href="https://community.palantir.com/t/guide-writing-effective-evals/2856">Palantir: writing effective evals</a></li>
+          <li><a href="https://www.braintrust.dev/blog/human-review-golden-datasets">Braintrust: human review and golden datasets</a></li>
+        </ul>
+        <h4>Continuous evaluation and operations</h4>
+        <ul>
+          <li><a href="https://docs.databricks.com/aws/mlflow3/genai/eval-monitor/production-monitoring">Databricks: production monitoring</a></li>
+          <li><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-monitor">Snowflake: monitor Cortex Agent requests</a></li>
+          <li><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/ai-observability/evaluate-ai-applications">Snowflake: AI Observability</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/continuous-evaluation-agents">Microsoft Foundry: continuous evaluation</a></li>
+          <li><a href="https://learn.microsoft.com/fabric/data-science/evaluate-data-agent">Fabric: evaluate a data agent</a></li>
+          <li><a href="https://posthog.com/docs/semantic-layer/governance">PostHog: semantic layer governance</a></li>
+          <li><a href="https://www.getdbt.com/blog/semantic-layer-ownership">dbt: semantic layer ownership</a></li>
+          <li><a href="https://community.databricks.com/t5/data-governance/do-we-need-a-new-role-in-data-organizations-the-semantic-steward/td-p/174346">Databricks Community: the semantic steward</a></li>
+          <li><a href="https://docs.helicone.ai/features/advanced-usage/feedback">Helicone: feedback</a></li>
+          <li><a href="https://arxiv.org/abs/2604.06996">Self-preference bias in rubric-based evaluation</a></li>
+          <li><a href="https://arxiv.org/abs/2601.22548">Output-matched control for judge self-preference</a></li>
+        </ul>
+        <h4>Cost and model choice</h4>
+        <ul>
+          <li><a href="https://arxiv.org/abs/2407.01502">AI Agents That Matter</a></li>
+          <li><a href="https://sky.cs.berkeley.edu/project/routellm/">RouteLLM</a> and <a href="https://arxiv.org/abs/2406.18665">paper</a></li>
+          <li><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/pricing">Snowflake AI pricing</a></li>
+          <li><a href="https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents">Snowflake Cortex Agents</a></li>
+          <li><a href="https://www.databricks.com/product/pricing/genie">Databricks Genie pricing</a></li>
+          <li><a href="https://docs.databricks.com/gcp/en/genie/monitor-cost">Databricks: monitor Genie cost</a></li>
+          <li><a href="https://docs.databricks.com/gcp/en/genie/budgets">Databricks: Genie budgets</a></li>
+          <li><a href="https://ecorpit.com/databricks-genie-vs-snowflake-cortex-analyst-cost-2026/">Genie and Cortex Analyst cost comparison (third party)</a></li>
+          <li><a href="https://tianpan.co/blog/2026/04/20/model-deprecation-systems-migration">Model deprecation as a migration</a></li>
+          <li><a href="https://futureagi.com/blog/llm-regression-testing-model-swap/">LLM regression testing for a model swap</a></li>
+          <li><a href="https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change/">Agent regression testing after a model change</a></li>
+          <li><a href="https://www.techtarget.com/ai/tip/How-to-apply-FinOps-to-optimize-agentic-AI-costs">FinOps for agentic AI</a></li>
+        </ul>
         <h4>Standards and vendors</h4>
         <ul>
           <li><a href="https://ossie.apache.org/">Apache Ossie</a></li>
@@ -320,8 +794,9 @@ flowchart LR
           <li><a href="https://www.collibra.com/products/data-governance">Collibra: data governance</a></li>
         </ul>
       </div>
-      <p class="cc-fine">SHACL and ontology-governance guidance from TopQuadrant and metaphactory, and the Ontology Development Kit paper, appeared only in search results and are not cited as read.</p>
+      <p class="cc-fine">SHACL and ontology-governance guidance from TopQuadrant and metaphactory, and the Ontology Development Kit paper, appeared only in search results and are not cited as read. Two Snowflake blog pages on dynamic model routing and on the context layer returned 403 and are cited only as search summaries.</p>
     </section>
+    </div>
 
     <div class="hub-pn"><a href="context-hub.html">← Context hub</a><a href="context-engineering.html#bench">Context Engineering: benchmark-first →</a></div>
   </div>
@@ -333,14 +808,68 @@ flowchart LR
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
     mermaid.initialize({ startOnLoad: false, theme: 'base', fontFamily: 'Inter, sans-serif', flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' }, themeVariables: { edgeLabelBackground: '#ffffff', clusterBkg: '#f8fafc', clusterBorder: '#cbd5e1', primaryColor: '#e0f2fe', primaryBorderColor: '#0277a8', lineColor: '#64748b', primaryTextColor: '#0f172a' } });
-    var nodes = Array.prototype.slice.call(document.querySelectorAll('.mermaid'));
-    mermaid.run({ nodes: nodes }).then(function () {
-      if (window.innerWidth > 640) return;
-      nodes.forEach(function (n) {
-        var sv = n.querySelector('svg');
-        if (sv && sv.viewBox && sv.viewBox.baseVal && sv.viewBox.baseVal.width) { sv.style.minWidth = Math.min(sv.viewBox.baseVal.width, 760) + 'px'; }
+
+    var TABS = ['idea', 'curate', 'evaluate', 'economics', 'evidence'];
+    var LEGACY = { 'joint-testing': 'joint-evaluation' };
+
+    function renderMermaid(tab) {
+      var nodes = Array.prototype.slice.call(document.querySelectorAll('#panel-' + tab + ' .mermaid')).filter(function (n) { return !n.getAttribute('data-processed'); });
+      if (!nodes.length) return Promise.resolve();
+      return mermaid.run({ nodes: nodes }).then(function () {
+        if (window.innerWidth > 640) return;
+        nodes.forEach(function (n) {
+          var sv = n.querySelector('svg');
+          if (sv && sv.viewBox && sv.viewBox.baseVal && sv.viewBox.baseVal.width) { sv.style.minWidth = Math.min(sv.viewBox.baseVal.width, 760) + 'px'; }
+        });
       });
+    }
+
+    function panelOf(id) {
+      var el = document.getElementById(id);
+      var p = el && el.closest ? el.closest('.cc-panel') : null;
+      return p ? p.id.replace('panel-', '') : null;
+    }
+
+    function show(tab) {
+      TABS.forEach(function (t) {
+        var on = t === tab;
+        document.getElementById('panel-' + t).classList.toggle('active', on);
+        var b = document.getElementById('t-' + t);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      return renderMermaid(tab);
+    }
+
+    var first = true;
+    function route() {
+      var h = decodeURIComponent(location.hash.replace('#', ''));
+      if (LEGACY[h]) h = LEGACY[h];
+      var tab = null, target = null;
+      if (TABS.indexOf(h) >= 0) { tab = h; }
+      else if (h) { tab = panelOf(h); target = document.getElementById(h); }
+      if (!tab) tab = 'idea';
+      show(tab).then(function () {
+        if (target) { target.scrollIntoView(); }
+        else if (!first) { document.getElementById('ccTabs').scrollIntoView(); }
+        first = false;
+      });
+    }
+
+    document.getElementById('ccTabs').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.cc-tab') : null;
+      if (!b) return;
+      var t = b.getAttribute('data-tab');
+      if (location.hash === '#' + t) { route(); } else { location.hash = '#' + t; }
     });
+    document.getElementById('ccTabs').addEventListener('keydown', function (e) {
+      var i = -1; TABS.forEach(function (t, k) { if (document.getElementById('t-' + t) === document.activeElement) i = k; });
+      if (i < 0) return;
+      var j = e.key === 'ArrowRight' ? (i + 1) % TABS.length : e.key === 'ArrowLeft' ? (i + TABS.length - 1) % TABS.length : -1;
+      if (j >= 0) { e.preventDefault(); document.getElementById('t-' + TABS[j]).focus(); location.hash = '#' + TABS[j]; }
+    });
+    window.addEventListener('hashchange', route);
+    route();
   </script>
 </body>
 </html>
