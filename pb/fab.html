@@ -730,7 +730,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-hv],[data-
 document.addEventListener('change',e=>{if(e.target.id=='hqh'){hq=e.target.value;render()}else if(e.target.id=='pickh'){sel=e.target.value;render()}});
 return body;
 })()];
-let tab=location.hash.slice(1);if(!SCREENS[tab])tab='why';
+let tab=location.hash.slice(1);if(!SCREENS[tab])tab='uses';
 function render(){
  const f=document.activeElement&&document.activeElement.id;
  $('#tabs').innerHTML=Object.entries(SCREENS).map(([k,v])=>`<button role="tab" id="t-${k}" data-tab="${k}" aria-selected="${k==tab}">${v[0]}</button>`).join('');
