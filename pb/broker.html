@@ -122,7 +122,8 @@ main .row{gap:12px 24px;margin:4px 0 12px}
 main :is(.scroll,.grid,.flow,.row)+:not(.card){margin-top:14px}
 main .card+:not(.card){margin-top:14px}
 main :not(.grid)>.card+.card{margin-top:14px}
-.hunt table.mk{table-layout:auto;min-width:1150px}.hunt table.mk td{vertical-align:top;font-size:13px}.hunt table.mk td:first-child{min-width:170px}.hunt table.mk td:nth-child(2){min-width:230px}
+.hunt table.mk{width:100%;table-layout:fixed;min-width:0}.hunt table.mk th,.hunt table.mk td{vertical-align:top;font-size:13px;padding:10px;overflow-wrap:break-word}.hunt table.mk th:nth-child(1){width:23%}.hunt table.mk th:nth-child(2){width:29%}.hunt table.mk th:nth-child(3){width:29%}.hunt table.mk th:nth-child(4){width:19%}.hunt table.mk .sub{margin-top:8px}
+@media (max-width:700px){.hunt table.mk thead{display:none}.hunt table.mk tr,.hunt table.mk td{display:block;width:auto}}
 </style>
 </head>
 <body>
@@ -655,14 +656,12 @@ function marketView(){
   const seen=keys.filter(k=>hits(g,k)).sort((x,y)=>hits(g,y)-hits(g,x)||x.localeCompare(y));
   const open=keys.filter(k=>!hits(g,k)&&hits(A.filter(a=>a.m!=i),k));
   const run={};g.forEach(a=>{const p=a.lead=='To find out'?'Not known':a.lead;run[p]=(run[p]||0)+1});
-  return [`<b>${m[0]}</b><br>${m[1]}`,
-   ELIG[i].map(([k,s,w])=>`<b>${lbl(k)}</b><br><span class="tag">${s}</span> ${w}`).join('<br><br>'),
-   seen.slice(0,4).map(k=>`${lbl(k)} <span class="mute">(${hits(g,k)} of ${g.length})</span>`).join('<br>')+(seen.length>4?`<br><span class="mute">and ${seen.length-4} more on the use case map</span>`:'')||'Nothing seen',
-   open.slice(0,4).map(lbl).join('<br>')+(open.length>4?`<br><span class="mute">and ${open.length-4} more</span>`:'')||'-',
-   Object.entries(run).map(([p,n])=>`${p}: ${n} of ${g.length}`).join('<br>'),
-   [...new Set(g.map(a=>X[a.id][1]))].join('<br>'),
-   g.map(name).join('<br>')]}).filter(Boolean);
- return filter()+tbl(['Segment','Most eligible for AI','AI seen in public','Seen elsewhere, not here','What they run (lead platform)','Budget window (estimated)','Accounts'],rows,'mk')+'<p class="mute">Most eligible: already done somewhere, repetitive, checkable by a person, and still open in the segment. The pick and its strength are our judgement. “Not here” means nothing found in public, and some pages would not open. Also seen, not profiled: Alliant, Acrisure, Segal, Milliman, LCP, Isio, Ecclesia, Verlingue, Diot-Siaci, Marsh India, Prudent, Howden India.</p>'}
+  const sub=(h,v)=>`<div class="sub"><span class="mute">${h}</span><br>${v}</div>`;
+  return [`<b>${m[0]}</b><br>${m[1]}`+sub('Accounts',g.map(name).join(', ')),
+   ELIG[i].map(([k,s,w])=>`<b>${lbl(k)}</b><br><span class="tag">${s}</span> ${w}`).join('<div class="sub"></div>'),
+   (seen.slice(0,3).map(k=>`${lbl(k)} <span class="mute">(${hits(g,k)} of ${g.length})</span>`).join('<br>')+(seen.length>3?`<br><span class="mute">and ${seen.length-3} more</span>`:'')||'Nothing seen')+(open.length?sub('Seen elsewhere, not here',open.slice(0,3).map(lbl).join('<br>')+(open.length>3?`<br><span class="mute">and ${open.length-3} more</span>`:'')):''),
+   Object.entries(run).map(([p,n])=>`${p}: ${n} of ${g.length}`).join('<br>')+sub('Budget window (estimated)',[...new Set(g.map(a=>X[a.id][1].split(';')[0]))].join('<br>'))]}).filter(Boolean);
+ return filter()+tbl(['Segment','Most eligible for AI','AI seen in public','Platform and timing'],rows,'mk')+'<p class="mute">Most eligible: already done somewhere, repetitive, checkable by a person, and still open in the segment. The pick and its strength are our judgement. “Not here” means nothing found in public, and some pages would not open. Also seen, not profiled: Alliant, Acrisure, Segal, Milliman, LCP, Isio, Ecclesia, Verlingue, Diot-Siaci, Marsh India, Prudent, Howden India.</p>'}
 const V={
 markets:['Markets',marketView],
 accounts:['Accounts',()=>{const a=A.find(x=>x.id==sel);return `<p><label>Account <select id="pickh">${A.map(x=>`<option value="${x.id}"${x.id==sel?' selected':''}>${x.n}</option>`).join('')}</select></label></p>
