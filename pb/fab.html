@@ -6,7 +6,7 @@
 <title>Agentic AI Playbook for Semiconductor Equipment</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="../images/inbravo.png">
-<link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+<style>@import url("../css/inbravo.css") layer(portal);</style>
 <style>
 /* colours and fonts come from css/inbravo.css */
 :root{--bg:var(--bg-primary);--card:var(--bg-white);--ink:var(--text-primary);--mute:var(--text-secondary);--line:var(--border-color);--accent:var(--accent-amber);--soft:var(--amber-bg);--warn:#8a5a00;--warnbg:#fdf1d6;--bad:#a32030;--good:#176b45;--head:'Inter',-apple-system,sans-serif;--body:'Inter',-apple-system,sans-serif}
@@ -80,6 +80,19 @@ td label{display:flex;gap:6px;align-items:center;margin-bottom:4px;white-space:n
 .hunt .tag{display:inline-block;border-radius:20px;padding:0 9px;font-size:12px;background:var(--soft);white-space:nowrap}
 .hunt .card{margin-top:12px}
 .hunt .map td:not(:first-child),.hunt .map th:not(:first-child){text-align:center}
+/* spacing over the portal stylesheet: tables sit flush in their boxes, headings get air */
+table{margin:0;border:0;border-radius:0;background:transparent}
+tr:not(:has(td)):not(:has(th:not(:empty))){display:none}
+main h3{margin:20px 0 8px}
+main h3:first-child{margin-top:0}
+i.tip{margin:0 10px 0 6px;vertical-align:middle}
+main select,main input:not([type=checkbox]){margin:3px 0;min-height:36px}
+main input[type=checkbox]{margin-right:6px}
+main p{margin:8px 0 12px}
+main .row{gap:12px 24px;margin:4px 0 12px}
+main :is(.scroll,.grid,.flow,.row)+:not(.card){margin-top:14px}
+main .card+:not(.card){margin-top:14px}
+main :not(.grid)>.card+.card{margin-top:14px}
 </style>
 </head>
 <body>
