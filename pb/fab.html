@@ -41,6 +41,34 @@ th{font-weight:600;color:var(--mute);font-size:13px}
 span.internal{padding:0 6px;margin:0}
 .uc{display:block;width:100%;text-align:left;margin-bottom:8px;padding:9px 11px}
 .uc[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+.lens{display:grid;gap:10px;column-gap:10px}
+.lens3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lens5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lens>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;gap:8px}
+.lens h3{margin:0;align-self:end}
+.lens .uc{font-size:13px;line-height:1.35}
+.lens p{margin:0}
+.sets{align-self:start;border-bottom:1px solid var(--line);padding-bottom:6px}
+@media(max-width:860px){.lens3,.lens5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lens3,.lens5{grid-template-columns:1fr}}
+#ucd{scroll-margin-top:110px}
+.uq{font-size:19px}
+.dset{min-width:640px}
+.dset code{font-size:12px}
+.ucgo button{color:var(--accent);font-weight:600}
+#sz summary{cursor:pointer;color:var(--accent);font-weight:600;margin:10px 0}
+.cmap{table-layout:fixed;min-width:760px}
+.cmap th,.cmap td{text-align:center;vertical-align:middle}
+.cmap th:first-child,.cmap td:first-child{text-align:left;width:24%}
+.cmap td.on{background:var(--soft)}
+.cmap tr:hover td:not(.on){background:transparent}
+.cn{width:100%;min-height:38px;font-weight:600;border-color:transparent}
+.ch{border-color:transparent;background:transparent;font:inherit;padding:4px 8px;text-align:inherit}
+.ch[aria-pressed="true"],.cn[aria-pressed="true"]{border-color:var(--accent);font-weight:600}
+.vsw .ch{border-color:var(--line);border-radius:20px;padding:4px 14px}
+.vsw .ch[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.clist{margin-top:14px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:start}
+.clist h3{grid-column:1/-1;margin:0}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .flow{display:flex;flex-direction:column;gap:4px}
 .flow div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:7px 12px}
@@ -146,6 +174,51 @@ const U=[
 ['09','Service contract and warranty check',2,3,'D',2,600,['Contract and warranty','Installed tool','Service ticket','Part'],'Build',1,'Is this repair or part covered?','Service revenue lost or disputed','Contracts and tool records sit in OneLake; a Fabric data agent answers with the clause and its source.'],
 ['10','Tool installation readiness',2,4,'O',2,400,['Sales order','Shipment','Site and capacity','Engineer and certification','Part'],'Build',0,'Is everything in place to install this tool on time?','Late installations','Fabric ontology (preview) links orders, shipments, engineers and site readiness.'],
 ['11','Supplier quality issue tracing',2,4,'O',2,400,['Quality notice','Part','Supplier','Build order','Installed tool'],'Build',1,'Which tools and orders are affected by this faulty part?','Time to contain a quality issue','Fabric lineage and ontology (preview) trace a part to build orders and installed tools.']];
+/* Use cases tab: four views, one question each, one shared detail panel */
+const FN={'Data platform and finance':['00','01','02','03','05'],'Supply chain and trade':['04','06','07','12'],'Field service':['08','09','10','13','14'],'Manufacturing and quality':['11','15'],'Engineering and research':['16','17']};
+/* other functions involved in each use case, as row numbers of FN */
+const ALSO={'00':[1],'04':[3],'06':[3],'07':[2],'08':[1],'09':[0],'10':[1,3],'11':[1,2],'12':[1],'13':[3],'14':[4],'15':[1],'17':[3,2]};
+const leadOf=u=>Object.keys(FN).find(k=>FN[k].includes(u[0]));
+const alsoOf=u=>(ALSO[u[0]]||[]).map(i=>Object.keys(FN)[i]).filter(k=>k!=leadOf(u));
+const usedBy=(e,u)=>U.filter(a=>a[0]!=u[0]&&a[7].includes(e)).length;
+const DD={'Platform, finance':['Pipeline run','Dataset and lineage','Quality rule result','Finance feed'],'Product, parts':['Part','Product structure','Engineering change','Experiment and recipe','Measurement'],'Supply, production':['Supplier','Purchase order','Inventory','Shipment','Supplier message','Quality notice','Build order','Site and capacity'],'Customer, orders':['Customer','Sales order','Export classification and licence'],'Service, installed tools':['Service ticket','Installed tool','Contract and warranty','Engineer and certification','Troubleshooting document']};
+/* typical tables: standard names where the source is SAP, logical names elsewhere */
+const TB={'Pipeline run':'pipeline_run, activity_run','Dataset and lineage':'dataset, column, lineage_edge','Quality rule result':'quality_rule, rule_result','Finance feed':'BKPF, ACDOCA','Part':'MARA, MARC','Product structure':'bom_header, bom_item','Engineering change':'change_request, change_item','Experiment and recipe':'experiment_run, recipe_version','Measurement':'measurement_result','Supplier':'LFA1, LFM1','Purchase order':'EKKO, EKPO, EKET','Inventory':'MARD, MCHB','Shipment':'LIKP, LIPS','Supplier message':'mail_message, attachment','Quality notice':'QMEL, QMFE','Build order':'production_order, order_operation','Site and capacity':'site, capacity_plan','Customer':'account, contact','Sales order':'VBAK, VBAP','Export classification and licence':'item_classification, export_licence','Service ticket':'service_ticket, ticket_note','Installed tool':'installed_base, tool_configuration','Contract and warranty':'service_contract, warranty_term','Engineer and certification':'engineer, certification, roster','Troubleshooting document':'document, document_chunk'};
+const ddOf=e=>Object.keys(DD).find(k=>DD[k].includes(e));
+let cf=null,cd=null; /* chosen function and data domain in the connection view */
+const needs=(u,d)=>u[7].some(e=>DD[d].includes(e));
+const byId=(a,b)=>a[0].localeCompare(b[0]);
+const hits=(f,d)=>U.filter(u=>!S.off[u[0]]&&(!f||FN[f].includes(u[0]))&&(!d||needs(u,d))).sort(byId);
+const ucard=(a,sub)=>`<button class="uc" data-uc="${a[0]}" aria-pressed="${a[0]==S.sel}">${a[0]} ${a[1]}${S.off[a[0]]?'<br><span class="mute">Out of scope</span>':sub?'<br><span class="mute">'+sub+'</span>':''}</button>`;
+const waveView=()=>`<div class="lens lens3">${[1,2,3].map(p=>`<div><h3>Wave ${p}: ${PH[p]}</h3><div>${U.filter(a=>a[2]==p).sort(byId).map(a=>ucard(a,'Class '+dial(a).cls+' · H'+dial(a).har)).join('')}</div></div>`).join('')}</div>`;
+const bizView=()=>`<div class="lens lens5">${Object.entries(FN).map(([k,ids])=>{const more=U.filter(a=>alsoOf(a).includes(k)).map(a=>a[0]).sort();return `<div><h3>${k}</h3><div>${U.filter(a=>ids.includes(a[0])).sort(byId).map(a=>ucard(a,'Wave '+a[2])).join('')}</div><p class="mute">${more.length?'Also involved in '+more.join(', '):''}</p></div>`}).join('')}</div>`;
+const dataView=()=>`<div class="lens lens5">${Object.entries(DD).map(([k,es])=>`<div><h3>${k}</h3><div class="sets">${es.map(e=>`<span class="chip">${e}</span>`).join('')}</div><div>${U.filter(a=>needs(a,k)).sort(byId).map(a=>ucard(a)).join('')}</div></div>`).join('')}</div>`;
+const conn=()=>{const F=Object.keys(FN),D=Object.keys(DD);
+ const head=(attr,k,on)=>`<button class="ch" ${attr}="${k}" aria-pressed="${on}">${k}</button>`;
+ const cell=(f,d)=>{const n=hits(f,d).length;return n?`<button class="cn" data-fn="${f}" data-dd="${d}" aria-pressed="${cf==f&&cd==d}" style="background:color-mix(in srgb,var(--accent) ${8+n*8}%,var(--card))">${n}</button>`:''};
+ const list=cf||cd?hits(cf,cd):[];
+ return `<p class="mute">Each number is how many use cases need that data. Click a number, a function or a data domain.</p><div class="scroll"><table class="cmap"><tr><th>Lead function</th>${D.map(d=>`<th>${head('data-dd',d,!cf&&cd==d)}</th>`).join('')}</tr>${F.map(f=>`<tr><td>${head('data-fn',f,cf==f&&!cd)}</td>${D.map(d=>`<td class="${(cf==f&&!cd)||(cd==d&&!cf)?'on':''}">${cell(f,d)}</td>`).join('')}</tr>`).join('')}<tr><td class="mute">All functions</td>${D.map(d=>`<td class="mute">${hits(null,d).length}</td>`).join('')}</tr></table></div>${cf||cd?`<div class="card clist"><h3>${[cf,cd].filter(Boolean).join(' · ')}: ${list.length} use cases <button class="ch" data-clear="1">Clear</button></h3>${[1,2,3].map(p=>{const l=list.filter(u=>u[2]==p);return l.length?`<div><span class="mute">Wave ${p}: ${PH[p]}</span>${l.map(u=>ucard(u,cd&&!cf?leadOf(u):'')).join('')}</div>`:''}).join('')}</div>`:''}`};
+const VIEWS={biz:['Business','Who cares?',bizView],data:['Data','What data is needed?',dataView],conn:['Connection','How are they linked?',conn],wave:['Wave','When?',waveView]};
+let uv='biz'; /* every visit opens on Business */
+const viewNow=()=>uv;
+const ucView=()=>`<p class="row vsw">${Object.entries(VIEWS).map(([k,v])=>`<button class="ch" data-view="${k}" aria-pressed="${viewNow()==k}">${v[0]}</button>`).join('')}<span class="mute">${VIEWS[viewNow()][1]}</span></p>${VIEWS[viewNow()][2]()}`;
+const ucDetail=(x,u,d)=>`<div id="ucd"><h2>${u[0]} ${u[1]}</h2><div class="card">
+<p class="mute">Lead: <b>${leadOf(u)}</b>${alsoOf(u).length?' · Also involved: '+alsoOf(u).join(', '):''} · Wave ${u[2]}: ${PH[u[2]]}</p>
+<p class="big uq">${u[10]}</p>
+<p><b>Value measure:</b> ${u[11]}<br><b>Route:</b> ${u[8]}${u[12]?'<br><b>Watch:</b> '+u[12]:''}</p>
+${u[7].some(e=>ready(e).state=='Blocked')?'<p style="color:var(--bad)"><b>Blocked:</b> a data entity fails readiness. See the Context tab.</p>':''}
+<div class="scroll"><table class="dset"><tr><th>Dataset</th><th>Data domain</th><th>Example tables</th><th>Source</th><th>Also used by</th></tr>${u[7].map(e=>`<tr><td><b>${e}</b></td><td>${ddOf(e)}</td><td><code>${TB[e]}</code></td><td>${E[e][0]}</td><td>${usedBy(e,u)||'No other'}${usedBy(e,u)?' use case'+(usedBy(e,u)>1?'s':''):''}</td></tr>`).join('')}</table></div>
+<p class="mute">Table names are typical examples, to confirm in discovery.</p>
+${guard(u,d)}
+<p class="row ucgo"><span class="mute">Continue with this use case:</span>${[['context','Context'],['harness','Harness'],['cost','Cost'],['plan','Roadmap']].map(([k,t])=>`<button data-tab="${k}">${t} \u203a</button>`).join('')}</p>
+<details id="sz"${S.szOpen?' open':''}><summary>Sizing and controls</summary><div class="row">${sel('cls',d.cls,[1,2,3,4,5].map(n=>[n,'Class '+n]),'Agent')}${sel('ctx',d.ctx,Object.entries(CTX).map(([k,v])=>[k,v[0]]),'Context')}${sel('har',d.har,[1,2,3].map(n=>[n,HAR[n][0]]),'Harness')}${sel('aut',d.aut,Object.entries(AUT),'Autonomy')}
+<label><input id="inc" type="checkbox"${x.inc?' checked':''}> In scope</label><button id="reset">Reset sizing</button></div></details>
+</div></div>`;
+document.addEventListener('toggle',e=>{if(e.target.id=='sz'){S.szOpen=e.target.open;save()}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.uc){setTimeout(()=>{const p=document.getElementById('ucd');if(p)p.scrollIntoView({behavior:'smooth',block:'nearest'})},0);return}
+ if(d.view)uv=d.view;else if(d.clear){cf=cd=null}else if(d.fn||d.dd){const f=d.fn||null,x=d.dd||null;if(cf==f&&cd==x){cf=cd=null}else{cf=f;cd=x}}else return;
+ save();render()});
 const PH={1:'Prove',2:'Scale',3:'Transform'};
 const TEAM={0:6,1:8,2:10,3:12};
 const rate=()=>+S.rate>0?+S.rate:0;
@@ -229,25 +302,18 @@ return `<div class="why">
 <p>The cost also comes from the choices above: how much context the agent carries and how strong its harness is. That is why we can show it in advance. For each use case you see the yearly running cost as a range, before you decide.</p>${go('cost','Cost')}</div></div>
 <div class="step"><div class="no">5</div><div><h3>The start</h3>
 <p>We begin with the simple use case first. We move on when people trust it, use it, and it pays for itself.</p>
-<p>If you have already started and are facing challenges, we bring in the right tooling and experience to fix them, then help you scale towards more complex use cases.</p>${go('plan','Roadmap')}</div></div>
+<p>If you have already started and are facing challenges, we bring in the right tooling and experience to fix them, then help you scale towards more complex use cases.</p>${go('uses','Use cases')} ${go('industry','Industry')} ${go('plan','Roadmap')}</div></div>
 <div class="step"><div class="no">6</div><div><h3>A trusted partner at each step</h3>
 <p>Our team sits next to yours, from the first use case to the last.</p></div></div>
 <div class="first"><h3>Your first step</h3>
 <p><b>${x.u[0]} ${x.u[1]}</b>. Yearly running cost: about ${money(lo)} to ${money(hi)} (low to high). Harness level: ${HAR[x.d.har][0]}. Answer quality: test questions with known answers, run before every release. First checkpoint: trust.</p>
+<p>Alongside it, for a business audience: <b>04 Supplier message triage</b>, also in Wave 1. It shows which supplier messages change a delivery.</p>
 <button data-tab="uses" class="go">See the full plan \u203a</button></div>
 </div>`}],
 uses:['Use cases',()=>{const T=totals(),x=T.m[S.sel],u=x.u,d=x.d;return `
 <h2>${Object.values(T.m).filter(a=>a.inc).length} use cases in scope</h2>
-<div class="grid">${[1,2,3].map(p=>`<div><h3>Wave ${p}: ${PH[p]}</h3>${U.filter(a=>a[2]==p).map(a=>`<button class="uc" data-uc="${a[0]}" aria-pressed="${a[0]==S.sel}">${a[0]} ${a[1]}<br><span class="mute">${S.off[a[0]]?'Out of scope':'Class '+dial(a).cls+' · H'+dial(a).har}</span></button>`).join('')}</div>`).join('')}</div>
-<h2>${u[0]} ${u[1]}</h2><div class="card">
-<p><b>Question:</b> ${u[10]}<br><b>Value measure:</b> ${u[11]}<br><b>Route:</b> ${u[8]}</p>
-<p>${u[7].map(e=>`<span class="chip">${e} · ${E[e][0]}</span>`).join('')}</p>
-${u[7].some(e=>ready(e).state=='Blocked')?'<p style="color:var(--bad)"><b>Blocked:</b> a data entity fails readiness. See the Context tab.</p>':''}
-${u[12]?`<p><b>Watch:</b> ${u[12]}</p>`:''}
-<div class="row">${sel('cls',d.cls,[1,2,3,4,5].map(n=>[n,'Class '+n]),'Agent')}${sel('ctx',d.ctx,Object.entries(CTX).map(([k,v])=>[k,v[0]]),'Context')}${sel('har',d.har,[1,2,3].map(n=>[n,HAR[n][0]]),'Harness')}${sel('aut',d.aut,Object.entries(AUT),'Autonomy')}
-<label><input id="inc" type="checkbox"${x.inc?' checked':''}> In scope</label><button id="reset">Reset sizing</button></div>
-${guard(u,d)}
-</div>
+${ucView()}
+${ucDetail(x,u,d)}
 `}],
 
 context:['Context',()=>{const T=totals(),x=T.m[S.sel],u=x.u,dl=x.d,docs=hasDocs(dl),days=ctxDays(dl,u[7].length),sys=[...new Set(u[7].map(e=>E[e][0]))];
@@ -301,7 +367,7 @@ ${table(['Level','Use it when','What it adds'],[[HAR[1][0],'Neither of the two c
 
 plan:['Roadmap',()=>{const T=totals(),WATCH=2;let t=.5,build=.5;const rows=[['Discovery and sizing',0,.5,'4']],when={};
 [[0,'Foundation'],[1,'Wave 1: Prove'],[2,'Wave 2: Scale'],[3,'Wave 3: Transform']].forEach(([p,n])=>{const len=T.p[p].days/(TEAM[p]*18);when[p]=len;rows.push([n,t,len,TEAM[p]]);t+=len;build+=len;if(p==1||p==2){rows.push(['Gate '+p+': watch adoption and value',t,WATCH,'-']);t+=WATCH}});
-const W=[[1,'Pilot line','Class 1 to 3, mostly H1. Low risk, low effort.','Mostly informs'],[2,'Ramp','Class 4, H2. Answers that drive business action.','A person approves actions'],[3,'High-volume manufacturing','Multi-agent or H3. Highest risk and effort.','Set by each use case\'s risk']];
+const W=[[1,'Pilot line','Class 1 to 3, mostly H1. Low risk, low effort.','Mostly informs'],[2,'Ramp','Mostly class 4, H2. Answers that drive business action.','A person approves actions'],[3,'High-volume manufacturing','Multi-agent or H3. Highest risk and effort.','Set by each use case\'s risk']];
 return `
 <h2>Earn each step before the next</h2>
 <div class="grid" style="align-items:end;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${W.map(([p,fab,what,aut])=>`<div class="card" style="min-height:${310+p*50}px;border-top:6px solid var(--${p==1?'good':p==2?'warn':'bad'})"><div class="mute">Step ${p} · ${fab}</div><h3>Wave ${p}: ${PH[p]}</h3><p>${what}</p><p class="mute">${aut}</p>${U.filter(u=>u[2]==p&&!S.off[u[0]]).map(u=>`<div>${u[0]} ${u[1]}</div>`).join('')}</div>`).join('')}</div>
@@ -316,8 +382,7 @@ ${table(['Gate','Test (proposed)'],[['Trust','Benchmark pass rate met for the ha
 
 cost:['Cost',()=>{const T=totals(),x=T.m[S.sel],u=x.u,d=x.d,R=rate(),A=S.act[S.sel]||{},p=platform(x),docs=p.docs;
 const f=n=>(Math.round(n*100)/100).toLocaleString('en-US'), usd=n=>'$'+Math.round(n).toLocaleString('en-US');
-const inp=(k,def,tip,label)=>`
-<p class="mute">For reference: these figures use Microsoft Fabric as the worked example. The same approach applies on other cloud platforms, with their own rates.</p><label>${label||''} <input id="a_${k}" data-k="${k}" data-tip="${tip}" type="number" min="0" step="any" style="width:100px" value="${A[k]!==undefined?A[k]:''}" placeholder="${def===''?'':+(+def).toFixed(3)}" aria-label="${label||tip}"></label>`;
+const inp=(k,def,tip,label)=>`<label>${label||''} <input id="a_${k}" data-k="${k}" data-tip="${tip}" type="number" min="0" step="any" style="width:100px" value="${A[k]!==undefined?A[k]:''}" placeholder="${def===''?'':+(+def).toFixed(3)}" aria-label="${label||tip}"></label>`;
 const card=k=>S.card[k]!==undefined?+S.card[k]:R;
 const unit={question:'Questions a month',event:'Events a month',batch:'Questions a month',scheduled:'Questions a month',forecast:'Questions a month'}[p.work];
 /* implementation */
@@ -355,7 +420,8 @@ const sum=o=>{let other=0,cap=0;const l=all.map(y=>{const q=platform(y,o);other+
 const E0=sum({}),L0=sum({vm:.5,cm:.75}),H0=sum({vm:2,hi:true}),F0=sum({vm:ramp/100});
 const big=(k,val,t)=>[k,`<div class="big">${val}</div><div class="mute">${t}</div>`];
 return `
-<h2>Cost of one use case</h2><div class="card"><div class="row">${sel('pick',S.sel,byNo().map(a=>[a[0],a[0]+' '+a[1]]),'Use case')}<label>${unit} <input id="q" type="number" min="0" value="${p.q}"></label></div>
+<h2>Cost of one use case</h2>
+<p class="mute">For reference: these figures use Microsoft Fabric as the worked example. The same approach applies on other cloud platforms, with their own rates.</p><div class="card"><div class="row">${sel('pick',S.sel,byNo().map(a=>[a[0],a[0]+' '+a[1]]),'Use case')}<label>${unit} <input id="q" type="number" min="0" value="${p.q}"></label></div>
 <p class="mute">Wave ${u[2]} · Class ${d.cls} · ${CTX[d.ctx][0]} · ${HAR[d.har][0]} · <b>${WNAME[p.work]}</b>${x.inc?'':' · out of scope'}. Grey figures in a box are estimates; type your actual figure to replace one.</p><button id="actreset">Clear my figures</button></div>
 ${cards([big('Platform cost a year',usd(p.month*12),'expected, at full use'),big('Platform cost per answer',p.units?'$'+(p.month/p.units).toFixed(2):'none','monthly cost ÷ '+f(p.units)),big('First year of use',usd(first.month*12),'at '+ramp+'% average adoption'),big('Implementation, one-time',priced?usd(build):f(days*8)+' hours',priced?'range '+usd(build*.75)+' to '+usd(build*1.4):'fill in the rate card')])}
 <h3>How sure are we?</h3>${table(['Scenario','Assumption','Platform cost a year'],[['Low','Half the volume, three quarters of the model calls',usd(low.month*12)],['Expected','Figures on this page',usd(p.month*12)],['High','Twice the volume; 4 calls for class 4, 8 for class 5, half as many again for others',usd(high.month*12)]])}
@@ -452,7 +518,7 @@ document.addEventListener('change',e=>{const k=e.target.dataset.card;if(!k)retur
 /* Industry tab: internal sales material */
 SCREENS.industry=['Industry',(()=>{
 
-const U={'06':'Supplier risk','12':'Export licence pre-check','13':'Escalation patterns','14':'Troubleshooting extension','15':'Capacity ramp risk','17':'Engineering change impact','09':'Service contract and warranty check','10':'Tool installation readiness','11':'Supplier quality issue tracing','00':'Data freshness check'};
+const U={'04':'Supplier message triage','07':'Spares forecasting','08':'Field dispatch','16':'Process research acceleration','06':'Supplier risk','12':'Export licence pre-check','13':'Escalation patterns','14':'Troubleshooting extension','15':'Capacity ramp risk','17':'Engineering change impact','09':'Service contract and warranty check','10':'Tool installation readiness','11':'Supplier quality issue tracing','00':'Data freshness check'};
 const ROLES={data:'Head of data and analytics; enterprise data architect',service:'Head of customer support or field service',supply:'Head of supply chain',trade:'Head of trade compliance',it:'Chief information officer'};
 const M=[
 ['Process equipment','Deposition, etch, clean and coating. Large ramps and large installed bases.','Supply risk, export checks and field troubleshooting all apply.'],
@@ -590,7 +656,10 @@ function industry(a){
  ['Agentic AI','Leaders are asked to adopt it before cost and correctness are clear.']);
  return `<h3>Industry context</h3>${tbl(['Theme','What it means here'],rows)}<p class="mute">Industry-wide view. Sources: ${IL('https://www.thelec.net/news/articleView.html?idxno=16486','SEMI forecast as reported by The Elec')} · ${IL('https://datatrack.trendforce.com/blog/content/61356/u-s-seeks-to-extend-chip-equipment-controls-to-maintenance-as-u-s-japanese-and-dutch-equipment-suppliers-reassess-china-exposure','TrendForce on maintenance controls')}. Not opened and checked.</p>`}
 // use cases added later: no public evidence yet, so every match is "likely, confirm"
-const ADDED={'09':[['lam','amat','tel','asmi','asml','kla','onto'],'Installed base to serve'],
+const ADDED={'07':[['lam','amat','tel','asmi','asml','kla','onto','adv','ter'],'Installed base needs spares'],
+'08':[['lam','amat','tel','asmi','asml','kla','onto','adv','ter'],'Installed base needs field engineers'],
+'16':[['lam','amat','tel','asmi','scr'],'Process development is central to the product'],
+'09':[['lam','amat','tel','asmi','asml','kla','onto'],'Installed base to serve'],
 '10':[['lam','amat','tel','asmi','asml','kla','onto','adv','ter'],'Capacity ramp brings more installations'],
 '11':[['lam','amat','tel','asmi','asml','kla','onto','scr','adv','ter'],'Ramp raises supplier quality exposure']};
 for(const [k,[ids,why]] of Object.entries(ADDED))for(const a of A)if(ids.includes(a.id))a.u[k]=[0,why];
@@ -616,11 +685,11 @@ ${industry(a)}
 <h3>Current service providers</h3>${tbl(['What was found','Evidence'],X[a.id][3].map(r=>[r[0],`<span class="tag">${r[1]}</span>`]))}
 <h3>Partner route</h3>${tbl(['',''],[['Reach out to',`<b>${a.lead}</b>${a.also.length?', then '+a.also.join(', '):''}`],['Why',a.why],['Joint offer',PARTNERS[a.lead][1]],['Playbook fit',a.fit]])}
 <h3>Use cases</h3>${tbl(['Use case','Basis','Reason'],Object.entries(a.u).sort((x,y)=>x[0].localeCompare(y[0])).map(([k,v])=>[k+' '+U[k],v[0]?'● Public evidence':'○ Likely, confirm',v[1]]))}
-<p><b>Start with:</b> ${a.start} ${U[a.start]}, then ${a.then} ${U[a.then]}.</p>
+<p><b>Start with:</b> ${a.start} ${U[a.start]} with 04 Supplier message triage, then ${a.then} ${U[a.then]}.</p>
 <h3>Roles to approach</h3>${ul(a.r.map(r=>ROLES[r]))}
 <h3>To find out in the first meeting</h3>${ul(a.q.concat('Does a partner already have a relationship here?'))}
 <h3>Sources (seen 21 December 2026)</h3><ul>${a.s.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>${s[2]?' <span class="mute">(could not be opened; from search summary)</span>':''}</li>`).join('')}</ul></div>`}],
-map:['Use case map',()=>filter()+tbl(['Use case',...list().map(name)],['06','09','10','11','12','13','14','15','17'].map(k=>[k+' '+U[k],...list().map(a=>a.u[k]?(a.u[k][0]?'<span title="Public evidence">●</span>':'<span title="Likely, confirm">○</span>'):'')]),'map')+'<p class="mute">● public evidence of the need. ○ likely, to be confirmed. Blank: no view. 00 Data freshness check is the suggested first step at every account.</p>'],
+map:['Use case map',()=>filter()+tbl(['Use case',...list().map(name)],['06','07','08','09','10','11','12','13','14','15','16','17'].map(k=>[k+' '+U[k],...list().map(a=>a.u[k]?(a.u[k][0]?'<span title="Public evidence">●</span>':'<span title="Likely, confirm">○</span>'):'')]),'map')+'<p class="mute">● public evidence of the need. ○ likely, to be confirmed. Blank: no view. 00 Data freshness check, with 04 Supplier message triage, is the suggested first step at every account.</p>'],
 timing:['Timing and presence',()=>filter()+tbl(['Account','Year ends','When to approach','Delivery centres','Service providers'],list().map(a=>[name(a),X[a.id][0],X[a.id][1],X[a.id][2].map(r=>`${r[0]} <span class="tag">${r[1]}</span>`).join('<br>'),X[a.id][3].map(r=>`${r[0]} <span class="tag">${r[1]}</span>`).join('<br>')]))+'<p class="mute">The approach window assumes budgets are planned a few months before the year ends. That is our assumption: confirm each cycle. “None found” does not mean no provider exists. Engineering centres are not necessarily where business data teams sit.</p>'],
 partners:['Partner plan',()=>filter()+tbl(['Partner','Accounts where it leads','Also present','What we ask the partner for','What we take in together'],Object.keys(PARTNERS).map(p=>[`<b>${p}</b>`,list().filter(a=>a.lead==p).map(name).join('<br>')||'-',list().filter(a=>a.also.includes(p)).map(name).join('<br>')||'-',...PARTNERS[p]]))+'<p class="mute">“Leads” means where we would start, based on public evidence. Share only the relevant account summary with a partner, never this page.</p>']};
 const body=()=>`<div class="hunt"><div class="mute">Which market, which account, which use case, and which partner to go with. Researched 21 December 2026 from public sources.</div>
