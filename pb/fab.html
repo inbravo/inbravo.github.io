@@ -205,7 +205,7 @@ const ucView=()=>`<p class="row vsw">${Object.entries(VIEWS).map(([k,v])=>`<butt
 const ucDetail=(x,u,d)=>`<div id="ucd"><h2>${u[0]} ${u[1]}</h2><div class="card">
 <p class="mute">Lead: <b>${leadOf(u)}</b>${alsoOf(u).length?' · Also involved: '+alsoOf(u).join(', '):''} · Wave ${u[2]}: ${PH[u[2]]}</p>
 <p class="big uq">${u[10]}</p>
-<p><b>Value measure:</b> ${u[11]}<br><b>Route:</b> ${u[8]}${u[12]?'<br><b>Watch:</b> '+u[12]:''}</p>
+<p><b>Value measure:</b> ${u[11]}<br><b>Route:</b> ${u[8]}</p>
 ${u[7].some(e=>ready(e).state=='Blocked')?'<p style="color:var(--bad)"><b>Blocked:</b> a data entity fails readiness. See the Context tab.</p>':''}
 <div class="scroll"><table class="dset"><tr><th>Dataset</th><th>Data domain</th><th>Example tables</th><th>Source</th><th>Also used by</th></tr>${u[7].map(e=>`<tr><td><b>${e}</b></td><td>${ddOf(e)}</td><td><code>${TB[e]}</code></td><td>${E[e][0]}</td><td>${usedBy(e,u)||'No other'}${usedBy(e,u)?' use case'+(usedBy(e,u)>1?'s':''):''}</td></tr>`).join('')}</table></div>
 <p class="mute">Table names are typical examples, to confirm in discovery.</p>
