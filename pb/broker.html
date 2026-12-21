@@ -122,6 +122,7 @@ main .row{gap:12px 24px;margin:4px 0 12px}
 main :is(.scroll,.grid,.flow,.row)+:not(.card){margin-top:14px}
 main .card+:not(.card){margin-top:14px}
 main :not(.grid)>.card+.card{margin-top:14px}
+.hunt table.mk{table-layout:auto;min-width:1150px}.hunt table.mk td{vertical-align:top;font-size:13px}.hunt table.mk td:first-child{min-width:170px}.hunt table.mk td:nth-child(2){min-width:230px}
 </style>
 </head>
 <body>
@@ -643,8 +644,27 @@ const list=()=>A.filter(a=>hq=='All'||a.hq==hq);
 const tbl=(h,rows,c)=>`<div class="scroll"><table class="${c||''}"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const ul=l=>`<ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const filter=()=>`<p><label>Headquarters <select id="hqh">${['All','United States','United Kingdom and Ireland'].map(x=>`<option${x==hq?' selected':''}>${x}</option>`).join('')}</select></label></p>`;
+{const B=A.find(a=>a.id=='bro'),why='Policy checking agents compare proposals (reported on April 2026 call, not verified)';B.u['01']=[1,why];B.u['06']=[1,why];}
+const ELIG=[[["06", "Medium", "Named at Gallagher. A broker system vendor reportedly builds it in, so ask first."], ["07", "Weak", "Rule-based and checkable, but no named firm has published results."]], [["01", "Medium", "All three leaders do it. Time savings are vendor claims."]], [["03", "Medium", "Early use reported. An insurer is still assessing it."]]];
+function marketView(){
+ const seg=i=>list().filter(a=>a.m==i);
+ const hits=(g,k)=>g.filter(a=>a.u[k]&&a.u[k][0]==1).length;
+ const keys=Object.keys(N_).sort();
+ const lbl=k=>k+' '+N_[k];
+ const rows=M.map((m,i)=>{const g=seg(i);if(!g.length)return null;
+  const seen=keys.filter(k=>hits(g,k)).sort((x,y)=>hits(g,y)-hits(g,x)||x.localeCompare(y));
+  const open=keys.filter(k=>!hits(g,k)&&hits(A.filter(a=>a.m!=i),k));
+  const run={};g.forEach(a=>{const p=a.lead=='To find out'?'Not known':a.lead;run[p]=(run[p]||0)+1});
+  return [`<b>${m[0]}</b><br>${m[1]}`,
+   ELIG[i].map(([k,s,w])=>`<b>${lbl(k)}</b><br><span class="tag">${s}</span> ${w}`).join('<br><br>'),
+   seen.slice(0,4).map(k=>`${lbl(k)} <span class="mute">(${hits(g,k)} of ${g.length})</span>`).join('<br>')+(seen.length>4?`<br><span class="mute">and ${seen.length-4} more on the use case map</span>`:'')||'Nothing seen',
+   open.slice(0,4).map(lbl).join('<br>')+(open.length>4?`<br><span class="mute">and ${open.length-4} more</span>`:'')||'-',
+   Object.entries(run).map(([p,n])=>`${p}: ${n} of ${g.length}`).join('<br>'),
+   [...new Set(g.map(a=>X[a.id][1]))].join('<br>'),
+   g.map(name).join('<br>')]}).filter(Boolean);
+ return filter()+tbl(['Segment','Most eligible for AI','AI seen in public','Seen elsewhere, not here','What they run (lead platform)','Budget window (estimated)','Accounts'],rows,'mk')+'<p class="mute">Most eligible: already done somewhere, repetitive, checkable by a person, and still open in the segment. The pick and its strength are our judgement. “Not here” means nothing found in public, and some pages would not open. Also seen, not profiled: Alliant, Acrisure, Segal, Milliman, LCP, Isio, Ecclesia, Verlingue, Diot-Siaci, Marsh India, Prudent, Howden India.</p>'}
 const V={
-markets:['Markets',()=>filter()+tbl(['Segment','What is going on','Offer','Who and opening question','First engagement','Accounts'],M.map((m,i)=>[`<b>${m[0]}</b>`,m[1],m[2],`${m[3]}<br><span class="mute">“${m[4]}”</span>`,m[5],list().filter(a=>a.m==i).map(name).join('<br>')||'-']))+'<p class="mute">Segment problems and durations are our estimates. Also seen, not profiled: Alliant, Acrisure, Segal, Milliman, LCP, Isio, Ecclesia, Verlingue, Diot-Siaci, Marsh India, Prudent, Howden India.</p>'],
+markets:['Markets',marketView],
 accounts:['Accounts',()=>{const a=A.find(x=>x.id==sel);return `<p><label>Account <select id="pickh">${A.map(x=>`<option value="${x.id}"${x.id==sel?' selected':''}>${x.n}</option>`).join('')}</select></label></p>
 <div class="card"><h2 style="margin-top:0">${a.n}</h2><div class="mute">${M[a.m][0]} · ${a.hq}</div>
 <p><b>Opening line:</b> “${a.open}”</p>
