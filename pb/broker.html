@@ -39,6 +39,9 @@ th{font-weight:600;color:var(--mute);font-size:13px}
 .chip{display:inline-block;background:var(--soft);border-radius:20px;padding:1px 9px;font-size:12px;margin:0 4px 4px 0}
 .internal{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:6px 10px;font-size:13px;margin:8px 0}
 span.internal{padding:0 6px;margin:0}
+.uchip{display:block;border:0;background:none;padding:2px 0;color:var(--accent);text-align:left;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline dotted}
+.uchip:hover{text-decoration:underline}
+details.more summary{cursor:pointer;font-size:12px;color:var(--mute)}
 .uc{display:block;width:100%;text-align:left;margin-bottom:8px;padding:9px 11px}
 .uc[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
 .lens{display:grid;gap:10px;column-gap:10px}
@@ -161,6 +164,9 @@ const ALSO={"00":[2],"01":[2],"02":[2],"04":[0],"05":[2,1],"07":[2],"08":[3],"09
 const leadOf=u=>Object.keys(FN).find(k=>FN[k].includes(u[0]));
 const alsoOf=u=>(ALSO[u[0]]||[]).map(i=>Object.keys(FN)[i]).filter(k=>k!=leadOf(u));
 const usedBy=(e,u)=>U.filter(a=>a[0]!=u[0]&&a[7].includes(e)).length;
+const uchip=a=>`<button class="uchip" data-uc="${a[0]}" title="Wave ${a[2]}: ${String(a[10]).replace(/"/g,'&quot;')}">${a[0]} ${a[1]}</button>`;
+const usersOf=(e,u)=>U.filter(a=>a[0]!=u[0]&&a[7].includes(e)).sort((a,b)=>a[2]-b[2]||byId(a,b));
+const usedCell=(e,u)=>{const l=usersOf(e,u);if(!l.length)return 'No other';const f=l.length+1>=4?'<span class="chip" title="Four or more use cases need this dataset. Build it first.">foundation</span> ':'';return f+l.slice(0,3).map(uchip).join('')+(l.length>3?`<details class="more"><summary>+${l.length-3} more</summary>${l.slice(3).map(uchip).join('')}</details>`:'')};
 const DD={"Client":["Client","Exposure schedule","Prospect record","Client report"],"Risk and policy":["Submission","Quote","Policy wording","Bound policy","Market appetite","Placement history","Premium ledger","Insurer statement"],"Claims":["Claim","Loss run"],"Member and scheme":["Member record","Scheme rules","Contribution history","Benefit calculation","Member correspondence","Benefit plan","Enrolment record","Vendor file","Case record"],"Market and reward":["Job description","Pay survey","Manager profile","Due diligence note","Market data"]};
 /* typical tables, logical names */
 const TB={"Client":"account, contact","Exposure schedule":"exposure_schedule, location","Prospect record":"prospect, opportunity","Client report":"report, template","Submission":"submission, attachment","Quote":"quote, quote_line","Policy wording":"wording, clause","Bound policy":"policy, coverage, limit","Market appetite":"insurer, appetite_rule","Placement history":"placement, market_response","Premium ledger":"premium, commission","Insurer statement":"statement, statement_line","Claim":"claim, claim_event","Loss run":"loss_run, loss_line","Member record":"member, service_period","Scheme rules":"scheme_rule, amendment","Contribution history":"contribution, salary_history","Benefit calculation":"calculation, calculation_step","Member correspondence":"message, call_note","Benefit plan":"plan, plan_option","Enrolment record":"enrolment, dependant","Vendor file":"file_load, file_error","Case record":"case, case_note","Job description":"job_description","Pay survey":"survey_job, pay_point","Manager profile":"manager, strategy","Due diligence note":"meeting_note, questionnaire","Market data":"performance_series"};
@@ -172,7 +178,7 @@ const byId=(a,b)=>a[0].localeCompare(b[0]);
 const hits=(f,d)=>U.filter(u=>!S.off[u[0]]&&(!f||FN[f].includes(u[0]))&&(!d||needs(u,d))).sort(byId);
 const ucard=(a,sub)=>`<button class="uc" data-uc="${a[0]}" aria-pressed="${a[0]==S.sel}">${a[0]} ${a[1]}${S.off[a[0]]?'<br><span class="mute">Out of scope</span>':sub?'<br><span class="mute">'+sub+'</span>':''}</button>`;
 const waveView=()=>`<div class="lens lens3">${[1,2,3].map(p=>`<div><h3>Wave ${p}: ${PH[p]}</h3><div>${U.filter(a=>a[2]==p).sort(byId).map(a=>ucard(a,'Class '+dial(a).cls+' · H'+dial(a).har+' · '+EV[a[0]][1])).join('')}</div></div>`).join('')}</div>`;
-const bizView=()=>`<div class="lens lens5">${Object.entries(FN).map(([k,ids])=>{const more=U.filter(a=>alsoOf(a).includes(k)).map(a=>a[0]).sort();return `<div><h3>${k}</h3><div>${U.filter(a=>ids.includes(a[0])).sort(byId).map(a=>ucard(a,'Wave '+a[2]+' · Demand: '+EV[a[0]][0].toLowerCase().replace(' ai ',' AI '))).join('')}</div><p class="mute">${more.length?'Also involved in '+more.join(', '):''}</p></div>`}).join('')}</div>`;
+const bizView=()=>`<div class="lens lens5">${Object.entries(FN).map(([k,ids])=>{const more=U.filter(a=>alsoOf(a).includes(k)).map(a=>a[0]).sort();return `<div><h3>${k}</h3><div>${U.filter(a=>ids.includes(a[0])).sort(byId).map(a=>ucard(a,'Wave '+a[2]+' · Demand: '+EV[a[0]][0].toLowerCase().replace(' ai ',' AI '))).join('')}</div><p class="mute">${more.length?'Also involved in '+more.map(i=>uchip(U.find(a=>a[0]==i))).join(''):''}</p></div>`}).join('')}</div>`;
 const dataView=()=>`<div class="lens lens5">${Object.entries(DD).map(([k,es])=>`<div><h3>${k}</h3><div class="sets">${es.map(e=>`<span class="chip">${e}</span>`).join('')}</div><div>${U.filter(a=>needs(a,k)).sort(byId).map(a=>ucard(a)).join('')}</div></div>`).join('')}</div>`;
 const conn=()=>{const F=Object.keys(FN),D=Object.keys(DD);
  const head=(attr,k,on)=>`<button class="ch" ${attr}="${k}" aria-pressed="${on}">${k}</button>`;
@@ -191,7 +197,7 @@ const ucDetail=(x,u,d)=>`<div id="ucd"><h2>${u[0]} ${u[1]}</h2><div class="card"
 ${u[12]?`<p class="mute">${u[12]}</p>`:''}
 <p class="mute">No accuracy percentage is promised until a pilot has measured it.</p>
 ${u[7].some(e=>ready(e).state=='Blocked')?'<p style="color:var(--bad)"><b>Blocked:</b> a data entity fails readiness. See the Context tab.</p>':''}
-<div class="scroll"><table class="dset"><tr><th>Dataset</th><th>Data domain</th><th>Example tables</th><th>Source</th><th>Also used by</th></tr>${u[7].map(e=>`<tr><td><b>${e}</b></td><td>${ddOf(e)}</td><td><code>${TB[e]}</code></td><td>${E[e][0]}</td><td>${usedBy(e,u)||'No other'}${usedBy(e,u)?' use case'+(usedBy(e,u)>1?'s':''):''}</td></tr>`).join('')}</table></div>
+<div class="scroll"><table class="dset"><tr><th>Dataset</th><th>Data domain</th><th>Example tables</th><th>Source</th><th>Also used by</th></tr>${u[7].map(e=>`<tr><td><b>${e}</b></td><td>${ddOf(e)}</td><td><code>${TB[e]}</code></td><td>${E[e][0]}</td><td>${usedCell(e,u)}</td></tr>`).join('')}</table></div>
 <p class="mute">Table names are typical examples, to confirm in discovery.</p>
 ${guard(u,d)}
 <p class="row ucgo"><span class="mute">Continue with this use case:</span>${[['context','Context'],['harness','Harness'],['cost','Cost'],['plan','Roadmap']].map(([k,t])=>`<button data-tab="${k}">${t} \u203a</button>`).join('')}</p>
@@ -335,7 +341,7 @@ ${guard(u,dl)}
 agents:['Reference',()=>{const C={1:['One certified metric or query answers it','Semantic model and Copilot','Figures reconcile','Publish the model','Usage and accuracy feedback',''],2:['One domain, structured data','Fabric data agent with instructions and examples','Question and query benchmark','Publish data agent','Query review',''],3:['Several sources or documents, one reasoning pass','Data agent or Foundry agent with tools','Benchmark and retrieval checks','Foundry agent','Traces',''],4:['Each step depends on the last','Workflow with approval steps in Microsoft Agent Framework','Step and end-to-end tests','Versioned release with rollback','Step failures, latency',''],5:['Specialist domains with a coordinator','Coordinator and specialist agents','Each specialist, then the chain','Release each agent separately','Per-agent errors','']},c=C[S.ag];return `
 <h2>Where each use case sits</h2>
 <p class="mute">Agent class is how complex the work is. Harness level is how much harm a wrong answer can do. They are set separately.</p>
-<div class="scroll"><table class="lv map"><thead><tr><th>Agent class</th>${[1,2,3].map(h=>`<th class="h${h}">${HAR[h][0]}</th>`).join('')}</tr></thead>${[1,2,3,4,5].map(k=>`<tr><td>${k}: ${C[k][0]}</td>${[1,2,3].map(h=>`<td>${U.filter(u=>!S.off[u[0]]).filter(u=>{const d=dial(u);return d.cls==k&&d.har==h}).map(u=>`<div style="margin-bottom:6px">${u[0]} ${u[1]}</div>`).join('')}</td>`).join('')}</tr>`).join('')}</table></div>
+<div class="scroll"><table class="lv map"><thead><tr><th>Agent class</th>${[1,2,3].map(h=>`<th class="h${h}">${HAR[h][0]}</th>`).join('')}</tr></thead>${[1,2,3,4,5].map(k=>`<tr><td>${k}: ${C[k][0]}</td>${[1,2,3].map(h=>`<td>${U.filter(u=>!S.off[u[0]]).filter(u=>{const d=dial(u);return d.cls==k&&d.har==h}).map(u=>`${uchip(u)}`).join('')}</td>`).join('')}</tr>`).join('')}</table></div>
 <h2>Agent classes</h2>
 <h3>Choose, build, test, deploy, monitor</h3><div class="card">${sel('ag',S.ag,Object.entries(C).map(([k,v])=>[k,v[0]]),'Which describes the need?')}
 <h3>Class ${S.ag}</h3>${table(['Stage','What happens'],[['Build',c[1]],['Test',c[2]],['Deploy',c[3]],['Monitor',c[4]],['Use cases here',U.filter(u=>dial(u).cls==S.ag&&!S.off[u[0]]).map(u=>u[0]).sort().join(', ')||'None']])}</div>
@@ -349,7 +355,7 @@ plan:['Roadmap',()=>{const T=totals(),WATCH=2;let t=.5,build=.5;const rows=[['Di
 const W=[[1,'Expert checked','An expert can check every answer. Small pilots.','Informs, or a person approves'],[2,'Daily work','Answers that feed client work, administration and money.','A person approves actions'],[3,'Advice and judgement','Recommendations and formal advice. Needs the most trust.','A person signs off']];
 return `
 <h2>Earn each step before the next</h2>
-<div class="grid" style="align-items:end;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${W.map(([p,fab,what,aut])=>`<div class="card" style="min-height:${310+p*50}px;border-top:6px solid var(--${p==1?'good':p==2?'warn':'bad'})"><div class="mute">Step ${p} · ${fab}</div><h3>Wave ${p}: ${PH[p]}</h3><p>${what}</p><p class="mute">${aut}</p>${U.filter(u=>u[2]==p&&!S.off[u[0]]).map(u=>`<div>${u[0]} ${u[1]}</div>`).join('')}</div>`).join('')}</div>
+<div class="grid" style="align-items:end;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${W.map(([p,fab,what,aut])=>`<div class="card" style="min-height:${310+p*50}px;border-top:6px solid var(--${p==1?'good':p==2?'warn':'bad'})"><div class="mute">Step ${p} · ${fab}</div><h3>Wave ${p}: ${PH[p]}</h3><p>${what}</p><p class="mute">${aut}</p>${U.filter(u=>u[2]==p&&!S.off[u[0]]).map(u=>`${uchip(u)}`).join('')}</div>`).join('')}</div>
 <h2>Gate between waves: all four must hold</h2>
 ${table(['Gate','Test (proposed)'],[['Trust','Benchmark pass rate met for the harness level, with no unauthorised data returned'],['Adoption','At least 60% of intended users active each week'],['Value','Measured improvement against a baseline taken before the build'],['Cost','Cost per answer within budget']])}
 <p>If a gate fails, fix or retire the use case before adding more.</p>
@@ -701,7 +707,7 @@ function render(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.tab){tab=b.dataset.tab;try{history.replaceState(null,'','#'+tab)}catch(_){}}
- else if(b.dataset.uc)S.sel=b.dataset.uc;
+ else if(b.dataset.uc){S.sel=b.dataset.uc;if(b.classList.contains('uchip')){if(tab!='uses'){tab='uses';try{history.replaceState(null,'','#uses')}catch(_){}}window.scrollTo(0,0)}}
  else if(b.id=='reset'){delete S.ov[S.sel];delete S.hu[S.sel];delete S.waive[S.sel]}
  else return;
  save();render();if(b.dataset.tab){window.scrollTo(0,0);const hd=document.querySelector('header');if(hd)hd.scrollIntoView()}});
