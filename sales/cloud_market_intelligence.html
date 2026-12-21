@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,7 @@
   --accent: var(--accent-amber);
   --accent-dim: var(--amber-bg);
   --hdr:#0F172A;
-  --hdr-text: var(--text-primary);
+  --hdr-text:#fff;
   --shadow:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.04);
   --shadow-hover:0 4px 12px rgba(0,0,0,.1),0 12px 32px rgba(0,0,0,.08);}
 
@@ -287,8 +287,13 @@ a{color:var(--accent);text-decoration:none}
     .hdr-back svg { width: 10px; height: 10px; }
     .hdr-sep { width: 1px; height: 16px; background: var(--border-color); }
   </style>
+  <link rel="stylesheet" href="sales-header.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
 </head>
 <body>
+<div class="site-include"><div data-include="../html/header.html"></div></div>
 <!DOCTYPE html>
 <meta charset="UTF-8">
 
@@ -302,7 +307,6 @@ a{color:var(--accent);text-decoration:none}
   </div>
   <div class="hdr-right">
     <span class="hdr-meta">EU / UK · Financial Services</span>
-    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
   </div>
 </header>
 
@@ -840,14 +844,6 @@ window.addEventListener('DOMContentLoaded',()=>selectCountry('UK'));
 // ── THEME ──────────────────────────────────────────────
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
-const themeBtn=document.getElementById('theme-btn');
-function setTheme(t){
-  document.documentElement.dataset.theme=t;
-  themeBtn.textContent=t==='dark'?'☀️':'🌙';
-  lsSet('sales-theme',t);
-}
-themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
-setTheme(lsGet('sales-theme')||'light');
 </script>
 
 <footer class="page-footer">Sales Intelligence · Confidential · Not for distribution</footer>

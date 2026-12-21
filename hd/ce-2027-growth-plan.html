@@ -44,23 +44,25 @@ body {
 
 /* ── HEADER ── */
 .hdr {
-  background: #1C1C1C;
-  color: white;
+  background: var(--bg-white);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
   padding-block: 32px 28px;
   padding-left:  max(36px, env(safe-area-inset-left,  0px));
   padding-right: max(36px, env(safe-area-inset-right, 0px));
 }
 .hdr-eye {
   font-size: 10px; font-weight: 500; letter-spacing: 0.16em;
-  text-transform: uppercase; color: rgba(255,255,255,0.38);
+  text-transform: uppercase; color: var(--accent-amber);
   margin-bottom: 18px;
 }
 .hdr h1 {
   font-size: clamp(26px, 3.8vw, 42px);
   font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
   margin-bottom: 14px; text-wrap: balance;
+  color: var(--text-primary);
 }
-.hdr h1 em { font-style: normal; color: #5BA8F5; }
+.hdr h1 em { font-style: normal; color: var(--accent-amber); }
 .hdr-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -71,14 +73,14 @@ body {
   .hdr-layout { grid-template-columns: 1fr; gap: 16px; }
 }
 .hdr-sub {
-  font-size: 15px; color: rgba(255,255,255,0.52);
+  font-size: 15px; color: var(--text-secondary);
   line-height: 1.75; margin-bottom: 0;
 }
 .hdr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .hdr-chip {
   font-size: 11px; font-weight: 500; padding: 4px 12px;
-  border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);
-  background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.55);
+  border-radius: 20px; border: 1px solid var(--border-color);
+  background: var(--bg-secondary); color: var(--text-secondary);
 }
 
 /* ── LAYOUT ── */
@@ -523,7 +525,7 @@ body {
 .page-nav {
   position: relative;
   background: var(--bg-secondary);
-  border-bottom: 1px solid rgba(255,255,255,0.09);
+  border-bottom: 1px solid var(--border-color);
   display: flex; overflow-x: auto; scrollbar-width: none;
   padding-left:  max(36px, env(safe-area-inset-left,  0px));
   padding-right: max(36px, env(safe-area-inset-right, 0px));
@@ -531,14 +533,14 @@ body {
 .page-nav::-webkit-scrollbar { display: none; }
 .page-nav a {
   font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
-  text-transform: uppercase; color: rgba(255,255,255,0.38);
+  text-transform: uppercase; color: var(--text-secondary);
   padding: 11px 18px; text-decoration: none; white-space: nowrap;
   border-bottom: 2px solid transparent;
   transition: color 0.15s, border-color 0.15s;
 }
 .page-nav a:hover {
-  color: rgba(255,255,255,0.82);
-  border-bottom-color: rgba(255,255,255,0.28);
+  color: var(--text-primary);
+  border-bottom-color: var(--accent-amber);
 }
 
 /* ── CARD OWNER ── */

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
   <!-- page-specific CSS restored from original -->
@@ -16,7 +16,7 @@
   --dim: var(--text-muted);
   --accent: var(--accent-amber);
   --hdr:#0F172A;
-  --hdr-text: var(--text-primary);
+  --hdr-text:#fff;
   --shadow:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.04);
   --shadow-hover:0 4px 12px rgba(0,0,0,.1),0 12px 32px rgba(0,0,0,.08);
   /* tiers */
@@ -426,8 +426,13 @@ h1,h2,h3{font-family:'Inter',system-ui,sans-serif;line-height:1.2}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sector Growth Intelligence</title>
+  <link rel="stylesheet" href="sales-header.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
 </head>
 <body>
+<div class="site-include"><div data-include="../html/header.html"></div></div>
 
 <!-- HEADER -->
 <header class="hdr">
@@ -439,7 +444,6 @@ h1,h2,h3{font-family:'Inter',system-ui,sans-serif;line-height:1.2}
   </div>
   <div class="hdr-right">
     <span class="hdr-meta">5 sectors · 51 sub-segments · Sep 2026</span>
-    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
   </div>
 </header>
 
@@ -741,11 +745,6 @@ document.querySelectorAll('.tbl th[data-col]').forEach(th=>{
 });
 
 /* ── THEME ─────────────────────────────────────────────────────── */
-const themeBtn=document.getElementById('themeBtn');
-const root=document.documentElement;
-function applyTheme(t){root.dataset.theme=t;themeBtn.textContent=t==='dark'?'☀️':'🌙';localStorage.setItem('sgi-theme',t);}
-themeBtn.addEventListener('click',()=>applyTheme(root.dataset.theme==='dark'?'light':'dark'));
-applyTheme(localStorage.getItem('sgi-theme')||'light');
 </script>
 </body>
 </html>

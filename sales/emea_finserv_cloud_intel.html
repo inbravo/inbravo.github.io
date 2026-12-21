@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
   <!-- page-specific CSS restored from original -->
@@ -203,7 +203,7 @@
   /* ─── FILTER BAR ─── */
   .filter-bar {
     position: sticky;
-    top: 0;
+    top: 52px;
     z-index: 10;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
@@ -323,7 +323,7 @@
     border-bottom: 1px solid var(--border);
     white-space: nowrap;
     position: sticky;
-    top: 45px; /* height of filter bar */
+    top: 0;
   }
   tbody tr {
     border-bottom: 1px solid var(--border-2);
@@ -722,8 +722,13 @@
   </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="sales-header.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
 </head>
 <body>
+<div class="site-include"><div data-include="../html/header.html"></div></div>
 <title>EMEA FinServ Cloud Intel</title>
 
 
@@ -737,7 +742,6 @@
   </div>
   <div class="hdr-right">
     <span class="hdr-meta">46 enterprises · 14 countries · Aug 2026</span>
-    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
   </div>
 </header>
 <div class="stats-row">
@@ -1584,22 +1588,6 @@
     applyFilters();
   });
 
-  // theme toggle
-  (function() {
-    var btn = document.getElementById('themeBtn');
-    var root = document.documentElement;
-    function applyTheme(t) {
-      root.setAttribute('data-theme', t);
-      btn.textContent = t === 'dark' ? '☀️' : '🌙';
-      try { localStorage.setItem('sales-theme', t); } catch(e){}
-    }
-    btn.addEventListener('click', function() {
-      applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
-    var saved;
-    try { saved = localStorage.getItem('sales-theme'); } catch(e){}
-    applyTheme(saved || 'light');
-  })();
 </script>
 
 <footer class="page-footer">Sales Intelligence · Confidential · Not for distribution</footer>

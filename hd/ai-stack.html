@@ -918,24 +918,6 @@ strong { font-weight: 600; }
 
 </div>
 
-<script>
-(function() {
-  var btn = document.getElementById('theme-toggle');
-  var root = document.documentElement;
-  function getTheme() {
-    try { return localStorage.getItem('kpi-stack-theme') || 'light'; } catch(e) { return 'light'; }
-  }
-  function setTheme(t) {
-    root.setAttribute('data-theme', t);
-    btn.textContent = t === 'dark' ? '☀ Light' : '🌙 Dark';
-    try { localStorage.setItem('kpi-stack-theme', t); } catch(e) {}
-  }
-  setTheme(getTheme());
-  btn.addEventListener('click', function() {
-    setTheme(getTheme() === 'dark' ? 'light' : 'dark');
-  });
-})();
-</script>
 
 
   <div data-include="../html/footer.html"></div>

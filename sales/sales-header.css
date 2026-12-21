@@ -1,0 +1,14 @@
+/* Shared light header for the sales pages; loaded after page styles so it wins. */
+header.hdr{position:static;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:var(--bg-primary);color:var(--text-primary);padding:16px 0;margin:0 0 20px;border:0;border-bottom:1px solid var(--border-color)}
+header.hdr .hdr-brand{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header.hdr .hdr-title{font-size:1.15rem;font-weight:700;letter-spacing:-.02em;color:var(--text-primary)}
+header.hdr .hdr-badge{background:var(--amber-bg);color:var(--accent-amber);border:1px solid var(--amber-border);font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:99px}
+header.hdr .hdr-back{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:600;color:var(--text-secondary);background:var(--bg-white);border:1px solid var(--border-color);border-radius:8px;padding:5px 10px;text-decoration:none}
+header.hdr .hdr-back:hover{color:var(--text-primary);border-color:var(--text-muted)}
+header.hdr .hdr-back svg{width:10px;height:10px}
+header.hdr .hdr-sep{width:1px;height:16px;background:var(--border-color)}
+header.hdr .hdr-meta,header.hdr .hdr-meta span{color:var(--text-muted);font-size:.75rem}
+
+/* full-bleed shared site header inside the narrow sales body */
+.site-include{margin:0 calc(50% - 50vw)}
+body{padding-top:0}

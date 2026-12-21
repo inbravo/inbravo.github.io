@@ -8,55 +8,29 @@
   <link rel="icon" type="image/png" href="/images/inbravo.png">
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
 <title>Field Intelligence</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
 <style>
-/* defined here: card shadow and eyebrow colour were undefined; values come from the portal tokens in ../css/inbravo.css */
-:root{ --accent:var(--accent-amber); --shadow:0 1px 3px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.05); --shadow-hover:0 4px 16px rgba(0,0,0,.10); }
-:root{
-  --bg:var(--bg-primary);--surface:var(--bg-white);--surface2:var(--bg-secondary);--border:var(--border-color);
-  --text:var(--text-primary);--muted:var(--text-secondary);--dim:var(--text-muted);
-}
-
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{font-size:13px;scroll-behavior:smooth}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
-h1,h2,h3{font-family:'Inter',sans-serif;line-height:1.2}
-
-/* ── HEADER ── */
-.hdr{background:var(--hdr);color:var(--hdr-text);padding:.6rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:sticky;top:0;z-index:100}
-.hdr-brand{display:flex;align-items:center;gap:.75rem}
-.hdr-badge{background:#0EA58A;color:#fff;font-size:.65rem;font-weight:700;padding:.15rem .45rem;border-radius:.25rem;letter-spacing:.05em;font-family:'Inter',sans-serif}
-.hdr-title{font-size:.95rem;font-weight:700;font-family:'Inter',sans-serif;color:var(--hdr-text)}
-.hdr-meta{display:flex;align-items:center;gap:.75rem;font-size:.72rem;color:#94A3B8}
-
-/* ── HERO ── */
-.hero{padding:1.5rem 1.5rem .75rem;text-align:center;max-width:560px;margin:0 auto}
-.hero-eyebrow{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-family:'Inter',sans-serif;margin-bottom:.4rem}
-.hero-title{font-size:1.5rem;font-weight:800;color:var(--text)}
-
-/* ── SECTION LABEL ── */
-.section-label{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-family:'Inter',sans-serif;padding:.75rem 1.5rem .25rem;max-width:1040px;margin:0 auto}
-
-/* ── CARD GRID ── */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.75rem;padding:.25rem 1.5rem .75rem;max-width:1040px;margin:0 auto}
-
-/* ── CARD ── */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:.5rem;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s;display:flex;flex-direction:column}
-.card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
-.card-strip{height:3px;flex-shrink:0}
-.card-body{padding:.875rem 1rem .6rem;flex:1;display:flex;align-items:flex-start;gap:.6rem}
-.card-icon{font-size:1.3rem;line-height:1;flex-shrink:0;margin-top:.05rem}
-.card-title{font-size:.85rem;font-weight:700;font-family:'Inter',sans-serif;color:var(--text);line-height:1.35}
-.card-footer{padding:.5rem 1rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.card-updated{font-size:.62rem;color:var(--dim)}
-.btn-open{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .7rem;border-radius:.325rem;font-size:.68rem;font-weight:700;font-family:'Inter',sans-serif;text-decoration:none;transition:opacity .15s,transform .1s;cursor:pointer}
-.btn-open:hover{opacity:.88;transform:translateX(2px)}
-.btn-open svg{width:11px;height:11px;flex-shrink:0}
-
-/* ── FOOTER ── */
-.page-footer{text-align:center;padding:1.25rem 1rem;font-size:.62rem;color:var(--dim);border-top:1px solid var(--border);margin-top:.5rem}
+body{background:var(--bg-primary);margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--text-primary)}
+*,*::before,*::after{box-sizing:border-box}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{padding:36px 32px 30px;border-bottom:1px solid var(--border-color);background:linear-gradient(180deg,var(--bg-primary) 0%,var(--bg-white) 100%)}
+.hero-eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-amber);margin-bottom:12px}
+.hero-eyebrow::before{content:"";width:28px;height:2px;background:var(--accent-amber)}
+.hero-title{font-size:clamp(30px,4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1.05;margin:0 0 12px}
+.hero-sub{font-size:16px;color:var(--text-secondary);line-height:1.55;margin:0;max-width:540px}
+.section-label{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--text-muted);margin:0 32px;padding:24px 0 8px;border-bottom:1px solid var(--border-color)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:14px 32px 4px}
+.card{display:flex;flex-direction:column;background:var(--bg-white);border:1px solid var(--border-color);border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 10px 30px rgba(0,0,0,.04);transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--text-muted)}
+.card-body{flex:1;display:flex;gap:10px;padding:16px 18px 12px}
+.card-icon{font-size:18px;line-height:1.2}
+.card-title{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.card-footer{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-top:1px solid var(--border-color)}
+.card-updated{font-size:11px;color:var(--text-muted)}
+.btn-open{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--accent-amber);text-decoration:none}
+.btn-open:hover{color:var(--text-primary)}
+.btn-open svg{width:11px;height:11px}
+.page-footer{text-align:center;padding:24px 16px;font-size:11px;color:var(--text-muted);border-top:1px solid var(--border-color);margin-top:28px}
+@media (max-width:768px){.hero,.grid{padding-left:20px;padding-right:20px}.section-label{margin:0 20px}}
 </style>
 
 <!-- HEADER -->
@@ -67,21 +41,12 @@ h1,h2,h3{font-family:'Inter',sans-serif;line-height:1.2}
 <body>
   <div align="center"><div data-include="../html/header.html"></div></div>
 
-<header class="hdr">
-  <div class="hdr-brand">
-    <span class="hdr-badge">SI</span>
-    <span class="hdr-title">Field Intelligence</span>
-  </div>
-  <div class="hdr-meta">
-    <span>CE Practice &amp; Sales · 2026</span>
-  </div>
-</header>
-
 <!-- HERO -->
+<div class="wrap">
 <section class="hero">
   <div class="hero-eyebrow">Internal Delivery Assets</div>
   <h1 class="hero-title">Field Intelligence</h1>
-  <p style="font-size:.8rem;color:var(--muted);margin-top:.4rem">The Context Engineering practice and sales intelligence, in one place.</p>
+  <p class="hero-sub">The Context Engineering practice and sales intelligence, in one place.</p>
 </section>
 
 <!-- SECTION: ASSESSMENT & DELIVERY -->
@@ -89,56 +54,52 @@ h1,h2,h3{font-family:'Inter',sans-serif;line-height:1.2}
 <main class="grid">
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#0EA58A,#0284C7)"></div>
     <div class="card-body">
       <div class="card-icon">📋</div>
       <div class="card-title">CE Agent Readiness Playbook</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Nov 2026</span>
-      <a href="ce-assessment-playbook.html" class="btn-open" style="background:linear-gradient(90deg,#0EA58A,#0284C7);color:#fff">
+      <a href="ce-assessment-playbook.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#6366F1,#0EA58A)"></div>
     <div class="card-body">
       <div class="card-icon">🗺️</div>
       <div class="card-title">2027 CE Growth Plan</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Oct 2026</span>
-      <a href="ce-2027-growth-plan.html" class="btn-open" style="background:linear-gradient(90deg,#6366F1,#0EA58A);color:#fff">
+      <a href="ce-2027-growth-plan.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#7C3AED,#6366F1)"></div>
     <div class="card-body">
       <div class="card-icon">🗂️</div>
       <div class="card-title">KAM Asset Manager</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="kam-description.html" class="btn-open" style="background:linear-gradient(90deg,#7C3AED,#6366F1);color:#fff">
+      <a href="kam-description.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#1D9E75,#3C3489)"></div>
     <div class="card-body">
       <div class="card-icon">🧭</div>
       <div class="card-title">CE Field Brief</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Nov 2026</span>
-      <a href="ce-field-brief.html" class="btn-open" style="background:linear-gradient(90deg,#1D9E75,#3C3489);color:#fff">
+      <a href="ce-field-brief.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
@@ -151,84 +112,78 @@ h1,h2,h3{font-family:'Inter',sans-serif;line-height:1.2}
 <div class="grid">
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#0284C7,#0EA5E9)"></div>
     <div class="card-body">
       <div class="card-icon">📊</div>
       <div class="card-title">CE Accelerator Market</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="ce-accelerator-market.html" class="btn-open" style="background:linear-gradient(90deg,#0284C7,#0EA5E9);color:#fff">
+      <a href="ce-accelerator-market.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#D97706,#F59E0B)"></div>
     <div class="card-body">
       <div class="card-icon">⚡</div>
       <div class="card-title">BI Disruption Brief</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Oct 2026</span>
-      <a href="bi-disruption.html" class="btn-open" style="background:linear-gradient(90deg,#D97706,#F59E0B);color:#fff">
+      <a href="bi-disruption.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#059669,#0D9488)"></div>
     <div class="card-body">
       <div class="card-icon">🔧</div>
       <div class="card-title">AI Stack Reference</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="ai-stack.html" class="btn-open" style="background:linear-gradient(90deg,#059669,#0D9488);color:#fff">
+      <a href="ai-stack.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#0EA58A,#0B1628)"></div>
     <div class="card-body">
       <div class="card-icon">🛡️</div>
       <div class="card-title">Accountable AI by Design</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Nov 2026</span>
-      <a href="accountable-ai-by-design.html" class="btn-open" style="background:linear-gradient(90deg,#0EA58A,#0B1628);color:#fff">
+      <a href="accountable-ai-by-design.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#0EA5E9,#6366F1)"></div>
     <div class="card-body">
       <div class="card-icon">☁️</div>
       <div class="card-title">Fabric 2027 Outlook</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="fabric-2027.html" class="btn-open" style="background:linear-gradient(90deg,#0EA5E9,#6366F1);color:#fff">
+      <a href="fabric-2027.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#0284C7,#6366F1)"></div>
     <div class="card-body">
       <div class="card-icon">🧩</div>
       <div class="card-title">Enterprise AI Decision Platforms</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Oct 2026</span>
-      <a href="../ce/decision-fabric.html" class="btn-open" style="background:linear-gradient(90deg,#0284C7,#6366F1);color:#fff">
+      <a href="../ce/decision-fabric.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
@@ -241,28 +196,26 @@ h1,h2,h3{font-family:'Inter',sans-serif;line-height:1.2}
 <div class="grid">
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#2A7A68,#3B6EA8,#6B5090)"></div>
     <div class="card-body">
       <div class="card-icon">🎯</div>
       <div class="card-title">CE Three-Play Motion</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Nov 2026</span>
-      <a href="ce-three-plays.html" class="btn-open" style="background:linear-gradient(90deg,#2A7A68,#3B6EA8);color:#fff">
+      <a href="ce-three-plays.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#6D5BD0,#1E9BB8)"></div>
     <div class="card-body">
       <div class="card-icon">🚇</div>
       <div class="card-title">The Agentic Journey Map</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Dec 2026</span>
-      <a href="agent-journey-map.html" class="btn-open" style="background:linear-gradient(90deg,#6D5BD0,#1E9BB8);color:#fff">
+      <a href="agent-journey-map.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
@@ -270,42 +223,39 @@ h1,h2,h3{font-family:'Inter',sans-serif;line-height:1.2}
 
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#0EA58A,#059669)"></div>
     <div class="card-body">
       <div class="card-icon">📝</div>
       <div class="card-title">CE / IE Strategy Brief</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="ce-ie-strategy-brief.html" class="btn-open" style="background:linear-gradient(90deg,#0EA58A,#059669);color:#fff">
+      <a href="ce-ie-strategy-brief.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#DC2626,#F97316)"></div>
     <div class="card-body">
       <div class="card-icon">🔄</div>
       <div class="card-title">Reactive to Proactive CE</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="reactive-to-proactive.html" class="btn-open" style="background:linear-gradient(90deg,#DC2626,#F97316);color:#fff">
+      <a href="reactive-to-proactive.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#6366F1,#DC2626)"></div>
     <div class="card-body">
       <div class="card-icon">📈</div>
       <div class="card-title">Data-to-AI Transformation Patterns</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="data-to-ai-transformation-patterns.html" class="btn-open" style="background:linear-gradient(90deg,#6366F1,#DC2626);color:#fff">
+      <a href="data-to-ai-transformation-patterns.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
@@ -318,98 +268,91 @@ h1,h2,h3{font-family:'Inter',sans-serif;line-height:1.2}
 <div class="grid">
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#0B1628,#0EA58A)"></div>
     <div class="card-body">
       <div class="card-icon">🏢</div>
       <div class="card-title">CE Engagement Story</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="ce-engagement-story.html" class="btn-open" style="background:linear-gradient(90deg,#0B1628,#0EA58A);color:#fff">
+      <a href="ce-engagement-story.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#0EA5E9,#0EA58A)"></div>
     <div class="card-body">
       <div class="card-icon">💬</div>
       <div class="card-title">Dialogue with Data Demo</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="ce-dialogue-demo.html" class="btn-open" style="background:linear-gradient(90deg,#0EA5E9,#0EA58A);color:#fff">
+      <a href="ce-dialogue-demo.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#6366F1,#8B5CF6)"></div>
     <div class="card-body">
       <div class="card-icon">🤖</div>
       <div class="card-title">Agent SDK Landscape</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Oct 2026</span>
-      <a href="agent-sdk.html" class="btn-open" style="background:linear-gradient(90deg,#6366F1,#8B5CF6);color:#fff">
+      <a href="agent-sdk.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#0EA58A,#0D9488)"></div>
     <div class="card-body">
       <div class="card-icon">🔗</div>
       <div class="card-title">Semantic Portability</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Oct 2026</span>
-      <a href="semantic-portability.html" class="btn-open" style="background:linear-gradient(90deg,#0EA58A,#0D9488);color:#fff">
+      <a href="semantic-portability.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#FF3C00,#D97706)"></div>
     <div class="card-body">
       <div class="card-icon">🧱</div>
       <div class="card-title">Databricks Intelligence Hub</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Oct 2026</span>
-      <a href="databricks-intelligence-hub.html" class="btn-open" style="background:linear-gradient(90deg,#FF3C00,#D97706);color:#fff">
+      <a href="databricks-intelligence-hub.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#334155,var(--text-secondary))"></div>
     <div class="card-body">
       <div class="card-icon">🗺️</div>
       <div class="card-title">Ossie Roadmap</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Oct 2026</span>
-      <a href="ossie-roadmap.html" class="btn-open" style="background:linear-gradient(90deg,#334155,var(--text-secondary));color:#fff">
+      <a href="ossie-roadmap.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#7C3AED,#A855F7)"></div>
     <div class="card-body">
       <div class="card-icon">🌐</div>
       <div class="card-title">Data Product Genesis Engine</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Oct 2026</span>
-      <a href="data-product-genesis.html" class="btn-open" style="background:linear-gradient(90deg,#7C3AED,#A855F7);color:#fff">
+      <a href="data-product-genesis.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
@@ -423,130 +366,123 @@ h1,h2,h3{font-family:'Inter',sans-serif;line-height:1.2}
 <div class="grid">
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#4F46E5,#7C3AED)"></div>
     <div class="card-body">
       <div class="card-icon">🎯</div>
       <div class="card-title">EMEA Hunt Intelligence</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="../sales/emea_hunt_intelligence.html" class="btn-open" style="background:linear-gradient(90deg,#4F46E5,#7C3AED);color:#fff">
+      <a href="../sales/emea_hunt_intelligence.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#059669,#0D9488)"></div>
     <div class="card-body">
       <div class="card-icon">📊</div>
       <div class="card-title">Pipeline Calculator</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="../sales/pipeline_calculator.html" class="btn-open" style="background:linear-gradient(90deg,#059669,#0D9488);color:#fff">
+      <a href="../sales/pipeline_calculator.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#DC2626,#F97316)"></div>
     <div class="card-body">
       <div class="card-icon">⏱️</div>
       <div class="card-title">Legacy Stack EoS Timeline</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="../sales/eos_timeline.html" class="btn-open" style="background:linear-gradient(90deg,#DC2626,#F97316);color:#fff">
+      <a href="../sales/eos_timeline.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#6366F1,#EC4899)"></div>
     <div class="card-body">
       <div class="card-icon">⚖️</div>
       <div class="card-title">EMEA Regulatory Pressure Map</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="../sales/regulatory_pressure_map.html" class="btn-open" style="background:linear-gradient(90deg,#6366F1,#EC4899);color:#fff">
+      <a href="../sales/regulatory_pressure_map.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#0D9488,#0284C7)"></div>
     <div class="card-body">
       <div class="card-icon">☁️</div>
       <div class="card-title">Cloud &amp; Platform Intelligence</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="../sales/cloud_market_intelligence.html" class="btn-open" style="background:linear-gradient(90deg,#0D9488,#0284C7);color:#fff">
+      <a href="../sales/cloud_market_intelligence.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#7C3AED,#0284C7)"></div>
     <div class="card-body">
       <div class="card-icon">🔬</div>
       <div class="card-title">EMEA FinServ Cloud Intel</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="../sales/emea_finserv_cloud_intel.html" class="btn-open" style="background:linear-gradient(90deg,#7C3AED,#0284C7);color:#fff">
+      <a href="../sales/emea_finserv_cloud_intel.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#6366F1,#D97706,#059669)"></div>
     <div class="card-body">
       <div class="card-icon">📈</div>
       <div class="card-title">Sector Growth Intelligence</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Sep 2026</span>
-      <a href="../sales/sector_growth_intelligence.html" class="btn-open" style="background:linear-gradient(90deg,#6366F1,#D97706,#059669);color:#fff">
+      <a href="../sales/sector_growth_intelligence.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#0EA58A,#0284C7)"></div>
     <div class="card-body">
       <div class="card-icon">🧬</div>
       <div class="card-title">Life Sciences Platform Logos</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Aug 2026</span>
-      <a href="../sales/lifesciences_platform_logos.html" class="btn-open" style="background:linear-gradient(90deg,#0EA58A,#0284C7);color:#fff">
+      <a href="../sales/lifesciences_platform_logos.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
 
   <article class="card">
-    <div class="card-strip" style="background:linear-gradient(90deg,#4F46E5,#0D9488)"></div>
     <div class="card-body">
       <div class="card-icon">🏭</div>
       <div class="card-title">Semiconductor Equipment Playbook</div>
     </div>
     <div class="card-footer">
       <span class="card-updated">Dec 2026</span>
-      <a href="../pb/fab.html" class="btn-open" style="background:linear-gradient(90deg,#4F46E5,#0D9488);color:#fff">
+      <a href="../pb/fab.html" class="btn-open">
         Open <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M6 2l4 4-4 4"/></svg>
       </a>
     </div>
   </article>
+
+</div>
 
 </div>
 

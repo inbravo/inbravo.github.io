@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -30,7 +30,7 @@
   --green:#10B981;
   --green-bg:#ECFDF5;
   --hdr:#0F172A;
-  --hdr-text: var(--text-primary);
+  --hdr-text:#fff;
   --heat0:#F1F5F9;
   --heat1:#BFDBFE;
   --heat2:#93C5FD;
@@ -55,7 +55,7 @@ a{color:var(--accent);text-decoration:none}
 .theme-btn:hover{border-color:var(--accent-amber);color:var(--hdr-text)}
 
 /* ── TAB NAV ── */
-.tab-nav{background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;position:sticky;top:44px;z-index:90}
+.tab-nav{background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;position:sticky;top:52px;z-index:90}
 .tab-nav::-webkit-scrollbar{display:none}
 .tab-btn{background:none;border:none;border-bottom:2px solid transparent;padding:.6rem .9rem;font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap;font-family:'Inter',sans-serif;transition:color .15s,border-color .15s}
 .tab-btn:hover{color:var(--text)}
@@ -375,8 +375,13 @@ a{color:var(--accent);text-decoration:none}
     .hdr-back svg { width: 10px; height: 10px; }
     .hdr-sep { width: 1px; height: 16px; background: var(--border-color); }
   </style>
+  <link rel="stylesheet" href="sales-header.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
 </head>
 <body>
+<div class="site-include"><div data-include="../html/header.html"></div></div>
 <!DOCTYPE html>
 <meta charset="UTF-8">
 
@@ -394,7 +399,6 @@ a{color:var(--accent);text-decoration:none}
   </div>
   <div class="hdr-right">
     <span class="hdr-meta">LeapLogic · Aug 2026</span>
-    <button class="theme-btn" id="theme-btn" title="Toggle theme">🌙</button>
   </div>
 </header>
 
@@ -1538,18 +1542,6 @@ tabBtns.forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
 // ══════════════════════════════════════════
 // THEME TOGGLE
 // ══════════════════════════════════════════
-const themeBtn=document.getElementById('theme-btn');
-function getTheme(){return document.documentElement.dataset.theme||'system';}
-function setTheme(t){
-  document.documentElement.dataset.theme=t;
-  themeBtn.textContent=t==='dark'?'☀️':'🌙';
-  localStorage.setItem('sales-theme',t);
-  drawBubbles();
-}
-themeBtn.addEventListener('click',()=>{
-  const cur=document.documentElement.dataset.theme;
-  setTheme(cur==='dark'?'light':'dark');
-});
 
 // ══════════════════════════════════════════
 // BUBBLE CHART
@@ -1845,9 +1837,7 @@ document.getElementById('acct-tbody').addEventListener('click',function(e){
   const tr=e.target.closest('tr[data-company]');
   if(tr) openPanelD(tr.dataset.company);
 });
-// Init theme, then draw — ensures CSS vars are applied before canvas reads them
-const _savedTheme=localStorage.getItem('sales-theme');
-setTheme(_savedTheme||'light');
+// Draw after layout settles
 setTimeout(drawBubbles,120);
 // Redraw if iframe resizes after initial paint
 if(typeof ResizeObserver!=='undefined'){

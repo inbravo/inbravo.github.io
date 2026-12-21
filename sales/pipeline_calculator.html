@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
   <!-- page-specific CSS restored from original -->
@@ -40,9 +40,7 @@ body {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   padding: 13px 20px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  
 }
 .header-inner {
   display: flex;
@@ -679,8 +677,13 @@ canvas { display: block; max-width: 100%; }
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pipeline Calculator</title>
+  <link rel="stylesheet" href="sales-header.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
 </head>
 <body>
+<div class="site-include"><div data-include="../html/header.html"></div></div>
 
 <header class="hdr">
   <div class="hdr-brand">
@@ -698,7 +701,6 @@ canvas { display: block; max-width: 100%; }
         <button class="scenario-btn" onclick="applyScenario('aggressive')">Aggressive</button>
       </div>
     </div>
-    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
   </div>
 </header>
 

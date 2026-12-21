@@ -804,3 +804,6 @@ details.ds-acc.is-flash { background: var(--ds-flash); }
 .ds-related a:hover { border-color: var(--ds-hover-border); background: var(--ds-hover-bg); }
 .ds-related a small { color: var(--ds-dim); font-weight: 500; margin-left: 3.9px; }
 
+
+/* Keep page-level `nav {}` rules from restyling the shared header */
+.site-header .sh-nav { position: static; background: none; border: 0; padding: 0; height: auto; backdrop-filter: none; box-shadow: none; }

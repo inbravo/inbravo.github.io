@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +19,7 @@
   --accent: var(--accent-amber);
   --accent-dim: var(--amber-bg);
   --hdr:#0F172A;
-  --hdr-text: var(--text-primary);
+  --hdr-text:#fff;
   --shadow:0 1px 3px rgba(0,0,0,.07),0 4px 16px rgba(0,0,0,.04);}
 
 
@@ -47,7 +47,7 @@ h1,h2,h3{font-family:'Inter',system-ui,sans-serif;line-height:1.2}
 
 .canvas-section{padding:1.25rem 1.25rem 0;overflow-x:auto}
 .canvas-wrap{position:relative;min-width:640px}
-.tl-sticky-hdr{position:sticky;top:44px;z-index:50;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tl-sticky-hdr{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.06)}
 #hdr-canvas{display:block;width:100%}
 #eos-canvas{display:block;width:100%;cursor:crosshair}
 
@@ -216,8 +216,13 @@ h1,h2,h3{font-family:'Inter',system-ui,sans-serif;line-height:1.2}
     .hdr-back svg { width: 10px; height: 10px; }
     .hdr-sep { width: 1px; height: 16px; background: var(--border-color); }
   </style>
+  <link rel="stylesheet" href="sales-header.css">
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
 </head>
 <body>
+<div class="site-include"><div data-include="../html/header.html"></div></div>
 <!DOCTYPE html>
 
 
@@ -230,7 +235,6 @@ h1,h2,h3{font-family:'Inter',system-ui,sans-serif;line-height:1.2}
   </div>
   <div class="hdr-right">
     <span class="hdr-meta">EU / UK · EMEA</span>
-    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
   </div>
 </header>
 
@@ -654,22 +658,14 @@ canvas.addEventListener('mousemove',e=>{
 canvas.addEventListener('mouseleave',()=>{tip.style.display='none';});
 
 // ── THEME ─────────────────────────────────────────────
-const themeBtn=document.getElementById('theme-btn');
 function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 
 function drawAll(){ drawHeader(); draw(); }
 
-function setTheme(t){
-  document.documentElement.dataset.theme=t;
-  themeBtn.textContent=t==='dark'?'☀️':'🌙';
-  lsSet('sales-theme',t);
-  drawAll();
-}
-themeBtn.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 
 // ── INIT ──────────────────────────────────────────────
-setTheme(lsGet('sales-theme')||'light');
+drawAll();
 
 document.fonts.ready.then(drawAll);
 
