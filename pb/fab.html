@@ -85,6 +85,7 @@ table{margin:0;border:0;border-radius:0;background:transparent}
 tr:not(:has(td)):not(:has(th:not(:empty))){display:none}
 main h3{margin:20px 0 8px}
 main h3:first-child{margin-top:0}
+.hunt>.mute:first-child{margin-top:18px}
 i.tip{margin:0 10px 0 6px;vertical-align:middle}
 main select,main input:not([type=checkbox]){margin:3px 0;min-height:36px}
 main input[type=checkbox]{margin-right:6px}
@@ -98,7 +99,7 @@ main :not(.grid)>.card+.card{margin-top:14px}
 <body>
 <header>
 <div class="top">
-<div><h1>Agentic AI Playbook for Semiconductor Equipment</h1><div class="mute">Correct agent answers at a cost you can plan for</div></div>
+<div><h1>Agentic AI Playbook for Semiconductor Equipment</h1></div>
 <div class="row">
 </div>
 </div>
@@ -194,9 +195,9 @@ const table=(h,rows)=>`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`
 const cards=a=>`<div class="grid">${a.map(([t,b])=>`<div class="card"><h3>${t}</h3>${b}</div>`).join('')}</div>`;
 const byNo=()=>[...U].sort((a,b)=>a[0].localeCompare(b[0]));
 const sel=(id,val,opts,label)=>`<label>${label} <select id="${id}">${opts.map(([v,t])=>`<option value="${v}"${v==val?' selected':''}>${t}</option>`).join('')}</select></label>`;
-const note=t=>`<div class="internal">Internal: ${t}</div>`;
 
-const Q=['What is Fabric used for today, and what sits in Palantir Foundry, Databricks and Snowflake?','Who owns the ontology decision?','What does the existing troubleshooting assistant cover, and who owns it?','What tool data may the Company use from customer fabs, under which contracts?','Which data is export-controlled, and how is access enforced now?','Which three decisions cost the most time or money today?','Which Fabric region, capacity size and encryption settings are in use?'];
+
+
 
 const SCREENS={
 industry:null, /* filled below */
@@ -383,7 +384,7 @@ ${table(['Total annual platform cost','Low','Expected','High','First year'],[['I
 <h2>Resources this use case needs</h2>
 ${table(['Resource','What is needed'],[['Data',u[7].map(e=>e+' ('+E[e][0]+')').join(', ')],['Fabric','Workspace, lakehouse, pipelines, semantic model'+(d.ctx=='O'?', ontology (preview)':'')],['Agent',[0,'Copilot on the semantic model','Fabric data agent','Data agent or Foundry agent with tools','Workflow with approval steps','Coordinator and specialist agents'][d.cls]+(docs?', document search index':'')],['Controls',HAR[d.har][0]+', autonomy '+d.aut+', agent identity, tracing'],['Environments','Development, test and production']])}
 <p><b>Not included:</b> the shared foundation (${effort(190)} at the blank-role rate), discovery, travel and taxes.</p>
-${note('Estimates until replaced with actuals. Volumes, tokens, calls, checker and judge shares, query, refresh, ontology and forecast capacity are assumptions. Capacity, search, storage, safety and model prices are not verified against Microsoft price lists. Capacity token rates match Microsoft documentation.')}`}]
+<p class="mute">Figures are estimates until replaced with actuals.</p>`}]
 };
 
 /* input guidance */
@@ -622,9 +623,8 @@ ${industry(a)}
 map:['Use case map',()=>filter()+tbl(['Use case',...list().map(name)],['06','09','10','11','12','13','14','15','17'].map(k=>[k+' '+U[k],...list().map(a=>a.u[k]?(a.u[k][0]?'<span title="Public evidence">●</span>':'<span title="Likely, confirm">○</span>'):'')]),'map')+'<p class="mute">● public evidence of the need. ○ likely, to be confirmed. Blank: no view. 00 Data freshness check is the suggested first step at every account.</p>'],
 timing:['Timing and presence',()=>filter()+tbl(['Account','Year ends','When to approach','Delivery centres','Service providers'],list().map(a=>[name(a),X[a.id][0],X[a.id][1],X[a.id][2].map(r=>`${r[0]} <span class="tag">${r[1]}</span>`).join('<br>'),X[a.id][3].map(r=>`${r[0]} <span class="tag">${r[1]}</span>`).join('<br>')]))+'<p class="mute">The approach window assumes budgets are planned a few months before the year ends. That is our assumption: confirm each cycle. “None found” does not mean no provider exists. Engineering centres are not necessarily where business data teams sit.</p>'],
 partners:['Partner plan',()=>filter()+tbl(['Partner','Accounts where it leads','Also present','What we ask the partner for','What we take in together'],Object.keys(PARTNERS).map(p=>[`<b>${p}</b>`,list().filter(a=>a.lead==p).map(name).join('<br>')||'-',list().filter(a=>a.also.includes(p)).map(name).join('<br>')||'-',...PARTNERS[p]]))+'<p class="mute">“Leads” means where we would start, based on public evidence. Share only the relevant account summary with a partner, never this page.</p>']};
-const body=()=>`<div class="hunt"><h2>Semiconductor equipment industry: sales plan</h2>
-<div class="mute">Which market, which account, which use case, and which partner to go with. Researched 21 December 2026 from public sources.</div>
-<div class="warn"><b>Internal only.</b> Do not share with customers or partners. Checked against source pages where they would open; anything else is marked not verified. Job postings may be filled or expired. Pressures, use case matches and opening lines are our view.</div>
+const body=()=>`<div class="hunt"><div class="mute">Which market, which account, which use case, and which partner to go with. Researched 21 December 2026 from public sources.</div>
+
 <div class="hnav">${Object.entries(V).map(([k,v])=>`<button data-hv="${k}" aria-selected="${k==view}">${v[0]}</button>`).join('')}</div>${V[view][1]()}</div>`;
 document.addEventListener('click',e=>{const t=e.target.closest('[data-hv],[data-ha]');if(!t)return;if(t.dataset.hv)view=t.dataset.hv;else{sel=t.dataset.ha;view='accounts';window.scrollTo(0,0)}render()});
 document.addEventListener('change',e=>{if(e.target.id=='hqh'){hq=e.target.value;render()}else if(e.target.id=='pickh'){sel=e.target.value;render()}});
