@@ -579,7 +579,6 @@ tbody tr:last-child td { border-bottom: none; }
 #p-flow ul{padding-left:16px}.srcrow{border-top:1px solid var(--bd);padding:4px 0}
 #p-flow .loop{margin:0 9% 10px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:10px}
 #p-flow .checks h2{margin-bottom:2px}#p-flow .box{padding:8px 14px}
-.mores{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
 @media(max-width:820px){.wheel,.checks{grid-template-columns:1fr}.wheel>.arr{transform:rotate(90deg)}}
 .gate{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}.gate .arr{font-size:16px;margin:0 6px}
 .flow.four{grid-template-columns:repeat(4,1fr)}#p-library .flow li{padding:6px 12px}#p-library .loop{margin:0 12% 10px 37%}
@@ -623,15 +622,6 @@ tbody tr:last-child td { border-bottom: none; }
 <div class="out"><b>Delivery executives</b><small>Add what was learned on each engagement</small></div>
 <div class="out"><b>Practice Leads</b><small>Approve and retire the narratives</small></div>
 </div>
-<div class="mores">
-<details class="more"><summary>Risks and controls</summary><ul>
-<li><b>Client names or terms leak:</b> SharePoint permissions, anonymise, review.</li>
-<li><b>Invented outcomes:</b> cite sources and quote only recorded results.</li>
-<li><b>Outdated regulation or platform claims:</b> ValidUntil date and an owner.</li>
-<li><b>Generic content:</b> no theme without an approved narrative.</li></ul></details>
-<details class="more"><summary>What to measure before rollout</summary><ul>
-<li>Time to first usable draft</li><li>Drafts approved with minor edits</li><li>Reuse of approved assets</li><li>Cost of each response</li><li>Confidentiality exceptions found in review</li></ul></details>
-</div>
 </section>
 
 <section class="pane" id="p-access">
@@ -652,14 +642,6 @@ tbody tr:last-child td { border-bottom: none; }
 <div class="out"><b>Showing the world</b><small>How KPI is unique</small></div>
 </div>
 <div class="same"><b>One language across sales and delivery.</b> Every executive is aware of, and enabled on, the best thought leadership in the space.</div>
-<details class="more"><summary>How it connects, licences and points to check</summary>
-<p>Claude’s Office add-ins support connectors, including MCP servers (<a href="https://claude.com/docs/office-agents/overview" target="_blank" rel="noopener">source</a>). Microsoft lists MCP-built agents as available in Word, Excel and PowerPoint (<a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes" target="_blank" rel="noopener">source</a>). One KAM server therefore serves both, with permissions enforced in SharePoint.</p>
-<table><thead><tr><th></th><th>Copilot</th><th>Claude</th></tr></thead><tbody><tr><td>Phase 1<br><small>built in</small></td><td>Agent Builder agent on the library (<a href="https://support.microsoft.com/en-us/sharepoint/copilot-in-sharepoint/get-started-with-agents-in-sharepoint" target="_blank" rel="noopener">source</a>)</td><td>Microsoft 365 connector (<a href="https://claude.com/docs/connectors/microsoft/365" target="_blank" rel="noopener">source</a>)</td></tr><tr><td>Phase 2<br><small>KAM server</small></td><td>Copilot declarative agent with MCP (<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agent-extend-action-mcp" target="_blank" rel="noopener">source</a>)</td><td>Custom connector (<a href="https://claude.com/docs/connectors/custom/remote-mcp" target="_blank" rel="noopener">source</a>)</td></tr><tr><td>Licence</td><td>Microsoft 365 Copilot or pay-as-you-go; Studio separate (<a href="https://support.microsoft.com/en-us/sharepoint/copilot-in-sharepoint/get-started-with-agents-in-sharepoint" target="_blank" rel="noopener">source</a>)</td><td>Connector on all plans; work account for SharePoint (<a href="https://claude.com/docs/connectors/microsoft/365" target="_blank" rel="noopener">source</a>)</td></tr></tbody></table>
-<ul>
-<li>Legacy SharePoint <code>.agent</code> files stop working after March 2027 (<a href="https://support.microsoft.com/en-us/sharepoint/copilot-in-sharepoint/get-started-with-agents-in-sharepoint" target="_blank" rel="noopener">source</a>).</li>
-<li>The Claude connector cannot be limited to one library, so protect sensitive folders with permissions (<a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide" target="_blank" rel="noopener">source</a>).</li>
-<li>A custom connector needs a public HTTPS server, or an Enterprise tunnel (<a href="https://claude.com/docs/connectors/custom/remote-mcp" target="_blank" rel="noopener">source</a>).</li>
-<li>Claude models in Copilot Studio are processed outside the EU Data Boundary (<a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability" target="_blank" rel="noopener">source</a>).</li></ul></details>
 </section>
 
 <section class="pane" id="p-library">
