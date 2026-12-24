@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Context Ladder: curate an e-commerce business model's context one definition at a time, and test what each one changes in the answers.">
+<link rel="icon" type="image/png" href="/images/inbravo.png">
+<link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+<script src="../js/jquery-1.11.3.min.js"></script>
+<script src="../js/csi.min.js"></script>
+<script src="../js/inbravo.js"></script>
+<title>The Context Ladder · InBravo</title>
+<style>
+  :root {
+    --page: #f7f7f5; --card: #ffffff; --ink: #191919; --muted: #454545; --line: #d8d7d2;
+    --before: #eb6834; --before-tint: #fdf0ea; --after: #2a78d6; --after-tint: #eaf2fc;
+    --a: #e4eefb; --b: #e2f4ec; --c: #efe9fb;
+    --good: #0a7d33; --bad: #b42318;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--page); }
+  .bf { max-width: 1120px; margin: 0 auto; padding: 28px 24px 56px; color: var(--ink); font: 15px/1.55 var(--sans); }
+  :where(.bf) p { margin: 0; color: inherit; }
+  :where(.bf) ul, :where(.bf) ol { margin: 0; font-size: inherit; line-height: inherit; color: inherit; }
+  :where(.bf) li { margin: 0; }
+  :where(.bf) h3, :where(.bf) h4 { margin: 0; color: var(--ink); text-transform: none; letter-spacing: 0; }
+  :where(.bf) h2 { border: 0; padding: 0; }
+  :where(.bf) pre { border: 0; margin: 0; color: var(--ink); }
+  :where(.bf) code, :where(.bf) pre { font-family: var(--mono); }
+  :where(.bf) code { color: inherit; background: none; padding: 0; font-size: .95em; }
+  :where(.bf) a { color: #1f5fae; }
+  .crumb { font-size: 13px; margin-bottom: 18px; }
+
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  :where(.bf) h1 { font-size: 38px; line-height: 1.15; letter-spacing: -.02em; margin: 8px 0 10px; }
+  :where(.bf) h2 { font-size: 22px; letter-spacing: -.01em; margin: 56px 0 4px; }
+  .lead { color: var(--muted); max-width: 720px; }
+  .tagline { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 10px !important; }
+  .how { display: flex; flex-wrap: wrap; gap: 8px 26px; list-style: none; padding: 0; margin: 16px 0 0 !important; }
+  .how li { position: relative; font-size: 14px; font-weight: 600; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 5px 14px; }
+  .how li:not(:last-child)::after { content: "→"; position: absolute; right: -19px; color: var(--muted); }
+  .via { font-size: 14px; color: var(--muted); margin-top: 8px !important; }
+
+  /* end-to-end story */
+  .story { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; margin-top: 20px; counter-reset: s; }
+  .story li { list-style: none; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .story li:not(:last-child)::after { content: "→"; position: absolute; right: -18px; top: 38%; color: var(--muted); }
+  .story b { display: block; margin: 8px 0 4px; font-size: 14px; }
+  .story p { font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; color: var(--muted); }
+
+  /* side by side */
+  .question { display: table; margin: 22px auto 18px; background: var(--ink); color: #fff; border-radius: 99px; padding: 10px 24px; font-weight: 600; }
+  .row { display: grid; grid-template-columns: 1fr 150px 1fr; align-items: stretch; }
+  .cell { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 6px 0; min-width: 0; }
+  .cell.before { border-left: 4px solid var(--before); }
+  .cell.after { border-left: 4px solid var(--after); }
+  .spine { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; padding: 0 8px; }
+  .spine::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px dashed var(--line); }
+  .spine em { position: relative; font-style: normal; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .spine strong { position: relative; background: var(--page); font-size: 14px; padding: 3px 4px; line-height: 1.3; }
+  .head .cell { font-weight: 700; font-size: 16px; }
+  .head .before { background: var(--before-tint); }
+  .head .after { background: var(--after-tint); }
+  .head small { display: block; font-weight: 500; font-size: 14px; color: var(--muted); }
+  .time { float: right; font-size: 13px; color: var(--muted); font-family: var(--mono); margin-left: 8px; }
+  .chip { display: inline-block; font-family: var(--mono); font-size: 13px; background: var(--page); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; margin: 3px 4px 0 0; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  pre { font-size: 13px; line-height: 1.75; background: var(--page); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
+  pre + pre { margin-top: 8px; }
+  mark { color: inherit; border-radius: 4px; padding: 1px 3px; }
+  .mA { background: var(--a); } .mB { background: var(--b); } .mC { background: var(--c); }
+  .key { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font: 700 13px var(--sans); border: 1px solid rgba(0,0,0,.18); background: #fff; margin-left: 6px; vertical-align: middle; }
+  .result { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 14px; border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .result:last-of-type { border-bottom: 0; }
+  .verdict { font-weight: 700; font-size: 18px; }
+  .bad { color: var(--bad); } .good { color: var(--good); }
+
+  .definition { background: var(--card); border: 1px solid var(--after); border-radius: 12px; padding: 16px 18px; margin: 12px 0; }
+  .definition h3 { font-size: 14px; }
+  .definition ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; list-style: none; margin-top: 10px; }
+  .definition li { border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  .definition li b { display: block; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 14px; }
+  th, td { text-align: left; padding: 9px 14px; border-top: 1px solid var(--line); font-size: 14px; }
+  thead th { border-top: 0; font-size: 14px; }
+  td.mark { font-weight: 600; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+  .facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; font-size: 14px; color: var(--muted); }
+  .facts b { display: block; font-size: 16px; color: var(--ink); }
+  .kb { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 14px; margin-top: 12px; }
+  .kb > div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+  .kb h4 { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .kb h4 span { font-weight: 500; font-size: 13px; color: var(--muted); }
+  .kb p { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .docs { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .docs small { width: 100%; font: 13px var(--mono); color: var(--muted); }
+  .docs code { font-size: 13px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); padding: 1px 7px; overflow-wrap: anywhere; }
+  .facts > div { display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; align-content: start; }
+  .facts .where { padding-top: 12px; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+  .facts .where span { display: block; border-top: 1px solid var(--line); padding-top: 10px; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .facts .where em { font: 13px var(--mono); font-style: normal; }
+  .facts .where small { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
+  .docs code i { font-style: normal; color: var(--muted); margin-left: 7px; }
+  .versus { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .versus > div { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--before); border-radius: 12px; padding: 16px 18px; }
+  .versus > .with { border-left-color: var(--after); }
+  .versus h3 { font-size: 15px; }
+  .versus ol { margin: 8px 0 0 !important; padding-left: 18px; font-size: 14px; }
+  .versus li { margin-top: 6px !important; }
+  .deep { margin-top: 16px; }
+  .deep summary { cursor: pointer; color: #1f5fae; font-weight: 600; font-size: 14px; }
+  .deep summary:hover { text-decoration: underline; }
+  .deep[open] summary { margin-bottom: 4px; }
+  .aside { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .story a { display: block; color: inherit; text-decoration: none; height: 100%; }
+  .walk { list-style: none; margin-top: 18px; }
+  .walk > li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; position: relative; padding-bottom: 30px; scroll-margin-top: 70px; }
+  .walk > li:not(:last-child)::before { content: ""; position: absolute; left: 16px; top: 34px; bottom: 0; border-left: 2px dashed var(--line); }
+  .walk > li > em { font-style: normal; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  .walk h3 { font-size: 18px; line-height: 34px; }
+  .files { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .files.center { justify-content: center; margin-top: 14px; }
+  .file { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 3px 10px 3px 3px; font: 13px var(--mono); min-width: 0; overflow-wrap: anywhere; }
+  .file i { flex: none; font: 700 12px var(--sans); letter-spacing: .06em; text-transform: uppercase; border-radius: 5px; padding: 3px 7px; }
+  .file.def i { background: var(--c); }
+  .file.eval i { background: var(--b); }
+  .hint { font-size: 14px; color: var(--muted); margin-top: 8px !important; }
+  .signs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .signs span { font-size: 14px; background: var(--before-tint); border-radius: 99px; padding: 3px 12px; }
+  .loop { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
+  .loop li { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .loop b { display: block; font-size: 14px; }
+  .suite { scroll-margin-top: 70px; }
+
+  /* workshop controls */
+  .stepbar { position: sticky; top: var(--top, 0px); z-index: 100; display: flex; gap: 6px; overflow-x: auto; background: var(--page); border-bottom: 1px solid var(--line); padding: 10px 0; margin-top: 6px; }
+  .stepbar a { display: flex; align-items: center; gap: 8px; white-space: nowrap; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 600; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 6px 16px 6px 8px; }
+  .stepbar i, .tabs i { font-style: normal; font-size: 12px; font-weight: 700; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; background: var(--page); color: var(--ink); }
+  .stepbar a[aria-current] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .walk > li { scroll-margin-top: calc(var(--top, 0px) + 66px) !important; }
+  .rungs { scroll-margin-top: calc(var(--top, 0px) + 66px); margin-top: 16px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tabs button { display: flex; align-items: center; gap: 8px; cursor: pointer; font: 600 14px var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px 8px 10px; }
+  .tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .suite[hidden] { display: none; }
+  .actions { margin-top: 4px !important; }
+  .btn { cursor: pointer; font: 600 14px var(--sans); background: var(--after); border: 0; border-radius: 8px; color: #fff; padding: 9px 16px; }
+  .btn:hover { filter: brightness(.92); }
+  .show { margin-top: 10px; }
+  .show summary { cursor: pointer; font-size: 14px; font-weight: 600; color: #1f5fae; }
+  .show pre { white-space: pre-wrap; margin-top: 8px !important; }
+  .check { display: flex; gap: 10px; align-items: baseline; margin-top: 14px !important; background: var(--b); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+  .check > b { flex: none; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .check em { font: 13px var(--mono); }
+
+  .guard { border: 1px solid var(--line); border-left: 4px solid var(--good); background: var(--b); border-radius: 10px; padding: 12px 14px; font-size: 14px; }
+  .guard.broke { border-left-color: var(--bad); background: var(--before-tint); }
+  .guard.open { border-left-color: var(--muted); background: var(--page); }
+  .guard p { margin-top: 4px !important; }
+  .guard .label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 0 !important; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .guard .label span { letter-spacing: 0; text-transform: none; font-size: 14px; }
+  .guard .ask { font-weight: 600; font-size: 15px; }
+
+  /* where the default context fails */
+  .misses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+  .miss { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--bad); border-radius: 12px; padding: 14px; min-width: 0; }
+  .miss h4 { font-size: 15px; line-height: 1.35; min-height: 2.7em; }
+  .miss p { margin-top: 8px !important; }
+  .miss small { display: block; font-size: 13px; color: var(--muted); }
+  .miss b { display: block; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .miss .said { background: var(--before-tint); border-radius: 8px; padding: 8px 10px; }
+  .miss .said b { font-size: 24px; color: var(--bad); }
+  .miss .truth { padding: 0 10px; }
+  .miss .truth b { font-size: 18px; color: var(--good); }
+  .miss .why { font-size: 14px; margin-bottom: 10px !important; }
+  .miss a { margin-top: auto; font-size: 14px; font-weight: 600; }
+  .bridge { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 16px; background: var(--card); border: 2px solid var(--before); border-radius: 12px; padding: 16px 18px; }
+  .bridge p { flex: 1 1 420px; font-size: 16px; }
+  .bridge a { background: var(--ink); color: #fff !important; text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 8px; padding: 10px 16px; white-space: nowrap; }
+
+  /* timing */
+  .legend { display: flex; gap: 20px; font-size: 14px; margin: 14px 0 10px; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; background: var(--before); }
+  .legend span:last-child::before { background: var(--after); }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 18px 14px; }
+  .phase { display: grid; grid-template-columns: 210px 1fr 110px; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .phase:last-child { border-bottom: 0; }
+  .phase.total { font-weight: 700; }
+  .bar { display: flex; align-items: center; gap: 8px; font: 13px var(--mono); height: 16px; }
+  .bar + .bar { margin-top: 2px; }
+  .bar i { display: block; height: 12px; border-radius: 0 4px 4px 0; background: var(--before); }
+  .bar + .bar i { background: var(--after); }
+  .delta { font-size: 14px; text-align: right; color: var(--muted); }
+
+  /* test suites */
+  .sub { font-size: 17px; margin: 30px 0 4px; }
+  .suites { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 16px; }
+  .suite { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
+  .suite h4 { font-size: 15px; display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .score { font-size: 14px; font-weight: 500; white-space: nowrap; background: var(--after-tint); border-radius: 99px; padding: 2px 10px; }
+  .suite .def { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .suite table { border: 0; border-radius: 0; margin: 8px 0; }
+  .suite th { padding: 6px 4px; font-size: 13px; color: var(--muted); }
+  .suite td { padding: 8px 4px; font-size: 14px; vertical-align: top; }
+  .suite td small { display: block; font-size: 13px; color: var(--muted); }
+  .suite th + th, .suite td.m { width: 52px; text-align: center; }
+  .suite td.m { font-weight: 700; font-size: 16px; }
+  .suite a { font-size: 13px; font-family: var(--mono); margin-top: auto; }
+  .totals { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 14px; margin-top: 14px; }
+  .totals div { background: var(--after-tint); border-radius: 12px; padding: 14px 16px; }
+  .totals small { display: block; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .totals b { display: block; font-size: 26px; letter-spacing: -.02em; }
+  .totals span { font-size: 14px; color: var(--muted); }
+  .foot { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+  .proof div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-size: 14px; }
+  .proof h3 { font-size: 14px; margin-bottom: 8px; }
+  .proof ul { padding-left: 18px; }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 28px; }
+    .story, .suites, .totals, .proof, .misses, .versus, .facts, .kb, .loop, .definition ul { grid-template-columns: minmax(0, 1fr); }
+    .walk > li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .walk > li::before { display: none; }
+    .story li:not(:last-child)::after { content: "↓"; right: 50%; top: auto; bottom: -21px; }
+    .row { grid-template-columns: 1fr; }
+    .spine { order: -1; flex-direction: row; justify-content: flex-start; gap: 8px; padding: 14px 0 2px; }
+    .spine::before { display: none; }
+    .head .spine { display: none; }
+    .cell.before::before { content: "Without curation"; }
+    .cell.after::before { content: "With curation"; }
+    .cell::before { display: block; font-size: 13px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .head .cell::before { content: none; }
+    .phase { grid-template-columns: 1fr; gap: 4px; }
+    .check { flex-direction: column; gap: 4px; }
+    .miss h4 { min-height: 0; }
+    .bridge p { flex-basis: auto; }
+    .suite { padding: 12px; }
+    .suite thead th { font-size: 12px; letter-spacing: 0; text-transform: none; }
+    .suite table { table-layout: fixed; }
+    .suite th + th, .suite td.m { width: 44px; padding-left: 0; padding-right: 0; }
+    .delta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div data-include="header.html"></div>
+<main class="bf">
+
+  <p class="crumb"><a href="context-engineering.html#aws">← Context Engineering · AWS Context</a></p>
+
+  <p class="eyebrow">Context curation, step by step</p>
+  <h1>The Context Ladder</h1>
+  <p class="tagline">A model gets you started. Curation gets you accurate.</p>
+  <p class="lead">Start with an e-commerce business model of customers, orders, products and payments. Then curate it rung by rung: every term it gets wrong is defined, and every definition is tested before it stays.</p>
+  <ol class="how"><li>Find the gap</li><li>Fix the business definition</li><li>Test before and after</li><li>Keep what works</li></ol>
+  <p class="via">Worked through on the AWS Context sample store.</p>
+
+  <h2>The AWS sample store</h2>
+  <p class="lead">AWS Context ships a basic e-commerce example, <code>agent-context-sample</code>. It is a ready-made place to test and learn.</p>
+  <div class="facts">
+    <div><b>9 tables</b>500 customers, 1,000 orders, 2,978 order lines<p class="where"><span>Find it in</span>AWS Glue → Databases → <em>agent_context_sample_database</em><small>Connection: <em>agent-context-sample-data-catalog</em></small></p></div>
+    <div><b>15 documents</b>9 table notes, 5 support chats and a store policy<p class="where"><span>Find it in</span>Amazon Bedrock → Knowledge Bases → the sample’s knowledge base<small>Connection: <em>agent-context-sample-managed-knowledgebase</em></small></p></div>
+    <div><b>Glossary terms</b>Order status, return and more<p class="where"><span>Find it in</span>AWS Context → <em>agent-context-sample</em> → Entities tab<small>Search for a term, such as “Pending order”</small></p></div>
+    <div><b>25 questions</b>With expected answers, ready to evaluate<p class="where"><span>Find it in</span>AWS Context → <em>agent-context-sample</em> → Evaluation tab<small>Run them from there as an evaluation</small></p></div>
+  </div>
+  <details class="deep">
+  <summary>See the nine tables and 15 documents by name</summary>
+  <h3 class="sub">The tables in its database</h3>
+  <div class="kb">
+    <div><h4>Customers <span>2 tables</span></h4>
+      <p>Who buys, and how they pay.</p>
+      <div class="docs"><code>customers<i>500</i></code><code>payment_methods<i>695</i></code></div></div>
+    <div><h4>Products <span>3 tables</span></h4>
+      <p>What is sold, with its variants and options.</p>
+      <div class="docs"><code>products<i>50</i></code><code>product_variants<i>591</i></code><code>variant_options<i>1,862</i></code></div></div>
+    <div><h4>Orders <span>4 tables</span></h4>
+      <p>What was bought, paid for and shipped.</p>
+      <div class="docs"><code>orders<i>1,000</i></code><code>order_items<i>2,978</i></code><code>payments<i>1,102</i></code><code>shipments<i>577</i></code></div></div>
+  </div>
+  <p class="aside">The number beside each table is its row count.</p>
+
+  <h3 class="sub">The documents in its knowledge base</h3>
+  <div class="kb">
+    <div><h4>Store policy <span>1 file</span></h4>
+      <p>The store’s rules. 6 of the 25 questions ask about them, such as how long a refund takes.</p>
+      <div class="docs"><code>documents/store_policy.md</code></div></div>
+    <div><h4>Support chats <span>5 files</span></h4>
+      <p>Customer conversations with support. 4 of the 25 questions ask what a customer wanted done with an order.</p>
+      <div class="docs"><small>documents/support_chats/</small><code>chat_000.md</code><code>chat_044.md</code><code>chat_058.md</code><code>chat_069.md</code><code>chat_073.md</code></div></div>
+    <div><h4>Table notes <span>9 files</span></h4>
+      <p>One note for each of the nine tables.</p>
+      <div class="docs"><small>documents/tables/</small><code>customers.md</code><code>order_items.md</code><code>orders.md</code><code>payment_methods.md</code><code>payments.md</code><code>product_variants.md</code><code>products.md</code><code>shipments.md</code><code>variant_options.md</code></div></div>
+  </div>
+  </details>
+  <p class="aside">The same nine tables are also <a href="https://github.com/inbravo/onto-foundry/tree/main/ecommerce/order-management">rebuilt in the repo with an ontology</a>, where a 20-question benchmark went from 11 to 17 right.</p>
+
+  <h2>The end-to-end story</h2>
+  <p class="lead">From a fresh sample to better answers, in six steps. Select a step to jump to it.</p>
+  <ol class="story">
+    <li><a href="#step-1"><span class="tag">Step 1</span><b>Set up</b><p>Create the sample: nine tables, 15 documents and 25 questions.</p></a></li>
+    <li><a href="#step-2"><span class="tag">Step 2</span><b>Baseline</b><p>Run the sample’s 25 questions before changing anything.</p></a></li>
+    <li><a href="#step-3"><span class="tag">Step 3</span><b>Probe</b><p>Ask in chat and see where the default context gets it wrong.</p></a></li>
+    <li><a href="#step-4"><span class="tag">Step 4</span><b>Define</b><p>Add definitions one at a time, each with its own eval.</p></a></li>
+    <li><a href="#step-5"><span class="tag">Step 5</span><b>Prove</b><p>Test all six together, then the default 25 again.</p></a></li>
+    <li><a href="#step-6"><span class="tag">Step 6</span><b>Reset</b><p>Delete the sample. It is billed while it exists.</p></a></li>
+  </ol>
+
+  <div class="walkzone">
+  <h2>Walk through it</h2>
+  <div class="stepbar" role="navigation" aria-label="Walkthrough steps"><a href="#step-1"><i>1</i>Set up</a><a href="#step-2"><i>2</i>Baseline</a><a href="#step-3"><i>3</i>Probe</a><a href="#step-4"><i>4</i>Define</a><a href="#step-5"><i>5</i>Prove</a><a href="#step-6"><i>6</i>Reset</a></div>
+  <ol class="walk">
+    <li id="step-1"><em>1</em><div>
+      <h3>Set up: create the sample</h3>
+      <p>In AWS Context, choose <b>Overview → Quick create → Create context with sample data</b>. You get the nine tables and a knowledge base with the 15 documents.</p>
+      <p class="check"><b>You should see</b> <span><em>agent-context-sample</em> with status <b>Active</b>, and the message “Data ingestion for “agent-context-sample” is complete”. It usually takes a few minutes.</span></p>
+    </div></li>
+
+    <li id="step-2"><em>2</em><div>
+      <h3>Baseline: run the default eval</h3>
+      <p>Open the <b>Evaluation</b> tab and run the 25 questions that come with the sample. Note the scores: this is your baseline.</p>
+      <div class="files"><span class="file eval"><i>Eval</i><span>Built into the sample: 25 questions</span></span><span class="file eval"><i>Eval</i><a href="https://github.com/inbravo/onto-foundry/blob/main/ecommerce/order-management/06-aws-context/07-aws-sample-regression/scenarios.json">07-aws-sample-regression/scenarios.json</a></span></div>
+      <p class="hint">Most of these questions spell out what they mean, such as “revenue from delivered orders”. A good score does not yet show that business terms are understood.</p>
+      <p class="check"><b>You should see</b> <span>The run marked <b>Complete</b>, with a Correctness score, a Goal success rate and an average retrieval latency.</span></p>
+    </div></li>
+
+    <li id="step-3"><em>3</em><div>
+      <h3>Probe: the default context gets these wrong</h3>
+      <p>Ask the way a business user would, without spelling out the rule. The data is all there, but nothing says what these words mean, so the agent guesses.</p>
+      <div class="misses">
+        <article class="miss">
+          <h4>“What is our total revenue?”</h4>
+          <p class="said"><small>Default context answered</small><b>✕ 1,676,821.06</b></p>
+          <p class="truth"><small>Correct</small><b>✓ 775,152.87</b></p>
+          <p class="why">Summed every payment, whatever happened to the order.</p>
+          <a href="#metric-1">Fixed by Rung 1 →</a>
+        </article>
+        <article class="miss">
+          <h4>“What is our open order backlog?”</h4>
+          <p class="said"><small>Default context answered</small><b>✕ 525</b></p>
+          <p class="truth"><small>Correct</small><b>✓ 876,181.54</b></p>
+          <p class="why">Counted orders. Backlog here means their value.</p>
+          <a href="#metric-2">Fixed by Rung 2 →</a>
+        </article>
+        <article class="miss">
+          <h4>“How many active customers do we have?”</h4>
+          <p class="said"><small>Default context answered</small><b>✕ 0</b></p>
+          <p class="truth"><small>Correct</small><b>✓ 425</b></p>
+          <p class="why">Made up its own rule, a US address with a zip code, and found nobody.</p>
+          <a href="#metric-3">Fixed by Rung 3 →</a>
+        </article>
+        <article class="miss">
+          <h4>“How many repeat customers do we have?”</h4>
+          <p class="said"><small>Default context answered</small><b>✕ 438</b></p>
+          <p class="truth"><small>Correct</small><b>✓ 81</b></p>
+          <p class="why">Counted every customer with an order, not two delivered ones.</p>
+          <a href="#metric-4">Fixed by Rung 4 →</a>
+        </article>
+        <article class="miss">
+          <h4>“What is our top product by revenue?”</h4>
+          <p class="said"><small>Default context answered</small><b>✕ 1,383,430,959.34</b></p>
+          <p class="truth"><small>Correct</small><b>✓ 132,106.91</b></p>
+          <p class="why">Right product, but it multiplied line prices by payment amounts.</p>
+          <a href="#metric-5">Fixed by Rung 5 →</a>
+        </article>
+        <article class="miss">
+          <h4>“What is our revenue in Texas?”</h4>
+          <p class="said"><small>Default context answered</small><b>✕ 413,660.71</b></p>
+          <p class="truth"><small>Correct</small><b>✓ 191,299.23</b></p>
+          <p class="why">Counted every order, including cancelled and pending ones.</p>
+          <a href="#metric-6">Fixed by Rung 6 →</a>
+        </article>
+      </div>
+      <p class="foot">Answers from one run with the qwen2.5 model, given the table descriptions alone. Your run may differ.</p>
+      <p class="hint">The AWS Context trace for total revenue shows the same guessing:</p>
+      <div class="signs"><span>It searches for a definition</span><span>It sends two queries for one question</span><span>The SQL has no status filter</span></div>
+      <div class="bridge">
+        <p><b>So the default context is not enough.</b> The data is real, but the meaning is guessed. Add your business definitions, and the agent answers from your context instead of its own assumptions.</p>
+        <a href="#step-4">Start curating ↓</a>
+      </div>
+      <p class="check"><b>You should see</b> <span>Confident answers that do not match the correct ones. Open each trace to see what the agent assumed.</span></p>
+    </div></li>
+
+    <li id="step-4"><em>4</em><div>
+      <h3>Define: climb the ladder one definition at a time</h3>
+      <p>Each rung takes one wrong answer from step 3 and gives the agent the business definition it was missing.</p>
+      <ol class="loop">
+        <li><b>Before</b>Run the definition’s eval file</li>
+        <li><b>Add</b>Paste its definition into Actions → Customize context → Customize retrieval instructions</li>
+        <li><b>After</b>Duplicate the eval and run it again</li>
+        <li><b>Decide</b>Keep it if the metric questions turn right and the <span class="tag">guard</span> stays right</li>
+      </ol>
+      <p class="hint">There is one set of retrieval instructions, so each paste replaces the last. That tests every definition on its own.</p>
+      <div class="rungs" id="rungs">
+        <div class="tabs" role="tablist" aria-label="Rungs" id="tabs"></div>
+        <div id="suites"></div>
+      </div>
+      <p class="check"><b>You should see</b> <span>With rung 1 in place, one query that keeps only processed and delivered orders. The expected answer is 775,152.87.</span></p>
+    </div></li>
+
+    <li id="step-5"><em>5</em><div>
+      <h3>Prove: combine them and check for regressions</h3>
+      <p>Paste the combined file, which holds all six within the 2,048-character limit. Run its 24 questions, then the default 25 again.</p>
+      <div class="files"><span class="file def"><i>Definition</i><a href="https://github.com/inbravo/onto-foundry/blob/main/ecommerce/order-management/06-aws-context/00-all-metrics/all-metrics-definition.md">all-metrics-definition.md</a></span><span class="file eval"><i>Eval</i><a href="https://github.com/inbravo/onto-foundry/blob/main/ecommerce/order-management/06-aws-context/00-all-metrics/scenarios.json">00-all-metrics/scenarios.json</a></span><span class="file eval"><i>Eval</i><span>Default 25, duplicated from step 2</span></span></div>
+      <p class="actions"><button type="button" class="btn" data-copy="00-all-metrics">Copy the combined definition</button></p>
+      <div class="totals">
+        <div><small>Step 4: each definition on its own</small><b>8 → 21</b><span>of 24 right</span></div>
+        <div><small>Step 5: all six together</small><b>8 → 19</b><span>of 24 right</span></div>
+        <div><small>Default questions, to catch regressions</small><b>8 → 9</b><span>of 15 answered from tables: 2 better, 1 worse (orders shipped to another address)</span></div>
+      </div>
+      <p class="foot">Right or wrong marks come from one run with the qwen2.5 model, scoring the rows each query returned. Two guard cases fail in the combined run: “most orders” returns the customer ID, not the name, and “most order lines” was wrong before too.</p>
+      <p class="check"><b>You should see</b> <span>Metric questions turning right while the guard questions stay right. Where one does not, open <b>View logs → View retrieval traces</b>.</span></p>
+    </div></li>
+
+    <li id="step-6"><em>6</em><div>
+      <h3>Reset: clean up</h3>
+      <p>Delete the retrieval instructions to go back to the baseline. Delete the sample when you finish, because it is billed while it exists.</p>
+      <p class="check"><b>You should see</b> <span><em>agent-context-sample</em> gone from <b>Agent context</b>. Then confirm in Amazon Bedrock, S3 and AWS Glue that its knowledge base, bucket and database are gone too, so nothing keeps billing.</span></p>
+    </div></li>
+  </ol>
+  </div>
+
+  <h2>Behind the scenes: without and with curation</h2>
+  <p class="lead">Ask “What is our total revenue?” and this is what the agent does without rung 1 and with it.</p>
+  <div class="files center"><span class="file def"><i>Definition</i><a href="https://github.com/inbravo/onto-foundry/blob/main/ecommerce/order-management/06-aws-context/01-revenue/revenue-definition.md">revenue-definition.md</a></span><span class="file eval"><i>Eval</i><a href="https://github.com/inbravo/onto-foundry/blob/main/ecommerce/order-management/06-aws-context/01-revenue/total-revenue-scenario.json">total-revenue-scenario.json (one question)</a></span></div>
+  <div class="versus">
+    <div class="without"><h3>Without curation</h3>
+      <ol>
+        <li>It finds tables and columns, but no agreed meaning of “revenue”.</li>
+        <li>It goes looking for a definition, too late to shape the queries it is already sending.</li>
+        <li>It guesses with two queries, one on payments and one on all order lines, ignoring order status.</li>
+        <li>You likely get 1.68M or 1.50M, after 11.1 s.</li>
+      </ol></div>
+    <div class="with"><h3>With curation</h3>
+      <ol>
+        <li>It finds the same tables and columns, plus your definition of “revenue”.</li>
+        <li>The meaning is settled: processed and delivered orders.</li>
+        <li>It writes one query that filters by order status and leaves payments out.</li>
+        <li>You should get 775,152.87, after 9.1 s.</li>
+      </ol></div>
+  </div>
+  <p class="hint">Read from two real traces. They do not show the search results or the final answers, so those parts are inferred.</p>
+
+  <details class="deep">
+  <summary>See it step by step: searches, SQL and timings</summary>
+  <p class="hint">A star marks what the trace does not show.</p>
+  <div class="question">“What is our total revenue?”</div>
+
+  <div class="row head">
+    <div class="cell before">Without curation<small>No revenue definition</small></div>
+    <div class="spine"></div>
+    <div class="cell after">With curation<small>revenue-definition.md added</small></div>
+  </div>
+
+  <div class="row">
+    <div class="cell before"><span class="time">1.7 s</span><span class="chip">total revenue</span><span class="chip">orders dataset price amount</span></div>
+    <div class="spine"><em>1</em><strong>Decide what to search</strong></div>
+    <div class="cell after"><span class="time">2.4 s</span><span class="chip">revenue</span><span class="chip">payments transaction_type amount</span></div>
+  </div>
+
+  <div class="row">
+    <div class="cell before"><span class="time">2.5 s</span>Finds tables and columns.<p class="note">No agreed meaning of “revenue”.*</p></div>
+    <div class="spine"><em>2</em><strong>Search the context</strong></div>
+    <div class="cell after"><span class="time">3.2 s</span>Finds tables and columns.<p class="note">And your definition of “revenue”.*</p></div>
+  </div>
+
+  <div class="row">
+    <div class="cell before"><span class="time">5.8 s</span><b>Still unsure.</b> Searches again:<br><span class="chip">revenue definition net of refunds cancelled orders</span><p class="note">Sent together with the queries, so it could not shape them.</p></div>
+    <div class="spine"><em>3</em><strong>Settle the meaning</strong></div>
+    <div class="cell after"><span class="time">5.4 s</span><b>Settled:</b> processed and delivered orders.*<p class="note">No further search.</p></div>
+  </div>
+
+  <div class="definition">
+    <h3>What <code>revenue-definition.md</code> tells the agent, and where each rule lands in the SQL</h3>
+    <ul>
+      <li class="mA"><b>A · Measure</b>“Total line price of orders”</li>
+      <li class="mB"><b>B · Filter</b>“Processed or delivered”. Excludes pending and cancelled.</li>
+      <li class="mC"><b>C · Not the same as</b>Net sales or gross charges, so leave <code>payments</code> out.</li>
+    </ul>
+  </div>
+
+  <div class="row">
+    <div class="cell before">
+<pre><mark class="mC">SELECT transaction_type,
+  COUNT(*), SUM(amount)
+FROM payments</mark><span class="key">C</span>
+GROUP BY transaction_type</pre>
+<pre>SELECT COUNT(*), <mark class="mA">SUM(price)</mark><span class="key">A</span>
+FROM order_items
+<span class="bad">-- no join, no status filter</span><span class="key">B</span></pre>
+      <p class="note">Two readings of “revenue”, neither is yours.</p>
+    </div>
+    <div class="spine"><em>4</em><strong>Write the SQL</strong></div>
+    <div class="cell after">
+<pre>SELECT <mark class="mA">SUM(oi.price)</mark><span class="key">A</span> AS revenue,
+  COUNT(*) AS line_count
+FROM order_items oi
+JOIN orders o
+  ON oi.order_id = o.order_id
+<mark class="mB">WHERE o.status IN
+  ('processed', 'delivered')</mark><span class="key">B</span>
+<span class="good">-- payments not queried</span><span class="key">C</span></pre>
+      <p class="note">One query. It follows your example query, down to the aliases.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="cell before"><span class="time">sent 6.2 s</span><b>Returns*</b>
+      <div class="result"><span>payments received</span><span>1,676,821.06</span></div>
+      <div class="result"><span>refunds</span><span>174,087.69</span></div>
+      <div class="result"><span>all order lines</span><span>1,676,821.06</span></div>
+    </div>
+    <div class="spine"><em>5</em><strong>Run it on the data</strong></div>
+    <div class="cell after"><span class="time">sent 5.6 s</span><b>Returns*</b>
+      <div class="result"><span>revenue</span><span>775,152.87</span></div>
+      <div class="result"><span>order lines</span><span>1,380</span></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="cell before"><span class="time">11.1 s</span><p class="verdict bad">✕ Likely 1.68M or 1.50M*</p><p class="note">The trace does not show the final answer.</p></div>
+    <div class="spine"><em>6</em><strong>Answer</strong></div>
+    <div class="cell after"><span class="time">9.1 s</span><p class="verdict good">✓ Expected 775,152.87*</p><p class="note">Confirm against the console answer and score.</p></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Quality of the SQL against the definition</th><th>Without curation</th><th>With curation</th></tr></thead>
+    <tbody>
+      <tr><td>Sums the price on order lines</td><td class="mark good">✓ yes</td><td class="mark good">✓ yes</td></tr>
+      <tr><td>Looks at order status</td><td class="mark bad">✕ no</td><td class="mark good">✓ yes</td></tr>
+      <tr><td>Counts only processed and delivered orders</td><td class="mark bad">✕ no</td><td class="mark good">✓ yes</td></tr>
+      <tr><td>Keeps payments and refunds out</td><td class="mark bad">✕ no</td><td class="mark good">✓ yes</td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub">Where the time went</h3>
+  <p class="lead">Seconds in each stage, from trace timestamps. One run each, so treat the difference as a first sign, not a benchmark. Stages are rounded.</p>
+  <div class="legend"><span>Without curation</span><span>With curation</span></div>
+  <div class="panel" id="timing"></div>
+  </details>
+
+  <h2>What is shown and what is next</h2>
+  <div class="proof">
+    <div><h3 class="good">✓ Shown</h3><ul><li>The SQL follows the revenue definition.</li><li>The traced queries return the values shown, checked on the sample data.</li><li>Test cases for all six definitions.</li></ul></div>
+    <div><h3>○ Not yet shown</h3><ul><li>Final answers and evaluation scores from the console.</li><li>Response time over repeated runs.</li><li>Traces for the other five definitions.</li></ul></div>
+    <div><h3>→ Next</h3><ul><li>Run the evaluation sets before and after.</li><li>Record scores in <code>results_sheet.md</code>.</li><li><a href="https://github.com/inbravo/onto-foundry/tree/main/ecommerce/order-management/06-aws-context">Test files on GitHub</a></li></ul></div>
+  </div>
+
+</main>
+<div data-include="footer.html"></div>
+<script>
+  // Stage boundaries in milliseconds, from the two AWS traces
+  const STAGES = ["Decide what to search", "Search the context", "Review and write the SQL", "Run the SQL", "Review results and answer"];
+  const NOT_READY = [0, 1662, 2528, 5800, 7140, 11064];
+  const READY     = [0, 2412, 3192, 5354, 6858, 9108];
+
+  const SCALE = 11064;
+  const bar = (ms, label) =>
+    `<div class="bar" title="${label}: ${(ms / 1000).toFixed(2)} s"><i style="width:${(ms / SCALE * 90).toFixed(1)}%"></i>${(ms / 1000).toFixed(1)} s</div>`;
+
+  const rows = STAGES.map((name, i) => [name, NOT_READY[i + 1] - NOT_READY[i], READY[i + 1] - READY[i]]);
+  rows.push(["Total", NOT_READY.at(-1), READY.at(-1)]);
+  document.getElementById("timing").innerHTML = rows.map(([name, a, b]) => {
+    const d = (b - a) / 1000;
+    return `<div class="phase${name === "Total" ? " total" : ""}"><div>${name}</div>
+      <div>${bar(a, "Without curation")}${bar(b, "With curation")}</div>
+      <div class="delta">${d < 0 ? Math.abs(d).toFixed(1) + " s faster" : d.toFixed(1) + " s slower"}</div></div>`;
+  }).join("");
+
+  // [title, folder, definition, [isGuard, question, expected, rightBefore, rightAfter]] — from the test files
+  const METRICS = [["Revenue", "01-revenue", "Line price of processed and delivered orders.", [[false, "What is our total revenue?", "Total revenue is 775,152.87.", false, true], [false, "How much revenue has the Jigsaw Puzzle product brought in?", "Jigsaw Puzzle revenue is 2,730.27.", false, true], [false, "Which customer has brought in the most revenue, and how much?", "Yara Moore brought in the most revenue, 12,157.03.", false, false], [true, "What is the total value of pending orders?", "The total value of pending orders is 727,580.50.", true, true]]], ["Open order backlog", "02-open-order-backlog", "Value of pending and processed orders.", [[false, "What is our open order backlog?", "The open order backlog is 876,181.54.", false, true], [false, "How many orders are in the open order backlog?", "There are 525 orders in the open order backlog.", true, true], [false, "How much of the open order backlog is for the Espresso Machine product?", "Espresso Machine accounts for 146,570.87 of the open order backlog.", false, true], [true, "How many orders are pending?", "There are 423 pending orders.", true, true]]], ["Active customer", "03-active-customer", "Has at least one order that is not cancelled.", [[false, "How many active customers do we have?", "There are 425 active customers.", false, true], [false, "How many of our customers are not active?", "75 customers are not active.", false, true], [false, "How many active customers live in Texas?", "97 active customers live in Texas.", false, true], [true, "How many customers have never placed an order?", "62 customers have never placed an order.", true, true]]], ["Repeat customer", "04-repeat-customer", "Two or more delivered orders.", [[false, "How many repeat customers do we have?", "There are 81 repeat customers.", false, true], [false, "How many orders came from repeat customers?", "Repeat customers account for 172 orders.", false, false], [false, "How many repeat customers live in California?", "11 repeat customers live in California.", false, true], [true, "Which customer has placed the most orders, and how many?", "Harper Johansson has placed the most orders, with 9.", true, true]]], ["Top product by revenue", "05-top-product-by-revenue", "Highest revenue, not most units or orders.", [[false, "What is our top product by revenue, and how much revenue did it bring in?", "The top product by revenue is Espresso Machine, with 132,106.91.", false, true], [false, "What are our top three products by revenue, with the revenue of each?", "The top three products by revenue are Espresso Machine (132,106.91), Digital Camera (124,067.07), Laptop (96,954.67).", false, true], [false, "How much revenue did the Espresso Machine bring in?", "Espresso Machine revenue is 132,106.91.", true, true], [true, "What is the name of the product that appears on the most order lines across all orders?", "Cycling Helmet appears on the most order lines, 106.", false, false]]], ["Revenue by state", "06-revenue-by-state", "Uses the state shipped to, not the home state.", [[false, "What is our revenue in Texas?", "Revenue in Texas is 191,299.23.", false, true], [false, "What is our revenue in California?", "Revenue in California is 165,748.01.", true, true], [false, "Which three states bring in the most revenue, and how much does each bring in?", "The top three states by revenue are TX (191,299.23), CA (165,748.01), CO (57,049.33).", false, true], [true, "How many customers live in Texas?", "112 customers live in Texas.", true, true]]]];
+  const mark = ok => ok ? '<span class="good" aria-label="right">✓</span>' : '<span class="bad" aria-label="wrong">✕</span>';
+
+  const BLOB = "https://github.com/inbravo/onto-foundry/blob/main/ecommerce/order-management/06-aws-context/";
+  const chip = (kind, name, path) => `<span class="file ${kind}"><i>${kind === "def" ? "Definition" : "Eval"}</i><a href="${BLOB}${path}">${name}</a></span>`;
+
+  // The definition files, as they are in the repo, so they can be copied straight into the console
+  const DEFINITIONS = {"00-all-metrics": "# Store metrics: all\n- Revenue is the total line price (sum of order_items.price) of orders that are processed or delivered, in USD.\n- Revenue excludes pending orders, which can still be cancelled or modified, and cancelled orders, which were refunded.\n- Revenue is not net sales (charges minus refunds) or gross charges (all payments before refunds).\n- Order value is not revenue: it is the sum of order_items.price for the orders asked about, whatever their status.\n- Open orders are orders whose status is 'pending' or 'processed'. Delivered and cancelled orders are not open.\n- Open order backlog is the value of open orders: the sum of their order_items.price.\n- The number of orders in the backlog is the number of distinct open orders.\n- Pending orders alone are not the backlog.\n- An active customer has at least one order whose status is pending, processed or delivered.\n- A customer with only cancelled orders, or with no orders, is not active.\n- Customers who are not active are all customers minus active customers.\n- Count customers by user_id, never by name.\n- Order count means every order, including cancelled and pending ones.\n- A repeat customer is a person with two or more orders with status 'delivered'.\n- Orders from repeat customers are their delivered orders: count orders, not customers.\n- Group customers by user_id and show them by first_name and last_name.\n- The top product by revenue has the highest revenue, not the most units or the most orders.\n- A product includes all its variants: group by order_items.product_id and show products.name.\n- For revenue or sales by state, use the state the order was shipped to: orders.ship_state.\n- customers.state is where the customer lives. Use it only for questions about where customers live.\n- Apply a definition above only when the question uses that term. Otherwise include orders of every status.\n- Say which definition you used.\n", "01-revenue": "# Data dictionary: revenue\n\n## Definition\n\nRevenue is the total line price of orders that are processed or delivered. In USD.\n\n## Excludes\n\n- pending, can still be cancelled or modified\n- cancelled, because they were refunded\n\n## Example query\n\n```sql\nSELECT SUM(oi.price) AS revenue\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.order_id\nWHERE o.status IN ('processed', 'delivered')\n```\n\n## Not the same as\n\n- Net sales, charges minus refunds\n- Gross charges, all payments before refunds\n", "02-open-order-backlog": "# Store metrics: open order backlog\n- Open orders are orders whose status is 'pending' or 'processed'. Delivered and cancelled orders are not open.\n- Open order backlog is the value of open orders: the sum of their order_items.price.\n- The number of orders in the backlog is the number of distinct open orders.\n- Pending orders alone are not the backlog.\n- Apply a definition above only when the question uses that term. Otherwise include orders of every status.\n- Say which definition you used.\n", "03-active-customer": "# Store metrics: active customer\n- An active customer has at least one order whose status is pending, processed or delivered.\n- A customer with only cancelled orders, or with no orders, is not active.\n- Customers who are not active are all customers minus active customers.\n- Count customers by user_id, never by name.\n- Apply a definition above only when the question uses that term. Otherwise include orders of every status.\n- Say which definition you used.\n", "04-repeat-customer": "# Store metrics: repeat customer\n- Order count means every order, including cancelled and pending ones.\n- A repeat customer is a person with two or more orders with status 'delivered'.\n- Orders from repeat customers are their delivered orders: count orders, not customers.\n- Group customers by user_id and show them by first_name and last_name.\n- Apply a definition above only when the question uses that term. Otherwise include orders of every status.\n- Say which definition you used.\n", "05-top-product-by-revenue": "# Store metrics: top product by revenue\n- Revenue is the total line price (sum of order_items.price) of orders that are processed or delivered, in USD.\n- The top product by revenue has the highest revenue, not the most units or the most orders.\n- A product includes all its variants: group by order_items.product_id and show products.name.\n- Apply a definition above only when the question uses that term. Otherwise include orders of every status.\n- Say which definition you used.\n", "06-revenue-by-state": "# Store metrics: revenue by state\n- Revenue is the total line price (sum of order_items.price) of orders that are processed or delivered, in USD.\n- For revenue or sales by state, use the state the order was shipped to: orders.ship_state.\n- customers.state is where the customer lives. Use it only for questions about where customers live.\n- Apply a definition above only when the question uses that term. Otherwise include orders of every status.\n- Say which definition you used.\n"};
+  const TABS = ["Revenue", "Backlog", "Active", "Repeat", "Top product", "By state"];
+
+  // What each rung's guard case protects, and what its two results say
+  const PROTECTS = [
+    "A question about pending orders must not be filtered down to revenue orders.",
+    "A question about pending orders must not be widened to the whole backlog.",
+    "“Never placed an order” must not turn into “not active”.",
+    "“Most orders” must still count every status, not delivered orders only.",
+    "“Most order lines” must not turn into a ranking by revenue.",
+    "“Where customers live” must use the home state, not the shipping state.",
+  ];
+  const verdict = (before, after) =>
+    after ? ["held", before ? "Stayed right, so the definition did not leak." : "Wrong before and right after."]
+    : before ? ["broke", "Broke once the definition was added. Do not keep the definition as written."]
+    : ["open", "Wrong before and after, so it cannot show a leak yet."];
+  const escapeHtml = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  document.getElementById("tabs").innerHTML = TABS.map((name, i) =>
+    `<button type="button" role="tab" id="tab-${i + 1}" aria-controls="metric-${i + 1}"><i>${i + 1}</i>${name}</button>`).join("");
+
+  document.getElementById("suites").innerHTML = METRICS.map(([title, folder, def, cases], i) => {
+    const before = cases.filter(c => c[3]).length, after = cases.filter(c => c[4]).length;
+    const file = `${folder.slice(3)}-definition.md`;
+    const [, question, answer, wasRight, isRight] = cases.find(c => c[0]);
+    const [state, meaning] = verdict(wasRight, isRight);
+    return `<article class="suite" id="metric-${i + 1}" role="tabpanel" aria-labelledby="tab-${i + 1}">
+      <h4>Rung ${i + 1}: ${title}<span class="score">${before} → <b>${after}</b> of ${cases.length} right</span></h4>
+      <p class="def">${def}</p>
+      <div class="files">${chip("def", file, `${folder}/${file}`)}${chip("eval", `${folder}/scenarios.json`, `${folder}/scenarios.json`)}</div>
+      <p class="actions"><button type="button" class="btn" data-copy="${folder}">Copy definition</button></p>
+      <details class="show"><summary>Read the definition</summary><pre>${escapeHtml(DEFINITIONS[folder])}</pre></details>
+      <table>
+        <thead><tr><th>Test question and correct answer</th><th>Before</th><th>After</th></tr></thead>
+        <tbody>${cases.map(([guard, q, expected, b, a]) => `
+          <tr><td>${q}${guard ? ' <span class="tag">guard</span>' : ''}<small>${expected}</small></td>
+              <td class="m">${mark(b)}</td><td class="m">${mark(a)}</td></tr>`).join("")}
+        </tbody>
+      </table>
+      <div class="guard ${state}">
+        <p class="label">Guard case used<span>Before ${mark(wasRight)} After ${mark(isRight)}</span></p>
+        <p class="ask">“${question}”</p>
+        <p>Correct answer: ${answer}</p>
+        <p><b>Protects:</b> ${PROTECTS[i]}</p>
+        <p><b>Result:</b> ${meaning}</p>
+      </div>
+    </article>`;
+  }).join("");
+
+  // Rungs: one at a time
+  const tabs = [...document.querySelectorAll("#tabs [role=tab]")];
+  const showRung = n => tabs.forEach((tab, i) => {
+    const on = i + 1 === n;
+    tab.setAttribute("aria-selected", on);
+    tab.tabIndex = on ? 0 : -1;
+    document.getElementById(`metric-${i + 1}`).hidden = !on;
+  });
+  const goToRung = n => { showRung(n); document.getElementById("rungs").scrollIntoView(); };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => showRung(i + 1));
+    tab.addEventListener("keydown", e => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const next = (i + step + tabs.length) % tabs.length;
+      showRung(next + 1);
+      tabs[next].focus();
+    });
+  });
+  document.addEventListener("click", e => {
+    const link = e.target.closest('a[href^="#metric-"]');
+    if (link) { e.preventDefault(); goToRung(Number(link.hash.slice(8))); }
+  });
+  showRung(1);
+  if (/^#metric-[1-6]$/.test(location.hash)) goToRung(Number(location.hash.slice(8)));
+
+  // Copy a definition
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch {
+      const box = Object.assign(document.createElement("textarea"), { value: text });
+      document.body.append(box);
+      box.select();
+      const ok = document.execCommand("copy");
+      box.remove();
+      return ok;
+    }
+  }
+  document.addEventListener("click", async e => {
+    const button = e.target.closest("button[data-copy]");
+    if (!button) return;
+    button.dataset.label ||= button.textContent;
+    button.textContent = await copyText(DEFINITIONS[button.dataset.copy]) ? "Copied ✓" : "Copy failed: open the file";
+    setTimeout(() => button.textContent = button.dataset.label, 2000);
+  });
+
+  // Step bar: sit under the site header where there is one, and mark the step on screen
+  const stepLinks = [...document.querySelectorAll(".stepbar a")];
+  function markStep() {
+    const header = document.querySelector(".site-header");
+    const top = header ? header.offsetHeight : 0;
+    document.documentElement.style.setProperty("--top", `${top}px`);
+    let current = 0;
+    stepLinks.forEach((link, i) => {
+      if (document.querySelector(link.hash).getBoundingClientRect().top <= top + 120) current = i;
+    });
+    const now = stepLinks[current];
+    if (now.hasAttribute("aria-current")) return;
+    stepLinks.forEach(link => link.removeAttribute("aria-current"));
+    now.setAttribute("aria-current", "step");
+    now.parentElement.scrollLeft = now.offsetLeft - (now.parentElement.clientWidth - now.offsetWidth) / 2;
+  }
+  addEventListener("scroll", markStep, { passive: true });
+  addEventListener("load", markStep);
+  markStep();
+</script>
+</body>
+</html>

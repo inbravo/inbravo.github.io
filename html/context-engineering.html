@@ -373,12 +373,56 @@
     .aw-own  { background:#f5f3ff; border-color:#ddd6fe; }
     .aw-ok   { background:#f0fdf4; border-color:#86efac; }
     .aw-warn { background:#fffbeb; border-color:#fcd34d; }
+    .aw-deep { margin-top:10px; border-top:1px dashed var(--border-color); padding-top:8px; }
+    .aw-deep summary { cursor:pointer; font-size:0.76rem; font-weight:700; color:#c2410c; }
+    .aw-deep .ce-mermaid { margin:8px 0 0; }
+    .aw-og { display:grid; grid-template-columns:minmax(150px,1fr) 84px minmax(0,3fr); gap:8px; align-items:center; margin:0 0 14px; }
+    .aw-file { border:2px solid #6d28d9; background:#f5f3ff; border-radius:4px 22px 4px 4px; padding:16px 12px; text-align:center; font-size:0.76rem; color:#0f172a; }
+    .aw-file b { display:block; font-size:0.95rem; }
+    .aw-load { text-align:center; font-size:0.72rem; font-weight:700; color:#6d28d9; }
+    .aw-load i { display:block; font-style:normal; font-size:1.6rem; line-height:1; }
+    .aw-load i::after { content:'\2192'; }
+    .aw-store { border:2px solid #334155; border-radius:14px; background:#fff; padding:10px; }
+    .aw-store-name { font-size:0.72rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#334155; margin-bottom:8px; }
+    .aw-layer { border:1px solid; border-radius:10px; padding:9px; text-align:center; font-size:0.74rem; color:#0f172a; }
+    .aw-layer b { display:block; margin-bottom:5px; font-size:0.8rem; }
+    .aw-node { display:inline-block; background:#fff; border:1.5px solid; border-radius:999px; padding:2px 10px; margin:2px; font-weight:600; }
+    .aw-pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    .aw-up { text-align:center; font-size:0.72rem; font-weight:700; color:#475569; padding:4px 0; }
+    .aw-p { background:#f5f3ff; border-color:#a78bfa; }
+    .aw-b { background:#f0f9ff; border-color:#7dd3fc; }
+    .aw-o { background:#fff7ed; border-color:#fdba74; }
+    .aw-none { background:repeating-linear-gradient(45deg,#f8fafc,#f8fafc 6px,#eef2f7 6px,#eef2f7 12px); border:1px dashed #94a3b8; color:#475569; }
+    .aw-vs { display:grid; grid-template-columns:1fr auto 1fr; gap:6px 8px; align-items:stretch; margin:0 0 14px; text-align:center; font-size:0.76rem; }
+    .aw-vs div { border:1px solid; border-radius:8px; padding:7px 8px; display:flex; align-items:center; justify-content:center; color:#0f172a; }
+    .aw-vs .aw-vs-head { font-weight:800; font-size:0.82rem; }
+    .aw-vs .aw-vs-key { border:0; padding:0; font-size:0.66rem; font-weight:800; text-transform:uppercase; color:#64748b; }
+    .aw-vs .aw-g { background:#f1f5f9; border-color:#94a3b8; }
+    .aw-vs .aw-p { border-color:#a78bfa; }
+    .aw-alone { border:1px solid var(--border-color); border-radius:10px; background:#fff; padding:10px; }
+    .aw-alone > strong { display:block; font-size:0.8rem; margin-bottom:8px; color:var(--text-primary); }
+    .aw-alone .aw-layer + .aw-layer { margin-top:6px; }
+    .aw-key { display:grid; grid-template-columns:1fr 22px 1fr 22px 1fr; align-items:stretch; margin:0 0 18px; }
+    .aw-key > div { border-width:1px; border-style:solid; border-radius:12px; padding:14px; text-align:center; font-size:0.76rem; line-height:1.45; color:#0f172a; }
+    .aw-key b { display:block; font-size:1rem; margin-bottom:3px; }
+    .aw-key > span, .aw-lanes > span { align-self:center; text-align:center; color:#c2410c; font-weight:800; }
+    .aw-key > span::after, .aw-lanes > span::after { content:'\2192'; }
+    .aw-g-green { background:#f0fdf4; border-color:#86efac; }
+    .aw-part { display:flex; align-items:center; gap:10px; margin:22px 0 10px; font-size:0.92rem; font-weight:700; color:var(--text-primary); }
+    .aw-part i { flex:none; width:28px; height:28px; border-radius:50%; background:#c2410c; color:#fff; font-style:normal; font-size:0.82rem; display:flex; align-items:center; justify-content:center; }
+    .aw-gates { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin:0 0 6px; }
+    .aw-gates > div { position:relative; border:1px solid var(--border-color); border-radius:10px; background:#fff; padding:11px 10px; text-align:center; font-size:0.74rem; line-height:1.45; color:var(--text-secondary); }
+    .aw-gates > div:not(:last-child)::after { content:'\2192'; position:absolute; right:-16px; top:50%; transform:translateY(-50%); color:#c2410c; font-weight:800; }
+    .aw-gates b { display:block; font-size:0.86rem; color:var(--text-primary); }
+    .aw-question { max-width:520px; margin:0 auto 10px; border:1px solid var(--border-color); border-radius:999px; background:#fff; padding:9px 18px; text-align:center; font-size:0.82rem; font-weight:700; color:var(--text-primary); }
+    .aw-lanes { display:grid; grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr); margin:0 0 6px; }
+    .aw-lane { border-width:1px; border-style:solid; border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+    .aw-lane > b { text-align:center; font-size:0.8rem; color:#0f172a; }
+    .aw-lane > div { background:#fff; border-radius:8px; padding:8px 10px; font-size:0.74rem; line-height:1.45; color:#0f172a; }
+    .aw-lane pre { background:#fff; border-radius:8px; padding:10px; margin:0; font-size:0.72rem; line-height:1.6; white-space:pre-wrap; color:#0f172a; }
     .aw-note { font-size:0.76rem; line-height:1.5; color:var(--text-secondary); margin:8px 0 0; }
     .aw-graph { background:#fff; border:1px solid var(--border-color); border-radius:10px; padding:10px; overflow-x:auto; }
     .aw-graph svg { display:block; width:100%; min-width:640px; height:auto; font-family:Inter, sans-serif; }
-    .aw-loop { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; margin:0 0 10px; }
-    .aw-loop .aw-chip { flex:1 1 130px; }
-    .aw-arrow { align-self:center; color:#c2410c; font-weight:800; }
     .aw-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:0 0 10px; }
     .aw-stat { background:#fff; border:1px solid var(--border-color); border-radius:10px; padding:11px 14px; font-size:0.74rem; line-height:1.45; color:var(--text-secondary); }
     .aw-stat b { display:block; font-size:1.35rem; color:#c2410c; }
@@ -387,8 +431,13 @@
     .aw-chip pre { font-size:0.68rem; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; margin:6px 0 0; }
     @media (max-width:760px) {
       .aw-pipe { grid-template-columns:1fr; gap:8px; }
+      .aw-og { grid-template-columns:1fr; }
+      .aw-key, .aw-lanes, .aw-gates { grid-template-columns:1fr; gap:8px; }
+      .aw-key > span::after, .aw-lanes > span::after { content:'\2193'; }
+      .aw-gates > div:not(:last-child)::after { content:none; }
+      .aw-load i::after { content:'\2193'; }
+      .aw-alone-row { grid-template-columns:1fr; }
       .aw-stage:not(:last-child)::after { content:none; }
-      .aw-arrow { display:none; }
     }
   </style>
 </head>
@@ -1257,14 +1306,6 @@ flowchart LR
 
     <div class="plat-badge badge-aws">&#9679; AWS Context — GA Dec 2026</div>
 
-    <div class="acc-banner">
-      <div style="display:flex;align-items:baseline;gap:12px;white-space:nowrap;">
-        <div class="acc-number">54%</div>
-        <div style="font-size:1.5rem;font-weight:800;color:var(--accent-green,#059669);">&#8594; 97%</div>
-      </div>
-      <div class="acc-label"><strong>Loan risk-of-default query accuracy — BBVA</strong><br>Baseline 54% &#8594; 89% with AWS Context in early-stage testing &#8594; 97% after specialist corrections. A BBVA quote on the AWS Context product page. <span class="ev ev-vendor">vendor-reported</span></div>
-    </div>
-
     <p class="ce-p">AWS Context is a governed knowledge graph between agents and enterprise data. It stores metadata and extracted knowledge; records and documents stay in the source systems. Generally available since 1 Dec 2026, with console, API, AWS CLI, SDK and MCP access. <span class="ev ev-doc">primary doc</span></p>
 
     <h2 class="ce-h2">End to End at a Glance</h2>
@@ -1278,91 +1319,340 @@ flowchart LR
 
     <h2 class="ce-h2">Build the Agent Context</h2>
     <div class="aw-flow">
-      <div class="aw-step"><div class="aw-dot">0</div><div class="aw-box"><div class="aw-title">Before you start</div><div class="aw-row"><div class="aw-chip aw-gen"><b>Glue auto-discovery on</b>If it is off, no metadata is sent.</div><div class="aw-chip aw-gen"><b>Ingestion role</b><code>context:IngestAgentContext</code> and <code>glue:SendMetadata</code>. Without the second, the graph stays empty with no error.</div><div class="aw-chip aw-gen"><b>Who reads data</b>Users from IAM Identity Center or federation, Lake Formation grants, and optionally a data access role.</div></div></div></div>
-      <div class="aw-step"><div class="aw-dot">1</div><div class="aw-box"><div class="aw-title">Connect the sources <code class="aw-api">CreateConnection</code></div><div class="aw-row"><div class="aw-chip aw-aws"><b>Glue Data Catalog</b>S3, S3 Tables, Redshift, Athena, Aurora PostgreSQL, RDS for Oracle, DynamoDB</div><div class="aw-chip aw-blue"><b>Bedrock Knowledge Base</b>Policies, wikis and documents from SharePoint, Confluence and others</div><div class="aw-chip aw-warn"><b>Databricks, Snowflake</b>Catalogs, including metric and semantic view definitions. <span class="pill-prev">Preview</span></div></div></div></div>
-      <div class="aw-step"><div class="aw-dot">2</div><div class="aw-box"><div class="aw-title">Choose the ontologies</div><div class="aw-row"><div class="aw-chip aw-aws"><b>Built-in, ready-made</b><code>data</code> for catalogs. <code>enterprise</code> and <code>business-process</code> for knowledge bases.</div><div class="aw-chip aw-own"><b>Yours <span class="pill-prev">Preview</span></b>Upload an OWL file (.ttl), or let AWS Context draft one from documents and you publish it. Used for extraction on knowledge bases; attached and linked to Glue tables.</div></div></div></div>
-      <div class="aw-step"><div class="aw-dot">3</div><div class="aw-box"><div class="aw-title">Create the Agent Context <code class="aw-api">CreateAgentContext</code></div><div class="aw-row"><div class="aw-chip aw-gen"><b>Connection mappings</b>Each source paired with its ontology.</div><div class="aw-chip aw-gen"><b>Curation policies</b>The rules for which changes wait for a person.</div></div></div></div>
-      <div class="aw-step"><div class="aw-dot">4</div><div class="aw-box"><div class="aw-title">Automated build</div><div class="aw-row"><div class="aw-chip aw-aws"><b>Catalog path</b>Schema and descriptions become database, table and column nodes. No rows are read into the graph. Syncs when the source changes.</div><div class="aw-chip aw-blue"><b>Document path</b>Entities and relationships are extracted from text, guided by the ontology.</div></div><div class="aw-row"><div class="aw-chip aw-ok"><b>Background jobs on both</b>Link sub-graphs, discover joins, resolve duplicate entities, flag contradictions, link tables to your classes, and favour current documents over stale ones.</div></div></div></div>
-      <div class="aw-step"><div class="aw-dot">5</div><div class="aw-box"><div class="aw-title">Add what the sources do not say <code class="aw-api">StartTask · CreateChangeSet</code></div><div class="aw-row"><div class="aw-chip aw-own"><b>Data dictionary</b>What columns mean, units, allowed values.</div><div class="aw-chip aw-own"><b>Sample SQL queries</b>Trusted question and query pairs.</div><div class="aw-chip aw-own"><b>Retrieval instructions</b>Which source wins, what to cite, what to avoid.</div><div class="aw-chip aw-own"><b>Manual edits</b>Add or correct entities and relationships.</div></div></div></div>
-      <div class="aw-step"><div class="aw-dot">6</div><div class="aw-box"><div class="aw-title">Curation gate: every change is a changeset</div><div class="aw-row"><div class="aw-chip aw-ok"><b>Permitted &rarr; published</b>Applies at once. Only published content can be queried.</div><div class="aw-chip aw-warn"><b>Held &rarr; curator decides</b>Accept, edit or reject. Under the default policy, unreviewed proposals are rejected after 14 days.</div></div><p class="aw-note"><b>The default policy holds only trace-analysis and ontology-grounding changes.</b> A policy tests how a change was made, not what it touches.</p></div></div>
-      <div class="aw-step"><div class="aw-dot">7</div><div class="aw-box"><div class="aw-title">Evaluate before agents rely on it <code class="aw-api">StartEvaluation</code></div><div class="aw-row"><div class="aw-chip aw-gen"><b>Questions with expected answers</b>Run through agentic retrieval.</div><div class="aw-chip aw-gen"><b>Scored by Bedrock AgentCore</b>Compare before and after a change. It reports; it does not block. Not available with Snowflake or Databricks connections.</div></div></div></div>
+      <div class="aw-step"><div class="aw-dot">0</div><div class="aw-box"><div class="aw-title">Before you start</div><div class="aw-row"><div class="aw-chip aw-gen"><b>Glue auto-discovery on</b>If it is off, no metadata is sent.</div><div class="aw-chip aw-gen"><b>Ingestion role</b><code>context:IngestAgentContext</code> and <code>glue:SendMetadata</code>. Without the second, the graph stays empty with no error.</div><div class="aw-chip aw-gen"><b>Who reads data</b>Users from IAM Identity Center or federation, Lake Formation grants, and optionally a data access role.</div></div><details class="aw-deep"><summary>Detailed flow</summary><div class="ce-mermaid"><div class="mermaid">
+%%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 22, "padding": 8}}}%%
+flowchart TB
+  A{{"Glue auto-discovery on?"}}
+  A -- no --> A0["No metadata is sent"]:::bad
+  A -- yes --> B{{"Ingestion role allows context:IngestAgentContext<br/>and glue:SendMetadata?"}}
+  B -- no --> B0["Empty graph, no error"]:::bad
+  B -- yes --> C["Users: IAM Identity Center or federation<br/>Data permissions: Lake Formation grants<br/>Optional data access role: identity used to read data"]:::gen
+  C --> OK(["Ready to connect"]):::good
+  classDef aws fill:#ffedd5,stroke:#c2410c,color:#0f172a
+  classDef doc fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+</div></div></details></div></div>
+      <div class="aw-step"><div class="aw-dot">1</div><div class="aw-box"><div class="aw-title">Connect the sources <code class="aw-api">CreateConnection</code></div><div class="aw-row"><div class="aw-chip aw-aws"><b>Glue Data Catalog</b>S3, S3 Tables, Redshift, Athena, Aurora PostgreSQL, RDS for Oracle, DynamoDB</div><div class="aw-chip aw-blue"><b>Bedrock Knowledge Base</b>Policies, wikis and documents from SharePoint, Confluence and others</div><div class="aw-chip aw-warn"><b>Databricks, Snowflake</b>Catalogs, including metric and semantic view definitions. <span class="pill-prev">Preview</span></div></div><details class="aw-deep"><summary>Detailed flow</summary><div class="ce-mermaid"><div class="mermaid">
+%%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 22, "padding": 8}}}%%
+flowchart TB
+  G["GLUE_DATA_CATALOG<br/>S3, S3 Tables, Redshift,<br/>Aurora, DynamoDB and more"]:::aws
+  K["BEDROCK_KNOWLEDGE_BASE<br/>policies, wikis"]:::doc
+  S["Databricks, Snowflake<br/>catalogs (preview)"]:::pre
+  G --> C["CreateConnection, one per source"]:::gen
+  K --> C
+  S --> C
+  C --> CR["CREATING"]:::gen --> AC(["ACTIVE"]):::good
+  classDef aws fill:#ffedd5,stroke:#c2410c,color:#0f172a
+  classDef doc fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+</div></div></details></div></div>
+      <div class="aw-step"><div class="aw-dot">2</div><div class="aw-box"><div class="aw-title">Choose the ontologies</div><div class="aw-row"><div class="aw-chip aw-aws"><b>Built-in, ready-made</b><code>data</code> for catalogs. <code>enterprise</code> and <code>business-process</code> for knowledge bases.</div><div class="aw-chip aw-own"><b>Yours <span class="pill-prev">Preview</span></b>Upload an OWL file (.ttl), or let AWS Context draft one from documents and you publish it. Used for extraction on knowledge bases; attached and linked to Glue tables.</div></div><details class="aw-deep"><summary>Detailed flow</summary><div class="ce-mermaid"><div class="mermaid">
+%%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 22, "padding": 8}}}%%
+flowchart TB
+  BI["Built-in, nothing to author<br/>data: catalog connections<br/>enterprise, business-process: knowledge bases"]:::aws
+  F["Your OWL file (.ttl)<br/>preview"]:::own -- upload --> PUB(["Published ontology"]):::good
+  DOC["Your documents<br/>preview"]:::doc -- induce --> DR["Draft ontology"]:::pre
+  DR -- "review and edit" --> PUB
+  PUB --> KB["Knowledge base:<br/>guides extraction"]:::doc
+  PUB --> GL["Glue tables: attached,<br/>MAPPED_TO links proposed"]:::aws
+  BI --> USE["One ontology per connection, set in step 3"]:::gen
+  KB --> USE
+  GL --> USE
+  classDef aws fill:#ffedd5,stroke:#c2410c,color:#0f172a
+  classDef doc fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+</div></div></details></div></div>
+      <div class="aw-step"><div class="aw-dot">3</div><div class="aw-box"><div class="aw-title">Create the Agent Context <code class="aw-api">CreateAgentContext</code></div><div class="aw-row"><div class="aw-chip aw-gen"><b>Connection mappings</b>Each source paired with its ontology.</div><div class="aw-chip aw-gen"><b>Curation policies</b>The rules for which changes wait for a person.</div></div><details class="aw-deep"><summary>Detailed flow</summary><div class="ce-mermaid"><div class="mermaid">
+%%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 22, "padding": 8}}}%%
+flowchart TB
+  C["Connections (ACTIVE)"]:::gen --> M["connectionMappings<br/>connection + ontology, one per source"]:::own
+  O["Ontologies"]:::own --> M
+  P["Curation policies<br/>default + your own"]:::pre --> CA
+  M --> CA["CreateAgentContext"]:::aws
+  CA --> CR["CREATING"]:::gen --> AC(["ACTIVE"]):::good
+  classDef aws fill:#ffedd5,stroke:#c2410c,color:#0f172a
+  classDef doc fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+</div></div></details></div></div>
+      <div class="aw-step"><div class="aw-dot">4</div><div class="aw-box"><div class="aw-title">Automated build</div><div class="aw-row"><div class="aw-chip aw-aws"><b>Catalog path</b>Schema and descriptions become database, table and column nodes. No rows are read into the graph. Syncs when the source changes.</div><div class="aw-chip aw-blue"><b>Document path</b>Entities and relationships are extracted from text, guided by the ontology.</div></div><div class="aw-row"><div class="aw-chip aw-ok"><b>Background jobs on both</b>Link sub-graphs, discover joins, resolve duplicate entities, flag contradictions, link tables to your classes, and favour current documents over stale ones.</div></div><details class="aw-deep"><summary>Detailed flow</summary><div class="ce-mermaid"><div class="mermaid">
+%%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 22, "padding": 8}}}%%
+flowchart TB
+  S["Catalog: schema and descriptions<br/>(no rows read)"]:::aws --> N["Database, table and<br/>column nodes"]:::aws
+  T["Documents: text"]:::doc --> E["Extraction guided<br/>by the ontology"]:::doc --> DN["Document and<br/>entity nodes"]:::doc
+  N --> BG
+  DN --> BG
+  BG["Background jobs<br/>link sub-graphs · discover joins<br/>resolve duplicates · flag contradictions<br/>ground tables to your classes"]:::good
+  classDef aws fill:#ffedd5,stroke:#c2410c,color:#0f172a
+  classDef doc fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+</div></div></details></div></div>
+      <div class="aw-step"><div class="aw-dot">5</div><div class="aw-box"><div class="aw-title">Add what the sources do not say <code class="aw-api">StartTask · CreateChangeSet</code></div><div class="aw-row"><div class="aw-chip aw-own"><b>Data dictionary</b>What columns mean, units, allowed values.</div><div class="aw-chip aw-own"><b>Sample SQL queries</b>Trusted question and query pairs.</div><div class="aw-chip aw-own"><b>Retrieval instructions</b>Which source wins, what to cite, what to avoid.</div><div class="aw-chip aw-own"><b>Manual edits</b>Add or correct entities and relationships.</div></div><details class="aw-deep"><summary>Detailed flow</summary><div class="ce-mermaid"><div class="mermaid">
+%%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 22, "padding": 8}}}%%
+flowchart TB
+  subgraph ST["StartTask"]
+    A["Data dictionary"]:::own
+    B["Sample SQL queries"]:::own
+    C["Attach ontology"]:::own
+  end
+  subgraph CS["CreateChangeSet"]
+    D["Retrieval instructions"]:::own
+    E["Manual edits"]:::own
+  end
+  ST --> X(["Changeset"]):::pre
+  CS --> X
+  X --> G["Curation gate, step 6"]:::gen
+  classDef aws fill:#ffedd5,stroke:#c2410c,color:#0f172a
+  classDef doc fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+</div></div></details></div></div>
+      <div class="aw-step"><div class="aw-dot">6</div><div class="aw-box"><div class="aw-title">Curation gate: every change is a changeset</div><div class="aw-row"><div class="aw-chip aw-ok"><b>Permitted &rarr; published</b>Applies at once. Only published content can be queried.</div><div class="aw-chip aw-warn"><b>Held &rarr; curator decides</b>Accept, edit or reject. Under the default policy, unreviewed proposals are rejected after 14 days.</div></div><p class="aw-note"><b>The default policy holds only trace-analysis and ontology-grounding changes.</b> A policy tests how a change was made, not what it touches.</p><details class="aw-deep"><summary>Detailed flow</summary><div class="ce-mermaid"><div class="mermaid">
+%%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 22, "padding": 8}}}%%
+flowchart TB
+  X(["Changeset"]):::pre --> P{{"Curation policy: publish permitted?"}}
+  P -- permitted --> OK(["PUBLISHED<br/>can be queried"]):::good
+  P -- held --> H["PENDING_REVIEW"]:::pre
+  H --> C{{"Curator"}}
+  C -- accept --> OK
+  C -- edit --> OK
+  C -- reject --> NO["Never queryable"]:::bad
+  H -. "default policy: no review in 14 days" .-> NO
+  classDef aws fill:#ffedd5,stroke:#c2410c,color:#0f172a
+  classDef doc fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+</div></div></details></div></div>
+      <div class="aw-step"><div class="aw-dot">7</div><div class="aw-box"><div class="aw-title">Evaluate before agents rely on it <code class="aw-api">StartEvaluation</code></div><div class="aw-row"><div class="aw-chip aw-gen"><b>Questions with expected answers</b>Run through agentic retrieval.</div><div class="aw-chip aw-gen"><b>Scored by Bedrock AgentCore</b>Compare before and after a change. It reports; it does not block. Not available with Snowflake or Databricks connections.</div></div><details class="aw-deep"><summary>Detailed flow</summary><div class="ce-mermaid"><div class="mermaid">
+%%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 22, "padding": 8}}}%%
+flowchart TB
+  Q["Questions and<br/>expected answers"]:::own --> S["StartEvaluation"]:::gen
+  S --> R["Agentic retrieval<br/>answers each question"]:::aws
+  R --> SC["Bedrock AgentCore<br/>evaluators score"]:::aws
+  SC --> CMP["Compare the run before a change<br/>with the run after"]:::gen
+  CMP --> REP(["Report only: it does not block"]):::pre
+  classDef aws fill:#ffedd5,stroke:#c2410c,color:#0f172a
+  classDef doc fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+</div></div></details></div></div>
     </div>
 
-    <h2 class="ce-h2">The Knowledge Graph</h2>
+    <h2 class="ce-h2">Worked Example: The Context Ladder</h2>
+    <p class="ce-p">The sample store that AWS Context creates, asked &ldquo;What is our total revenue?&rdquo; before and after a revenue definition was added.</p>
+    <div class="aw-stats">
+      <div class="aw-stat"><b>1 &#8594; 4</b>of 4 revenue rules followed by the SQL it wrote</div>
+      <div class="aw-stat"><b>11.1 &#8594; 9.1 s</b>response time, one run each</div>
+      <div class="aw-stat"><b>8 &#8594; 19</b>of 24 test questions right across six definitions, in a qwen2.5 run</div>
+    </div>
+    <div class="ref-list">
+      <a class="ref-link" href="aws-context-before-after.html">See the two traces, the test cases and how to try it &#8594;</a>
+    </div>
+
+    <h2 class="ce-h2">Ontology vs Neptune Graph</h2>
+    <div class="aw-og">
+      <div class="aw-file"><b>Ontology</b><code>.ttl</code> file<br>the meaning</div>
+      <div class="aw-load">publish,<br>then import<i></i></div>
+      <div class="aw-store">
+        <div class="aw-store-name">Neptune graph · everything AWS Context knows</div>
+        <div class="aw-layer aw-p"><b>Copy of your ontology</b><span class="aw-node" style="border-color:#6d28d9">Loan</span><span class="aw-node" style="border-color:#6d28d9">Customer</span><span class="aw-node" style="border-color:#6d28d9">Rule</span></div>
+        <div class="aw-pair">
+          <div class="aw-up">&uarr; is a</div><div class="aw-up">&uarr; MAPPED_TO</div>
+          <div class="aw-layer aw-b"><b>Documents</b><span class="aw-node" style="border-color:#0369a1">Policy</span><span class="aw-node" style="border-color:#0369a1">Entities</span></div>
+          <div class="aw-layer aw-o"><b>Table metadata</b><span class="aw-node" style="border-color:#c2410c">loans</span><span class="aw-node" style="border-color:#c2410c">customers</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="aw-vs">
+      <div class="aw-vs-head aw-p">Ontology</div><div class="aw-vs-key"></div><div class="aw-vs-head aw-g">Neptune graph</div>
+      <div class="aw-p">Classes, relationships, rules</div><div class="aw-vs-key">is</div><div class="aw-g">The store that holds it all</div>
+      <div class="aw-p">Your file, or a draft you publish</div><div class="aw-vs-key">from</div><div class="aw-g">Catalog, documents, ontology, your edits</div>
+      <div class="aw-p">&#128274; Fixed once published</div><div class="aw-vs-key">changes</div><div class="aw-g">&#8635; Changes as sources change</div>
+    </div>
+
+    <div class="aw-pair aw-alone-row">
+      <div class="aw-alone"><strong>Ontology without the graph</strong>
+        <div class="aw-layer aw-p"><span class="aw-node" style="border-color:#6d28d9">Loan</span><span class="aw-node" style="border-color:#6d28d9">Customer</span><span class="aw-node" style="border-color:#6d28d9">Rule</span></div>
+        <div class="aw-layer aw-none">no links to any data</div>
+      </div>
+      <div class="aw-alone"><strong>Graph without your ontology</strong>
+        <div class="aw-layer aw-none">no class nodes (built-in ontologies add none)</div>
+        <div class="aw-pair"><div class="aw-layer aw-b"><span class="aw-node" style="border-color:#0369a1">Policy</span><span class="aw-node" style="border-color:#0369a1">Entities</span></div><div class="aw-layer aw-o"><span class="aw-node" style="border-color:#c2410c">loans</span><span class="aw-node" style="border-color:#c2410c">customers</span></div></div>
+      </div>
+    </div>
+    <p class="aw-note"><b>The ontology is not the graph.</b> A copy of it is loaded into the graph and linked to your tables and documents.</p>
+
+    <h2 class="ce-h2">How the Graph Turns a Question into SQL</h2>
+    <div class="aw-key">
+      <div class="aw-p"><b>A graph database holds the map</b>Table metadata, your ontology and the links between them</div><span></span>
+      <div class="aw-b"><b>The map guides the SQL</b>It finds the right tables, columns and rules</div><span></span>
+      <div class="aw-g-green"><b>Data stays where it is</b>The SQL runs at the source, not on the graph</div>
+    </div>
+
+    <div class="aw-part"><i>1</i>Load the approved ontology into the graph</div>
+    <div class="aw-gates">
+      <div><b><code>ontology.ttl</code></b>Your file, or a reviewed draft</div>
+      <div><b>Publish</b>Fixed; it can no longer be edited</div>
+      <div><b>Import</b>Becomes nodes and edges; applied or held by policy</div>
+      <div><b>Link to tables</b><code>MAPPED_TO</code> proposals you review; expire after 14 days</div>
+    </div>
+
+    <div class="aw-part"><i>2</i>The graph connects meaning to your tables</div>
     <figure class="ce-fig"><div class="aw-graph">
-      <svg viewBox="0 0 920 360" role="img" aria-label="Example graph: a policy document and a rule point to the Loan class; the loans and customers tables are mapped to the Loan and Customer classes">
-        <defs><marker id="awArrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#64748b"/></marker></defs>
-        <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#awArrow)">
-          <path d="M220,62 L333,118"/><path d="M220,200 L338,153"/><path d="M560,135 L473,135"/>
-          <path d="M400,166 L400,272"/><path d="M560,305 L473,305"/>
-          <path d="M700,120 L758,74"/><path d="M700,150 L758,196"/>
+      <svg viewBox="0 0 920 424" role="img" aria-label="The graph database links ontology terms to table and column metadata, while the table rows stay in the source">
+        <defs><marker id="awArrow2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#64748b"/></marker></defs>
+        <rect x="8" y="8" width="904" height="298" rx="14" fill="none" stroke="#334155" stroke-width="2"/>
+        <text x="24" y="30" font-size="12" font-weight="800" fill="#334155">NEPTUNE GRAPH DATABASE &#183; the map</text>
+        <rect x="20" y="40" width="880" height="142" rx="10" fill="#f5f3ff"/>
+        <rect x="20" y="204" width="880" height="90" rx="10" fill="#fff7ed"/>
+        <text x="888" y="172" font-size="11" font-weight="700" fill="#6d28d9" text-anchor="end">meaning, from your ontology</text>
+        <text x="888" y="286" font-size="11" font-weight="700" fill="#c2410c" text-anchor="end">metadata, from the catalog</text>
+        <g stroke="#64748b" stroke-width="1.4" fill="none" marker-end="url(#awArrow2)">
+          <path d="M262,84 L366,84"/><path d="M510,84 L634,84"/><path d="M170,108 L170,128"/>
+          <path d="M440,226 L440,111"/><path d="M700,227 L700,109"/>
+          <path d="M500,249 L642,249"/><path d="M380,249 L293,249"/>
         </g>
+        <path d="M440,272 L440,350" stroke="#15803d" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#awArrow2)"/>
         <g font-size="11" fill="#475569" text-anchor="middle">
-          <text x="290" y="80">mentions</text><text x="262" y="166">applies to</text><text x="516" y="127">MAPPED_TO</text>
-          <text x="432" y="224">held by</text><text x="516" y="297">MAPPED_TO</text><text x="790" y="139">HAS_COLUMN</text>
+          <text x="314" y="76">subClassOf</text><text x="572" y="76">property</text><text x="200" y="122">rule</text>
+          <text x="482" y="197">MAPPED_TO</text><text x="742" y="197">MAPPED_TO</text>
+          <text x="572" y="241">HAS_COLUMN</text><text x="336" y="241">HAS_COLUMN</text>
         </g>
         <g stroke-width="1.5">
-          <rect x="20" y="34" width="200" height="56" rx="8" fill="#f0f9ff" stroke="#0369a1"/>
-          <rect x="20" y="170" width="200" height="66" rx="8" fill="#fffbeb" stroke="#b45309" stroke-dasharray="5 3"/>
-          <ellipse cx="400" cy="135" rx="72" ry="31" fill="#f5f3ff" stroke="#6d28d9"/>
-          <ellipse cx="400" cy="305" rx="72" ry="31" fill="#f5f3ff" stroke="#6d28d9"/>
-          <rect x="560" y="108" width="140" height="54" rx="8" fill="#fff7ed" stroke="#c2410c"/>
-          <rect x="560" y="278" width="140" height="54" rx="8" fill="#fff7ed" stroke="#c2410c"/>
-          <rect x="760" y="50" width="140" height="44" rx="8" fill="#fff7ed" stroke="#c2410c"/>
-          <rect x="760" y="176" width="140" height="44" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+          <ellipse cx="170" cy="84" rx="92" ry="24" fill="#fff" stroke="#6d28d9"/>
+          <ellipse cx="440" cy="84" rx="70" ry="25" fill="#fff" stroke="#6d28d9"/>
+          <ellipse cx="700" cy="84" rx="64" ry="23" fill="#fff" stroke="#6d28d9"/>
+          <rect x="80" y="130" width="180" height="38" rx="8" fill="#fff" stroke="#6d28d9" stroke-dasharray="5 3"/>
+          <rect x="380" y="226" width="120" height="46" rx="8" fill="#fff" stroke="#c2410c"/>
+          <rect x="644" y="227" width="112" height="44" rx="8" fill="#fff" stroke="#c2410c"/>
+          <rect x="180" y="227" width="112" height="44" rx="8" fill="#fff" stroke="#c2410c"/>
+          <rect x="230" y="352" width="420" height="64" rx="12" fill="#f0fdf4" stroke="#15803d"/>
         </g>
         <g font-size="13" fill="#0f172a" text-anchor="middle">
-          <text x="120" y="58" font-weight="700">Credit risk policy</text><text x="120" y="76" font-size="11">document</text>
-          <text x="120" y="194" font-weight="700">Rule</text><text x="120" y="212" font-size="11">weight default risk</text><text x="120" y="227" font-size="11">by loan size</text>
-          <text x="400" y="140" font-weight="700">Loan</text><text x="400" y="310" font-weight="700">Customer</text>
-          <text x="630" y="132" font-weight="700">loans</text><text x="630" y="149" font-size="11">table</text>
-          <text x="630" y="302" font-weight="700">customers</text><text x="630" y="319" font-size="11">table</text>
-          <text x="830" y="77">amount</text><text x="830" y="203">default_prob</text>
+          <text x="170" y="89" font-weight="700">UnfundedAccount</text><text x="440" y="89" font-weight="700">Account</text><text x="700" y="89">balance</text>
+          <text x="170" y="154" font-size="12">balance is zero or less</text>
+          <text x="440" y="246" font-weight="700">acct_mstr</text><text x="440" y="263" font-size="11">table</text>
+          <text x="700" y="254">bal_amt</text><text x="236" y="254">br_cd</text>
+          <text x="440" y="378" font-weight="700">Your data source</text><text x="440" y="399" font-size="12">the rows of acct_mstr stay here</text>
+          <text x="520" y="330" font-size="11" fill="#15803d">rows are not copied</text>
         </g>
       </svg>
-    </div><figcaption class="ce-cap">Illustrative. <b style="color:#c2410c">Orange</b>: data nodes that mirror source objects (metadata, not rows). <b style="color:#6d28d9">Purple</b>: ontology classes. <b style="color:#0369a1">Blue</b>: documents and the entities extracted from them. AWS Context also adds canonical nodes when it resolves duplicates. The graph is stored in Amazon Neptune Analytics.</figcaption></figure>
+    </div><figcaption class="ce-cap">The bank example from the AWS user guide; column names are illustrative. Documents join the same map: <b>document</b> &larr; found in &mdash; <b>entity</b> &mdash; is a &rarr; <b>class</b>. The graph is stored in Amazon Neptune Analytics; AWS Context also adds canonical nodes when it resolves duplicates.</figcaption></figure>
+
+    <div class="aw-part"><i>3</i>Ask a question in plain English</div>
+    <div class="aw-question">&ldquo;How many unfunded accounts does each branch have?&rdquo;</div>
+    <div class="aw-lanes">
+      <div class="aw-lane aw-p"><b>Read the graph</b>
+        <div><strong>Search</strong> finds <code>UnfundedAccount</code></div>
+        <div><strong>Get the rule:</strong> balance is zero or less, a kind of <code>Account</code></div>
+        <div><strong>Follow the links</strong> to <code>acct_mstr</code> and its columns</div>
+      </div><span></span>
+      <div class="aw-lane aw-b"><b>Write the SQL</b>
+        <pre>SELECT br_cd, COUNT(*)
+FROM   acct_mstr
+WHERE  bal_amt &lt;= 0
+GROUP  BY br_cd</pre>
+        <div>Written by the language model, using what the graph returned</div>
+      </div><span></span>
+      <div class="aw-lane aw-g-green"><b>Run at the source</b>
+        <div><strong>Query</strong> runs on the data itself</div>
+        <div><strong>Access rules</strong> of the caller or data access role apply</div>
+        <div><strong>Answer</strong> returns with citations</div>
+      </div>
+    </div>
+    <p class="aw-note">Shown with agentic retrieval. An agent that searches and traverses on its own gets the same nodes, without the rule guidance. For documents, the graph also holds facts extracted from them.</p>
 
     <h2 class="ce-h2">An Agent Queries It over MCP</h2>
+    <details class="aw-deep"><summary>Detailed flow</summary>
     <figure class="ce-fig"><div class="ce-mermaid"><div class="mermaid">
-sequenceDiagram
-  autonumber
-  actor U as User
-  participant A as Your agent
-  participant M as AWS Context MCP server
-  participant C as Agent Context
-  participant S as Data sources
-  U->>A: Average default risk across our loan book?
-  A->>M: tools/list, read every page
-  Note over A,M: SigV4 signed, IAM checked, agentContextId on every call
-  alt Route A, your agent plans
-    A->>M: SearchAgentContext "default risk"
-    M->>C: find entry nodes
-    C-->>A: table, columns, rule
-    A->>M: TraverseAgentContext, 1 to 3 hops
-    C-->>A: related entities
-    A->>A: write SQL, weighted by loan amount
-    A->>M: ExecuteSql
-    M->>S: read-only query on Glue tables
-    S-->>A: rows
-  else Route B, AWS's agent plans
-    A->>M: AgenticRetrieve
-    M->>C: search, follow links, read rules and skills
-    C->>S: query sources if data is needed
-    S-->>C: results
-    C-->>A: answer with citations
-  end
-  A-->>U: Answer
-</div></div><figcaption class="ce-cap">Data stays in the sources. It is read with the connection's data access role, or the caller's credentials, under Lake Formation. Endpoint: <code>https://context-mcp.&lt;region&gt;.api.aws/mcp</code>.</figcaption></figure>
+%%{init: {"flowchart": {"rankSpacing": 22, "wrappingWidth": 330, "nodeSpacing": 22, "padding": 8}}}%%
+flowchart TB
+  U(["User: what is the average default risk across our loan book?"]):::gen
+  U --> AG["Your agent (MCP client)"]:::own
+  AG --> PX["SigV4 proxy<br/>mcp-proxy-for-aws"]:::gen
+  PX --> EP["https://context-mcp.#lt;region#gt;.api.aws/mcp<br/>IAM: context-mcp:InvokeMcp<br/>plus context: action for each tool"]:::aws
+  EP --> TL["tools/list is paged: read every page<br/>every call carries agentContextId"]:::gen
+  TL --> A1
+  TL --> B0
+    A1["ROUTE A: your agent plans<br/>1. context___SearchAgentContext<br/>'default risk' returns table,<br/>column and rule"]:::own
+    A2["2. context___TraverseAgentContext<br/>neighbours, 1 to 3 hops"]:::own
+    A3["3. Your LLM writes the SQL<br/>SUM(amount*default_prob) / SUM(amount)"]:::own
+    A4["4. context___ExecuteSql<br/>Glue tables on S3 only"]:::own
+    A1 --> A2 --> A3 --> A4
+    B0["ROUTE B: AWS's agent plans<br/>context___AgenticRetrieve or<br/>AgenticRetrieveStream"]:::aws
+    B1["1. Search the graph"]:::aws
+    B2["2. Follow relationships"]:::aws
+    B3["3. Read rules, metrics, skills"]:::aws
+    B4["4. Read document passages"]:::aws
+    B5["5. Query the sources if data is needed"]:::aws
+    B6["6. Write an answer with citations"]:::aws
+    B0 --> B1 --> B2 --> B3 --> B4 --> B5 --> B6
+  A4 --> DR
+  B6 --> DR
+  DR["Data is read where it lives, with the data access role<br/>or the caller's credentials, under Lake Formation"]:::gen
+  DR --> ANS(["Answer to the user"]):::good
+  classDef aws fill:#ffedd5,stroke:#c2410c,color:#0f172a
+  classDef doc fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+</div></div><figcaption class="ce-cap">Data stays in the sources. A user needs both the IAM permission to call the MCP server and the permission for each action.</figcaption></figure>
+    </details>
     <div class="aw-row"><div class="aw-chip aw-aws"><b>Route A: search, traverse, ExecuteSql</b>Your LLM writes the SQL. <code>ExecuteSql</code> covers one connection's Glue tables on S3, S3 Tables and Apache Hive, not Redshift, RDS, DynamoDB, Snowflake or Databricks. 1–10 tables, 50,000 rows (cut without an error), 5 MiB, 30 s.</div><div class="aw-chip aw-blue"><b>Route B: agentic retrieval</b>AWS's retrieval agent plans, queries and cites, and is the way to Redshift, RDS and DynamoDB. Retrieval instructions apply only here. 100 s, or 300 s when streaming.</div></div>
 
     <h2 class="ce-h2">It Learns from Use <span class="pill-prev">Preview</span></h2>
-    <div class="aw-loop">
-      <div class="aw-chip aw-gen"><b>Agent sessions</b>Questions, tool calls, context returned</div><span class="aw-arrow">&rarr;</span>
-      <div class="aw-chip aw-gen"><b>Traces</b>Yours are sent with <code>PutTrace</code></div><span class="aw-arrow">&rarr;</span>
-      <div class="aw-chip aw-own"><b>Trace analysis</b>Extracts reusable knowledge</div><span class="aw-arrow">&rarr;</span>
-      <div class="aw-chip aw-warn"><b>Curator review</b>Held by default</div><span class="aw-arrow">&rarr;</span>
-      <div class="aw-chip aw-ok"><b>Published</b>The next query is better informed</div>
-    </div>
+    <details class="aw-deep"><summary>Detailed flow</summary>
+    <div class="ce-mermaid"><div class="mermaid">
+%%{init: {"flowchart": {"rankSpacing": 22, "nodeSpacing": 22, "padding": 8}}}%%
+flowchart TB
+  S["Agent sessions"]:::gen --> T["Traces<br/>yours are sent with PutTrace"]:::gen
+  T --> AN["Trace analysis<br/>extracts reusable knowledge"]:::own
+  AN --> CS["Changeset<br/>held by default"]:::pre
+  CS --> CU{{"Curator approves?"}}
+  CU -- yes --> P(["PUBLISHED"]):::good
+  CU -- no --> NO["Discarded"]:::bad
+  P --> B["Better answers"]:::good
+  B -. "next session" .-> S
+  classDef aws fill:#ffedd5,stroke:#c2410c,color:#0f172a
+  classDef doc fill:#e0f2fe,stroke:#0277a8,color:#0f172a
+  classDef own fill:#ede9fe,stroke:#6d28d9,color:#0f172a
+  classDef gen fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  classDef pre fill:#fef3c7,stroke:#b45309,stroke-dasharray:4 3,color:#0f172a
+  classDef bad fill:#fee2e2,stroke:#b91c1c,color:#0f172a
+  classDef good fill:#dcfce7,stroke:#15803d,color:#0f172a
+</div></div>
+    </details>
 
     <h2 class="ce-h2">Before You Rely on It</h2>
     <div class="aw-row"><div class="aw-chip aw-warn"><b>Agent and API edits publish at once</b>Add a curation policy to hold them. It holds people's manual edits too.<details><summary>Policy that holds direct edits</summary><pre>forbid (
@@ -1660,10 +1950,12 @@ flowchart TD
 
     function renderMermaid() {
       if (!window.__mm) return;
-      var nodes = Array.prototype.slice.call(document.querySelectorAll('.ce-panel.active .mermaid:not([data-processed])'));
+      var nodes = Array.prototype.slice.call(document.querySelectorAll('.ce-panel.active .mermaid:not([data-processed])'))
+        .filter(function(n) { return !n.closest('details:not([open])'); }); // closed blocks render when opened
       if (nodes.length) window.__mm.run({ nodes: nodes }).then(function() { if (window.innerWidth > 640) return; nodes.forEach(function(n) { var sv = n.querySelector('svg'); if (sv && sv.viewBox && sv.viewBox.baseVal && sv.viewBox.baseVal.width) { sv.style.minWidth = Math.min(sv.viewBox.baseVal.width, 760) + 'px'; } }); });
     }
     window.addEventListener('mm-ready', renderMermaid);
+    document.addEventListener('toggle', function(e) { if (e.target.open) renderMermaid(); }, true);
 
     function showTab(id, updateHash) {
       if (LEGACY[id]) id = LEGACY[id];
