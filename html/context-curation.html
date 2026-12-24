@@ -603,8 +603,8 @@ flowchart LR
             <td>The overview describes no versioning, validation, or how upstream changes reach bindings.</td></tr>
           <tr><td>AWS Context</td>
             <td>Evaluation scenarios (a question plus an expected answer or assertions) run before and after a change. One Agent Context per environment <span class="ev ev-doc">primary doc</span>.</td>
-            <td>Every change is a changeset. A curation policy applies it, holds it for a curator, or discards it. Entity merges are held changes. Accept and reject need a revision ID, so a decision on a stale view is refused <span class="ev ev-doc">primary doc</span>.</td>
-            <td>Docs do not say who sets the policy. Ontologies and the feedback loop are preview. Feedback-derived skills can appear as unverified.</td></tr>
+            <td>Every change is a changeset. A curation policy applies it, holds it for a curator, or discards it. By default only trace-analysis and ontology-grounding changes are held. Accept and reject need a revision ID, so a decision on a stale view is refused <span class="ev ev-doc">primary doc</span>.</td>
+            <td>Curators write the policies. A policy tests how a change was made, not what it touches, and edits made through the API apply at once unless a policy holds them. Ontologies and the feedback loop are preview. Feedback-derived skills can appear as unverified.</td></tr>
           <tr><td>dbt and Ossie</td>
             <td>dbt: treat metrics like APIs, with version control, owner approval, impact checks and deprecation notices <span class="ev ev-vendor">vendor-reported</span>. Ossie: a YAML exchange format for metrics, datasets and relationships, in the Apache Incubator.</td>
             <td>Ossie has working groups for catalog and ontology. Their deliverables are not detailed.</td>
@@ -682,7 +682,7 @@ flowchart LR
     <section id="gaps">
       <div class="ds-section"><h2>What is not solved</h2></div>
       <ul class="cc-gaps">
-        <li><b>Reviewing what a platform learns by itself.</b> Genie snippets, Cortex Sense feedback and AWS feedback skills have no published review method. Snowflake's feedback applies immediately, and AWS marks some feedback-derived skills as unverified.</li>
+        <li><b>Reviewing what a platform learns by itself.</b> Genie snippets and Cortex Sense feedback have no published review method. AWS holds feedback learnings for a curator by default and marks those it could not evaluate as unverified. Snowflake's feedback applies immediately.</li>
         <li><b>Detecting drift.</b> Only vendor and practitioner ideas exist: assert expected metric values, compare distributions, grade changes by severity. None is evaluated, and there is no standard.</li>
         <li><b>One metric on two platforms.</b> Ossie is at an early version and has no conflict mechanism.</li>
         <li><b>Ontology change over time.</b> Neither ontology paper studies it, Fabric IQ versioning is undocumented, and I could not read the Ontology Development Kit paper.</li>

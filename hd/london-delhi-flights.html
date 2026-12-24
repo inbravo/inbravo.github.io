@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Amit Dixit">
+  <link rel="icon" type="image/png" href="/images/inbravo.png">
+  <link rel="stylesheet" type="text/css" href="../css/inbravo.css">
+  <title>London Delhi Flights, March 2027</title>
+<style>
+/* Tokens map the page onto the portal palette in ../css/inbravo.css. Table, heading and list base styles come from that file. */
+.fl{
+  --surface:var(--bg-white); --ink:var(--text-primary); --muted:var(--text-secondary); --line:var(--border-color);
+  --accent:var(--accent-amber);
+  --good:#3F6B30; --good-bg:#EAF2E5; --bad:#B42318; --bad-bg:#FBEAEA; --warn:var(--accent-amber); --warn-bg:var(--amber-bg);
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+.fl *{box-sizing:border-box}
+.fl h1,.fl h2,.fl p,.fl ul{margin:0;padding:0}
+.fl h1{font-size:clamp(24px,4.5vw,34px);font-weight:800;letter-spacing:-.5px;line-height:1.2;text-wrap:balance}
+.fl h2{border:0;padding:0;font-weight:700;letter-spacing:-.3px;text-wrap:balance}
+.fl p{color:var(--ink)}
+.fl ul{padding-left:20px;font-size:14px}
+.fl .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.fl .tw table{margin:0;border:0;border-radius:0;min-width:640px}
+.fl .tw td.n,.fl .tw th.n{text-align:right;white-space:nowrap;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.fl .tw td.time{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fl .tw td{font-size:13px}
+.fl .rules{padding-left:0}
+.fl .notes ul{padding-left:20px}
+.fl .notes h2.sec,.fl h2.sec{font-size:20px}
+.fl .verdict h2{font-size:17px}
+.fl .secnote{font-size:14px}
+.fl .time{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.fl .kicker{font-family:var(--mono)}
+.fl a{color:var(--accent)}
+
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.pick{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.pick.first{border-color:var(--good)}
+.tag{align-self:flex-start;font:500 12px/1 var(--mono);padding:5px 8px;border-radius:4px;background:var(--good-bg);color:var(--good)}
+.tag.ref{background:var(--warn-bg);color:var(--warn)}
+.price{font:600 30px/1 var(--mono);font-variant-numeric:tabular-nums}
+.price small{font:400 13px var(--sans);color:var(--muted);margin-left:6px}
+.leg{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.leg b{font-weight:600}
+.leg .meta{color:var(--muted)}
+.leg .fare{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.pick p.note{margin:0;font-size:13px;color:var(--muted)}
+h2.sec{font-size:22px;font-weight:600}
+.secnote{color:var(--muted);margin:6px 0 16px;max-width:70ch;font-size:15px}
+
+
+.ok,.no{display:inline-block;font:500 12px/1 var(--mono);padding:4px 7px;border-radius:4px;white-space:nowrap}
+.ok{background:var(--good-bg);color:var(--good)}
+.no{background:var(--bad-bg);color:var(--bad)}
+.why{color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:28px}
+
+
+.notes{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.notes ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:75ch}
+
+/* layout rules from the original page (header, verdict, rule chips) */
+
+.wrap{max-width:960px;margin:0 auto;padding:32px 16px 64px;display:flex;flex-direction:column;gap:36px}
+header{display:flex;flex-direction:column;gap:10px}
+.kicker{font:500 13px/1 var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,40px);font-weight:600}
+.sub{color:var(--muted);max-width:65ch;margin:0}
+.verdict{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.verdict p{margin:0;max-width:70ch}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.rules li{font-size:13px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;color:var(--muted)}
+
+.fl .wrap{max-width:1040px;padding:36px 24px 72px;gap:44px}
+.fl header{gap:14px}
+.fl .rules{list-style:none;padding:0;gap:10px}
+.fl .rules li{margin:0}
+.fl .verdict{padding:22px 24px;gap:12px}
+.fl .picks{gap:20px}
+.fl .pick{padding:22px;gap:14px}
+.fl .leg{padding-top:12px;gap:4px}
+.fl .secnote{margin:8px 0 20px}
+.fl .notes{padding:24px}
+.fl .notes ul{gap:10px;margin-top:14px}
+.fl .stack{gap:40px}
+.fl .tw td,.fl .tw th{padding:11px 16px}
+@media (max-width:600px){.fl .wrap{padding:24px 16px 56px;gap:32px}}
+
+.fl .links{display:flex;flex-wrap:wrap;gap:8px 14px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;margin-top:auto}
+.fl .links b{flex-basis:100%;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fl .links a{font-weight:600}
+.fl h3.sub3{font-size:16px;font-weight:700;margin:32px 0 0}
+</style>
+  <script src="../js/jquery-1.11.3.min.js"></script>
+  <script src="../js/csi.min.js"></script>
+  <script src="../js/inbravo.js"></script>
+</head>
+<body>
+  <div align="center"><div data-include="../html/header.html"></div></div>
+
+<div class="fl"><style>
+.fl .pairs td{vertical-align:top}
+.fl .pairs td.n{font-weight:600}
+.fl td.lk{font-size:12px;white-space:nowrap}
+.fl td.lk a{display:inline-block;margin:0 8px 4px 0;font-weight:600}
+.fl td.dim{color:var(--muted)}
+.fl td.low{background:var(--good-bg);color:var(--good);font-weight:600}
+.fl .calc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.fl .calc label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.fl .calc select{font:14px var(--sans);padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg-primary);color:var(--ink);text-transform:none;letter-spacing:0;font-weight:400;max-width:100%}
+.fl .calc .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.fl .calc .total{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.fl .calc .total .price{font:600 34px/1 var(--mono)}
+.fl .calc .res{display:flex;flex-direction:column;gap:6px;font-size:14px}
+</style><style>
+.fl .tabs{max-width:1040px;margin:24px auto 0;padding:0 24px;display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.fl .tabs button{font:600 14px var(--sans);background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:10px 16px;cursor:pointer;margin-bottom:-1px}
+.fl .tabs button:hover{color:var(--ink)}
+.fl .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.fl .tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:600px){.fl .tabs{padding:0 16px}.fl .tabs button{padding:10px 10px;font-size:13px}}
+</style>
+<div class="tabs" role="tablist" aria-label="Booking approach">
+  <button type="button" role="tab" id="t-oneway" aria-controls="tab-oneway" aria-selected="true">One way, mix airlines</button>
+  <button type="button" role="tab" id="t-roundtrip" aria-controls="tab-roundtrip" aria-selected="false">Round trip</button>
+</div>
+<div id="tab-oneway" role="tabpanel" aria-labelledby="t-oneway">
+<div class="wrap">
+<header>
+  <div class="kicker">Checked 23 Dec 2026 · Google Flights · 1 adult, economy, GBP</div>
+  <h1>London to Delhi, one way each, mix any airlines</h1>
+  <p class="sub">Outbound 19–23 March, return 3–5 April 2027. Every flight below passes your rules, and you can pair any outbound with any return.</p>
+  <ul class="rules" aria-label="Rules applied">
+    <li>One-way tickets</li><li>Any departure time</li><li>Heathrow or Gatwick</li><li>Direct, or one stop ≤ 16 h</li><li>No Gulf Air, Saudi or similar</li><li>£500–£700 total</li>
+  </ul>
+</header>
+
+<section class="verdict">
+  <h2>Cheapest pair: Oman Air out plus the 21:30 Delhi return, £576</h2>
+  <p>Oman Air 20:05 on 22 or 23 March is £345 one way. The 21:30 return on 5 April is £231 (£245 on 4 April). 27 pairings come to £700 or less, and the table below lists all of them. The cheapest direct each way is Virgin Atlantic 12:30 out on 22 March (£524) and British Airways 01:40 back on 5 April (£337), which comes to £861.</p>
+  <p>The 21:30 return is listed under three carriers (IndiGo, British Airways, Qatar Airways). Confirm on the booking page that it is one ticket with one baggage allowance.</p>
+</section>
+
+<section>
+  <h2 class="sec">Build your own pair</h2>
+  <p class="secnote">Choose an outbound and a return. The total updates and the links open a Google Flights search for each leg.</p>
+  <div class="calc">
+    <div class="grid">
+      <label>Outbound<select id="sel-out"></select></label>
+      <label>Return<select id="sel-ret"></select></label>
+    </div>
+    <div class="total"><span class="price" id="calc-total">£0</span><span id="calc-flag"></span></div>
+    <div class="res" id="calc-notes"></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="sec">Pairings of £700 or less</h2>
+  <p class="secnote">Cheapest first. Early departures are flagged. The Oman Air 08:55 return and the SWISS 01:05 return are not in this list because they push totals over £700.</p>
+  <div class="tw"><table class="pairs">
+    <thead><tr><th class="n">Total</th><th>Outbound</th><th>Return</th><th>Search</th></tr></thead>
+    <tbody><tr><td class="n">£576</td><td>Oman Air <span class="time">20:05 LHR → 15:00+1</span><br><span class="why">22 or 23 Mar · 1 · 13 h 25 · £345</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Oman%20Air%20flights%20from%20LHR%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Oman%20Air%20flights%20from%20LHR%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£590</td><td>Oman Air <span class="time">20:05 LHR → 15:00+1</span><br><span class="why">22 or 23 Mar · 1 · 13 h 25 · £345</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">4 Apr · 1 · 14 h 20 · £245</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Oman%20Air%20flights%20from%20LHR%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Oman%20Air%20flights%20from%20LHR%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-04%20one%20way" target="_blank" rel="noopener">Back 4 Apr ↗</a></td></tr><tr><td class="n">£631</td><td>LOT Polish <span class="time">10:30 LHR → 05:10+1</span><br><span class="why">23 Mar · 1 · 13 h 10 · £400</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=LOT%20Polish%20flights%20from%20LHR%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£631</td><td>LOT Polish <span class="time">10:35 LHR → 05:10+1</span><br><span class="why">22 Mar · 1 · 13 h 05 · £400</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=LOT%20Polish%20flights%20from%20LHR%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£638</td><td>SWISS <span class="time">08:35 LGW → 00:15+1</span><br><span class="why">22 Mar · 1 · 10 h 10 · £407</span> <span class="why">early</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=SWISS%20flights%20from%20LGW%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£638</td><td>SWISS <span class="time">08:40 LGW → 01:15+1</span><br><span class="why">23 Mar · 1 · 11 h 05 · £407</span> <span class="why">early</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=SWISS%20flights%20from%20LGW%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£642</td><td>SWISS <span class="time">09:00 LHR → 01:15+1</span><br><span class="why">23 Mar · 1 · 10 h 45 · £411</span> <span class="why">early</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=SWISS%20flights%20from%20LHR%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£645</td><td>LOT Polish <span class="time">10:30 LHR → 05:10+1</span><br><span class="why">23 Mar · 1 · 13 h 10 · £400</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">4 Apr · 1 · 14 h 20 · £245</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=LOT%20Polish%20flights%20from%20LHR%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-04%20one%20way" target="_blank" rel="noopener">Back 4 Apr ↗</a></td></tr><tr><td class="n">£645</td><td>LOT Polish <span class="time">10:35 LHR → 05:10+1</span><br><span class="why">22 Mar · 1 · 13 h 05 · £400</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">4 Apr · 1 · 14 h 20 · £245</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=LOT%20Polish%20flights%20from%20LHR%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-04%20one%20way" target="_blank" rel="noopener">Back 4 Apr ↗</a></td></tr><tr><td class="n">£647</td><td>Air France <span class="time">10:00 LGW → 03:10+1</span><br><span class="why">22 or 23 Mar · 1 · 11 h 40 · £416</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Air%20France%20flights%20from%20LGW%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Air%20France%20flights%20from%20LGW%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£651</td><td>Air France <span class="time">14:45 LHR → 07:55+1</span><br><span class="why">22 Mar · 1 · 11 h 40 · £420</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Air%20France%20flights%20from%20LHR%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£651</td><td>KLM <span class="time">08:40 LHR → 01:10+1</span><br><span class="why">22 Mar · 1 · 11 h · £420</span> <span class="why">early</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=KLM%20flights%20from%20LHR%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£652</td><td>SWISS <span class="time">08:35 LGW → 00:15+1</span><br><span class="why">22 Mar · 1 · 10 h 10 · £407</span> <span class="why">early</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">4 Apr · 1 · 14 h 20 · £245</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=SWISS%20flights%20from%20LGW%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-04%20one%20way" target="_blank" rel="noopener">Back 4 Apr ↗</a></td></tr><tr><td class="n">£652</td><td>SWISS <span class="time">08:40 LGW → 01:15+1</span><br><span class="why">23 Mar · 1 · 11 h 05 · £407</span> <span class="why">early</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">4 Apr · 1 · 14 h 20 · £245</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=SWISS%20flights%20from%20LGW%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-04%20one%20way" target="_blank" rel="noopener">Back 4 Apr ↗</a></td></tr><tr><td class="n">£656</td><td>SWISS <span class="time">09:00 LHR → 01:15+1</span><br><span class="why">23 Mar · 1 · 10 h 45 · £411</span> <span class="why">early</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">4 Apr · 1 · 14 h 20 · £245</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=SWISS%20flights%20from%20LHR%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-04%20one%20way" target="_blank" rel="noopener">Back 4 Apr ↗</a></td></tr><tr><td class="n">£661</td><td>Air France <span class="time">10:00 LGW → 03:10+1</span><br><span class="why">22 or 23 Mar · 1 · 11 h 40 · £416</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">4 Apr · 1 · 14 h 20 · £245</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Air%20France%20flights%20from%20LGW%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Air%20France%20flights%20from%20LGW%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-04%20one%20way" target="_blank" rel="noopener">Back 4 Apr ↗</a></td></tr><tr><td class="n">£662</td><td>Lufthansa <span class="time">09:30 LHR → 01:35+1</span><br><span class="why">22 or 23 Mar · 1 · 10 h 35 · £431</span> <span class="why">early</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Lufthansa%20flights%20from%20LHR%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Lufthansa%20flights%20from%20LHR%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£665</td><td>Air France <span class="time">14:45 LHR → 07:55+1</span><br><span class="why">22 Mar · 1 · 11 h 40 · £420</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">4 Apr · 1 · 14 h 20 · £245</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Air%20France%20flights%20from%20LHR%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-04%20one%20way" target="_blank" rel="noopener">Back 4 Apr ↗</a></td></tr><tr><td class="n">£665</td><td>KLM <span class="time">08:40 LHR → 01:10+1</span><br><span class="why">22 Mar · 1 · 11 h · £420</span> <span class="why">early</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">4 Apr · 1 · 14 h 20 · £245</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=KLM%20flights%20from%20LHR%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-04%20one%20way" target="_blank" rel="noopener">Back 4 Apr ↗</a></td></tr><tr><td class="n">£667</td><td>Air France <span class="time">10:00 LGW → 03:10+1</span><br><span class="why">21 Mar · 1 · 11 h 40 · £436</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Air%20France%20flights%20from%20LGW%20to%20DEL%20on%202027-03-21%20one%20way" target="_blank" rel="noopener">Out 21 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£676</td><td>Lufthansa <span class="time">09:30 LHR → 01:35+1</span><br><span class="why">22 or 23 Mar · 1 · 10 h 35 · £431</span> <span class="why">early</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">4 Apr · 1 · 14 h 20 · £245</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Lufthansa%20flights%20from%20LHR%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Lufthansa%20flights%20from%20LHR%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-04%20one%20way" target="_blank" rel="noopener">Back 4 Apr ↗</a></td></tr><tr><td class="n">£678</td><td>SWISS <span class="time">06:00 LHR → 01:15+1</span><br><span class="why">21 Mar · 1 · 13 h 45 · £447</span> <span class="why">early</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=SWISS%20flights%20from%20LHR%20to%20DEL%20on%202027-03-21%20one%20way" target="_blank" rel="noopener">Out 21 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£681</td><td>Air France <span class="time">10:00 LGW → 03:10+1</span><br><span class="why">21 Mar · 1 · 11 h 40 · £436</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">4 Apr · 1 · 14 h 20 · £245</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Air%20France%20flights%20from%20LGW%20to%20DEL%20on%202027-03-21%20one%20way" target="_blank" rel="noopener">Out 21 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-04%20one%20way" target="_blank" rel="noopener">Back 4 Apr ↗</a></td></tr><tr><td class="n">£682</td><td>Oman Air <span class="time">20:05 LHR → 15:00+1</span><br><span class="why">22 or 23 Mar · 1 · 13 h 25 · £345</span> <span class="why">return: early</span></td><td>British Airways <span class="time">01:40 DEL → 06:50 LHR</span><br><span class="why">5 Apr · Direct · 9 h 40 · £337</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Oman%20Air%20flights%20from%20LHR%20to%20DEL%20on%202027-03-22%20one%20way" target="_blank" rel="noopener">Out 22 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Oman%20Air%20flights%20from%20LHR%20to%20DEL%20on%202027-03-23%20one%20way" target="_blank" rel="noopener">Out 23 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=British%20Airways%20flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£687</td><td>Air France <span class="time">10:00 LGW → 03:10+1</span><br><span class="why">19 Mar · 1 · 11 h 40 · £456</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Air%20France%20flights%20from%20LGW%20to%20DEL%20on%202027-03-19%20one%20way" target="_blank" rel="noopener">Out 19 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr><tr><td class="n">£692</td><td>SWISS <span class="time">06:00 LHR → 01:15+1</span><br><span class="why">21 Mar · 1 · 13 h 45 · £447</span> <span class="why">early</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">4 Apr · 1 · 14 h 20 · £245</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=SWISS%20flights%20from%20LHR%20to%20DEL%20on%202027-03-21%20one%20way" target="_blank" rel="noopener">Out 21 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-04%20one%20way" target="_blank" rel="noopener">Back 4 Apr ↗</a></td></tr><tr><td class="n">£699</td><td>Air France <span class="time">15:00 LHR → 07:55+1</span><br><span class="why">20 Mar · 1 · 11 h 25 · £468</span> <span class="why">return: 3 carriers listed</span></td><td>IndiGo, BA, Qatar <span class="time">21:30 DEL → 07:20+1 LHR</span><br><span class="why">5 Apr · 1 · 14 h 20 · £231</span></td><td class="lk"><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Air%20France%20flights%20from%20LHR%20to%20DEL%20on%202027-03-20%20one%20way" target="_blank" rel="noopener">Out 20 Mar ↗</a> <a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=flights%20from%20DEL%20to%20LHR%20on%202027-04-05%20one%20way" target="_blank" rel="noopener">Back 5 Apr ↗</a></td></tr></tbody></table></div>
+</section>
+
+<section class="stack">
+  <div>
+    <h2 class="sec">All outbound flights that pass</h2>
+    <p class="secnote">One-way fares, London to Delhi. The lowest fare on each date is shaded. A dash means I did not see that flight on that date. Early departures are marked.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Airline</th><th>Departs → arrives</th><th>Stops · time</th><th class="n">19 Mar</th><th class="n">20 Mar</th><th class="n">21 Mar</th><th class="n">22 Mar</th><th class="n">23 Mar</th></tr></thead>
+      <tbody><tr><td>Oman Air</td><td class="time">20:05 LHR → 15:00+1</td><td>1 · 13 h 25</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n low">£345</td><td class="n low">£345</td></tr><tr><td>LOT Polish</td><td class="time">10:35 LHR → 05:10+1</td><td>1 · 13 h 05</td><td class="n dim">–</td><td class="n">£500</td><td class="n dim">–</td><td class="n">£400</td><td class="n dim">–</td></tr><tr><td>LOT Polish</td><td class="time">10:30 LHR → 05:10+1</td><td>1 · 13 h 10</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n">£400</td></tr><tr><td>SWISS <span class="why">early</span></td><td class="time">08:35 LGW → 00:15+1</td><td>1 · 10 h 10</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n">£407</td><td class="n dim">–</td></tr><tr><td>SWISS <span class="why">early</span></td><td class="time">08:40 LGW → 01:15+1</td><td>1 · 11 h 05</td><td class="n dim">–</td><td class="n dim">–</td><td class="n">£486</td><td class="n dim">–</td><td class="n">£407</td></tr><tr><td>SWISS <span class="why">early</span></td><td class="time">09:00 LHR → 01:15+1</td><td>1 · 10 h 45</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n">£411</td></tr><tr><td>SWISS <span class="why">early</span></td><td class="time">09:00 LGW → 01:15+1</td><td>1 · 10 h 45</td><td class="n">£486</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>SWISS <span class="why">early</span></td><td class="time">09:05 LGW → 01:15+1</td><td>1 · 10 h 40</td><td class="n dim">–</td><td class="n">£532</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>SWISS <span class="why">early</span></td><td class="time">06:00 LHR → 01:15+1</td><td>1 · 13 h 45</td><td class="n dim">–</td><td class="n dim">–</td><td class="n">£447</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>SWISS <span class="why">early</span></td><td class="time">06:00 LHR → 00:15+1</td><td>1 · 12 h 45</td><td class="n dim">–</td><td class="n">£490</td><td class="n">£470</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>Air France</td><td class="time">10:00 LGW → 03:10+1</td><td>1 · 11 h 40</td><td class="n low">£456</td><td class="n">£548</td><td class="n low">£436</td><td class="n">£416</td><td class="n">£416</td></tr><tr><td>Air France</td><td class="time">14:45 LHR → 07:55+1</td><td>1 · 11 h 40</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n">£420</td><td class="n dim">–</td></tr><tr><td>Air France</td><td class="time">15:00 LHR → 07:55+1</td><td>1 · 11 h 25</td><td class="n dim">–</td><td class="n low">£468</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>KLM <span class="why">early</span></td><td class="time">08:40 LHR → 01:10+1</td><td>1 · 11 h</td><td class="n">£494</td><td class="n">£484</td><td class="n dim">–</td><td class="n">£420</td><td class="n dim">–</td></tr><tr><td>Lufthansa <span class="why">early</span></td><td class="time">09:30 LHR → 01:35+1</td><td>1 · 10 h 35</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n">£431</td><td class="n">£431</td></tr><tr><td>Lufthansa <span class="why">early</span></td><td class="time">07:40 LHR → 00:05+1</td><td>1 · 10 h 55</td><td class="n">£482</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>Lufthansa <span class="why">early</span></td><td class="time">06:35 LHR → 00:05+1</td><td>1 · 12 h</td><td class="n">£482</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>ITA Airways</td><td class="time">10:30 LHR → 03:50+1</td><td>1 · 11 h 50</td><td class="n">£529</td><td class="n">£529</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>EgyptAir <span class="why">not vetted</span></td><td class="time">14:00 LHR → 09:05+1</td><td>1 · 13 h 35</td><td class="n">£513</td><td class="n">£513</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>Emirates <span class="why">early</span></td><td class="time">09:40 LGW → 02:10+1</td><td>1 · 11 h</td><td class="n">£519</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>Emirates</td><td class="time">13:40 LGW → 08:55+1</td><td>1 · 13 h 45</td><td class="n">£519</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>Emirates</td><td class="time">15:50 LHR → 08:55+1</td><td>1 · 11 h 35</td><td class="n">£552</td><td class="n">£552</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>Emirates</td><td class="time">19:00 LHR → 14:40+1</td><td>1 · 14 h 10</td><td class="n dim">–</td><td class="n">£552</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>Emirates</td><td class="time">23:55 LGW → 19:55+1</td><td>1 · 14 h 30</td><td class="n dim">–</td><td class="n">£519</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>Etihad</td><td class="time">13:55 LHR → 07:45+1</td><td>1 · 12 h 20</td><td class="n dim">–</td><td class="n">£551</td><td class="n dim">–</td><td class="n dim">–</td><td class="n dim">–</td></tr><tr><td>British Airways</td><td class="time">11:10 LHR → 01:15+1</td><td>Direct · 8 h 35</td><td class="n">£658</td><td class="n">£798</td><td class="n">£725</td><td class="n">£725</td><td class="n">£725</td></tr><tr><td>Virgin Atlantic</td><td class="time">12:30 LHR → 02:40+1</td><td>Direct · 8 h 40</td><td class="n">£695</td><td class="n">£706</td><td class="n">£616</td><td class="n">£524</td><td class="n">£616</td></tr><tr><td>Air India</td><td class="time">13:00 LHR → 04:15+1</td><td>Direct · 9 h 45</td><td class="n">£682</td><td class="n">£682</td><td class="n">£600</td><td class="n">£600</td><td class="n">£600</td></tr><tr><td>Virgin Atlantic</td><td class="time">18:50 LHR → 09:00+1</td><td>Direct · 8 h 40</td><td class="n">£739</td><td class="n">£651</td><td class="n">£651</td><td class="n">£616</td><td class="n">£706</td></tr><tr><td>British Airways</td><td class="time">18:35 LHR → 08:45+1</td><td>Direct · 8 h 40</td><td class="n">£795</td><td class="n">£661</td><td class="n">£725</td><td class="n">£725</td><td class="n">£725</td></tr></tbody></table></div>
+  </div>
+  <div>
+    <h2 class="sec">All return flights that pass</h2>
+    <p class="secnote">One-way fares, Delhi to London. The lowest fare on each date is shaded. The Oman Air 4 April fare is Google's suggested price for that day, not a row I saw listed.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Airline</th><th>Departs → arrives</th><th>Stops · time</th><th class="n">3 Apr</th><th class="n">4 Apr</th><th class="n">5 Apr</th></tr></thead>
+      <tbody><tr><td>IndiGo, BA, Qatar <span class="why">3 carriers listed</span></td><td class="time">21:30 DEL → 07:20+1 LHR</td><td>1 · 14 h 20</td><td class="n dim">–</td><td class="n low">£245</td><td class="n low">£231</td></tr><tr><td>British Airways <span class="why">early</span></td><td class="time">01:40 DEL → 06:50 LHR</td><td>Direct · 9 h 40</td><td class="n">£456</td><td class="n">£456</td><td class="n">£337</td></tr><tr><td>Virgin Atlantic <span class="why">early</span></td><td class="time">01:55 DEL → 07:15 LHR</td><td>Direct · 9 h 50</td><td class="n">£499</td><td class="n">£603</td><td class="n">£475</td></tr><tr><td>Virgin Atlantic</td><td class="time">10:45 DEL → 15:55 LHR</td><td>Direct · 9 h 40</td><td class="n">£499</td><td class="n">£603</td><td class="n">£475</td></tr><tr><td>British Airways <span class="why">early</span></td><td class="time">07:50 DEL → 13:00 LHR</td><td>Direct · 9 h 40</td><td class="n">£502</td><td class="n">£523</td><td class="n">£499</td></tr><tr><td>British Airways</td><td class="time">10:00 DEL → 15:15 LHR</td><td>Direct · 9 h 45</td><td class="n">£579</td><td class="n">£578</td><td class="n">£523</td></tr><tr><td>Etihad <span class="why">early</span></td><td class="time">04:50 DEL → 12:45 LHR</td><td>1 · 12 h 25</td><td class="n low">£405</td><td class="n">£405</td><td class="n">£382</td></tr><tr><td>Etihad <span class="why">early</span></td><td class="time">09:25 DEL → 18:45 LHR</td><td>1 · 13 h 50</td><td class="n dim">–</td><td class="n">£510</td><td class="n dim">–</td></tr><tr><td>Etihad</td><td class="time">21:15 DEL → 07:00+1 LHR</td><td>1 · 14 h 15</td><td class="n dim">–</td><td class="n">£514</td><td class="n dim">–</td></tr><tr><td>Oman Air <span class="why">early</span></td><td class="time">08:55 DEL → 19:10 LHR</td><td>1 · 14 h 45</td><td class="n">£715</td><td class="n">£415</td><td class="n">£398</td></tr><tr><td>SWISS <span class="why">early</span></td><td class="time">01:05 DEL → 07:55 LHR</td><td>1 · 11 h 20</td><td class="n dim">–</td><td class="n dim">–</td><td class="n">£600</td></tr><tr><td>Air India <span class="why">early</span></td><td class="time">01:30 DEL → 07:30 LHR</td><td>Direct · 10 h 30</td><td class="n">£578</td><td class="n">£749</td><td class="n">£749</td></tr><tr><td>Air India <span class="why">early</span></td><td class="time">05:30 DEL → 11:30 LHR</td><td>Direct · 10 h 30</td><td class="n">£731</td><td class="n">£731</td><td class="n">£560</td></tr><tr><td>Air India</td><td class="time">13:00 DEL → 19:00 LHR</td><td>Direct · 10 h 30</td><td class="n">£731</td><td class="n">£731</td><td class="n">£731</td></tr></tbody></table></div>
+  </div>
+  <div>
+    <h2 class="sec">Left out</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Flight</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Oman Air 08:25 out (£345) and 16:00 return</td><td><span class="no">Over 16 h</span> 19 h 05 min out, 19 h or more back</td></tr>
+        <tr><td>LOT Polish 37 h and 29 h routings, Ethiopian 16 h 35 min, Air France 16 h 25 min</td><td><span class="no">Over 16 h</span></td></tr>
+        <tr><td>Kuwait Airways, Gulf Air, Air Arabia, flydubai</td><td><span class="no">Airline</span> treated as similar to Gulf Air</td></tr>
+        <tr><td>London City, Stansted, and any two-stop routing</td><td><span class="no">Airport or stops</span></td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<section class="notes">
+  <h2 class="sec">Before you book</h2>
+  <ul>
+    <li><strong>Two tickets, two sets of terms.</strong> Each leg has its own change and refund rules and its own baggage allowance. I could not see fare conditions on Google Flights, so confirm refundable or changeable terms on each booking page.</li>
+    <li><strong>Bags not confirmed.</strong> Google notes that bag fees may apply. Your range assumes one checked bag, so confirm it on each ticket. Two tickets can mean two bag charges.</li>
+    <li><strong>Prices move.</strong> Fares here changed by £100 or more between earlier checks. Treat them as what was showing on the afternoon of 23 Dec.</li>
+    <li><strong>Region.</strong> Google Flights shows an air-traffic disruption notice for Delhi to London. Check the Foreign Office advice for Oman and any transit country close to departure.</li>
+    <li><strong>Airlines excluded as "similar to Gulf Air":</strong> Kuwait Airways, Gulf Air, Air Arabia and flydubai. That is my judgement, so tell me if you would accept any of them.</li>
+  </ul>
+</section>
+</div>
+</div>
+<div id="tab-roundtrip" role="tabpanel" aria-labelledby="t-roundtrip" hidden>
+<div class="wrap">
+<header>
+  <div class="kicker">Checked 23 Dec 2026 · Google Flights · 1 adult, economy, GBP</div>
+  <h1>London to Delhi, out 19–21 March, back 3–5 April 2027</h1>
+  <p class="sub">Every option below was tested against your rule book. Only options that pass are ranked. Everything that failed is listed further down with the rule it broke.</p>
+  <ul class="rules" aria-label="Rules applied">
+    <li>Round trips only</li><li>Any departure time</li><li>Heathrow or Gatwick</li><li>Direct, or one stop ≤ 16 h</li><li>No Gulf Air, Saudi or similar</li><li>£500–£700 total</li>
+  </ul>
+</header>
+
+<section class="verdict">
+  <h2>One round-trip ticket fits £700: Oman Air at £649</h2>
+  <p>Oman Air 20:05 from Heathrow, with a Muscat connection of 3 h 20 min, costs <strong>£649 round trip</strong> when you leave on 19, 20 or 21 March and return on 4 or 5 April. Choose the 08:55 return from Delhi (14 h 45 min). The 16:00 return takes 19 hours and fails your limit. Google would not open its return step, so I could not confirm which return the £649 includes. Check the total after you select the 08:55.</p>
+  <p>Every other round trip I found is over £700. The cheapest direct is £787. Pairs of one-way tickets, which were cheaper, are on the other tab.</p>
+</section>
+
+<section>
+  <h2 class="sec">Round trips ranked</h2>
+  <p class="secnote">Each link opens a Google Flights round-trip search for that airline and date pair. Pick the flight shown on the card and follow Google through to the airline or agent. I can't link to a specific flight.</p>
+  <div class="picks">
+    <article class="pick first">
+      <span class="tag">1 · Within £700</span>
+      <div class="price">£649<small>round trip, Oman Air</small></div>
+      <div class="leg"><b>Out · 19, 20 or 21 Mar</b><span class="time">20:05 LHR → 15:00+1 DEL</span><span class="meta">1 stop in Muscat · 13 h 25 min</span></div>
+      <div class="leg"><b>Back · 4 or 5 Apr</b><span class="time">08:55 DEL → 19:10 LHR</span><span class="meta">1 stop · 14 h 45 min · choose this return, not the 16:00 (19 h)</span></div>
+      <p class="note">The same £649 shows for 19 → 5 Apr, 20 → 4 Apr, 20 → 5 Apr, 21 → 4 Apr and 21 → 5 Apr. A 3 April return costs about £992, so avoid it.</p>
+      <div class="links"><b>Find and book</b><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Oman%20Air%20flights%20to%20DEL%20from%20LHR%20on%202027-03-19%20through%202027-04-05" target="_blank" rel="noopener">19 Mar → 5 Apr ↗</a><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Oman%20Air%20flights%20to%20DEL%20from%20LHR%20on%202027-03-20%20through%202027-04-04" target="_blank" rel="noopener">20 Mar → 4 Apr ↗</a><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Oman%20Air%20flights%20to%20DEL%20from%20LHR%20on%202027-03-21%20through%202027-04-05" target="_blank" rel="noopener">21 Mar → 5 Apr ↗</a><a href="https://www.omanair.com" target="_blank" rel="noopener">omanair.com ↗</a></div>
+    </article>
+    <article class="pick">
+      <span class="tag ref">2 · Direct, over range</span>
+      <div class="price">£787<small>round trip, 19 Mar → 3 Apr</small></div>
+      <div class="leg"><b>Out · Air India, 19 Mar</b><span class="time">13:00 LHR → 04:15+1 DEL</span><span class="meta">Non-stop · 9 h 45 min</span></div>
+      <p class="note">Google quotes this with a default return, so another Delhi return can change it. Virgin Atlantic 12:30 on 21 March is also £787 for 21 Mar → 3 Apr, and British Airways 11:10 is £805 for 21 Mar → 5 Apr.</p>
+      <div class="links"><b>Find and book</b><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Air%20India%20flights%20to%20DEL%20from%20LHR%20on%202027-03-19%20through%202027-04-03" target="_blank" rel="noopener">Air India 19 Mar → 3 Apr ↗</a><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Virgin%20Atlantic%20flights%20to%20DEL%20from%20LHR%20on%202027-03-21%20through%202027-04-03" target="_blank" rel="noopener">Virgin Atlantic 21 Mar → 3 Apr ↗</a></div>
+    </article>
+    <article class="pick">
+      <span class="tag ref">3 · Over range</span>
+      <div class="price">£795<small>round trip, Etihad, 19 Mar → 3 Apr</small></div>
+      <div class="leg"><b>Out · Etihad, 19 Mar</b><span class="time">19:20 LHR → 14:10+1 DEL</span><span class="meta">1 stop in Abu Dhabi · 13 h 20 min</span></div>
+      <p class="note">£799 for the 13:55 departure (12 h 20 min). Etihad is on your acceptable list.</p>
+      <div class="links"><b>Find and book</b><a href="https://www.google.com/travel/flights?hl=en-GB&amp;curr=GBP&amp;q=Etihad%20flights%20to%20DEL%20from%20LHR%20on%202027-03-19%20through%202027-04-03" target="_blank" rel="noopener">Etihad 19 Mar → 3 Apr ↗</a><a href="https://www.etihad.com" target="_blank" rel="noopener">etihad.com ↗</a></div>
+    </article>
+  </div>
+  <h3 class="sub3">Other airlines, same-airline round trips</h3>
+  <p class="secnote">Round-trip fares for 21 Mar → 5 Apr unless marked. These stay above £700. The cheaper pairs on the other tab only work by buying two one-way tickets from different airlines.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Airline</th><th>Outbound</th><th>Stops · time</th><th class="n">Round trip</th><th>Rules</th></tr></thead>
+    <tbody>
+      <tr><td>SWISS</td><td class="time">06:00 LHR → 01:15+1 · 08:40 LGW → 01:15+1</td><td>1 · 11 h 05–13 h 45</td><td class="n">£819–£849</td><td><span class="ok">Passes</span> <span class="why">early, over £700</span></td></tr>
+      <tr><td>Air France</td><td class="time">08:55 LHR → 03:10+1 · 10:00 LGW → 03:10+1</td><td>1 · 11 h 40–12 h 45</td><td class="n">£1,020–£1,116 (19 Mar → 3 Apr: £1,176)</td><td><span class="ok">Passes</span> <span class="why">over £700</span></td></tr>
+      <tr><td>Oman Air</td><td class="time">08:25 LHR → 09:00+1</td><td>1 · 19 h 05</td><td class="n">£500 (21 → 4 Apr, 19 → 5 Apr)</td><td><span class="no">Over 16 h</span></td></tr>
+      <tr><td>LOT Polish</td><td class="time">10:35 LHR → 05:10+2</td><td>1 · 37 h 05</td><td class="n">£613 (20 → 4 Apr)</td><td><span class="no">Over 16 h</span></td></tr>
+      <tr><td>Ethiopian</td><td class="time">10:00 LGW → 08:05+1</td><td>1 · 16 h 35</td><td class="n">£647</td><td><span class="no">Over 16 h</span></td></tr>
+      <tr><td>Air Arabia, Gulf Air, Kuwait Airways</td><td class="time">various</td><td>1</td><td class="n">£663–£739</td><td><span class="no">Airline</span></td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="stack">
+  <div>
+    <h2 class="sec">Return flights, Delhi to London</h2>
+    <p class="secnote">One-way fares, shown to check each return leg against your rules. Times are local. Oman Air returns are listed first because they sit inside the £649 round trip.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Date</th><th>Airline</th><th>Departs → arrives</th><th>Stops · time</th><th class="n">One way</th><th>Rules</th></tr></thead>
+      <tbody>
+        <tr><td>3, 4, 5 Apr</td><td>Oman Air</td><td class="time">08:55 → 19:10 LHR</td><td>1 · 14 h 45</td><td class="n">£398 (5) · £715 (3)</td><td><span class="ok">Passes</span> <span class="why">early</span></td></tr>
+        <tr><td>3, 4 Apr</td><td>Oman Air</td><td class="time">16:00 → 06:30+1 LHR</td><td>1 · 19 h</td><td class="n">£715</td><td><span class="no">Over 16 h</span></td></tr>
+        <tr><td>5 Apr</td><td>Oman Air</td><td class="time">16:00 → 19:10+1 LHR</td><td>1 · 31 h 40</td><td class="n">£415</td><td><span class="no">Over 16 h</span></td></tr>
+        <tr><td>4, 5 Apr</td><td>IndiGo, BA, Qatar</td><td class="time">21:30 → 07:20+1 LHR</td><td>1 · 14 h 20</td><td class="n">£245 (4) · £231 (5)</td><td><span class="ok">Passes</span></td></tr>
+        <tr><td>4 Apr</td><td>Etihad</td><td class="time">21:15 → 07:00+1 LHR</td><td>1 · 14 h 15</td><td class="n">£514</td><td><span class="ok">Passes</span> <span class="why">over budget</span></td></tr>
+        <tr><td>4 Apr</td><td>Etihad</td><td class="time">04:50 → 12:45 LHR, 09:25 → 18:45 LHR</td><td>1 · 12–14 h</td><td class="n">£405–£510 (3, 4) · £382 (5)</td><td><span class="ok">Passes</span> <span class="why">early</span></td></tr>
+        <tr><td>3, 4, 5 Apr</td><td>Kuwait, Gulf Air, Air Arabia</td><td class="time">various</td><td>1</td><td class="n">£292–£389</td><td><span class="no">Airline</span></td></tr>
+                <tr><td>3, 4, 5 Apr</td><td>British Airways</td><td class="time">01:40 → 06:50 LHR · 07:50 → 13:00 LHR</td><td>Direct · 9 h 40</td><td class="n">£456 (3, 4) · £337 (5) · £499–£523</td><td><span class="ok">Passes</span> <span class="why">early, direct</span></td></tr>
+        <tr><td>3, 4, 5 Apr</td><td>Virgin Atlantic</td><td class="time">01:55 → 07:15 LHR</td><td>Direct · 9 h 50</td><td class="n">£499 (3) · £603 (4) · £475 (5)</td><td><span class="ok">Passes</span> <span class="why">early, direct</span></td></tr>
+        <tr><td>3, 4, 5 Apr</td><td>Air India</td><td class="time">01:30 → 07:30 LHR · 05:30 → 11:30 LHR</td><td>Direct · 10 h 30</td><td class="n">£560–£749</td><td><span class="ok">Passes</span> <span class="why">early, over budget</span></td></tr>
+<tr><td>3, 4, 5 Apr</td><td>British Airways</td><td class="time">10:00 → 15:15 LHR</td><td>Direct · 9 h 45</td><td class="n">£578 (4) · £579 (3) · £523 (5)</td><td><span class="ok">Passes</span> <span class="why">over budget</span></td></tr>
+        <tr><td>3, 4, 5 Apr</td><td>Virgin Atlantic</td><td class="time">10:45 → 15:55 LHR</td><td>Direct · 9 h 40</td><td class="n">£499 (3) · £603 (4) · £475 (5)</td><td><span class="ok">Passes</span> <span class="why">over budget</span></td></tr>
+        <tr><td>3, 4, 5 Apr</td><td>Air India</td><td class="time">13:00 → 19:00 LHR</td><td>Direct · 10 h 30</td><td class="n">£731</td><td><span class="ok">Passes</span> <span class="why">over budget</span></td></tr>
+      </tbody></table></div>
+  </div>
+
+  
+</section>
+
+<section class="notes">
+  <h2 class="sec">Before you book</h2>
+  <ul>
+    <li><strong>Return leg and fare terms not seen.</strong> Google's return-leg step kept failing, so I could not see which return the round-trip price includes or whether the fare is refundable or changeable. Confirm both before you pay.</li>
+    <li><strong>Bags not confirmed.</strong> Google notes that bag fees may apply. Your range assumes one checked bag, so confirm it on the booking page.</li>
+    <li><strong>Prices move.</strong> Fares here changed by £100 or more between earlier checks. Treat them as what was showing on the afternoon of 23 Dec.</li>
+    <li><strong>Region.</strong> Google Flights shows an air-traffic disruption notice for Delhi to London. Check the Foreign Office advice for Oman and any transit country close to departure.</li>
+    <li><strong>Airlines excluded as "similar to Gulf Air":</strong> Kuwait Airways, Gulf Air, Air Arabia and flydubai. That is my judgement, so tell me if you would accept any of them.</li>
+  </ul>
+</section>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+var OUT=[{"id": "af1000", "d": 19, "p": 456, "a": "Air France", "t": "10:00 LGW \u2192 03:10+1", "ap": "LGW", "n": ""}, {"id": "lh0740", "d": 19, "p": 482, "a": "Lufthansa", "t": "07:40 LHR \u2192 00:05+1", "ap": "LHR", "n": "early"}, {"id": "lh0635", "d": 19, "p": 482, "a": "Lufthansa", "t": "06:35 LHR \u2192 00:05+1", "ap": "LHR", "n": "early"}, {"id": "sw0900g", "d": 19, "p": 486, "a": "SWISS", "t": "09:00 LGW \u2192 01:15+1", "ap": "LGW", "n": "early"}, {"id": "klm0840", "d": 19, "p": 494, "a": "KLM", "t": "08:40 LHR \u2192 01:10+1", "ap": "LHR", "n": "early"}, {"id": "eg1400", "d": 19, "p": 513, "a": "EgyptAir", "t": "14:00 LHR \u2192 09:05+1", "ap": "LHR", "n": "not vetted"}, {"id": "em0940", "d": 19, "p": 519, "a": "Emirates", "t": "09:40 LGW \u2192 02:10+1", "ap": "LGW", "n": "early"}, {"id": "em1340", "d": 19, "p": 519, "a": "Emirates", "t": "13:40 LGW \u2192 08:55+1", "ap": "LGW", "n": ""}, {"id": "ita1030", "d": 19, "p": 529, "a": "ITA Airways", "t": "10:30 LHR \u2192 03:50+1", "ap": "LHR", "n": ""}, {"id": "em1550", "d": 19, "p": 552, "a": "Emirates", "t": "15:50 LHR \u2192 08:55+1", "ap": "LHR", "n": ""}, {"id": "ba1110", "d": 19, "p": 658, "a": "British Airways", "t": "11:10 LHR \u2192 01:15+1", "ap": "LHR", "n": ""}, {"id": "ai1300", "d": 19, "p": 682, "a": "Air India", "t": "13:00 LHR \u2192 04:15+1", "ap": "LHR", "n": ""}, {"id": "vs1230", "d": 19, "p": 695, "a": "Virgin Atlantic", "t": "12:30 LHR \u2192 02:40+1", "ap": "LHR", "n": ""}, {"id": "vs1850", "d": 19, "p": 739, "a": "Virgin Atlantic", "t": "18:50 LHR \u2192 09:00+1", "ap": "LHR", "n": ""}, {"id": "ba1835", "d": 19, "p": 795, "a": "British Airways", "t": "18:35 LHR \u2192 08:45+1", "ap": "LHR", "n": ""}, {"id": "af1500", "d": 20, "p": 468, "a": "Air France", "t": "15:00 LHR \u2192 07:55+1", "ap": "LHR", "n": ""}, {"id": "klm0840", "d": 20, "p": 484, "a": "KLM", "t": "08:40 LHR \u2192 01:10+1", "ap": "LHR", "n": "early"}, {"id": "sw0600b", "d": 20, "p": 490, "a": "SWISS", "t": "06:00 LHR \u2192 00:15+1", "ap": "LHR", "n": "early"}, {"id": "lot1035", "d": 20, "p": 500, "a": "LOT Polish", "t": "10:35 LHR \u2192 05:10+1", "ap": "LHR", "n": ""}, {"id": "eg1400", "d": 20, "p": 513, "a": "EgyptAir", "t": "14:00 LHR \u2192 09:05+1", "ap": "LHR", "n": "not vetted"}, {"id": "em2355", "d": 20, "p": 519, "a": "Emirates", "t": "23:55 LGW \u2192 19:55+1", "ap": "LGW", "n": ""}, {"id": "ita1030", "d": 20, "p": 529, "a": "ITA Airways", "t": "10:30 LHR \u2192 03:50+1", "ap": "LHR", "n": ""}, {"id": "sw0905", "d": 20, "p": 532, "a": "SWISS", "t": "09:05 LGW \u2192 01:15+1", "ap": "LGW", "n": "early"}, {"id": "af1000", "d": 20, "p": 548, "a": "Air France", "t": "10:00 LGW \u2192 03:10+1", "ap": "LGW", "n": ""}, {"id": "et1355", "d": 20, "p": 551, "a": "Etihad", "t": "13:55 LHR \u2192 07:45+1", "ap": "LHR", "n": ""}, {"id": "em1550", "d": 20, "p": 552, "a": "Emirates", "t": "15:50 LHR \u2192 08:55+1", "ap": "LHR", "n": ""}, {"id": "em1900", "d": 20, "p": 552, "a": "Emirates", "t": "19:00 LHR \u2192 14:40+1", "ap": "LHR", "n": ""}, {"id": "vs1850", "d": 20, "p": 651, "a": "Virgin Atlantic", "t": "18:50 LHR \u2192 09:00+1", "ap": "LHR", "n": ""}, {"id": "ba1835", "d": 20, "p": 661, "a": "British Airways", "t": "18:35 LHR \u2192 08:45+1", "ap": "LHR", "n": ""}, {"id": "ai1300", "d": 20, "p": 682, "a": "Air India", "t": "13:00 LHR \u2192 04:15+1", "ap": "LHR", "n": ""}, {"id": "vs1230", "d": 20, "p": 706, "a": "Virgin Atlantic", "t": "12:30 LHR \u2192 02:40+1", "ap": "LHR", "n": ""}, {"id": "ba1110", "d": 20, "p": 798, "a": "British Airways", "t": "11:10 LHR \u2192 01:15+1", "ap": "LHR", "n": ""}, {"id": "af1000", "d": 21, "p": 436, "a": "Air France", "t": "10:00 LGW \u2192 03:10+1", "ap": "LGW", "n": ""}, {"id": "sw0600a", "d": 21, "p": 447, "a": "SWISS", "t": "06:00 LHR \u2192 01:15+1", "ap": "LHR", "n": "early"}, {"id": "sw0600b", "d": 21, "p": 470, "a": "SWISS", "t": "06:00 LHR \u2192 00:15+1", "ap": "LHR", "n": "early"}, {"id": "sw0840", "d": 21, "p": 486, "a": "SWISS", "t": "08:40 LGW \u2192 01:15+1", "ap": "LGW", "n": "early"}, {"id": "ai1300", "d": 21, "p": 600, "a": "Air India", "t": "13:00 LHR \u2192 04:15+1", "ap": "LHR", "n": ""}, {"id": "vs1230", "d": 21, "p": 616, "a": "Virgin Atlantic", "t": "12:30 LHR \u2192 02:40+1", "ap": "LHR", "n": ""}, {"id": "vs1850", "d": 21, "p": 651, "a": "Virgin Atlantic", "t": "18:50 LHR \u2192 09:00+1", "ap": "LHR", "n": ""}, {"id": "ba1110", "d": 21, "p": 725, "a": "British Airways", "t": "11:10 LHR \u2192 01:15+1", "ap": "LHR", "n": ""}, {"id": "ba1835", "d": 21, "p": 725, "a": "British Airways", "t": "18:35 LHR \u2192 08:45+1", "ap": "LHR", "n": ""}, {"id": "oman2005", "d": 22, "p": 345, "a": "Oman Air", "t": "20:05 LHR \u2192 15:00+1", "ap": "LHR", "n": ""}, {"id": "lot1035", "d": 22, "p": 400, "a": "LOT Polish", "t": "10:35 LHR \u2192 05:10+1", "ap": "LHR", "n": ""}, {"id": "sw0835", "d": 22, "p": 407, "a": "SWISS", "t": "08:35 LGW \u2192 00:15+1", "ap": "LGW", "n": "early"}, {"id": "af1000", "d": 22, "p": 416, "a": "Air France", "t": "10:00 LGW \u2192 03:10+1", "ap": "LGW", "n": ""}, {"id": "af1445", "d": 22, "p": 420, "a": "Air France", "t": "14:45 LHR \u2192 07:55+1", "ap": "LHR", "n": ""}, {"id": "klm0840", "d": 22, "p": 420, "a": "KLM", "t": "08:40 LHR \u2192 01:10+1", "ap": "LHR", "n": "early"}, {"id": "lh0930", "d": 22, "p": 431, "a": "Lufthansa", "t": "09:30 LHR \u2192 01:35+1", "ap": "LHR", "n": "early"}, {"id": "vs1230", "d": 22, "p": 524, "a": "Virgin Atlantic", "t": "12:30 LHR \u2192 02:40+1", "ap": "LHR", "n": ""}, {"id": "ai1300", "d": 22, "p": 600, "a": "Air India", "t": "13:00 LHR \u2192 04:15+1", "ap": "LHR", "n": ""}, {"id": "vs1850", "d": 22, "p": 616, "a": "Virgin Atlantic", "t": "18:50 LHR \u2192 09:00+1", "ap": "LHR", "n": ""}, {"id": "ba1110", "d": 22, "p": 725, "a": "British Airways", "t": "11:10 LHR \u2192 01:15+1", "ap": "LHR", "n": ""}, {"id": "ba1835", "d": 22, "p": 725, "a": "British Airways", "t": "18:35 LHR \u2192 08:45+1", "ap": "LHR", "n": ""}, {"id": "oman2005", "d": 23, "p": 345, "a": "Oman Air", "t": "20:05 LHR \u2192 15:00+1", "ap": "LHR", "n": ""}, {"id": "lot1030", "d": 23, "p": 400, "a": "LOT Polish", "t": "10:30 LHR \u2192 05:10+1", "ap": "LHR", "n": ""}, {"id": "sw0840", "d": 23, "p": 407, "a": "SWISS", "t": "08:40 LGW \u2192 01:15+1", "ap": "LGW", "n": "early"}, {"id": "sw0900h", "d": 23, "p": 411, "a": "SWISS", "t": "09:00 LHR \u2192 01:15+1", "ap": "LHR", "n": "early"}, {"id": "af1000", "d": 23, "p": 416, "a": "Air France", "t": "10:00 LGW \u2192 03:10+1", "ap": "LGW", "n": ""}, {"id": "lh0930", "d": 23, "p": 431, "a": "Lufthansa", "t": "09:30 LHR \u2192 01:35+1", "ap": "LHR", "n": "early"}, {"id": "ai1300", "d": 23, "p": 600, "a": "Air India", "t": "13:00 LHR \u2192 04:15+1", "ap": "LHR", "n": ""}, {"id": "vs1230", "d": 23, "p": 616, "a": "Virgin Atlantic", "t": "12:30 LHR \u2192 02:40+1", "ap": "LHR", "n": ""}, {"id": "vs1850", "d": 23, "p": 706, "a": "Virgin Atlantic", "t": "18:50 LHR \u2192 09:00+1", "ap": "LHR", "n": ""}, {"id": "ba1110", "d": 23, "p": 725, "a": "British Airways", "t": "11:10 LHR \u2192 01:15+1", "ap": "LHR", "n": ""}, {"id": "ba1835", "d": 23, "p": 725, "a": "British Airways", "t": "18:35 LHR \u2192 08:45+1", "ap": "LHR", "n": ""}];
+var RET=[{"id": "et0450", "d": 3, "p": 405, "a": "Etihad", "t": "04:50 DEL \u2192 12:45 LHR", "n": "early"}, {"id": "ba0140", "d": 3, "p": 456, "a": "British Airways", "t": "01:40 DEL \u2192 06:50 LHR", "n": "early"}, {"id": "vs0155", "d": 3, "p": 499, "a": "Virgin Atlantic", "t": "01:55 DEL \u2192 07:15 LHR", "n": "early"}, {"id": "vs1045", "d": 3, "p": 499, "a": "Virgin Atlantic", "t": "10:45 DEL \u2192 15:55 LHR", "n": ""}, {"id": "ba0750", "d": 3, "p": 502, "a": "British Airways", "t": "07:50 DEL \u2192 13:00 LHR", "n": "early"}, {"id": "ai0130", "d": 3, "p": 578, "a": "Air India", "t": "01:30 DEL \u2192 07:30 LHR", "n": "early"}, {"id": "ba1000", "d": 3, "p": 579, "a": "British Airways", "t": "10:00 DEL \u2192 15:15 LHR", "n": ""}, {"id": "om0855", "d": 3, "p": 715, "a": "Oman Air", "t": "08:55 DEL \u2192 19:10 LHR", "n": "early"}, {"id": "ai0530", "d": 3, "p": 731, "a": "Air India", "t": "05:30 DEL \u2192 11:30 LHR", "n": "early"}, {"id": "ai1300r", "d": 3, "p": 731, "a": "Air India", "t": "13:00 DEL \u2192 19:00 LHR", "n": ""}, {"id": "in2130", "d": 4, "p": 245, "a": "IndiGo, BA, Qatar", "t": "21:30 DEL \u2192 07:20+1 LHR", "n": "3 carriers listed"}, {"id": "et0450", "d": 4, "p": 405, "a": "Etihad", "t": "04:50 DEL \u2192 12:45 LHR", "n": "early"}, {"id": "om0855", "d": 4, "p": 415, "a": "Oman Air", "t": "08:55 DEL \u2192 19:10 LHR", "n": "early"}, {"id": "ba0140", "d": 4, "p": 456, "a": "British Airways", "t": "01:40 DEL \u2192 06:50 LHR", "n": "early"}, {"id": "et0925", "d": 4, "p": 510, "a": "Etihad", "t": "09:25 DEL \u2192 18:45 LHR", "n": "early"}, {"id": "et2115", "d": 4, "p": 514, "a": "Etihad", "t": "21:15 DEL \u2192 07:00+1 LHR", "n": ""}, {"id": "ba0750", "d": 4, "p": 523, "a": "British Airways", "t": "07:50 DEL \u2192 13:00 LHR", "n": "early"}, {"id": "ba1000", "d": 4, "p": 578, "a": "British Airways", "t": "10:00 DEL \u2192 15:15 LHR", "n": ""}, {"id": "vs0155", "d": 4, "p": 603, "a": "Virgin Atlantic", "t": "01:55 DEL \u2192 07:15 LHR", "n": "early"}, {"id": "vs1045", "d": 4, "p": 603, "a": "Virgin Atlantic", "t": "10:45 DEL \u2192 15:55 LHR", "n": ""}, {"id": "ai0530", "d": 4, "p": 731, "a": "Air India", "t": "05:30 DEL \u2192 11:30 LHR", "n": "early"}, {"id": "ai1300r", "d": 4, "p": 731, "a": "Air India", "t": "13:00 DEL \u2192 19:00 LHR", "n": ""}, {"id": "ai0130", "d": 4, "p": 749, "a": "Air India", "t": "01:30 DEL \u2192 07:30 LHR", "n": "early"}, {"id": "in2130", "d": 5, "p": 231, "a": "IndiGo, BA, Qatar", "t": "21:30 DEL \u2192 07:20+1 LHR", "n": "3 carriers listed"}, {"id": "ba0140", "d": 5, "p": 337, "a": "British Airways", "t": "01:40 DEL \u2192 06:50 LHR", "n": "early"}, {"id": "et0450", "d": 5, "p": 382, "a": "Etihad", "t": "04:50 DEL \u2192 12:45 LHR", "n": "early"}, {"id": "om0855", "d": 5, "p": 398, "a": "Oman Air", "t": "08:55 DEL \u2192 19:10 LHR", "n": "early"}, {"id": "vs0155", "d": 5, "p": 475, "a": "Virgin Atlantic", "t": "01:55 DEL \u2192 07:15 LHR", "n": "early"}, {"id": "vs1045", "d": 5, "p": 475, "a": "Virgin Atlantic", "t": "10:45 DEL \u2192 15:55 LHR", "n": ""}, {"id": "ba0750", "d": 5, "p": 499, "a": "British Airways", "t": "07:50 DEL \u2192 13:00 LHR", "n": "early"}, {"id": "ba1000", "d": 5, "p": 523, "a": "British Airways", "t": "10:00 DEL \u2192 15:15 LHR", "n": ""}, {"id": "ai0530", "d": 5, "p": 560, "a": "Air India", "t": "05:30 DEL \u2192 11:30 LHR", "n": "early"}, {"id": "sw0105", "d": 5, "p": 600, "a": "SWISS", "t": "01:05 DEL \u2192 07:55 LHR", "n": "early"}, {"id": "ai1300r", "d": 5, "p": 731, "a": "Air India", "t": "13:00 DEL \u2192 19:00 LHR", "n": ""}, {"id": "ai0130", "d": 5, "p": 749, "a": "Air India", "t": "01:30 DEL \u2192 07:30 LHR", "n": "early"}];
+var LIMIT=700;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function pad(n){return n<10?'0'+n:''+n;}
+function g(q){return 'https://www.google.com/travel/flights?hl=en-GB&curr=GBP&q='+encodeURIComponent(q);}
+function fill(sel,list,mon){
+  sel.innerHTML=list.map(function(x,i){return '<option value="'+i+'">'+x.d+' '+mon+' · '+esc(x.a)+' '+esc(x.t)+' · £'+x.p+'</option>';}).join('');
+}
+var so=document.getElementById('sel-out'),sr=document.getElementById('sel-ret');
+fill(so,OUT,'Mar');fill(sr,RET,'Apr');
+function best(list,a,t){for(var i=0;i<list.length;i++){if(list[i].a===a&&list[i].t===t)return i;}return 0;}
+function upd(){
+  var o=OUT[+so.value],r=RET[+sr.value],t=o.p+r.p;
+  document.getElementById('calc-total').textContent='£'+t;
+  var f=document.getElementById('calc-flag');
+  f.innerHTML=t<=LIMIT?'<span class="ok">Within £700</span>':'<span class="no">Over £700 by £'+(t-LIMIT)+'</span>';
+  var oq=o.a+' flights from '+o.ap+' to DEL on 2027-03-'+pad(o.d)+' one way';
+  var rq=(r.a.indexOf(',')>-1?'':r.a+' ')+'flights from DEL to LHR on 2027-04-'+pad(r.d)+' one way';
+  var n=[];
+  if(o.n)n.push('Outbound: '+esc(o.n));
+  if(r.n)n.push('Return: '+esc(r.n));
+  document.getElementById('calc-notes').innerHTML=
+    (n.length?'<div class="why">'+n.join(' · ')+'</div>':'')+
+    '<div><a href="'+g(oq)+'" target="_blank" rel="noopener">Search outbound, '+o.d+' Mar ↗</a> &nbsp; <a href="'+g(rq)+'" target="_blank" rel="noopener">Search return, '+r.d+' Apr ↗</a></div>';
+}
+so.value=best(OUT,'Oman Air','20:05 LHR → 15:00+1');
+sr.value=RET.findIndex(function(x){return x.a.indexOf('IndiGo')===0&&x.d===5;});
+so.addEventListener('change',upd);sr.addEventListener('change',upd);upd();
+})();
+</script>
+<script>
+(function(){
+var names={'oneway':'t-oneway','roundtrip':'t-roundtrip'};
+function show(k){
+  for(var n in names){
+    var on=n===k;
+    document.getElementById('tab-'+n).hidden=!on;
+    document.getElementById(names[n]).setAttribute('aria-selected',on?'true':'false');
+  }
+  try{history.replaceState(null,'',k==='roundtrip'?'#round-trip':location.pathname+location.search);}catch(e){}
+}
+document.getElementById('t-oneway').addEventListener('click',function(){show('oneway');});
+document.getElementById('t-roundtrip').addEventListener('click',function(){show('roundtrip');});
+if(location.hash==='#round-trip')show('roundtrip');
+addEventListener('hashchange',function(){show(location.hash==='#round-trip'?'roundtrip':'oneway');});
+})();
+</script>
+
+  <div data-include="../html/footer.html"></div>
+</body>
+</html>
